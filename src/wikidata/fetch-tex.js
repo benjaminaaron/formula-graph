@@ -13,7 +13,7 @@
 import { readFileSync, writeFileSync } from "fs"
 import { fileURLToPath } from "url"
 import { dirname, resolve } from "path"
-import { record } from "../core/provenance.js"
+import { canonicalJson, save } from "../core/provenance.js"
 
 const DIR = dirname(fileURLToPath(import.meta.url))
 const IN = resolve(DIR, "../../data/wikidata/source.ttl")
@@ -47,11 +47,11 @@ for (let i = 0; i < qids.length; i += 50) {
     await new Promise(r => setTimeout(r, 300))
 }
 
-writeFileSync(OUT, JSON.stringify(out, null, 1))
 const n = Object.values(out).reduce((s, t) => s + t.length, 0)
-record(OUT, {
+const written = save(OUT, canonicalJson(out), {
     source: API,
     query: "action=wbgetentities props=claims (QIDs from source.ttl); best-rank P2534 mainsnak values",
     count: `${n} TeX formulas for ${Object.keys(out).length} items`,
 })
+if (!written) process.exit(0)
 console.log(`✓ ${n} TeX formulas for ${Object.keys(out).length}/${qids.length} items → ${OUT}`)

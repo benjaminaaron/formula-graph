@@ -15,7 +15,8 @@ import { writeFileSync } from "fs"
 import { fileURLToPath } from "url"
 import { dirname, resolve } from "path"
 import { ENDPOINT, PREFIXES, SELECTED_ITEM } from "./selection.js"
-import { record } from "../core/provenance.js"
+import { canonicalJson, save } from "../core/provenance.js"
+import { retry } from "../core/retry.js"
 
 const OUT = resolve(dirname(fileURLToPath(import.meta.url)), "../../data/wikidata/quantities.json")
 const ENT = "http://www.wikidata.org/entity/"
@@ -28,9 +29,13 @@ SELECT DISTINCT ?item ?sym ?qk ?qkLabel WHERE {
   ?qk rdfs:label ?qkLabel . FILTER(LANG(?qkLabel) = "en")
 }`
 
-const rows = await (await new QueryEngine().queryBindings(query, {
+const rows = await retry(async () => (await new QueryEngine().queryBindings(query, {
     sources: [{ type: "sparql", value: ENDPOINT }], httpTimeout: 120_000,
-})).toArray()
+})).toArray(), { label: "SPARQL query" })
+// Endpoints don't fix row order; sort so ties (two models, two symbols with one
+// name) resolve the same way on every fetch.
+const rowKey = r => [...r.keys()].map(k => r.get(k)?.value ?? "").join("\t")
+rows.sort((a, b) => rowKey(a) < rowKey(b) ? -1 : rowKey(a) > rowKey(b) ? 1 : 0)
 
 const ce = createEngine()
 const map = {}
@@ -43,7 +48,5 @@ for (const r of rows) {
     linked++
 }
 
-writeFileSync(OUT, JSON.stringify(map))
-record(OUT, { source: ENDPOINT, query, count: `${linked} symbol links in ${Object.keys(map).length} formulas (${unparsed} symbols unparsed)` })
-console.log(`✓ ${rows.length} symbol→quantity links (${linked} parsed to a name, ${unparsed} skipped)`)
+if (save(OUT, canonicalJson(map), { source: ENDPOINT, query, count: `${linked} symbol links in ${Object.keys(map).length} formulas (${unparsed} symbols unparsed)` })) console.log(`✓ ${rows.length} symbol→quantity links (${linked} parsed to a name, ${unparsed} skipped)`)
 console.log(`  ${Object.keys(map).length} formulas → ${OUT}`)

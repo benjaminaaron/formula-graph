@@ -14,7 +14,8 @@ import { QueryEngine } from "@comunica/query-sparql"
 import { writeFileSync } from "fs"
 import { fileURLToPath } from "url"
 import { dirname, resolve } from "path"
-import { record } from "../core/provenance.js"
+import { canonicalJson, save } from "../core/provenance.js"
+import { retry } from "../core/retry.js"
 
 const ENDPOINT = "https://query.portal.mardi4nfdi.de/sparql"
 const OUT = resolve(dirname(fileURLToPath(import.meta.url)), "../../data/mathmoddb/fields.json")
@@ -29,9 +30,13 @@ SELECT ?f ?model ?modelLabel ?problem ?problemLabel WHERE {
   OPTIONAL { ?problem wdt:P1513 ?model ; rdfs:label ?problemLabel . FILTER(LANG(?problemLabel) = "en") }
 }`
 
-const rows = await (await new QueryEngine().queryBindings(query, {
+const rows = await retry(async () => (await new QueryEngine().queryBindings(query, {
     sources: [{ type: "sparql", value: ENDPOINT }], httpTimeout: 120_000,
-})).toArray()
+})).toArray(), { label: "SPARQL query" })
+// Endpoints don't fix row order; sort so ties (two models, two symbols with one
+// name) resolve the same way on every fetch.
+const rowKey = r => [...r.keys()].map(k => r.get(k)?.value ?? "").join("\t")
+rows.sort((a, b) => rowKey(a) < rowKey(b) ? -1 : rowKey(a) > rowKey(b) ? 1 : 0)
 
 // One domain per formula: prefer the research problem, else the model name.
 const map = {}
@@ -46,7 +51,5 @@ for (const r of rows) {
     }
 }
 
-writeFileSync(OUT, JSON.stringify(map))
-record(OUT, { source: ENDPOINT, query, count: `${Object.keys(map).length} formulas with a domain` })
-console.log(`✓ ${rows.length} rows → ${Object.keys(map).length} formulas with a domain → ${OUT}`)
+if (save(OUT, canonicalJson(map), { source: ENDPOINT, query, count: `${Object.keys(map).length} formulas with a domain` })) console.log(`✓ ${rows.length} rows → ${Object.keys(map).length} formulas with a domain → ${OUT}`)
 console.log(`  ${Object.values(map).filter(v => v.fieldUri).length} have a research problem, rest use the model name`)

@@ -10,11 +10,11 @@
 
 import { newStore, storeToTurtle, getRdf } from "@foerderfunke/sem-ops-utils"
 import { QueryEngine } from "@comunica/query-sparql"
-import { writeFile } from "fs/promises"
 import { fileURLToPath } from "url"
 import { dirname, resolve } from "path"
 import { ENDPOINT, TYPES } from "./selection.js"
-import { record } from "../core/provenance.js"
+import { save } from "../core/provenance.js"
+import { retry } from "../core/retry.js"
 
 const OUT = resolve(dirname(fileURLToPath(import.meta.url)), "../../data/wikidata/source.ttl")
 
@@ -38,17 +38,18 @@ const term = t =>
         : t.language ? rdf.literal(t.value, t.language)
             : rdf.literal(t.value, rdf.namedNode(t.datatype.value))
 
-const quads = await (await new QueryEngine().queryQuads(query, {
+const quads = await retry(async () => (await new QueryEngine().queryQuads(query, {
     sources: [{ type: "sparql", value: ENDPOINT }],
     httpTimeout: 120_000,
-})).toArray()
+})).toArray(), { label: "SPARQL query" })
 
+// Insert in sorted order so the Turtle is canonical (endpoints don't fix row order).
+const key = q => `${q.subject.value}\t${q.predicate.value}\t${q.object.value}`
+quads.sort((a, b) => key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0)
 const store = newStore()
 for (const q of quads) store.addQuad(rdf.quad(term(q.subject), term(q.predicate), term(q.object)))
 
-await writeFile(OUT, await storeToTurtle(store, {
+if (save(OUT, await storeToTurtle(store, {
     wd: "http://www.wikidata.org/entity/",
     wdt: "http://www.wikidata.org/prop/direct/",
-}))
-record(OUT, { source: ENDPOINT, query, count: `${store.size} triples` })
-console.log(`✓ Wrote ${store.size} triples to ${OUT}`)
+}), { source: ENDPOINT, query, count: `${store.size} triples` })) console.log(`✓ Wrote ${store.size} triples to ${OUT}`)

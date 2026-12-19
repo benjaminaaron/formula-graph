@@ -3,6 +3,7 @@
   "author": "benjaminaaron",
   "type": "module",
   "scripts": {
+    "fetch": "node src/fetch-all.js",
     "fetch:mathmoddb": "node src/mathmoddb/fetch.js",
     "fetch:quantities": "node src/mathmoddb/fetch-quantities.js",
     "fetch:fields": "node src/mathmoddb/fetch-fields.js",

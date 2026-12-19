@@ -29,10 +29,17 @@ npm run dev          # http://localhost:5173/formula-graph/
 
 ## Run the pipeline
 
-Fetch the two sources, then build the unified graph:
+Requires Node.js (tested with 24). The fetched source data is committed, so you can build straight away:
 
 ```bash
 npm install
+npm run build        # → data/knowledge-graph.ttl, data/analogies.json, data/review.jsonl
+npm test             # regression tests for the parser and normaliser
+```
+
+To refresh the sources from the live endpoints first:
+
+```bash
 npm run fetch:mathmoddb      # → data/mathmoddb/source.ttl
 npm run fetch:quantities     # → data/mathmoddb/quantities.json   (symbol → quantity kind)
 npm run fetch:fields         # → data/mathmoddb/fields.json       (formula → research problem / domain)
@@ -40,18 +47,11 @@ npm run fetch:wikidata       # → data/wikidata/source.ttl
 npm run fetch:wikidata-tex   # → data/wikidata/tex.json          (original TeX, fallback when MathML fails)
 npm run fetch:wikidata-quantities  # → data/wikidata/quantities.json  (symbol → item it represents)
 npm run fetch:domains        # → data/wikidata/domains.json      (formula → Wikipedia domain + topics)
-npm run build                # → data/knowledge-graph.ttl + data/analogies.json
 ```
-
-`npm run build` normalises both sources into canonical ASTs, emits them as RDF aligned to the
-MathModDB ontology, extracts the structural motifs shared across formulae, and merges everything into
-`data/knowledge-graph.ttl`.
 
 Both sources are live and change underneath us, so every fetch records where its file came from — the
 endpoint, the exact query, the time and a SHA-256 — in `data/provenance.json`. `npm run verify` (the
-first step of `npm run build`) checks the inputs on disk against that record. The last step,
-`npm run review`, writes `data/review.jsonl`: every formula that did not parse cleanly, with its source
-link and the reason, grouped by cause so the most common failures come first.
+first step of `npm run build`) checks the inputs on disk against that record.
 
 Explore the result from the command line:
 
@@ -60,6 +60,43 @@ npm run query       # example SPARQL queries against the unified graph
 npm run motifs      # cross-domain structural analogies, ranked by reach
 npm run match       # whole-formula structural twins across both sources
 ```
+
+## How it works
+
+1. **Fetch.** Both sources publish formulas as MathJax MathML: MathModDB on property `P989`, Wikidata
+   on `P2534`. Wikidata's `P2534` is filtered to equation-like items (laws, theorems, constants) — most
+   of its ~112k items are prime numbers.
+2. **Parse.** MathML is converted to LaTeX, repaired where the conversion leaves constructs the parser
+   can't read, and parsed into MathJSON by [Compute Engine](https://cortexjs.io/compute-engine/). When
+   a Wikidata formula fails this way, its original TeX is tried instead.
+3. **Normalise.** Each MathJSON tree becomes a canonical typed AST: variables are abstracted to
+   positional slots (co-reference kept), commutative operands are ordered, and every subtree gets a
+   structural hash — so `F = ma` and `J = σE` share a skeleton.
+4. **Meaning.** Variables are linked to what they stand for where the source records it (MathModDB's
+   quantity kinds, Wikidata's "symbol represents"); MathModDB formulas carry their research problem,
+   Wikidata formulas the topic and categories of their English Wikipedia article.
+5. **Graph.** Everything is emitted as RDF aligned to the MathModDB ontology, subtree shapes that recur
+   across different laws become `fg:Motif` nodes, and the sources are merged into one graph.
+6. **Review.** `data/review.jsonl` lists every formula that did not parse cleanly, with its source link
+   and the reason, grouped by cause so the most common failures come first.
+
+## Layout
+
+```
+src/core/        shared pipeline: MathML → LaTeX → MathJSON → canonical AST → RDF, motifs, provenance
+src/build-unified.js   merges both sources and the motifs into data/knowledge-graph.ttl
+src/mathmoddb/   fetchers + normaliser for MathModDB
+src/wikidata/    fetchers + normaliser for Wikidata (and the Wikipedia domains)
+src/tools/       command-line reports (query, motifs, match, review)
+test/            regression tests
+data/            fetched inputs (committed) and built outputs
+webapp/          the Vite web app
+```
+
+## Built with Claude Code
+
+This project was developed with [Claude Code](https://claude.com/claude-code), Anthropic's agentic
+coding tool.
 
 ## License
 

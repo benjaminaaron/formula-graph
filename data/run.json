@@ -1,0 +1,83 @@
+{
+  "code": {
+    "commit": "c9500e404bd15d1ced34f285801eb7dc02701e92",
+    "uncommittedChanges": false
+  },
+  "dependencies": {
+    "@cortex-js/compute-engine": "0.33.0",
+    "mathml-to-latex": "1.8.0"
+  },
+  "inputs": {
+    "data/mathmoddb/fields.json": "7e4bdaee9db521d67d099eb55a48720f51f1ea16ef058d4a862e7542a96ac323",
+    "data/mathmoddb/quantities.json": "95a29151c9e459222d040db0a4e57d22dd30db550f4fd3dd0e9b6946c142d9f0",
+    "data/mathmoddb/source.ttl": "73ff4f652c186e6d98b6c8688a8cc906d274223112bbdd8ec980b8f397517e57",
+    "data/wikidata/domains.json": "a42d38be177cd47cf32c8355d6116c7f338303bd1148b5cd16de78ba570ab731",
+    "data/wikidata/quantities.json": "2822b71d065ba417e86dfa332201c8f07de6ada941653b7cdbd65bd8b0d400b8",
+    "data/wikidata/source.ttl": "a4ab895bb41d12b3404de77277c0d1cd1c73e3b816dce459d4b515b67bc00f7e",
+    "data/wikidata/tex.json": "b84e008b5407bf0e107af9746282c32bd2d82e4c2a1a1d283ab977795c8eb5b3"
+  },
+  "sources": {
+    "mathmoddb": {
+      "formulas": 984,
+      "status": {
+        "ok": 894,
+        "partial": 90
+      },
+      "type": {
+        "equation": 809,
+        "system": 50,
+        "logical statement": 12,
+        "expression": 66,
+        "inequality": 35,
+        "set relation": 2,
+        "proportionality": 3,
+        "approximation": 7
+      }
+    },
+    "wikidata": {
+      "formulas": 760,
+      "status": {
+        "ok": 678,
+        "partial": 82
+      },
+      "type": {
+        "equation": 464,
+        "inequality": 105,
+        "logical statement": 31,
+        "system": 75,
+        "expression": 77,
+        "approximation": 2,
+        "set relation": 4,
+        "proportionality": 2
+      }
+    }
+  },
+  "motifs": 434,
+  "analogies": 97,
+  "outputs": {
+    "data/mathmoddb/normalised.jsonl": {
+      "bytes": 2372206,
+      "sha256": "e1807ce36bd8bfa8027a48d6453f10d685ea987f46dbde838f79008a4feada11"
+    },
+    "data/wikidata/normalised.jsonl": {
+      "bytes": 1670321,
+      "sha256": "7e873b7fb89494d760c2e1af044773a5928283368830a4a48320614c08451623"
+    },
+    "data/motifs.ttl": {
+      "bytes": 135271,
+      "sha256": "a7d21f9f38d50b5827783333faa73c87d3fa5c2ca85a8ae400114622391d805b"
+    },
+    "data/knowledge-graph.ttl": {
+      "bytes": 7019583,
+      "sha256": "4372c17739d18f191d295c7e2cef85be101d07d3d044343a85e76bb7193f8a9e"
+    },
+    "data/analogies.json": {
+      "bytes": 435987,
+      "sha256": "7b08b24ed2faf3490d8c0ef6c461dfe52887732e89b6a2c452ef0f2d31e0aa2a"
+    },
+    "data/review.jsonl": {
+      "bytes": 77410,
+      "sha256": "dc7d8678041c8abfa1dce8c5a27453dfeac9ebb2ad192315458261065e9278ee"
+    }
+  }
+}

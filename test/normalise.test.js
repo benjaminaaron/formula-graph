@@ -120,3 +120,10 @@ test("thin spaces in native TeX are not factors: F = m\\,a is F = m a", () => {
 test("norm bars \\| keep their operand: \\|x\\| is Norm(x), not an unknown \\Vertx", () => {
     assert.match(skel(String.raw`a \leq \left\|x\right\|`), /Norm \?\d/)
 })
+
+test("e^x, \\mathrm{e}^x and \\exp x share one skeleton; e^2 stays a symbol squared", () => {
+    const a = skel(String.raw`N = N_{0} e^{- \lambda t}`)
+    assert.equal(a, skel(String.raw`N = N_{0} \mathrm{e}^{- \lambda t}`))
+    assert.equal(a, skel(String.raw`N = N_{0} \exp\left(- \lambda t\right)`))
+    assert.match(skel(String.raw`\alpha = \frac{e^{2}}{4 \pi \epsilon_{0} \hbar c}`), /\(Power \?\d 2\)/)
+})

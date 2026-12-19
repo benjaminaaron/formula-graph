@@ -18,7 +18,7 @@ const OP_RENAME = { InvisibleOperator: "Multiply", Equivalent: "Equal", Assign: 
 
 // Genuine math constants kept as constants; everything else Compute Engine calls
 // a "constant" (e.g. letter G → CatalanConstant) is a domain variable — downgrade.
-const REAL_CONSTANTS = new Set(["Pi", "ExponentialE", "ImaginaryUnit", "Infinity"])
+const REAL_CONSTANTS = new Set(["Pi", "ExponentialE", "ImaginaryUnit", "Infinity", "True", "False"])
 // CE spells \infty as PositiveInfinity; it is the constant ∞, not a free symbol.
 const CONST_ALIAS = { PositiveInfinity: "Infinity" }
 const CONST_TO_GLYPH = { CatalanConstant: "G", GoldenRatio: "φ", EulerGamma: "γ" }
@@ -140,6 +140,10 @@ export function toCanonical(node) {
         if (h === "Derivative" && args.length === 1 && Array.isArray(args[0]) && args[0][0] === "Integrate") return toCanonical(args[0])
         const deriv = tryDerivative(h, args)
         if (deriv) return deriv
+        // e^x, \mathrm{e}^x and \exp x are one function. A plain "e" with a numeric
+        // exponent stays a symbol: e² is far more often the elementary charge squared.
+        if (h === "Power" && (args[0] === "ExponentialE" || (args[0] === "e" && !isNum(args[1]))))
+            return { kind: "op", op: "Exp", args: [toCanonical(args[1])] }
         if (h === "InvisibleOperator" || h === "Multiply") {
             // Thin spaces (\, \: \; \!) in native TeX are typography, not factors.
             // \quad (18) is kept: it separates a formula from its condition.

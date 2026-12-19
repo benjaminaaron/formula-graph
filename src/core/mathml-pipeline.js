@@ -154,7 +154,8 @@ function extremumArgs(latex) {
 //   - \underset{k}{\sum} → \sum_{k};  \genfrac → \binom or a list (see genfrac)
 //   - MathJax fences split across rows: \left(\right. … \left.\right) → \left( … \right)
 //   - spellings CE lacks: \neq → \ne,  \| → \Vert,  \hdots and ". . ." → \ldots,
-//     \textrm → \text,  "k !" → "k!" (CE reads a spaced ! as a missing operand)
+//     \textrm → \text,  "k !" → "k!" (CE reads a spaced ! as a missing operand),
+//     primes as superscripts f^{'} / f^{′} → f' (CE reads only the bare prime)
 //   - Dirac bra-ket ⟨ψ|H|ψ⟩ → Braket(ψ, H, ψ)
 const FENCE = String.raw`(\\[{}|]|\\[lr]?[vV]ert|[()[\]|])`
 export function cleanLatex(latex) {
@@ -172,6 +173,7 @@ export function cleanLatex(latex) {
         .replace(/\\hdots/g, "\\ldots")
         .replace(/\.\s*\.\s*\./g, "\\ldots")
         .replace(/\s+!(?!=)/g, "!")
+        .replace(/\^\s*\{\s*([′″‴']+)\s*\}/g, (_, p) => p.replace(/′/g, "'").replace(/″/g, "''").replace(/‴/g, "'''"))
         .replace(/\\textrm\{\s*\}/g, " ")
         .replace(/\\textrm\{/g, "\\text{")))
 }

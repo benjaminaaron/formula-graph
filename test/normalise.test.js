@@ -96,3 +96,13 @@ test("mathml-to-latex spacing: a spaced factorial and a dotted ellipsis parse", 
     assert.match(skel(String.raw`J = \frac{a}{k ! \Gamma \left(k + 1\right)}`), /Factorial/)
     skel(String.raw`S = E_{1} + E_{2} + . . . + E_{n}`)
 })
+
+test("primes written as superscripts parse: f^{'}(x) is a derivative, x^{′} keeps co-reference to x", () => {
+    assert.equal(skel(String.raw`y^{'} = f^{'} \left(x\right)`), skel(String.raw`y' = f'(x)`))
+    assert.match(skel(String.raw`d = x^{′} - x`), /\(Prime \?(\d)\).*\?\1\b|\?(\d)\b.*\(Prime \?\2\)/)
+})
+
+test("an integral over a primed variable is an integral, not a derivative of one", () => {
+    const sk = skel(String.raw`W = \int_{0}^{t} f \left(t^{'}\right) d t^{'}`)
+    assert.match(sk, /^\(Equal \?0 \(Integrate /)
+})

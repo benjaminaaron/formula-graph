@@ -135,6 +135,9 @@ export function toCanonical(node) {
         if (STYLE_WRAPPERS.has(h)) return toCanonical(args[0])
         if (h === "Delimiter" && args.length === 1) return toCanonical(args[0]) // strip grouping parens
         if (h === "Subscript") return classifySymbol(symName(args[0]) + "_" + flattenSub(args[1]))
+        // CE reads the prime of a primed integration variable (∫ f(x') dx') as the
+        // derivative of the whole integral; there is no derivative there.
+        if (h === "Derivative" && args.length === 1 && Array.isArray(args[0]) && args[0][0] === "Integrate") return toCanonical(args[0])
         const deriv = tryDerivative(h, args)
         if (deriv) return deriv
         if (h === "InvisibleOperator" || h === "Multiply") {

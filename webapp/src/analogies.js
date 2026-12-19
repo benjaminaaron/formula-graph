@@ -60,7 +60,9 @@ function typeset(el, latex, display = false) {
 
 // ── Little formula tree, as inline SVG ────────────────────────────────────
 const OP_GLYPH = {
-    Equal: "=", Add: "+", Subtract: "−", Multiply: "×", Divide: "÷", Power: "xⁿ", Sqrt: "√",
+    Equal: "=", NotEqual: "≠", Approx: "≈", Less: "<", LessEqual: "≤", Greater: ">", GreaterEqual: "≥",
+    Proportional: "∝", Similar: "∼", Given: "|",
+    Add: "+", Subtract: "−", Multiply: "×", Divide: "÷", Power: "xⁿ", Sqrt: "√",
     Negate: "−", Grad: "∇", Div: "∇·", Curl: "∇×", Laplacian: "∇²", Abs: "|·|",
     Integrate: "∫", Sum: "Σ", Product: "Π", Derivative: "d/dx", PartialDerivative: "∂",
     Dot: "·", Cross: "×", Transpose: "ᵀ", ConjugateTranspose: "†",

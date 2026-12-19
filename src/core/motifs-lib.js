@@ -71,8 +71,14 @@ export const persistable = d => d.info.equals <= 1 &&
 export const meaningful = d => persistable(d) && ![...d.info.set].some(o => NOTATION.has(o))
 
 // ── Readable rendering: (Equal ?0 (Multiply ?1 ?2)) -> a = b · c ──────────────
-const PREC = { Equal: 1, Add: 2, Subtract: 2, Multiply: 3, Divide: 3, Power: 4 }
-const INFIX = { Equal: "=", Add: "+", Subtract: "−", Multiply: "·", Divide: "/" }
+const RELATIONS = {
+    Equal: "=", NotEqual: "≠", Approx: "≈", Less: "<", LessEqual: "≤", Greater: ">",
+    GreaterEqual: "≥", Proportional: "∝", Similar: "∼", Given: "|",
+}
+const PREC = { ...Object.fromEntries(Object.keys(RELATIONS).map(r => [r, 1])), Add: 2, Subtract: 2, Multiply: 3, Divide: 3, Power: 4 }
+const INFIX = { ...RELATIONS, Add: "+", Subtract: "−", Multiply: "·", Divide: "/" }
+// Vector calculus reads as a prefix glyph: ∇a, ∇·a, ∇×a, ∇²a.
+const PREFIX = { Grad: "∇", Div: "∇·", Curl: "∇×", Laplacian: "∇²" }
 const LET = "abcdefghijklmnopqrstuvwxyz"
 const GLYPH = { Pi: "π", ExponentialE: "e", ImaginaryUnit: "i", Infinity: "∞" }
 
@@ -105,6 +111,7 @@ function pretty(n, parent, slot) {
     const { op, args } = n
     if (op === "Sqrt") return "√(" + pretty(args[0], 0, slot) + ")"
     if (op === "Negate") return "−" + pretty(args[0], 5, slot)
+    if (PREFIX[op] && args.length === 1) return PREFIX[op] + pretty(args[0], 5, slot)
     if (op === "Power") return pretty(args[0], 5, slot) + "^" + pretty(args[1], 5, slot)
     if (INFIX[op]) {
         const p = PREC[op]

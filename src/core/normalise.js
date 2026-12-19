@@ -209,6 +209,23 @@ function annotateHashes(node) {
     return node
 }
 
+// What kind of statement a formula makes, read off its outermost operator.
+const RELATION_TYPE = {
+    Equal: "equation",
+    Less: "inequality", LessEqual: "inequality", Greater: "inequality", GreaterEqual: "inequality", NotEqual: "inequality",
+    Approx: "approximation", Proportional: "proportionality",
+    Element: "set relation", NotElement: "set relation", Subset: "set relation", SubsetEqual: "set relation",
+    Implies: "logical statement", Equivalent: "logical statement", And: "logical statement", Or: "logical statement",
+    ForAll: "logical statement", Exists: "logical statement",
+}
+export function formulaType(node) {
+    if (node.kind !== "op") return "expression"
+    if (RELATION_TYPE[node.op]) return RELATION_TYPE[node.op]
+    // Several relations side by side (a system, or a formula with its conditions).
+    if ((node.op === "Sequence" || node.op === "Delimiter") && node.args.some(a => formulaType(a) !== "expression")) return "system"
+    return "expression"
+}
+
 // ── public entry ──────────────────────────────────────────────────────────────
 export function normalise(mathjson) {
     if (mathjson === null || mathjson === undefined) return { status: "empty" }
@@ -222,6 +239,7 @@ export function normalise(mathjson) {
         skeleton,
         shape: shapeSkeleton(canonical),
         structuralHash: canonical.hash,
+        type: formulaType(canonical),
         varCount,
     }
 }

@@ -59,6 +59,12 @@ fg:value  a rdf:Property ; rdfs:domain fg:Number ; rdfs:label "value" .
 fg:hash   a rdf:Property ; rdfs:domain fg:Node ; rdfs:range xsd:string ; rdfs:label "structural hash" ;
     rdfs:comment "Merkle hash of this node's variable-abstracted subtree. Equal hashes ⇒ structurally identical subexpressions — the basis for cross-domain matching." .
 fg:inFormula a rdf:Property ; rdfs:domain fg:Node ; rdfs:range fg:Formula ; rdfs:label "in formula" .
+fg:formulaType a rdf:Property ; rdfs:domain fg:Formula ; rdfs:label "formula type" ;
+    rdfs:comment "What kind of statement the formula makes, read off its outermost operator: equation, inequality, approximation, proportionality, set relation, logical statement, system (several relations side by side) or expression." .
+
+fg:input a rdf:Property ; rdfs:domain fg:Formula ; rdfs:label "input format" ;
+    rdfs:comment "The representation the formula was parsed from: mathml (the source's MathML, via LaTeX), tex (the source's original TeX) or content-mathml." .
+
 fg:quantityKind a rdf:Property ; rdfs:domain fg:Variable ; rdfs:label "quantity kind" ;
     rdfs:comment "What this variable stands for — the leaf-level meaning under the structure. For MathModDB formulas a mathmoddb:QuantityKind (from the symbol's P984 \"symbol represents\" qualifier); for Wikidata formulas the item the symbol represents (P7235 \"in defining formula\" qualified by P9758 \"symbol represents\"). Both are read from the source, never inferred." .
 fg:mathjson a rdf:Property ; rdfs:domain fg:Formula ; rdfs:range xsd:string ; rdfs:label "MathJSON" ;

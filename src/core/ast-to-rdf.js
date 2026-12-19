@@ -58,6 +58,8 @@ export function addFormulaToStore(store, rec) {
     if (rec.status !== "ok" || !rec.canonical) return // partials keep metadata, no AST
     add(store, F, FG + "skeleton", str(rec.skeleton))
     add(store, F, FG + "structuralHash", str(rec.structuralHash))
+    if (rec.type) add(store, F, FG + "formulaType", str(rec.type))
+    if (rec.input) add(store, F, FG + "input", str(rec.input))
     add(store, F, FG + "varCount", int(rec.varCount))
     const quantities = rec.quantities || {}
 

@@ -21,7 +21,7 @@
     "motifs": "node src/tools/motifs.js",
     "query": "node src/tools/query.js",
     "verify": "node src/core/provenance.js",
-    "build": "npm run verify && npm run normalise:mathmoddb && npm run normalise:wikidata && npm run graph:mathmoddb && npm run graph:wikidata && npm run graph:motifs && npm run unify && npm run review",
+    "build": "npm run verify && npm run normalise:mathmoddb && npm run normalise:wikidata && npm run graph:mathmoddb && npm run graph:wikidata && npm run graph:motifs && npm run unify && npm run review && node src/tools/run-manifest.js",
     "test": "node --test test/*.test.js"
   },
   "dependencies": {

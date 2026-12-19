@@ -264,7 +264,7 @@ export function processFormulas(formulas, source) {
             if (result.status === "partial") failures.push({ ...f, latex })
             records.push({
                 id, label: f.label, source, sourceItem: f.subject, input: f.latex != null ? "tex" : "mathml", latex, mathjson,
-                status: result.status, skeleton: result.skeleton, shape: result.shape,
+                status: result.status, type: result.type, skeleton: result.skeleton, shape: result.shape,
                 structuralHash: result.structuralHash, varCount: result.varCount,
                 canonical: result.canonical,
             })

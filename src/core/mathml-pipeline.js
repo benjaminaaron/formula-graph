@@ -239,7 +239,8 @@ export function processFormulas(formulas, source) {
     for (const f of formulas) {
         let rows
         try {
-            rows = splitSystems(cleanLatex(mathmlToLatex(f.mathml)))
+            // Native TeX (f.latex) skips the MathML conversion and its identifier marking.
+            rows = splitSystems(cleanLatex(f.latex ?? mathmlToLatex(f.mathml)))
         } catch (err) {
             stats.failed++
             failures.push({ ...f, error: err.message })
@@ -262,7 +263,7 @@ export function processFormulas(formulas, source) {
             stats[result.status]++
             if (result.status === "partial") failures.push({ ...f, latex })
             records.push({
-                id, label: f.label, source, sourceItem: f.subject, latex, mathjson,
+                id, label: f.label, source, sourceItem: f.subject, input: f.latex != null ? "tex" : "mathml", latex, mathjson,
                 status: result.status, skeleton: result.skeleton, shape: result.shape,
                 structuralHash: result.structuralHash, varCount: result.varCount,
                 canonical: result.canonical,

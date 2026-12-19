@@ -141,7 +141,9 @@ export function toCanonical(node) {
         const deriv = tryDerivative(h, args)
         if (deriv) return deriv
         if (h === "InvisibleOperator" || h === "Multiply") {
-            args = evaluations(args)
+            // Thin spaces (\, \: \; \!) in native TeX are typography, not factors.
+            // \quad (18) is kept: it separates a formula from its condition.
+            args = evaluations(args.filter(a => !(isNode(a, "HorizontalSpacing") && Math.abs(a[1]) < 18)))
             if (args.length === 1) return toCanonical(args[0])
             return tryNabla(args) || tryPartialProduct(args) || finishOp(h, args)
         }

@@ -112,3 +112,7 @@ test("x(0) is evaluation (an initial condition), not x times 0", () => {
     assert.equal(sk, "(Equal ?0 (Apply ?1 0))") // Equal's sides are ordered canonically
     assert.equal(render(sk), "a = b(0)")
 })
+
+test("thin spaces in native TeX are not factors: F = m\\,a is F = m a", () => {
+    assert.equal(skel(String.raw`F = m\,a`), skel("F = m a"))
+})

@@ -14,6 +14,7 @@ import { writeFile } from "fs/promises"
 import { fileURLToPath } from "url"
 import { dirname, resolve } from "path"
 import { ENDPOINT, TYPES } from "./selection.js"
+import { record } from "../core/provenance.js"
 
 const OUT = resolve(dirname(fileURLToPath(import.meta.url)), "../../data/wikidata/source.ttl")
 
@@ -49,4 +50,5 @@ await writeFile(OUT, await storeToTurtle(store, {
     wd: "http://www.wikidata.org/entity/",
     wdt: "http://www.wikidata.org/prop/direct/",
 }))
+record(OUT, { source: ENDPOINT, query, count: `${store.size} triples` })
 console.log(`✓ Wrote ${store.size} triples to ${OUT}`)

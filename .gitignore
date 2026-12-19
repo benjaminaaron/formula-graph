@@ -4,8 +4,8 @@ node_modules/
 package-lock.json
 _local
 
-# large / regenerable data artifacts (reproduce via npm run fetch:* / normalise:* / graph:* / unify)
-data/wikidata/source.ttl
+# large / regenerable data artifacts (reproduce via npm run normalise:* / graph:* / unify).
+# Fetched inputs ARE committed, with their checksums in data/provenance.json (npm run verify).
 data/*/normalised.jsonl
 data/*/graph.ttl
 data/motifs.ttl

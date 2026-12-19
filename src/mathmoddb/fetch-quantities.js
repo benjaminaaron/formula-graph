@@ -14,6 +14,7 @@ import { createEngine, symbolName } from "../core/mathml-pipeline.js"
 import { writeFileSync } from "fs"
 import { fileURLToPath } from "url"
 import { dirname, resolve } from "path"
+import { record } from "../core/provenance.js"
 
 const ENDPOINT = "https://query.portal.mardi4nfdi.de/sparql"
 const OUT = resolve(dirname(fileURLToPath(import.meta.url)), "../../data/mathmoddb/quantities.json")
@@ -49,5 +50,6 @@ for (const r of rows) {
 }
 
 writeFileSync(OUT, JSON.stringify(map))
+record(OUT, { source: ENDPOINT, query, count: `${linked} symbol links in ${Object.keys(map).length} formulas (${unparsed} symbols unparsed)` })
 console.log(`✓ ${rows.length} symbol→quantity-kind links (${linked} parsed to a name, ${unparsed} skipped)`)
 console.log(`  ${Object.keys(map).length} formulas → ${OUT}`)

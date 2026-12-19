@@ -19,6 +19,7 @@ import { QueryEngine } from "@comunica/query-sparql"
 import { writeFile } from "fs/promises"
 import { dirname, resolve } from "path"
 import { fileURLToPath } from "url"
+import { record } from "../core/provenance.js"
 
 const ENDPOINT = "https://query.portal.mardi4nfdi.de/sparql"
 const DIRECT = "https://portal.mardi4nfdi.de/prop/direct/"
@@ -55,4 +56,5 @@ const store = newStore()
 for (const q of quads) store.addQuad(rdf.quad(term(q.subject), term(q.predicate), term(q.object)))
 
 await writeFile(OUT, await storeToTurtle(store, { mmd: "https://portal.mardi4nfdi.de/entity/", mmdt: DIRECT }))
+record(OUT, { source: ENDPOINT, query, count: `${store.size} triples` })
 console.log(`✓ Wrote ${store.size} triples to ${OUT}`)

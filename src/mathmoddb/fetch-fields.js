@@ -14,6 +14,7 @@ import { QueryEngine } from "@comunica/query-sparql"
 import { writeFileSync } from "fs"
 import { fileURLToPath } from "url"
 import { dirname, resolve } from "path"
+import { record } from "../core/provenance.js"
 
 const ENDPOINT = "https://query.portal.mardi4nfdi.de/sparql"
 const OUT = resolve(dirname(fileURLToPath(import.meta.url)), "../../data/mathmoddb/fields.json")
@@ -46,5 +47,6 @@ for (const r of rows) {
 }
 
 writeFileSync(OUT, JSON.stringify(map))
+record(OUT, { source: ENDPOINT, query, count: `${Object.keys(map).length} formulas with a domain` })
 console.log(`✓ ${rows.length} rows → ${Object.keys(map).length} formulas with a domain → ${OUT}`)
 console.log(`  ${Object.values(map).filter(v => v.fieldUri).length} have a research problem, rest use the model name`)

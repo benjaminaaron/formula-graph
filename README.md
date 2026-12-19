@@ -46,6 +46,12 @@ npm run build                # → data/knowledge-graph.ttl + data/analogies.jso
 MathModDB ontology, extracts the structural motifs shared across formulae, and merges everything into
 `data/knowledge-graph.ttl`.
 
+Both sources are live and change underneath us, so every fetch records where its file came from — the
+endpoint, the exact query, the time and a SHA-256 — in `data/provenance.json`. `npm run verify` (the
+first step of `npm run build`) checks the inputs on disk against that record. The last step,
+`npm run review`, writes `data/review.jsonl`: every formula that did not parse cleanly, with its source
+link and the reason, grouped by cause so the most common failures come first.
+
 Explore the result from the command line:
 
 ```bash

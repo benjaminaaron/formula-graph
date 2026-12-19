@@ -15,6 +15,7 @@ import { turtleToDataset } from "@foerderfunke/sem-ops-utils"
 import { readFileSync, writeFileSync } from "fs"
 import { fileURLToPath } from "url"
 import { dirname, resolve } from "path"
+import { record } from "../core/provenance.js"
 
 const DIR = dirname(fileURLToPath(import.meta.url))
 const IN = resolve(DIR, "../../data/wikidata/source.ttl")
@@ -127,6 +128,13 @@ for (const q of qids) {
     }
 }
 writeFileSync(OUT, JSON.stringify(out))
+record(OUT, {
+    source: "https://www.wikidata.org/w/api.php + https://en.wikipedia.org/w/api.php",
+    query: `wikidata: action=wbgetentities props=sitelinks sitefilter=enwiki (QIDs from source.ttl)
+        enwiki: action=query prop=categories clshow=!hidden redirects=1
+        enwiki: action=parse prop=text section=0 redirects=1 (topic sidebar title)`,
+    count: `${Object.keys(out).length} formulas with an English Wikipedia article`,
+})
 const withSidebar = Object.values(out).filter(o => o.sidebar).length
 const withAny = Object.values(out).filter(o => o.sidebar || o.categories.length).length
 console.log(`✓ ${Object.keys(out).length} formulas → ${OUT}`)

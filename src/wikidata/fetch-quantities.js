@@ -15,6 +15,7 @@ import { writeFileSync } from "fs"
 import { fileURLToPath } from "url"
 import { dirname, resolve } from "path"
 import { ENDPOINT, PREFIXES, SELECTED_ITEM } from "./selection.js"
+import { record } from "../core/provenance.js"
 
 const OUT = resolve(dirname(fileURLToPath(import.meta.url)), "../../data/wikidata/quantities.json")
 const ENT = "http://www.wikidata.org/entity/"
@@ -43,5 +44,6 @@ for (const r of rows) {
 }
 
 writeFileSync(OUT, JSON.stringify(map))
+record(OUT, { source: ENDPOINT, query, count: `${linked} symbol links in ${Object.keys(map).length} formulas (${unparsed} symbols unparsed)` })
 console.log(`✓ ${rows.length} symbol→quantity links (${linked} parsed to a name, ${unparsed} skipped)`)
 console.log(`  ${Object.keys(map).length} formulas → ${OUT}`)

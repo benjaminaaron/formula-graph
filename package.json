@@ -15,10 +15,12 @@
     "graph:wikidata": "node src/core/build-graph.js data/wikidata/normalised.jsonl data/wikidata/graph.ttl",
     "graph:motifs": "node src/core/build-motifs.js",
     "unify": "node src/build-unified.js",
+    "review": "node src/tools/review.js",
     "match": "node src/tools/match.js",
     "motifs": "node src/tools/motifs.js",
     "query": "node src/tools/query.js",
-    "build": "npm run normalise:mathmoddb && npm run normalise:wikidata && npm run graph:mathmoddb && npm run graph:wikidata && npm run graph:motifs && npm run unify",
+    "verify": "node src/core/provenance.js",
+    "build": "npm run verify && npm run normalise:mathmoddb && npm run normalise:wikidata && npm run graph:mathmoddb && npm run graph:wikidata && npm run graph:motifs && npm run unify && npm run review",
     "test": "node --test test/*.test.js"
   },
   "dependencies": {

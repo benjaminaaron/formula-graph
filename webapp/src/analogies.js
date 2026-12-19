@@ -67,6 +67,7 @@ const OP_GLYPH = {
     Integrate: "∫", Sum: "Σ", Product: "Π", Derivative: "d/dx", PartialDerivative: "∂",
     Dot: "·", Cross: "×", Transpose: "ᵀ", ConjugateTranspose: "†",
     Sin: "sin", Cos: "cos", Tan: "tan", Exp: "exp", Ln: "ln", Log: "log",
+    Apply: "f(x)", Binomial: "(ⁿₖ)", Factorial: "n!", Prime: "′", Max: "max", Min: "min",
 }
 const CONST_GLYPH = { Pi: "π", ExponentialE: "e", ImaginaryUnit: "i", Infinity: "∞" }
 

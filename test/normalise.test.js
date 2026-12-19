@@ -116,3 +116,7 @@ test("x(0) is evaluation (an initial condition), not x times 0", () => {
 test("thin spaces in native TeX are not factors: F = m\\,a is F = m a", () => {
     assert.equal(skel(String.raw`F = m\,a`), skel("F = m a"))
 })
+
+test("norm bars \\| keep their operand: \\|x\\| is Norm(x), not an unknown \\Vertx", () => {
+    assert.match(skel(String.raw`a \leq \left\|x\right\|`), /Norm \?\d/)
+})

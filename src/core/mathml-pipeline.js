@@ -169,7 +169,7 @@ export function cleanLatex(latex) {
         .replace(new RegExp(String.raw`\\left\s*${FENCE}\s*\\right\.`, "g"), "\\left$1")
         .replace(new RegExp(String.raw`\\left\.\s*\\right\s*${FENCE}`, "g"), "\\right$1")
         .replace(/\\neq\b/g, "\\ne")
-        .replace(/\\\|/g, "\\Vert")
+        .replace(/\\\|/g, "\\Vert ") // the space keeps "\|x" from becoming the command \Vertx
         .replace(/\\hdots/g, "\\ldots")
         .replace(/\.\s*\.\s*\./g, "\\ldots")
         .replace(/\s+!(?!=)/g, "!")

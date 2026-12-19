@@ -46,7 +46,7 @@
             <p class="muted">
                 MathModDB exposes it on property <code>P989</code>, Wikidata on <code>P2534</code>. We fetch both
                 into local Turtle. Wikidata's <code>P2534</code> has ~112k items — but ~105k are prime numbers, so
-                we filter down to ~720 central laws.
+                we filter down to ~670 central laws, theorems and constants.
             </p>
 
             <h2><span class="step">2</span>Normalise: MathML → MathJSON → typed AST</h2>
@@ -111,14 +111,14 @@ fgd:mathmoddb-Q6674255-n0 a fg:Operation ;
                 With structure and meaning in one graph, a recurring subtree shape becomes a
                 <span class="term" data-tip="A subtree shape that recurs across different formulae.">motif</span>
                 — a node recording how many distinct laws it spans and where it occurs. The shape
-                <span class="fx">a = b / c</span> alone runs through <strong>27 laws</strong>:
+                <span class="fx">a = b / c</span> alone runs through <strong>28 laws</strong>:
             </p>
-            <pre><code>fgd:motif-6b1d…  a fg:Motif ;
+            <pre><code>fgd:motif-a78cc3ebbc05  a fg:Motif ;
     rdfs:label  "a = b / c" ;
-    fg:lawCount 27 ;
-    fg:occursIn  fgd:wikidata-Q40901   ,   # de Broglie wavelength = ħ / momentum
-                 fgd:mathmoddb-Q6690…  ,   # Young's modulus       = stress / strain
-                 fgd:mathmoddb-Q6673…  .   # kinematic viscosity   = dynamic visc / density</code></pre>
+    fg:lawCount 28 ;
+    fg:occursIn  fgd:wikidata-Q18653343 ,   # de Broglie wavelength = ħ / momentum
+                 fgd:mathmoddb-Q6674082 ,   # Young's modulus       = stress / strain
+                 fgd:mathmoddb-Q6673977 .   # kinematic viscosity   = dynamic visc / density</code></pre>
             <p>
                 Because each of those formulae carries its quantity kinds, the analogy is a single query — the same
                 algebra, filled by different physics. The <a href="query.html">Explore</a> page runs it.

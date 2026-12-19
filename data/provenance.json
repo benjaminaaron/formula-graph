@@ -1,0 +1,50 @@
+{
+  "data/mathmoddb/fields.json": {
+    "fetchedAt": "2026-12-19T22:55:23.464Z",
+    "source": "https://query.portal.mardi4nfdi.de/sparql",
+    "query": "PREFIX wd: <https://portal.mardi4nfdi.de/entity/>\nPREFIX wdt: <https://portal.mardi4nfdi.de/prop/direct/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?f ?model ?modelLabel ?problem ?problemLabel WHERE {\n?f wdt:P1495 wd:Q6534265 ; wdt:P989 [] .\n?model wdt:P1560 ?f ; rdfs:label ?modelLabel . FILTER(LANG(?modelLabel) = \"en\")\nOPTIONAL { ?problem wdt:P1513 ?model ; rdfs:label ?problemLabel . FILTER(LANG(?problemLabel) = \"en\") }\n}",
+    "count": "685 formulas with a domain",
+    "bytes": 142180,
+    "sha256": "7e4bdaee9db521d67d099eb55a48720f51f1ea16ef058d4a862e7542a96ac323"
+  },
+  "data/mathmoddb/quantities.json": {
+    "fetchedAt": "2026-12-19T22:55:22.472Z",
+    "source": "https://query.portal.mardi4nfdi.de/sparql",
+    "query": "PREFIX wd: <https://portal.mardi4nfdi.de/entity/>\nPREFIX wdt: <https://portal.mardi4nfdi.de/prop/direct/>\nPREFIX p: <https://portal.mardi4nfdi.de/prop/>\nPREFIX ps: <https://portal.mardi4nfdi.de/prop/statement/>\nPREFIX pq: <https://portal.mardi4nfdi.de/prop/qualifier/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?f ?sym ?qk ?qkLabel WHERE {\n?f wdt:P1495 wd:Q6534265 ; p:P983 ?st .\n?st ps:P983 ?sym ; pq:P984 ?qk .\n?qk rdfs:label ?qkLabel . FILTER(LANG(?qkLabel) = \"en\")\n}",
+    "count": "3438 symbol links in 838 formulas (495 symbols unparsed)",
+    "bytes": 371189,
+    "sha256": "95a29151c9e459222d040db0a4e57d22dd30db550f4fd3dd0e9b6946c142d9f0"
+  },
+  "data/mathmoddb/source.ttl": {
+    "fetchedAt": "2026-12-19T22:55:20.948Z",
+    "source": "https://query.portal.mardi4nfdi.de/sparql",
+    "query": "PREFIX wdt: <https://portal.mardi4nfdi.de/prop/direct/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX schema: <http://schema.org/>\nCONSTRUCT {\n?s ?p ?o .\n?s rdfs:label ?label .\n?s schema:description ?desc .\n} WHERE {\n?s wdt:P1495 <https://portal.mardi4nfdi.de/entity/Q6534265> . # community = MathModDB\n{ ?s ?p ?o . FILTER(STRSTARTS(STR(?p), \"https://portal.mardi4nfdi.de/prop/direct/\")) }\nUNION { ?s rdfs:label ?label .        FILTER(LANG(?label) = \"en\") }\nUNION { ?s schema:description ?desc . FILTER(LANG(?desc)  = \"en\") }\n}",
+    "count": "26504 triples",
+    "bytes": 3451443,
+    "sha256": "73ff4f652c186e6d98b6c8688a8cc906d274223112bbdd8ec980b8f397517e57"
+  },
+  "data/wikidata/domains.json": {
+    "fetchedAt": "2026-12-19T22:58:48.673Z",
+    "source": "https://www.wikidata.org/w/api.php + https://en.wikipedia.org/w/api.php",
+    "query": "wikidata: action=wbgetentities props=sitelinks sitefilter=enwiki (QIDs from source.ttl)\nenwiki: action=query prop=categories clshow=!hidden redirects=1\nenwiki: action=parse prop=text section=0 redirects=1 (topic sidebar title)",
+    "count": "615 formulas with an English Wikipedia article",
+    "bytes": 129953,
+    "sha256": "a42d38be177cd47cf32c8355d6116c7f338303bd1148b5cd16de78ba570ab731"
+  },
+  "data/wikidata/quantities.json": {
+    "fetchedAt": "2026-12-19T22:55:40.676Z",
+    "source": "https://query.wikidata.org/sparql",
+    "query": "PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX p: <http://www.wikidata.org/prop/>\nPREFIX ps: <http://www.wikidata.org/prop/statement/>\nPREFIX pq: <http://www.wikidata.org/prop/qualifier/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?item ?sym ?qk ?qkLabel WHERE {\nVALUES ?type { wd:Q214070 wd:Q408891 wd:Q11345 wd:Q65943 wd:Q173227 wd:Q186509 wd:Q107715 wd:Q867707 wd:Q28113351 }\n?item wdt:P2534 [] ; wdt:P31 ?type .\n?item p:P7235 ?st .\n?st ps:P7235 ?sym ; pq:P9758 ?qk .\n?qk rdfs:label ?qkLabel . FILTER(LANG(?qkLabel) = \"en\")\n}",
+    "count": "792 symbol links in 278 formulas (268 symbols unparsed)",
+    "bytes": 67325,
+    "sha256": "2822b71d065ba417e86dfa332201c8f07de6ada941653b7cdbd65bd8b0d400b8"
+  },
+  "data/wikidata/source.ttl": {
+    "fetchedAt": "2026-12-19T22:55:27.789Z",
+    "source": "https://query.wikidata.org/sparql",
+    "query": "PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nCONSTRUCT {\n?item wdt:P2534 ?formula .\n?item rdfs:label ?label .\n} WHERE {\nVALUES ?type { wd:Q214070 wd:Q408891 wd:Q11345 wd:Q65943 wd:Q173227 wd:Q186509 wd:Q107715 wd:Q867707 wd:Q28113351 }\n?item wdt:P2534 ?formula ;\nwdt:P31 ?type ;\nrdfs:label ?label . FILTER(LANG(?label) = \"en\")\n}",
+    "count": "1429 triples",
+    "bytes": 871389,
+    "sha256": "a4ab895bb41d12b3404de77277c0d1cd1c73e3b816dce459d4b515b67bc00f7e"
+  }
+}

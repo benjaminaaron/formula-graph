@@ -86,3 +86,13 @@ test("\\max with bracketed arguments keeps them (CE would silently drop them)", 
     assert.equal(skel(String.raw`P = \max \left[0 , a\right]`), "(Equal ?0 (Max 0 ?1))")
     assert.equal(skel(String.raw`P = \max \{0, a\}`), "(Equal ?0 (Max 0 ?1))")
 })
+
+test("∞ is a constant: a sum to ∞ is not the same shape as a sum to n", () => {
+    assert.notEqual(skel(String.raw`a = \sum_{k = 0}^{\infty} b_{k}`), skel(String.raw`a = \sum_{k = 0}^{n} b_{k}`))
+    assert.match(skel(String.raw`a = \sum_{k = 0}^{\infty} b_{k}`), /Infinity/)
+})
+
+test("mathml-to-latex spacing: a spaced factorial and a dotted ellipsis parse", () => {
+    assert.match(skel(String.raw`J = \frac{a}{k ! \Gamma \left(k + 1\right)}`), /Factorial/)
+    skel(String.raw`S = E_{1} + E_{2} + . . . + E_{n}`)
+})

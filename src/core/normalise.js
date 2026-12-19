@@ -19,6 +19,8 @@ const OP_RENAME = { InvisibleOperator: "Multiply", Equivalent: "Equal", Assign: 
 // Genuine math constants kept as constants; everything else Compute Engine calls
 // a "constant" (e.g. letter G → CatalanConstant) is a domain variable — downgrade.
 const REAL_CONSTANTS = new Set(["Pi", "ExponentialE", "ImaginaryUnit", "Infinity"])
+// CE spells \infty as PositiveInfinity; it is the constant ∞, not a free symbol.
+const CONST_ALIAS = { PositiveInfinity: "Infinity" }
 const CONST_TO_GLYPH = { CatalanConstant: "G", GoldenRatio: "φ", EulerGamma: "γ" }
 
 const STYLE_WRAPPERS = new Set(["Hat", "Vec", "OverBar", "Overline", "Bar", "Tilde", "OverArrow", "OverRightArrow", "Underline", "Underbar"])
@@ -58,6 +60,7 @@ function flattenSub(node) {
 const symName = node => (typeof node === "string" ? node : isDict(node) ? String(node.sym ?? "") : flattenSub(node))
 
 function classifySymbol(raw) {
+    raw = CONST_ALIAS[raw] ?? raw
     if (REAL_CONSTANTS.has(raw)) return { kind: "const", name: raw }
     if (raw in CONST_TO_GLYPH) return { kind: "var", name: CONST_TO_GLYPH[raw] }
     return { kind: "var", name: raw }

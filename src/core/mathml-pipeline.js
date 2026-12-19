@@ -153,7 +153,8 @@ function extremumArgs(latex) {
 //   - vector calculus \nabla·/×/²/  → single operator symbols we recognise later
 //   - \underset{k}{\sum} → \sum_{k};  \genfrac → \binom or a list (see genfrac)
 //   - MathJax fences split across rows: \left(\right. … \left.\right) → \left( … \right)
-//   - spellings CE lacks: \neq → \ne,  \| → \Vert,  \hdots → \ldots,  \textrm → \text
+//   - spellings CE lacks: \neq → \ne,  \| → \Vert,  \hdots and ". . ." → \ldots,
+//     \textrm → \text,  "k !" → "k!" (CE reads a spaced ! as a missing operand)
 //   - Dirac bra-ket ⟨ψ|H|ψ⟩ → Braket(ψ, H, ψ)
 const FENCE = String.raw`(\\[{}|]|\\[lr]?[vV]ert|[()[\]|])`
 export function cleanLatex(latex) {
@@ -169,6 +170,8 @@ export function cleanLatex(latex) {
         .replace(/\\neq\b/g, "\\ne")
         .replace(/\\\|/g, "\\Vert")
         .replace(/\\hdots/g, "\\ldots")
+        .replace(/\.\s*\.\s*\./g, "\\ldots")
+        .replace(/\s+!(?!=)/g, "!")
         .replace(/\\textrm\{\s*\}/g, " ")
         .replace(/\\textrm\{/g, "\\text{")))
 }

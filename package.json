@@ -17,7 +17,8 @@
     "match": "node src/tools/match.js",
     "motifs": "node src/tools/motifs.js",
     "query": "node src/tools/query.js",
-    "build": "npm run normalise:mathmoddb && npm run normalise:wikidata && npm run graph:mathmoddb && npm run graph:wikidata && npm run graph:motifs && npm run unify"
+    "build": "npm run normalise:mathmoddb && npm run normalise:wikidata && npm run graph:mathmoddb && npm run graph:wikidata && npm run graph:motifs && npm run unify",
+    "test": "node --test test/*.test.js"
   },
   "dependencies": {
     "@comunica/query-sparql": "^5.2.4",

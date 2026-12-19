@@ -10,9 +10,8 @@
 // Usage: npm run fetch:quantities
 
 import { QueryEngine } from "@comunica/query-sparql"
-import { ComputeEngine } from "@cortex-js/compute-engine"
 import { MathMLToLaTeX } from "mathml-to-latex"
-import { cleanLatex } from "../core/mathml-pipeline.js"
+import { cleanLatex, createEngine } from "../core/mathml-pipeline.js"
 import { toCanonical } from "../core/normalise.js"
 import { writeFileSync } from "fs"
 import { fileURLToPath } from "url"
@@ -39,7 +38,7 @@ const rows = await (await new QueryEngine().queryBindings(query, {
 })).toArray()
 
 // Parse a symbol's MathML into the same canonical variable name the normalizer uses.
-const ce = new ComputeEngine()
+const ce = createEngine()
 function symbolName(mathml) {
     try {
         const node = toCanonical(ce.parse(cleanLatex(MathMLToLaTeX.convert(mathml)), { canonical: false }).json)

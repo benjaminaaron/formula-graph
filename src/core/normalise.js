@@ -95,13 +95,26 @@ function tryPartialProduct(args) {
     return { kind: "op", op: "Derivative", args: [toCanonical(operand), toCanonical(wrt)] }
 }
 
-// InvisibleOp(Grad|Div|Curl|Laplacian, f)  → the vector-calculus operator on f.
+// A vector-calculus operator inside a product applies to the factors on its
+// right:  InvisibleOp(−α, Grad, u)  →  Multiply(−α, Grad(u))   (Fick: F = −α∇u).
+// It need not be the first factor — treating a mid-product ∇ as a plain
+// variable would turn the gradient into a "quantity" slot.
+// Dirac operators come from function-call syntax — Ket(ψ) — so they take only
+// the next factor:  |a⟩⟨b| = Ket(a)·Bra(b), not Ket(a·Bra(b)).
+const DIRAC = new Set(["Braket", "Bra", "Ket"])
 function tryNabla(args) {
-    if (typeof args[0] !== "string" || !(args[0] in NABLA_OPS)) return null
-    const rest = args.slice(1)
-    if (!rest.length) return null
-    const operand = rest.length === 1 ? rest[0] : ["InvisibleOperator", ...rest]
-    return { kind: "op", op: NABLA_OPS[args[0]], args: [toCanonical(operand)] }
+    const i = args.findIndex(a => typeof a === "string" && a in NABLA_OPS)
+    if (i < 0 || i === args.length - 1) return null
+    const op = NABLA_OPS[args[i]]
+    const takes = DIRAC.has(op) ? args.slice(i + 1, i + 2) : args.slice(i + 1)
+    const operand = takes.length === 1 ? takes[0] : ["InvisibleOperator", ...takes]
+    const applied = { kind: "op", op, args: [toCanonical(operand)] }
+    const after = args.slice(i + 1 + takes.length)
+    if (i === 0 && !after.length) return applied
+    // Remaining factors (left of the operator, or right of a Dirac operand) may
+    // themselves contain operators — recurse through the product.
+    const tail = after.length ? [toCanonical(after.length === 1 ? after[0] : ["InvisibleOperator", ...after])] : []
+    return finishCanonical("Multiply", [...args.slice(0, i).map(toCanonical), applied, ...tail])
 }
 
 // ── raw MathJSON → canonical AST ──────────────────────────────────────────────
@@ -129,9 +142,10 @@ export function toCanonical(node) {
     return { kind: "var", name: String(node) }
 }
 
-function finishOp(h, args) {
-    h = OP_RENAME[h] || h
-    let cArgs = args.map(toCanonical)
+const finishOp = (h, args) => finishCanonical(OP_RENAME[h] || h, args.map(toCanonical))
+
+// Flatten nested associative ops and sort commutative arguments (already canonical).
+function finishCanonical(h, cArgs) {
     if (FLATTEN.has(h)) cArgs = cArgs.flatMap(c => (c.kind === "op" && c.op === h ? c.args : [c]))
     if (COMMUTATIVE.has(h)) cArgs = cArgs.slice().sort((a, b) => shapeSkeleton(a).localeCompare(shapeSkeleton(b)))
     return { kind: "op", op: h, args: cArgs }

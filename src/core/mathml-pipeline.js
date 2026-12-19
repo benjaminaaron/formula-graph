@@ -8,21 +8,75 @@ import { ComputeEngine } from "@cortex-js/compute-engine"
 import { MathMLToLaTeX } from "mathml-to-latex"
 import { normalise } from "./normalise.js"
 
+// Relations Compute Engine's LaTeX dictionary lacks. Registered as infix
+// operators so they parse into named nodes instead of Error placeholders.
+const EXTRA_LATEX = [
+    { name: "Proportional", latexTrigger: ["\\propto"], kind: "infix", precedence: 245 },
+    { name: "Similar", latexTrigger: ["\\sim"], kind: "infix", precedence: 245 },
+    { name: "Given", latexTrigger: ["\\mid"], kind: "infix", precedence: 241 },
+]
+// One engine configuration for formulas AND symbols, so both parse identically.
+export function createEngine() {
+    const ce = new ComputeEngine()
+    ce.latexDictionary = [...ce.latexDictionary, ...EXTRA_LATEX]
+    return ce
+}
+
+// Read a balanced {…} group starting at s[i] === "{"; returns [inner, indexAfter].
+function group(s, i) {
+    if (s[i] !== "{") return null
+    let depth = 0
+    for (let j = i; j < s.length; j++) {
+        if (s[j] === "\\") { j++; continue }
+        if (s[j] === "{") depth++
+        else if (s[j] === "}" && --depth === 0) return [s.slice(i + 1, j), j + 1]
+    }
+    return null
+}
+
+// \underset{below}{op} → op_{below} for big operators and limits (mathml-to-latex
+// emits MathML's munder this way). Balanced braces, so `j^{'}` below is fine.
+const BIG_OP = /^\s*\\(sum|prod|coprod|int|iint|iiint|oint|bigcup|bigcap|bigoplus|bigotimes)\s*$/
+const LIMIT_OP = /^\s*(max|min|sup|inf|lim|arg\s*max|arg\s*min|m a x|m i n)\s*$/
+function underset(latex) {
+    let out = "", i = 0
+    for (let k; (k = latex.indexOf("\\underset", i)) >= 0;) {
+        const below = group(latex, k + 9), op = below && group(latex, below[1])
+        if (!op) break
+        const big = BIG_OP.exec(op[0]), lim = LIMIT_OP.exec(op[0])
+        out += latex.slice(i, k) + (big ? `\\${big[1]}_{${below[0]}}`
+            : lim ? `\\${lim[1].replace(/\s/g, "")}_{${below[0]}}`
+                : `{${op[0]}}_{${below[0]}}`)
+        i = op[1]
+    }
+    return out + latex.slice(i)
+}
+
 // Compute Engine can't parse several constructs that mathml-to-latex emits.
 // Rewrite them at the LaTeX level (structure-preserving) before parsing:
 //   - accents \overset{̂}{H} → {H}  (styling, irrelevant)
 //   - vector calculus \nabla·/×/²/  → single operator symbols we recognise later
-//   - \underset{k}{\sum} → \sum_{k}
+//   - \underset{k}{\sum} → \sum_{k};  \genfrac stacked conditions → a list
+//   - MathJax fences split across rows: \left(\right. … \left.\right) → \left( … \right)
+//   - spellings CE lacks: \neq → \ne,  \| → \Vert,  \hdots → \ldots,  \textrm → \text
 //   - Dirac bra-ket ⟨ψ|H|ψ⟩ → Braket(ψ, H, ψ)
+const FENCE = String.raw`(\\[{}|]|\\[lr]?[vV]ert|[()[\]|])`
 export function cleanLatex(latex) {
-    return braket(latex
+    return braket(underset(latex
         .replace(/\\overset\{[^{}]*\}/g, "")
         .replace(/[̀-ͯ⃐-⃿]/g, "")
         .replace(/\\nabla\s*\^\s*\{?2\}?/g, "\\operatorname{Laplacian}")
         .replace(/\\nabla\s*\\cdot/g, "\\operatorname{Div}")
         .replace(/\\nabla\s*\\times/g, "\\operatorname{Curl}")
         .replace(/\\nabla/g, "\\operatorname{Grad}")
-        .replace(/\\underset\{([^{}]+)\}\{\\(sum|prod|int|bigcup|bigcap)\}/g, "\\$2_{$1}"))
+        .replace(/\\genfrac\{\}\{\}\{0pt\}\{\}\{([^{}]*)\}\{([^{}]*)\}/g, "$1, $2"))
+        .replace(new RegExp(String.raw`\\left\s*${FENCE}\s*\\right\.`, "g"), "\\left$1")
+        .replace(new RegExp(String.raw`\\left\.\s*\\right\s*${FENCE}`, "g"), "\\right$1")
+        .replace(/\\neq\b/g, "\\ne")
+        .replace(/\\\|/g, "\\Vert")
+        .replace(/\\hdots/g, "\\ldots")
+        .replace(/\\textrm\{\s*\}/g, " ")
+        .replace(/\\textrm\{/g, "\\text{"))
 }
 
 // Dirac notation → function-call form Compute Engine can parse. The bars | that
@@ -38,6 +92,8 @@ function braket(latex) {
             return `\\operatorname{Braket}(${parts.join(",")})`
         })
         .replace(/\\left\|([\s\S]*?)\\rangle/g, (_, x) => `\\operatorname{Ket}(${bars(x).replace(/\|/g, "").trim()})`)
+        // MathJax sometimes closes the operator before a ket instead: H\right| ψ ⟩
+        .replace(/\\right\|\s*([^|{}]*?)\\rangle/g, (_, x) => `\\operatorname{Ket}(${x.trim()})`)
         .replace(/\\langle([\s\S]*?)\\right\|/g, (_, x) => `\\operatorname{Bra}(${x.trim()})`)
 }
 
@@ -54,9 +110,16 @@ export function splitSystems(latex) {
     return rows.length ? rows : [latex]
 }
 
+// One LaTeX equation → MathJSON → canonical record fields. Shared by every
+// source; MathML sources reach it via mathml-to-latex, TeX sources directly.
+export function normaliseLatex(ce, latex) {
+    const mathjson = ce.parse(cleanLatex(latex), { canonical: false }).json
+    return { mathjson, ...normalise(mathjson) }
+}
+
 // formulas: [{ id, label, subject, mathml }]  →  { records, stats, failures }
 export function processFormulas(formulas, source) {
-    const ce = new ComputeEngine()
+    const ce = createEngine()
     const records = []
     const failures = []
     const stats = { ok: 0, partial: 0, failed: 0 }

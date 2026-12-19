@@ -58,8 +58,8 @@ console.log(`  top reach: ${motifs.slice(0, 3).map(d => `${render(d.key)} (${d.f
 // genuinely DIFFERENT quantities in different named equations. Every occurrence
 // carries the ACTUAL equation — its LaTeX (rendered in the browser) and a legend
 // explaining each symbol (from the quantity kinds). The shared structure is drawn
-// once per shape from its skeleton, not per equation. MathModDB fillings are
-// deduped by their dimensional signature so we list distinct physics, not variants.
+// once per shape from its skeleton, not per equation. Fillings are deduped by
+// their dimensional signature so we list distinct physics, not variants.
 // Human-facing "normal view". Wikidata's /wiki/Q… is already the public page,
 // but the MaRDI portal's /wiki/Item:Q… is the internal editing view (it warns and
 // redirects to /wiki/<Label>) — so link MathModDB by its label instead.
@@ -106,23 +106,25 @@ const enrich = (o, motifKey, motifNodes) => {
 
 const analogies = []
 for (const d of motifs) {
-    // MathModDB fillings, deduped by DIMENSIONAL signature: for a result form
-    // (a = …) the left slot is just the named result, so "X = rate/rate" for many
-    // enzyme variants collapses to one; genuinely different right-hand physics stays.
+    // Fillings whose every slot has a known meaning (MathModDB or Wikidata),
+    // deduped by DIMENSIONAL signature: for a result form (a = …) the left slot is
+    // just the named result, so "X = rate/rate" for many enzyme variants collapses
+    // to one; genuinely different right-hand physics stays. MathModDB comes first
+    // in d.occ, so on a tie its (richer) record is the one kept.
     const bySig = new Map()
     for (const o of d.occ) {
-        if (o.source !== "mathmoddb" || !o.sig.length || !o.sig.every(Boolean)) continue
+        if (!o.sig.length || !o.sig.every(Boolean)) continue
         const dimKey = (d.info.top === "Equal" ? o.sig.slice(1) : o.sig).join(" · ")
         if (!bySig.has(dimKey)) bySig.set(dimKey, o)
     }
     if (bySig.size < 2) continue // needs ≥2 distinct physics to be an analogy
 
-    // Wikidata carries no quantity kinds, so it can't be deduped by signature —
-    // keep its occurrences by name; each still renders its real equation + tree.
-    const wdSeen = new Set(), wd = []
+    // Wikidata equations without full symbol meanings can't be deduped by
+    // signature — keep them by name; each still renders its real equation.
+    const named = new Set([...bySig.values()].map(o => o.label)), wd = []
     for (const o of d.occ) {
-        if (o.source !== "wikidata" || wdSeen.has(o.label)) continue
-        wdSeen.add(o.label)
+        if (o.source !== "wikidata" || named.has(o.label) || o.sig.every(Boolean)) continue
+        named.add(o.label)
         wd.push(o)
     }
 

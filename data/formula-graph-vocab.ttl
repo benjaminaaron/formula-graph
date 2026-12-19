@@ -33,7 +33,7 @@ fg:Operation a rdfs:Class ; rdfs:subClassOf fg:Node ;
 
 fg:Variable a rdfs:Class ; rdfs:subClassOf fg:Node ;
     rdfs:label "Variable" ;
-    rdfs:comment "A free symbol, abstracted to a positional fg:slot (co-reference preserved) with its original glyph kept in fg:name. When known, fg:quantityKind links it to the mathmoddb:QuantityKind it represents (e.g. σ → electrical conductivity)." .
+    rdfs:comment "A free symbol, abstracted to a positional fg:slot (co-reference preserved) with its original glyph kept in fg:name. When the source records it, fg:quantityKind links it to what it represents (e.g. σ → electrical conductivity) — from MathModDB or Wikidata." .
 
 fg:Number a rdfs:Class ; rdfs:subClassOf fg:Node ;
     rdfs:label "Number" ; rdfs:comment "A numeric literal (fg:value); kept, not abstracted, so r^2 ≠ r^3." .
@@ -59,8 +59,8 @@ fg:value  a rdf:Property ; rdfs:domain fg:Number ; rdfs:label "value" .
 fg:hash   a rdf:Property ; rdfs:domain fg:Node ; rdfs:range xsd:string ; rdfs:label "structural hash" ;
     rdfs:comment "Merkle hash of this node's variable-abstracted subtree. Equal hashes ⇒ structurally identical subexpressions — the basis for cross-domain matching." .
 fg:inFormula a rdf:Property ; rdfs:domain fg:Node ; rdfs:range fg:Formula ; rdfs:label "in formula" .
-fg:quantityKind a rdf:Property ; rdfs:domain fg:Variable ; rdfs:range mathmoddb:QuantityKind ; rdfs:label "quantity kind" ;
-    rdfs:comment "The physical/mathematical quantity this variable represents, reused from MathModDB — the leaf-level meaning under the structure." .
+fg:quantityKind a rdf:Property ; rdfs:domain fg:Variable ; rdfs:label "quantity kind" ;
+    rdfs:comment "What this variable stands for — the leaf-level meaning under the structure. For MathModDB formulas a mathmoddb:QuantityKind (from the symbol's P984 \"symbol represents\" qualifier); for Wikidata formulas the item the symbol represents (P7235 \"in defining formula\" qualified by P9758 \"symbol represents\"). Both are read from the source, never inferred." .
 fg:mathjson a rdf:Property ; rdfs:domain fg:Formula ; rdfs:range xsd:string ; rdfs:label "MathJSON" ;
     rdfs:comment "The raw MathJSON parse as a JSON string (round-trip/debugging); the same content the fg:root AST expresses as triples." .
 

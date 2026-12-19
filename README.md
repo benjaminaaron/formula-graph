@@ -37,6 +37,7 @@ npm run fetch:mathmoddb      # → data/mathmoddb/source.ttl
 npm run fetch:quantities     # → data/mathmoddb/quantities.json   (symbol → quantity kind)
 npm run fetch:fields         # → data/mathmoddb/fields.json       (formula → research problem / domain)
 npm run fetch:wikidata       # → data/wikidata/source.ttl
+npm run fetch:wikidata-quantities  # → data/wikidata/quantities.json  (symbol → item it represents)
 npm run fetch:domains        # → data/wikidata/domains.json      (formula → Wikipedia domain + topics)
 npm run build                # → data/knowledge-graph.ttl + data/analogies.json
 ```

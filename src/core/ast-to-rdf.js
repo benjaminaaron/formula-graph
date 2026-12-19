@@ -76,13 +76,15 @@ export function addFormulaToStore(store, rec) {
             add(store, u, RDF + "type", nn(FG + "Variable"))
             add(store, u, FG + "slot", int(node.slot))
             add(store, u, FG + "name", str(node.name))
-            // Leaf semantics: link the variable to the MathModDB QuantityKind it
-            // stands for (structure + meaning). This is what makes a structural
-            // match dimensional — same shape AND analogous quantities.
+            // Leaf semantics: link the variable to what it stands for (structure +
+            // meaning) — a MathModDB QuantityKind, or the Wikidata item its symbol
+            // represents (P9758). This is what makes a structural match dimensional:
+            // same shape AND analogous quantities. Only MathModDB's are typed as
+            // their QuantityKind class; a Wikidata item keeps its own identity.
             const q = quantities[node.name]
             if (q) {
                 add(store, u, FG + "quantityKind", nn(q.qk))
-                add(store, nn(q.qk), RDF + "type", nn(MMODDB + "QuantityKind"))
+                if (rec.source === "mathmoddb") add(store, nn(q.qk), RDF + "type", nn(MMODDB + "QuantityKind"))
                 if (q.label) add(store, nn(q.qk), RDFS + "label", str(q.label))
             }
         } else if (node.kind === "num") {

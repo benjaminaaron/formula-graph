@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Formula Graph — Analogies</title>
+    <meta name="description" content="The same structural shape, filled by different quantities in equations from different scientific fields." />
+    <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+    <nav>
+        <a class="brand" href="index.html">Formula Graph</a>
+        <a href="analogies.html" class="active">Analogies</a>
+        <a href="query.html">Explore</a>
+        <a class="code" href="https://github.com/benjaminaaron/formula-graph" target="_blank" rel="noopener">Code</a>
+    </nav>
+
+    <main>
+        <div class="wrap wide">
+            <h1>Cross-field analogies</h1>
+            <p class="lead">
+                Each row is a structural match found automatically across the corpus. Click a shape to see the tree it
+                parses into; expand the row for the real equations that share it — each formula rendered, its symbols
+                explained, and what percent of the equation the shape actually covers (a shape is often only <em>part</em>
+                of a bigger equation). The same algebra, different physics.
+            </p>
+            <p class="muted" style="font-size:0.92rem">
+                Domains and symbol meanings come from MathModDB (each formula's research problem or model, and its
+                quantity kinds). Wikidata equations carry no symbol annotations — instead each is tagged with its
+                English Wikipedia article's topic (<b>bold</b>) and categories, read verbatim off the linked page.
+                Every equation links to its source, and <a href="query.html">Explore</a> lets you query any shape.
+            </p>
+
+            <div class="controls">
+                <input id="filter" class="filter" type="search" spellcheck="false"
+                       placeholder="Filter by shape, quantity, equation, or domain — e.g. viscosity, √, momentum" />
+                <label class="sort">sort
+                    <select id="sort">
+                        <option value="crossfield">most cross-field</option>
+                        <option value="equations">most equations</option>
+                        <option value="domains">most domains</option>
+                        <option value="shape">biggest shape</option>
+                        <option value="weight">size × reach</option>
+                        <option value="fragment">smallest fragments</option>
+                        <option value="bigfragment">biggest fragments</option>
+                    </select>
+                </label>
+                <button id="sort-help" class="help-btn" type="button" aria-label="What do the sort options mean?" aria-expanded="false">?</button>
+            </div>
+
+            <div id="sort-help-panel" class="sort-help" hidden>
+                <ul>
+                    <li><b>most cross-field</b> <span class="muted">(default)</span> — by how many <em>different quantity kinds</em> fill the shape across its equations. Highest means the same algebra stands in for the most genuinely different physics.</li>
+                    <li><b>most equations</b> — by how many distinct equations are listed under the shape.</li>
+                    <li><b>most domains</b> — by how many distinct research-problem domains those equations span.</li>
+                    <li><b>biggest shape</b> — by the number of operators in the shape (structural size alone).</li>
+                    <li><b>size × reach</b> — operators × equations: favours larger shapes that also recur widely.</li>
+                    <li><b>smallest fragments</b> — by lowest average coverage: shapes that tend to be a small <em>part</em> of much larger equations.</li>
+                    <li><b>biggest fragments</b> — by highest average coverage: shapes that make up most (or all) of their equations.</li>
+                </ul>
+            </div>
+
+            <div id="list"></div>
+        </div>
+    </main>
+
+    <script type="module" src="/src/analogies.js"></script>
+</body>
+</html>

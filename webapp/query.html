@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Formula Graph — Explore</title>
+    <meta name="description" content="Run SPARQL queries against the Formula Graph knowledge graph, in your browser." />
+    <link rel="stylesheet" href="/src/style.css" />
+    <!-- Prism for SPARQL syntax highlighting (tokens are themed in style.css). -->
+    <script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-turtle.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sparql.min.js"></script>
+</head>
+<body>
+    <nav>
+        <a class="brand" href="index.html">Formula Graph</a>
+        <a href="analogies.html">Analogies</a>
+        <a href="query.html" class="active">Explore</a>
+        <a class="code" href="https://github.com/benjaminaaron/formula-graph" target="_blank" rel="noopener">Code</a>
+    </nav>
+
+    <main>
+        <div class="wrap wide">
+            <h1>Explore the graph</h1>
+            <p class="lead">
+                The whole knowledge graph loads into your browser and runs SPARQL locally — nothing is sent to a
+                server. Pick an example or write your own; standard prefixes are added automatically.
+            </p>
+
+            <p class="summary" id="summary">Loading the knowledge graph…</p>
+
+            <h3>Example questions</h3>
+            <div class="examples" id="examples"></div>
+
+            <div class="editor">
+                <pre class="editor-hl" aria-hidden="true"><code id="query-hl" class="language-sparql"></code></pre>
+                <textarea id="query" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+            </div>
+            <div>
+                <button class="run" id="run" disabled>Run query</button>
+            </div>
+
+            <div class="status" id="status"></div>
+            <div class="result-wrap"><table id="result"></table></div>
+        </div>
+    </main>
+
+    <script type="module" src="/src/query.js"></script>
+</body>
+</html>

@@ -1,0 +1,432 @@
+/* Formula Graph — minimal, elegant, theme-aware. No external assets. */
+:root {
+    --bg: #fbfbfd;
+    --surface: #ffffff;
+    --code-bg: #f5f5fa;
+    --text: #1b1b2b;
+    --muted: #6b7280;
+    --border: #e7e7ef;
+    --accent: #5b4ff5;
+    --accent-soft: #eeecff;
+    --fx-bg: #fbf4d0;
+    --fx-border: #eee0a4;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0e0e13;
+        --surface: #16161f;
+        --code-bg: #14141c;
+        --text: #e9e9f2;
+        --muted: #9a9aad;
+        --border: #26262f;
+        --accent: #8f87ff;
+        --accent-soft: #1e1b33;
+        --fx-bg: rgba(240, 210, 100, 0.13);
+        --fx-border: rgba(240, 210, 100, 0.28);
+    }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ── Nav ─────────────────────────────────────────────────────────────── */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.85rem clamp(1rem, 4vw, 2.5rem);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid var(--border);
+}
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 0.25rem 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s;
+}
+nav a.brand {
+    color: var(--text);
+    font-weight: 620;
+    letter-spacing: -0.01em;
+}
+nav a.code { margin-left: auto; }
+nav a:hover { color: var(--text); }
+nav a.active { color: var(--text); border-bottom-color: var(--accent); }
+
+/* ── Layout ──────────────────────────────────────────────────────────── */
+main { padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem) 6rem; }
+.wrap { max-width: 780px; margin: 0 auto; }
+.wrap.wide { max-width: 1000px; }
+
+h1 { font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 0.6rem; }
+h2 { font-size: 1.5rem; letter-spacing: -0.02em; margin: 3.2rem 0 0.4rem; }
+h2 .step { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: 0.5rem; font-weight: 650; }
+h3 { font-size: 1.05rem; margin: 2rem 0 0.4rem; }
+p { margin: 0.7rem 0; }
+a { color: var(--accent); }
+.lead { font-size: 1.2rem; color: var(--muted); line-height: 1.55; margin-top: 0; }
+.muted { color: var(--muted); }
+strong { font-weight: 640; }
+
+/* ── Code & snippets ─────────────────────────────────────────────────── */
+pre, code, .mono { font-family: var(--mono); }
+pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.15rem;
+    overflow-x: auto;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    margin: 0.3rem 0;
+}
+pre code { background: none; padding: 0; font-size: inherit; }
+:not(pre) > code {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 0.1em 0.4em;
+    font-size: 0.86em;
+}
+.cap { font-size: 0.8rem; color: var(--muted); margin: 0.9rem 0 0.25rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.arrow { text-align: center; color: var(--accent); font-size: 1.1rem; margin: 0.15rem 0; }
+
+/* Inline formula chip — a soft rounded rect so equations read as objects. */
+.fx {
+    font-family: var(--mono);
+    font-size: 0.9em;
+    background: var(--fx-bg);
+    border: 1px solid var(--fx-border);
+    border-radius: 6px;
+    padding: 0.06em 0.4em;
+    white-space: nowrap;
+}
+
+/* Instant, styled tooltip on a jargon term. */
+.term {
+    position: relative;
+    border-bottom: 1px dotted var(--muted);
+    cursor: help;
+}
+.term::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 7px);
+    width: max-content;
+    max-width: 260px;
+    background: var(--text);
+    color: var(--bg);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    font-weight: 400;
+    text-align: left;
+    padding: 0.45rem 0.6rem;
+    border-radius: 7px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.1s;
+    z-index: 30;
+}
+.term:hover::after { opacity: 1; }
+
+/* ── Explore page ────────────────────────────────────────────────────── */
+.summary {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 1.4rem 0 2rem;
+    padding: 1rem 1.15rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+.summary b { font-weight: 660; font-variant-numeric: tabular-nums; }
+
+.examples { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0 1.25rem; }
+.examples button {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.4rem 0.85rem;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+.examples button:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+/* Editor: a transparent <textarea> over a Prism-highlighted <pre>, sharing
+   identical metrics so the caret lines up with the coloured text behind it. */
+.editor {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--code-bg);
+    overflow: hidden;
+}
+.editor:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+.editor textarea,
+.editor .editor-hl {
+    margin: 0;
+    border: 0;
+    padding: 1rem 1.15rem;
+    font-family: var(--mono);
+    font-size: 0.86rem;
+    line-height: 1.55;
+    tab-size: 2;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+.editor textarea {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    min-height: 168px;
+    background: transparent;
+    color: transparent;
+    caret-color: var(--accent);
+    resize: vertical;
+}
+.editor textarea:focus { outline: none; }
+.editor textarea::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+.editor .editor-hl {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: auto;
+    color: var(--text);
+    background: none;
+}
+.editor .editor-hl code { font: inherit; background: none; padding: 0; white-space: inherit; }
+
+/* SPARQL token colours (theme-aware — no external Prism theme loaded). */
+.token.keyword { color: var(--accent); font-weight: 600; }
+.token.variable { color: #1f9d78; }
+.token.comment { color: var(--muted); font-style: italic; }
+.token.string { color: #b7791f; }
+.token.number, .token.boolean { color: #b7791f; }
+.token.punctuation { color: var(--muted); }
+.token.function, .token.tag, .token.prefixed, .token.property { color: #b0308a; }
+.token.operator { color: var(--text); }
+@media (prefers-color-scheme: dark) {
+    .token.variable { color: #4fd1a5; }
+    .token.string, .token.number, .token.boolean { color: #e2b04a; }
+    .token.function, .token.tag, .token.prefixed, .token.property { color: #e879c6; }
+}
+
+.run {
+    font-family: var(--sans);
+    font-size: 0.95rem; font-weight: 560;
+    color: #fff;
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    padding: 0.55rem 1.4rem;
+    margin-top: 0.75rem;
+    cursor: pointer;
+}
+.run:hover { filter: brightness(1.07); }
+.run:disabled { opacity: 0.55; cursor: default; }
+
+.status { font-size: 0.9rem; color: var(--muted); margin: 1rem 0 0.5rem; }
+.status.err { color: #d64550; }
+@media (prefers-color-scheme: dark) { .status.err { color: #ff8892; } }
+
+.result-wrap { overflow-x: auto; margin-top: 0.5rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th, td {
+    text-align: left;
+    padding: 0.5rem 0.85rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    white-space: nowrap;
+}
+th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+td { font-variant-numeric: tabular-nums; }
+td.wrap-cell { white-space: normal; min-width: 22ch; }
+tbody tr:hover { background: var(--accent-soft); }
+
+/* ── Analogies page ──────────────────────────────────────────────────── */
+.filter {
+    width: 100%;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.6rem 0.9rem;
+    margin: 1.25rem 0 1.75rem;
+}
+.filter:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.controls { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin: 1.25rem 0 1.75rem; }
+.controls .filter { flex: 1 1 320px; margin: 0; }
+.sort { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+.sort select {
+    font-family: var(--sans); font-size: 0.85rem; color: var(--text);
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.4rem 0.6rem; cursor: pointer;
+}
+.help-btn {
+    width: 1.65rem; height: 1.65rem; flex: none; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    font-size: 0.9rem; font-weight: 650; line-height: 1; cursor: pointer; padding: 0;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.help-btn:hover { border-color: var(--accent); color: var(--accent); }
+.help-btn[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.sort-help {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 0.5rem 1rem; margin: -0.9rem 0 1.75rem; font-size: 0.85rem; line-height: 1.5;
+}
+.sort-help ul { margin: 0; padding-left: 1.1rem; }
+.sort-help li { margin: 0.32rem 0; color: var(--muted); }
+.sort-help b { color: var(--text); font-weight: 620; }
+.sort-help em { font-style: italic; color: var(--text); }
+
+.analogy {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    padding: 0.85rem 1.15rem;
+    margin-bottom: 1rem;
+}
+/* Head row: the shape chip (inside a <details> summary) toggles the structure tree;
+   the query link sits alongside so it never triggers the toggle. */
+.head-row { display: flex; align-items: flex-start; gap: 0.75rem; }
+.shape-tree { flex: 1 1 auto; min-width: 0; margin-top: 0; }
+.shape-tree > summary {
+    display: flex; align-items: center; gap: 0.6rem 0.75rem; flex-wrap: wrap;
+    cursor: pointer; list-style: none;
+}
+.shape-tree > summary::-webkit-details-marker { display: none; }
+.shape-tree > summary .fx { font-size: 1rem; }
+.shape-tree > summary:hover .fx { border-color: var(--accent); }
+.shape-tree > summary .caret {
+    color: var(--muted); font-size: 0.68rem; transition: transform 0.15s; margin-left: -0.35rem;
+}
+.shape-tree[open] > summary .caret { transform: rotate(90deg); }
+.shape-tree .muted { font-size: 0.85rem; }
+.shape-tree .count.term { border-bottom: 1px dotted var(--muted); cursor: help; }
+.mini {
+    flex: none;
+    font-size: 0.82rem;
+    color: var(--accent);
+    text-decoration: none;
+    white-space: nowrap;
+    padding-top: 0.15rem;
+}
+.mini:hover { text-decoration: underline; }
+
+.pill {
+    display: inline-block;
+    font-size: 0.68rem; font-weight: 600;
+    padding: 0.05rem 0.45rem;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+}
+.pill-mathmoddb { background: var(--accent-soft); color: var(--accent); }
+.pill-wikidata { background: color-mix(in srgb, #1f9d78 16%, transparent); color: #178a66; }
+@media (prefers-color-scheme: dark) { .pill-wikidata { color: #4fd1a5; } }
+.dom { color: var(--muted); font-size: 0.8rem; }
+.dom::before { content: "· "; }
+
+/* Collapsible list of the real equations behind a shape. */
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+.occ-list { margin-top: 0.6rem; }
+.occ-list > summary {
+    font-size: 0.85rem; color: var(--accent); font-weight: 500;
+    padding: 0.15rem 0; display: inline-flex; align-items: center; gap: 0.4rem;
+}
+.occ-list > summary::before {
+    content: "▸"; font-size: 0.7rem; transition: transform 0.15s; display: inline-block;
+}
+.occ-list[open] > summary::before { transform: rotate(90deg); }
+.occ-list > summary:hover { text-decoration: underline; }
+.occ-body { margin-top: 0.7rem; }
+
+/* One real equation: name, rendered formula, symbol legend, optional tree. */
+.occ {
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--border);
+}
+.occ:first-child { border-top: none; padding-top: 0.25rem; }
+.occ-head { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+.occ-head a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--border); font-weight: 560; }
+.occ-head a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* Coverage pill — how much of the equation the shape spans — + the matched part.
+   Whole-equation (100%) and partial matches share one style; only the number differs. */
+.cover {
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.02em;
+    padding: 0.05rem 0.5rem; border-radius: 999px;
+    background: color-mix(in srgb, var(--fx-border) 55%, transparent); color: var(--text);
+    cursor: help; white-space: nowrap;
+}
+.cover.term { border-bottom: none; }
+.matched { font-size: 0.85rem; color: var(--muted); margin: 0.4rem 0 0; }
+.matched-sig { font-family: var(--mono); color: var(--text); }
+
+/* Wikipedia-sourced domain: bold sidebar headline + verbatim category tags, all
+   traceable to the linked article. */
+.domains { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.4rem; margin: 0.45rem 0 0; }
+.wp-domain {
+    font-size: 0.74rem; font-weight: 700; letter-spacing: 0.01em;
+    padding: 0.08rem 0.55rem; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent);
+}
+.wp-topic {
+    font-size: 0.74rem; color: var(--muted);
+    padding: 0.08rem 0.5rem; border-radius: 999px;
+    border: 1px solid var(--border);
+}
+.wp-src { font-size: 0.72rem; color: var(--muted); text-decoration: none; margin-left: 0.15rem; white-space: nowrap; }
+.wp-src:hover { color: var(--accent); }
+
+.math { margin: 0.55rem 0 0.15rem; overflow-x: auto; overflow-y: hidden; font-size: 1.12rem; }
+.math .katex { color: var(--text); }
+
+.legend { list-style: none; margin: 0.35rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 1.2rem; }
+.legend li { display: flex; align-items: baseline; gap: 0.45rem; font-size: 0.85rem; }
+.legend-sym { min-width: 1.4em; color: var(--text); }
+.legend-name { color: var(--muted); }
+.legend-none { font-size: 0.82rem; color: var(--muted); margin: 0.35rem 0 0; }
+
+/* The shared structure tree, drawn once per shape (revealed by the chip toggle). */
+.tree-wrap { overflow-x: auto; padding: 0.7rem 0 0.3rem; }
+
+/* Inline-SVG parse tree — theme-aware, no library. */
+svg.tree { max-width: 100%; height: auto; }
+.tree-edge { fill: none; stroke: var(--border); stroke-width: 1.5; }
+.tree-box { stroke-width: 1.5; }
+.tree-box.op { fill: var(--surface); stroke: var(--accent); }
+.tree-box.leaf { fill: var(--fx-bg); stroke: var(--fx-border); }
+.tree-label {
+    text-anchor: middle; dominant-baseline: central;
+    font-family: var(--mono); font-size: 13px; fill: var(--text);
+}

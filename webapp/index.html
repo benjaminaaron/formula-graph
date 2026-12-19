@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Formula Graph</title>
+    <meta name="description" content="Collecting scientific equations, normalising them to typed ASTs, and finding cross-domain structural analogies." />
+    <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+    <nav>
+        <a class="brand" href="index.html">Formula Graph</a>
+        <a href="analogies.html">Analogies</a>
+        <a href="query.html">Explore</a>
+        <a class="code" href="https://github.com/benjaminaaron/formula-graph" target="_blank" rel="noopener">Code</a>
+    </nav>
+
+    <main>
+        <div class="wrap">
+            <h1>The same equations, in different sciences.</h1>
+            <p class="lead">
+                Ohm's law is <span class="fx">J = σE</span>. Newton's is <span class="fx">F = ma</span>.
+                De&nbsp;Broglie's wavelength is <span class="fx">λ = h / p</span>; Young's modulus is
+                <span class="fx">E = σ / ε</span>. Strip away the symbols and different fields often write the
+                same structure. Formula Graph collects central formulae, normalises each into a typed
+                <span class="term" data-tip="Abstract syntax tree — the formula as an operator tree with every leaf classified.">syntax tree</span>,
+                and puts them in one graph, so structurally similar formulae can be found regardless of what
+                their variables are called.
+            </p>
+            <p class="muted">
+                For now, two public sources feed it:
+                <span class="term" data-tip="The MaRDI knowledge base of mathematical models.">MathModDB</span>
+                and <a href="https://www.wikidata.org/">Wikidata</a>. Everything below is real data from the
+                graph you can query on the <a href="query.html">Explore</a> page.
+            </p>
+
+            <h2><span class="step">1</span>Source: formulae as MathML</h2>
+            <p>
+                Both sources publish their formulae as presentation
+                <span class="term" data-tip="An XML markup describing how math is laid out on screen — not what it means.">MathML</span>
+                — layout, not meaning. Ohm's law arrives as a flat list of symbols and how they're drawn:
+            </p>
+            <pre><code>&lt;math&gt;
+  &lt;mi&gt;J&lt;/mi&gt; &lt;mo&gt;=&lt;/mo&gt; &lt;mi&gt;σ&lt;/mi&gt; &lt;mi&gt;E&lt;/mi&gt;
+&lt;/math&gt;</code></pre>
+            <p class="muted">
+                MathModDB exposes it on property <code>P989</code>, Wikidata on <code>P2534</code>. We fetch both
+                into local Turtle. Wikidata's <code>P2534</code> has ~112k items — but ~105k are prime numbers, so
+                we filter down to ~720 central laws.
+            </p>
+
+            <h2><span class="step">2</span>Normalise: MathML → MathJSON → typed AST</h2>
+            <p>
+                Layout isn't comparable. So each formula is run through a compute engine into
+                <span class="term" data-tip="A JSON expression tree for mathematics, from the Compute Engine.">MathJSON</span>,
+                then into a canonical typed tree where every leaf is classified and every variable is abstracted to
+                a positional slot (co-reference kept, original names retained).
+            </p>
+            <p class="cap">MathML → MathJSON</p>
+            <pre><code>["Equal", "J", ["InvisibleOperator", "sigma", "E"]]</code></pre>
+            <div class="arrow">↓ classify leaves · rename operators · abstract variables to slots</div>
+            <p class="cap">Canonical skeleton</p>
+            <pre><code>(Equal ?0 (Multiply ?1 ?2))</code></pre>
+            <p>
+                That
+                <span class="term" data-tip="The formula with variables replaced by numbered slots — the comparison key.">skeleton</span>
+                is the comparison key. <span class="fx">J = σE</span> and <span class="fx">F = ma</span> now look
+                identical — both are <span class="fx">?0 = ?1 · ?2</span>. Each subtree also gets a
+                <span class="term" data-tip="A hash of a subtree's shape; equal hashes mean identical structure.">structural hash</span>,
+                so parts of formulae can match too.
+            </p>
+
+            <h2><span class="step">3</span>Graph: the AST as RDF triples</h2>
+            <p>
+                Every formula becomes a small graph, aligned to the MathModDB ontology — it is one of their
+                <code>MathematicalFormulation</code>s — with the operator tree (the layer MathModDB and Wikidata
+                don't model) hung underneath as our own <code>fg:</code> terms.
+            </p>
+            <pre><code>fgd:mathmoddb-Q6674255 a fg:Formula, mathmoddb:MathematicalFormulation ;
+    rdfs:label      "Ohm's law" ;
+    fg:latex        "J = \sigma E" ;
+    fg:skeleton     "(Equal ?0 (Multiply ?1 ?2))" ;
+    fg:structuralHash "05351ba1e85099f9" ;
+    fg:root         fgd:mathmoddb-Q6674255-n0 .
+
+fgd:mathmoddb-Q6674255-n0 a fg:Operation ;
+    fg:op  "Equal" ;
+    fg:arg fgd:...-n1 , fgd:...-n2 .   # J   and   (σ · E)</code></pre>
+
+            <h2><span class="step">4</span>Meaning: what each symbol stands for</h2>
+            <p>
+                Structure alone can't tell an analogy from a coincidence. MathModDB records what each symbol
+                represents, so we link every variable to its
+                <span class="term" data-tip="What a symbol physically stands for — e.g. electrical conductivity.">quantity kind</span>.
+                The graph then knows that in Ohm's law <span class="fx">σ</span> is electrical conductivity and
+                <span class="fx">E</span> an electric field — not just "slot&nbsp;1" and "slot&nbsp;2".
+            </p>
+            <pre><code>fgd:...-n3 a fg:Variable ;
+    fg:name        "sigma" ;
+    fg:quantityKind  &lt;…/entity/Q6673713&gt; .   # electrical conductivity</code></pre>
+            <p class="muted">
+                Wikidata equations carry no symbol annotations. For those, the graph reads the <em>domain</em> off
+                each equation's English Wikipedia article instead — the topic sidebar ("Electromagnetism" on
+                Ampère's law) and the article's categories — every label taken verbatim from a page the formula
+                links back to. Traceable, not inferred.
+            </p>
+
+            <h2><span class="step">5</span>Motifs across fields</h2>
+            <p>
+                With structure and meaning in one graph, a recurring subtree shape becomes a
+                <span class="term" data-tip="A subtree shape that recurs across different formulae.">motif</span>
+                — a node recording how many distinct laws it spans and where it occurs. The shape
+                <span class="fx">a = b / c</span> alone runs through <strong>26 laws</strong>:
+            </p>
+            <pre><code>fgd:motif-6b1d…  a fg:Motif ;
+    rdfs:label  "a = b / c" ;
+    fg:lawCount 26 ;
+    fg:occursIn  fgd:wikidata-Q40901   ,   # de Broglie wavelength = ħ / momentum
+                 fgd:mathmoddb-Q6690…  ,   # Young's modulus       = stress / strain
+                 fgd:mathmoddb-Q6673…  .   # kinematic viscosity   = dynamic visc / density</code></pre>
+            <p>
+                Because each of those formulae carries its quantity kinds, the analogy is a single query — the same
+                algebra, filled by different physics. The <a href="query.html">Explore</a> page runs it.
+            </p>
+        </div>
+    </main>
+</body>
+</html>

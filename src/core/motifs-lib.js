@@ -112,6 +112,10 @@ function pretty(n, parent, slot) {
     if (op === "Sqrt") return "√(" + pretty(args[0], 0, slot) + ")"
     if (op === "Negate") return "−" + pretty(args[0], 5, slot)
     if (PREFIX[op] && args.length === 1) return PREFIX[op] + pretty(args[0], 5, slot)
+    if (op === "Derivative" && args.length === 2) { // db/dc; anything longer than a letter gets parentheses
+        const d = a => { const s = pretty(a, 5, slot); return [...s].length > 1 ? `d(${s})` : `d${s}` }
+        return `${d(args[0])}/${d(args[1])}`
+    }
     if (op === "Power") return pretty(args[0], 5, slot) + "^" + pretty(args[1], 5, slot)
     if (INFIX[op]) {
         const p = PREC[op]

@@ -439,6 +439,9 @@
 <http://www.wikidata.org/entity/Q193796>
   rdfs:label "imaginary unit".
 
+<http://www.wikidata.org/entity/Q194397>
+  rdfs:label "Banach space".
+
 <http://www.wikidata.org/entity/Q194404>
   rdfs:label "monotonic function".
 
@@ -811,6 +814,9 @@
 <http://www.wikidata.org/entity/Q673166>
   rdfs:label "gravity of Earth".
 
+<http://www.wikidata.org/entity/Q726210>
+  rdfs:label "normed vector space".
+
 <http://www.wikidata.org/entity/Q7302397>
   rdfs:label "recessional velocity".
 
@@ -834,6 +840,9 @@
 
 <http://www.wikidata.org/entity/Q78148275>
   rdfs:label "semi-major axis of an orbit".
+
+<http://www.wikidata.org/entity/Q7840044>
+  rdfs:label "triangle-free graph".
 
 <http://www.wikidata.org/entity/Q7888899>
   rdfs:label "Riemannian metric".
@@ -12808,11 +12817,621 @@ fgd:mathmoddb-Q6674135 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "attraction force at opinion formulation";
   prov:wasDerivedFrom <https://portal.mardi4nfdi.de/entity/Q6674135>;
   fg:field "opinion dynamics";
-  fg:latex "\\mathcal{F} \\left(x , y_{m} , z_{l} , \\rho\\right) = a \\frac{\\int_{D} \\rho \\left(x' , t\\right) \\varphi \\left(\\left\\Vertx' - x\\right\\Vert\\right) \\left(x' - x\\right) d x'}{\\int_{D} \\rho \\left(x' , t\\right) \\varphi \\left(\\left\\Vertx' - x\\right\\Vert\\right) d x'} + b \\left(y_{m} \\left(t\\right) - x\\right) + c \\left(z_{l} \\left(t\\right) - x\\right)";
-  fg:mathjson "[\"Equal\",[\"InvisibleOperator\",\"F_calligraphic\",[\"Delimiter\",[\"Sequence\",\"x\",\"y_m\",\"z_l\",\"rho\"],\"'(,)'\"]],[\"Add\",[\"InvisibleOperator\",\"a\",[\"Divide\",[\"InvisibleOperator\",[\"Integrate\",[\"InvisibleOperator\",\"rho\",[\"Delimiter\",[\"Sequence\",[\"Prime\",\"x\"],\"t\"],\"'(,)'\"],\"GoldenRatio\",[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\left'\"]]],[\"Tuple\",\"Nothing\",\"D\",\"Nothing\"]],[\"Error\",\"'expected-closing-delimiter'\",[\"LatexString\",\"'{\\\\int_{D} \\\\rho\\\\left(x' , t\\\\right) \\\\varphi\\\\left(\\\\left\\\\Vertx' - x\\\\right\\\\Vert\\\\right) \\\\left(x' - x\\\\right) d x'}'\"]]],[\"InvisibleOperator\",[\"Integrate\",[\"InvisibleOperator\",\"rho\",[\"Delimiter\",[\"Sequence\",[\"Prime\",\"x\"],\"t\"],\"'(,)'\"],\"GoldenRatio\",[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\left'\"]]],[\"Tuple\",\"Nothing\",\"D\",\"Nothing\"]],[\"Error\",\"'expected-closing-delimiter'\",[\"LatexString\",\"'{\\\\int_{D} \\\\rho\\\\left(x' , t\\\\right) \\\\varphi\\\\left(\\\\left\\\\Vertx' - x\\\\right\\\\Vert\\\\right) d x'}'\"]]]]],[\"InvisibleOperator\",\"b\",[\"Delimiter\",[\"Add\",[\"InvisibleOperator\",\"y_m\",[\"Delimiter\",\"t\"]],[\"Negate\",\"x\"]]]],[\"InvisibleOperator\",\"c\",[\"Delimiter\",[\"Add\",[\"InvisibleOperator\",\"z_l\",[\"Delimiter\",\"t\"]],[\"Negate\",\"x\"]]]]]]";
+  fg:latex "\\mathcal{F} \\left(x , y_{m} , z_{l} , \\rho\\right) = a \\frac{\\int_{D} \\rho \\left(x' , t\\right) \\varphi \\left(\\left\\Vert x' - x\\right\\Vert \\right) \\left(x' - x\\right) d x'}{\\int_{D} \\rho \\left(x' , t\\right) \\varphi \\left(\\left\\Vert x' - x\\right\\Vert \\right) d x'} + b \\left(y_{m} \\left(t\\right) - x\\right) + c \\left(z_{l} \\left(t\\right) - x\\right)";
+  fg:mathjson "[\"Equal\",[\"InvisibleOperator\",\"F_calligraphic\",[\"Delimiter\",[\"Sequence\",\"x\",\"y_m\",\"z_l\",\"rho\"],\"'(,)'\"]],[\"Add\",[\"InvisibleOperator\",\"a\",[\"Divide\",[\"Derivative\",[\"Integrate\",[\"InvisibleOperator\",\"rho\",[\"Delimiter\",[\"Sequence\",[\"Prime\",\"x\"],\"t\"],\"'(,)'\"],\"GoldenRatio\",[\"Delimiter\",[\"Norm\",[\"Add\",[\"Prime\",\"x\"],[\"Negate\",\"x\"]]]],[\"Delimiter\",[\"Add\",[\"Prime\",\"x\"],[\"Negate\",\"x\"]]]],[\"Tuple\",\"x\",\"D\",\"Nothing\"]]],[\"Derivative\",[\"Integrate\",[\"InvisibleOperator\",\"rho\",[\"Delimiter\",[\"Sequence\",[\"Prime\",\"x\"],\"t\"],\"'(,)'\"],\"GoldenRatio\",[\"Delimiter\",[\"Norm\",[\"Add\",[\"Prime\",\"x\"],[\"Negate\",\"x\"]]]]],[\"Tuple\",\"x\",\"D\",\"Nothing\"]]]]],[\"InvisibleOperator\",\"b\",[\"Delimiter\",[\"Add\",[\"InvisibleOperator\",\"y_m\",[\"Delimiter\",\"t\"]],[\"Negate\",\"x\"]]]],[\"InvisibleOperator\",\"c\",[\"Delimiter\",[\"Add\",[\"InvisibleOperator\",\"z_l\",[\"Delimiter\",\"t\"]],[\"Negate\",\"x\"]]]]]]";
+  fg:root fgd:mathmoddb-Q6674135-n0;
+  fg:skeleton "(Equal (Add (Multiply ?0 (Add (Multiply ?1 ?2) (Negate ?3))) (Multiply ?4 (Add (Multiply ?5 ?2) (Negate ?3))) (Multiply ?6 (Divide (Integrate (Multiply ?7 ?8 (Add (Negate ?3) (Prime ?3)) (Delimiter (Sequence (Prime ?3) ?2) ?9) (Norm (Add (Negate ?3) (Prime ?3)))) (Tuple ?3 ?10 ?11)) (Integrate (Multiply ?7 ?8 (Delimiter (Sequence (Prime ?3) ?2) ?9) (Norm (Add (Negate ?3) (Prime ?3)))) (Tuple ?3 ?10 ?11))))) (Multiply ?12 (Delimiter (Sequence ?3 ?1 ?5 ?7) ?9)))";
   fg:source "mathmoddb";
-  fg:status "partial";
-  mathmoddb:definingFormulation "\\mathcal{F} \\left(x , y_{m} , z_{l} , \\rho\\right) = a \\frac{\\int_{D} \\rho \\left(x' , t\\right) \\varphi \\left(\\left\\Vertx' - x\\right\\Vert\\right) \\left(x' - x\\right) d x'}{\\int_{D} \\rho \\left(x' , t\\right) \\varphi \\left(\\left\\Vertx' - x\\right\\Vert\\right) d x'} + b \\left(y_{m} \\left(t\\right) - x\\right) + c \\left(z_{l} \\left(t\\right) - x\\right)".
+  fg:status "ok";
+  fg:structuralHash "86cdafce2d09bba1";
+  fg:varCount 13;
+  mathmoddb:definingFormulation "\\mathcal{F} \\left(x , y_{m} , z_{l} , \\rho\\right) = a \\frac{\\int_{D} \\rho \\left(x' , t\\right) \\varphi \\left(\\left\\Vert x' - x\\right\\Vert \\right) \\left(x' - x\\right) d x'}{\\int_{D} \\rho \\left(x' , t\\right) \\varphi \\left(\\left\\Vert x' - x\\right\\Vert \\right) d x'} + b \\left(y_{m} \\left(t\\right) - x\\right) + c \\left(z_{l} \\left(t\\right) - x\\right)".
+
+fgd:mathmoddb-Q6674135-n0 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674135-n1,
+    fgd:mathmoddb-Q6674135-n66;
+  fg:hash "86cdafce2d09bba1";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Equal".
+
+fgd:mathmoddb-Q6674135-n1 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674135-n10,
+    fgd:mathmoddb-Q6674135-n18,
+    fgd:mathmoddb-Q6674135-n2;
+  fg:hash "e35a93b9fbf180d8";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Add";
+  fg:pos 0.
+
+fgd:mathmoddb-Q6674135-n10 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674135-n11,
+    fgd:mathmoddb-Q6674135-n12;
+  fg:hash "9fac7238536b04e3";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Multiply";
+  fg:pos 1.
+
+fgd:mathmoddb-Q6674135-n11 a fg:Variable;
+  fg:hash "dca72b3f690ab370";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "c";
+  fg:pos 0;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673759>;
+  fg:slot 4.
+
+fgd:mathmoddb-Q6674135-n12 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674135-n13,
+    fgd:mathmoddb-Q6674135-n16;
+  fg:hash "cae9ec954b1a3bc6";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Add";
+  fg:pos 1.
+
+fgd:mathmoddb-Q6674135-n13 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674135-n14,
+    fgd:mathmoddb-Q6674135-n15;
+  fg:hash "d7fe0f6b3a2b9d7c";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Multiply";
+  fg:pos 0.
+
+fgd:mathmoddb-Q6674135-n14 a fg:Variable;
+  fg:hash "490a9df9b25bf1bf";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "z_l";
+  fg:pos 0;
+  fg:slot 5.
+
+fgd:mathmoddb-Q6674135-n15 a fg:Variable;
+  fg:hash "ecfe1e19e4ddd549";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "t";
+  fg:pos 1;
+  fg:slot 2.
+
+fgd:mathmoddb-Q6674135-n16 a fg:Operation;
+  fg:arg fgd:mathmoddb-Q6674135-n17;
+  fg:hash "8f8bb61e23e99339";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Negate";
+  fg:pos 1.
+
+fgd:mathmoddb-Q6674135-n17 a fg:Variable;
+  fg:hash "309ad80dda6c9232";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "x";
+  fg:pos 0;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673756>;
+  fg:slot 3.
+
+fgd:mathmoddb-Q6674135-n18 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674135-n19,
+    fgd:mathmoddb-Q6674135-n20;
+  fg:hash "2497db5395f250e8";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Multiply";
+  fg:pos 2.
+
+fgd:mathmoddb-Q6674135-n19 a fg:Variable;
+  fg:hash "37d56781cc042c2a";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "a";
+  fg:pos 0;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673761>;
+  fg:slot 6.
+
+fgd:mathmoddb-Q6674135-n2 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674135-n3,
+    fgd:mathmoddb-Q6674135-n4;
+  fg:hash "e3aa4fef07f2ab5a";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Multiply";
+  fg:pos 0.
+
+fgd:mathmoddb-Q6674135-n20 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674135-n21,
+    fgd:mathmoddb-Q6674135-n46;
+  fg:hash "3fda83b3b6ec379c";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Divide";
+  fg:pos 1.
+
+fgd:mathmoddb-Q6674135-n21 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674135-n22,
+    fgd:mathmoddb-Q6674135-n42;
+  fg:hash "b3a22f194e2433ea";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Integrate";
+  fg:pos 0.
+
+fgd:mathmoddb-Q6674135-n22 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674135-n23,
+    fgd:mathmoddb-Q6674135-n24,
+    fgd:mathmoddb-Q6674135-n25,
+    fgd:mathmoddb-Q6674135-n30,
+    fgd:mathmoddb-Q6674135-n36;
+  fg:hash "c9fce33013212ef5";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Multiply";
+  fg:pos 0.
+
+fgd:mathmoddb-Q6674135-n23 a fg:Variable;
+  fg:hash "e96fa19b69cef8f6";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "rho";
+  fg:pos 0;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673757>;
+  fg:slot 7.
+
+fgd:mathmoddb-Q6674135-n24 a fg:Variable;
+  fg:hash "102b48849d228fb3";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "φ";
+  fg:pos 1;
+  fg:slot 8.
+
+fgd:mathmoddb-Q6674135-n25 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674135-n26,
+    fgd:mathmoddb-Q6674135-n28;
+  fg:hash "7ef48b53f0523aa9";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Add";
+  fg:pos 2.
+
+fgd:mathmoddb-Q6674135-n26 a fg:Operation;
+  fg:arg fgd:mathmoddb-Q6674135-n27;
+  fg:hash "8f8bb61e23e99339";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Negate";
+  fg:pos 0.
+
+fgd:mathmoddb-Q6674135-n27 a fg:Variable;
+  fg:hash "309ad80dda6c9232";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "x";
+  fg:pos 0;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673756>;
+  fg:slot 3.
+
+fgd:mathmoddb-Q6674135-n28 a fg:Operation;
+  fg:arg fgd:mathmoddb-Q6674135-n29;
+  fg:hash "07c4cb697fc36c84";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Prime";
+  fg:pos 1.
+
+fgd:mathmoddb-Q6674135-n29 a fg:Variable;
+  fg:hash "309ad80dda6c9232";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "x";
+  fg:pos 0;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673756>;
+  fg:slot 3.
+
+fgd:mathmoddb-Q6674135-n3 a fg:Variable;
+  fg:hash "36100dcc5adbcee0";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "b";
+  fg:pos 0;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673760>;
+  fg:slot 0.
+
+fgd:mathmoddb-Q6674135-n30 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674135-n31,
+    fgd:mathmoddb-Q6674135-n35;
+  fg:hash "0852aaaec2ffa376";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Delimiter";
+  fg:pos 3.
+
+fgd:mathmoddb-Q6674135-n31 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674135-n32,
+    fgd:mathmoddb-Q6674135-n34;
+  fg:hash "e7493b1700df47c9";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Sequence";
+  fg:pos 0.
+
+fgd:mathmoddb-Q6674135-n32 a fg:Operation;
+  fg:arg fgd:mathmoddb-Q6674135-n33;
+  fg:hash "07c4cb697fc36c84";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Prime";
+  fg:pos 0.
+
+fgd:mathmoddb-Q6674135-n33 a fg:Variable;
+  fg:hash "309ad80dda6c9232";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "x";
+  fg:pos 0;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673756>;
+  fg:slot 3.
+
+fgd:mathmoddb-Q6674135-n34 a fg:Variable;
+  fg:hash "ecfe1e19e4ddd549";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "t";
+  fg:pos 1;
+  fg:slot 2.
+
+fgd:mathmoddb-Q6674135-n35 a fg:Variable;
+  fg:hash "11ff0b2df90100da";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "'(,)'";
+  fg:pos 1;
+  fg:slot 9.
+
+fgd:mathmoddb-Q6674135-n36 a fg:Operation;
+  fg:arg fgd:mathmoddb-Q6674135-n37;
+  fg:hash "4edecef912b832e3";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Norm";
+  fg:pos 4.
+
+fgd:mathmoddb-Q6674135-n37 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674135-n38,
+    fgd:mathmoddb-Q6674135-n40;
+  fg:hash "7ef48b53f0523aa9";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Add";
+  fg:pos 0.
+
+fgd:mathmoddb-Q6674135-n38 a fg:Operation;
+  fg:arg fgd:mathmoddb-Q6674135-n39;
+  fg:hash "8f8bb61e23e99339";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Negate";
+  fg:pos 0.
+
+fgd:mathmoddb-Q6674135-n39 a fg:Variable;
+  fg:hash "309ad80dda6c9232";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "x";
+  fg:pos 0;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673756>;
+  fg:slot 3.
+
+fgd:mathmoddb-Q6674135-n4 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674135-n5,
+    fgd:mathmoddb-Q6674135-n8;
+  fg:hash "91a30674cc2c5214";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Add";
+  fg:pos 1.
+
+fgd:mathmoddb-Q6674135-n40 a fg:Operation;
+  fg:arg fgd:mathmoddb-Q6674135-n41;
+  fg:hash "07c4cb697fc36c84";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Prime";
+  fg:pos 1.
+
+fgd:mathmoddb-Q6674135-n41 a fg:Variable;
+  fg:hash "309ad80dda6c9232";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "x";
+  fg:pos 0;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673756>;
+  fg:slot 3.
+
+fgd:mathmoddb-Q6674135-n42 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674135-n43,
+    fgd:mathmoddb-Q6674135-n44,
+    fgd:mathmoddb-Q6674135-n45;
+  fg:hash "b4d48360b6165a59";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Tuple";
+  fg:pos 1.
+
+fgd:mathmoddb-Q6674135-n43 a fg:Variable;
+  fg:hash "309ad80dda6c9232";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "x";
+  fg:pos 0;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673756>;
+  fg:slot 3.
+
+fgd:mathmoddb-Q6674135-n44 a fg:Variable;
+  fg:hash "8c88d155b9483167";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "D";
+  fg:pos 1;
+  fg:slot 10.
+
+fgd:mathmoddb-Q6674135-n45 a fg:Variable;
+  fg:hash "1004eaa0a3da6657";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "Nothing";
+  fg:pos 2;
+  fg:slot 11.
+
+fgd:mathmoddb-Q6674135-n46 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674135-n47,
+    fgd:mathmoddb-Q6674135-n62;
+  fg:hash "2e6c525fd62129ad";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Integrate";
+  fg:pos 1.
+
+fgd:mathmoddb-Q6674135-n47 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674135-n48,
+    fgd:mathmoddb-Q6674135-n49,
+    fgd:mathmoddb-Q6674135-n50,
+    fgd:mathmoddb-Q6674135-n56;
+  fg:hash "38f4974b1a9dcede";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Multiply";
+  fg:pos 0.
+
+fgd:mathmoddb-Q6674135-n48 a fg:Variable;
+  fg:hash "e96fa19b69cef8f6";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "rho";
+  fg:pos 0;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673757>;
+  fg:slot 7.
+
+fgd:mathmoddb-Q6674135-n49 a fg:Variable;
+  fg:hash "102b48849d228fb3";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "φ";
+  fg:pos 1;
+  fg:slot 8.
+
+fgd:mathmoddb-Q6674135-n5 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674135-n6,
+    fgd:mathmoddb-Q6674135-n7;
+  fg:hash "78a880601aebb14d";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Multiply";
+  fg:pos 0.
+
+fgd:mathmoddb-Q6674135-n50 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674135-n51,
+    fgd:mathmoddb-Q6674135-n55;
+  fg:hash "0852aaaec2ffa376";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Delimiter";
+  fg:pos 2.
+
+fgd:mathmoddb-Q6674135-n51 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674135-n52,
+    fgd:mathmoddb-Q6674135-n54;
+  fg:hash "e7493b1700df47c9";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Sequence";
+  fg:pos 0.
+
+fgd:mathmoddb-Q6674135-n52 a fg:Operation;
+  fg:arg fgd:mathmoddb-Q6674135-n53;
+  fg:hash "07c4cb697fc36c84";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Prime";
+  fg:pos 0.
+
+fgd:mathmoddb-Q6674135-n53 a fg:Variable;
+  fg:hash "309ad80dda6c9232";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "x";
+  fg:pos 0;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673756>;
+  fg:slot 3.
+
+fgd:mathmoddb-Q6674135-n54 a fg:Variable;
+  fg:hash "ecfe1e19e4ddd549";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "t";
+  fg:pos 1;
+  fg:slot 2.
+
+fgd:mathmoddb-Q6674135-n55 a fg:Variable;
+  fg:hash "11ff0b2df90100da";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "'(,)'";
+  fg:pos 1;
+  fg:slot 9.
+
+fgd:mathmoddb-Q6674135-n56 a fg:Operation;
+  fg:arg fgd:mathmoddb-Q6674135-n57;
+  fg:hash "4edecef912b832e3";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Norm";
+  fg:pos 3.
+
+fgd:mathmoddb-Q6674135-n57 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674135-n58,
+    fgd:mathmoddb-Q6674135-n60;
+  fg:hash "7ef48b53f0523aa9";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Add";
+  fg:pos 0.
+
+fgd:mathmoddb-Q6674135-n58 a fg:Operation;
+  fg:arg fgd:mathmoddb-Q6674135-n59;
+  fg:hash "8f8bb61e23e99339";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Negate";
+  fg:pos 0.
+
+fgd:mathmoddb-Q6674135-n59 a fg:Variable;
+  fg:hash "309ad80dda6c9232";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "x";
+  fg:pos 0;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673756>;
+  fg:slot 3.
+
+fgd:mathmoddb-Q6674135-n6 a fg:Variable;
+  fg:hash "b71a80db33fdfadb";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "y_m";
+  fg:pos 0;
+  fg:slot 1.
+
+fgd:mathmoddb-Q6674135-n60 a fg:Operation;
+  fg:arg fgd:mathmoddb-Q6674135-n61;
+  fg:hash "07c4cb697fc36c84";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Prime";
+  fg:pos 1.
+
+fgd:mathmoddb-Q6674135-n61 a fg:Variable;
+  fg:hash "309ad80dda6c9232";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "x";
+  fg:pos 0;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673756>;
+  fg:slot 3.
+
+fgd:mathmoddb-Q6674135-n62 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674135-n63,
+    fgd:mathmoddb-Q6674135-n64,
+    fgd:mathmoddb-Q6674135-n65;
+  fg:hash "b4d48360b6165a59";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Tuple";
+  fg:pos 1.
+
+fgd:mathmoddb-Q6674135-n63 a fg:Variable;
+  fg:hash "309ad80dda6c9232";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "x";
+  fg:pos 0;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673756>;
+  fg:slot 3.
+
+fgd:mathmoddb-Q6674135-n64 a fg:Variable;
+  fg:hash "8c88d155b9483167";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "D";
+  fg:pos 1;
+  fg:slot 10.
+
+fgd:mathmoddb-Q6674135-n65 a fg:Variable;
+  fg:hash "1004eaa0a3da6657";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "Nothing";
+  fg:pos 2;
+  fg:slot 11.
+
+fgd:mathmoddb-Q6674135-n66 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674135-n67,
+    fgd:mathmoddb-Q6674135-n68;
+  fg:hash "a58354f2251cb06e";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Multiply";
+  fg:pos 1.
+
+fgd:mathmoddb-Q6674135-n67 a fg:Variable;
+  fg:hash "5c4f35ba3f7e299b";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "F_calligraphic";
+  fg:pos 0;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673755>;
+  fg:slot 12.
+
+fgd:mathmoddb-Q6674135-n68 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674135-n69,
+    fgd:mathmoddb-Q6674135-n74;
+  fg:hash "a44892a30ffe2d43";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Delimiter";
+  fg:pos 1.
+
+fgd:mathmoddb-Q6674135-n69 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674135-n70,
+    fgd:mathmoddb-Q6674135-n71,
+    fgd:mathmoddb-Q6674135-n72,
+    fgd:mathmoddb-Q6674135-n73;
+  fg:hash "613b2a28362bfd82";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Sequence";
+  fg:pos 0.
+
+fgd:mathmoddb-Q6674135-n7 a fg:Variable;
+  fg:hash "ecfe1e19e4ddd549";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "t";
+  fg:pos 1;
+  fg:slot 2.
+
+fgd:mathmoddb-Q6674135-n70 a fg:Variable;
+  fg:hash "309ad80dda6c9232";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "x";
+  fg:pos 0;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673756>;
+  fg:slot 3.
+
+fgd:mathmoddb-Q6674135-n71 a fg:Variable;
+  fg:hash "b71a80db33fdfadb";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "y_m";
+  fg:pos 1;
+  fg:slot 1.
+
+fgd:mathmoddb-Q6674135-n72 a fg:Variable;
+  fg:hash "490a9df9b25bf1bf";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "z_l";
+  fg:pos 2;
+  fg:slot 5.
+
+fgd:mathmoddb-Q6674135-n73 a fg:Variable;
+  fg:hash "e96fa19b69cef8f6";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "rho";
+  fg:pos 3;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673757>;
+  fg:slot 7.
+
+fgd:mathmoddb-Q6674135-n74 a fg:Variable;
+  fg:hash "11ff0b2df90100da";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "'(,)'";
+  fg:pos 1;
+  fg:slot 9.
+
+fgd:mathmoddb-Q6674135-n8 a fg:Operation;
+  fg:arg fgd:mathmoddb-Q6674135-n9;
+  fg:hash "8f8bb61e23e99339";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:op "Negate";
+  fg:pos 1.
+
+fgd:mathmoddb-Q6674135-n9 a fg:Variable;
+  fg:hash "309ad80dda6c9232";
+  fg:inFormula fgd:mathmoddb-Q6674135;
+  fg:name "x";
+  fg:pos 0;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673756>;
+  fg:slot 3.
 
 fgd:mathmoddb-Q6674136 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "average opinion of followers of infuencers formulation";
@@ -65944,7 +66563,7 @@ fgd:mathmoddb-Q6674527_7 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "normal interaction force equation between two particles";
   prov:wasDerivedFrom <https://portal.mardi4nfdi.de/entity/Q6674527>;
   fg:field "linear discrete element method";
-  fg:latex "𝒏_{i j}   = \\frac{𝒙_{i} - 𝒙_{j}}{\\left\\Vert𝒙_{i} - 𝒙_{j}\\right\\Vert}";
+  fg:latex "𝒏_{i j}   = \\frac{𝒙_{i} - 𝒙_{j}}{\\left\\Vert 𝒙_{i} - 𝒙_{j}\\right\\Vert }";
   fg:mathjson "[\"Equal\",\"'𝒏_i<space>j'\",[\"Divide\",[\"Add\",\"'𝒙_i'\",[\"Negate\",\"'𝒙_j'\"]],[\"Norm\",[\"Add\",\"'𝒙_i'\",[\"Negate\",\"'𝒙_j'\"]]]]]";
   fg:root fgd:mathmoddb-Q6674527_7-n0;
   fg:skeleton "(Equal ?0 (Divide (Add ?1 (Negate ?2)) (Norm (Add ?1 (Negate ?2)))))";
@@ -65952,7 +66571,7 @@ fgd:mathmoddb-Q6674527_7 a fg:Formula, mathmoddb:MathematicalFormulation;
   fg:status "ok";
   fg:structuralHash "748c5cb0c6191431";
   fg:varCount 3;
-  mathmoddb:definingFormulation "𝒏_{i j}   = \\frac{𝒙_{i} - 𝒙_{j}}{\\left\\Vert𝒙_{i} - 𝒙_{j}\\right\\Vert}".
+  mathmoddb:definingFormulation "𝒏_{i j}   = \\frac{𝒙_{i} - 𝒙_{j}}{\\left\\Vert 𝒙_{i} - 𝒙_{j}\\right\\Vert }".
 
 fgd:mathmoddb-Q6674527_7-n0 a fg:Operation;
   fg:arg
@@ -69654,11 +70273,11 @@ fgd:mathmoddb-Q6674558 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "rate of switching influencers formulation";
   prov:wasDerivedFrom <https://portal.mardi4nfdi.de/entity/Q6674558>;
   fg:field "opinion dynamics";
-  fg:latex "\\Lambda_{m}^{\\rightarrow l} \\left(x , t\\right) = \\eta \\psi \\left(\\left\\Vertz_{l} - x\\right\\Vert\\right) r \\left(\\frac{n_{m , l} \\left(t\\right)}{\\sum_{m' = 1}^{M} n_{m' , l} \\left(t\\right)}\\right)";
-  fg:mathjson "[\"Equal\",[\"InvisibleOperator\",[\"Power\",[\"Subscript\",\"Lambda\",\"m\"],[\"InvisibleOperator\",[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\rightarrow'\"]],\"l\"]],[\"Delimiter\",[\"Sequence\",\"x\",\"t\"],\"'(,)'\"]],[\"InvisibleOperator\",\"eta\",\"psi\",[\"Delimiter\",[\"Add\",[\"InvisibleOperator\",[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\left'\"]],[\"Subscript\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vertz'\"]],\"l\"],[\"InvisibleOperator\",[\"Negate\",\"x\"],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\right'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vert'\"]]]]],\"r\",[\"Delimiter\",[\"Divide\",[\"InvisibleOperator\",[\"Subscript\",\"n\",[\"Delimiter\",[\"Sequence\",\"m\",\"l\"],\"','\"]],[\"Delimiter\",\"t\"]],[\"Sum\",[\"InvisibleOperator\",[\"Subscript\",\"n\",[\"Delimiter\",[\"Sequence\",[\"Prime\",\"m\"],\"l\"],\"','\"]],[\"Delimiter\",\"t\"]],[\"Tuple\",\"Nothing\",1,\"M\"]]]]]]";
+  fg:latex "\\Lambda_{m}^{\\rightarrow l} \\left(x , t\\right) = \\eta \\psi \\left(\\left\\Vert z_{l} - x\\right\\Vert \\right) r \\left(\\frac{n_{m , l} \\left(t\\right)}{\\sum_{m' = 1}^{M} n_{m' , l} \\left(t\\right)}\\right)";
+  fg:mathjson "[\"Equal\",[\"InvisibleOperator\",[\"Power\",[\"Subscript\",\"Lambda\",\"m\"],[\"InvisibleOperator\",[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\rightarrow'\"]],\"l\"]],[\"Delimiter\",[\"Sequence\",\"x\",\"t\"],\"'(,)'\"]],[\"InvisibleOperator\",\"eta\",\"psi\",[\"Delimiter\",[\"Norm\",[\"Add\",\"z_l\",[\"Negate\",\"x\"]]]],\"r\",[\"Delimiter\",[\"Divide\",[\"InvisibleOperator\",[\"Subscript\",\"n\",[\"Delimiter\",[\"Sequence\",\"m\",\"l\"],\"','\"]],[\"Delimiter\",\"t\"]],[\"Sum\",[\"InvisibleOperator\",[\"Subscript\",\"n\",[\"Delimiter\",[\"Sequence\",[\"Prime\",\"m\"],\"l\"],\"','\"]],[\"Delimiter\",\"t\"]],[\"Tuple\",\"Nothing\",1,\"M\"]]]]]]";
   fg:source "mathmoddb";
   fg:status "partial";
-  mathmoddb:definingFormulation "\\Lambda_{m}^{\\rightarrow l} \\left(x , t\\right) = \\eta \\psi \\left(\\left\\Vertz_{l} - x\\right\\Vert\\right) r \\left(\\frac{n_{m , l} \\left(t\\right)}{\\sum_{m' = 1}^{M} n_{m' , l} \\left(t\\right)}\\right)".
+  mathmoddb:definingFormulation "\\Lambda_{m}^{\\rightarrow l} \\left(x , t\\right) = \\eta \\psi \\left(\\left\\Vert z_{l} - x\\right\\Vert \\right) r \\left(\\frac{n_{m , l} \\left(t\\right)}{\\sum_{m' = 1}^{M} n_{m' , l} \\left(t\\right)}\\right)".
 
 fgd:mathmoddb-Q6674559 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "removed at time step n+1 in the multi-population discrete SIR model";
@@ -74338,7 +74957,7 @@ fgd:mathmoddb-Q6674591_1 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "tangential interaction force equation between two particles";
   prov:wasDerivedFrom <https://portal.mardi4nfdi.de/entity/Q6674591>;
   fg:field "linear discrete element method";
-  fg:latex "𝐢𝐟 \\left\\Vert𝑭_{i j}^{T , c o n s}\\right\\Vert   \\leq   \\mu \\left\\Vert𝑭_{i j}^{N}\\right\\Vert 𝐭𝐡𝐞𝐧 𝑭_{i j}^{T} = 𝑭_{i j}^{T , p r e} ,";
+  fg:latex "𝐢𝐟 \\left\\Vert 𝑭_{i j}^{T , c o n s}\\right\\Vert    \\leq   \\mu \\left\\Vert 𝑭_{i j}^{N}\\right\\Vert  𝐭𝐡𝐞𝐧 𝑭_{i j}^{T} = 𝑭_{i j}^{T , p r e} ,";
   fg:mathjson "[\"Delimiter\",[\"Sequence\",[\"LessEqual\",[\"InvisibleOperator\",\"'𝐢'\",\"'𝐟'\",[\"Norm\",[\"Power\",\"'𝑭_i<space>j'\",[\"Delimiter\",[\"Sequence\",\"T\",[\"InvisibleOperator\",\"c\",\"o\",\"n\",\"s\"]],\"','\"]]]],[\"Equal\",[\"InvisibleOperator\",\"mu\",[\"Norm\",[\"Power\",\"'𝑭_i<space>j'\",\"N\"]],\"'𝐭'\",\"'𝐡'\",\"'𝐞'\",\"'𝐧'\",[\"Transpose\",\"'𝑭_i<space>j'\"]],[\"Power\",\"'𝑭_i<space>j'\",[\"Delimiter\",[\"Sequence\",\"T\",[\"InvisibleOperator\",\"p\",\"r\",\"e\"]],\"','\"]]]],\"Nothing\"],\"','\"]";
   fg:root fgd:mathmoddb-Q6674591_1-n0;
   fg:skeleton "(Delimiter (Sequence (LessEqual (Multiply ?0 ?1 (Norm (Power ?2 (Delimiter (Sequence ?3 (Multiply ?4 ?5 ?6 ?7)) ?8)))) (Equal (Multiply ?9 ?10 ?11 ?12 ?13 (Norm (Power ?2 ?14)) (Transpose ?2)) (Power ?2 (Delimiter (Sequence ?3 (Multiply ?15 ?16 ?17)) ?8)))) ?18) ?8)";
@@ -74346,7 +74965,7 @@ fgd:mathmoddb-Q6674591_1 a fg:Formula, mathmoddb:MathematicalFormulation;
   fg:status "ok";
   fg:structuralHash "bfd81b1d3c5d08ac";
   fg:varCount 19;
-  mathmoddb:definingFormulation "𝐢𝐟 \\left\\Vert𝑭_{i j}^{T , c o n s}\\right\\Vert   \\leq   \\mu \\left\\Vert𝑭_{i j}^{N}\\right\\Vert 𝐭𝐡𝐞𝐧 𝑭_{i j}^{T} = 𝑭_{i j}^{T , p r e} ,".
+  mathmoddb:definingFormulation "𝐢𝐟 \\left\\Vert 𝑭_{i j}^{T , c o n s}\\right\\Vert    \\leq   \\mu \\left\\Vert 𝑭_{i j}^{N}\\right\\Vert  𝐭𝐡𝐞𝐧 𝑭_{i j}^{T} = 𝑭_{i j}^{T , p r e} ,".
 
 fgd:mathmoddb-Q6674591_1-n0 a fg:Operation;
   fg:arg
@@ -74691,7 +75310,7 @@ fgd:mathmoddb-Q6674591_2 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "tangential interaction force equation between two particles";
   prov:wasDerivedFrom <https://portal.mardi4nfdi.de/entity/Q6674591>;
   fg:field "linear discrete element method";
-  fg:latex "𝐞𝐥𝐬𝐞 𝑭_{i j}^{T}   =   \\mu \\left\\Vert𝑭_{i j}^{N}\\right\\Vert 𝒕 ,";
+  fg:latex "𝐞𝐥𝐬𝐞 𝑭_{i j}^{T}   =   \\mu \\left\\Vert 𝑭_{i j}^{N}\\right\\Vert  𝒕 ,";
   fg:mathjson "[\"Delimiter\",[\"Sequence\",[\"Equal\",[\"InvisibleOperator\",\"'𝐞'\",\"'𝐥'\",\"'𝐬'\",\"'𝐞'\",[\"Transpose\",\"'𝑭_i<space>j'\"]],[\"InvisibleOperator\",\"mu\",[\"Norm\",[\"Power\",\"'𝑭_i<space>j'\",\"N\"]],\"'𝒕'\"]],\"Nothing\"],\"','\"]";
   fg:root fgd:mathmoddb-Q6674591_2-n0;
   fg:skeleton "(Delimiter (Sequence (Equal (Multiply ?0 ?1 ?2 ?0 (Transpose ?3)) (Multiply ?4 ?5 (Norm (Power ?3 ?6)))) ?7) ?8)";
@@ -74699,7 +75318,7 @@ fgd:mathmoddb-Q6674591_2 a fg:Formula, mathmoddb:MathematicalFormulation;
   fg:status "ok";
   fg:structuralHash "e1bf347f9b0ed4b1";
   fg:varCount 9;
-  mathmoddb:definingFormulation "𝐞𝐥𝐬𝐞 𝑭_{i j}^{T}   =   \\mu \\left\\Vert𝑭_{i j}^{N}\\right\\Vert 𝒕 ,".
+  mathmoddb:definingFormulation "𝐞𝐥𝐬𝐞 𝑭_{i j}^{T}   =   \\mu \\left\\Vert 𝑭_{i j}^{N}\\right\\Vert  𝒕 ,".
 
 fgd:mathmoddb-Q6674591_2-n0 a fg:Operation;
   fg:arg
@@ -75271,7 +75890,7 @@ fgd:mathmoddb-Q6674591_6 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "tangential interaction force equation between two particles";
   prov:wasDerivedFrom <https://portal.mardi4nfdi.de/entity/Q6674591>;
   fg:field "linear discrete element method";
-  fg:latex "𝒕   =   \\frac{𝝃_{i j}}{\\left\\Vert𝝃_{i j}\\right\\Vert} ,";
+  fg:latex "𝒕   =   \\frac{𝝃_{i j}}{\\left\\Vert 𝝃_{i j}\\right\\Vert } ,";
   fg:mathjson "[\"Delimiter\",[\"Sequence\",[\"Equal\",\"'𝒕'\",[\"Divide\",\"'𝝃_i<space>j'\",[\"Norm\",\"'𝝃_i<space>j'\"]]],\"Nothing\"],\"','\"]";
   fg:root fgd:mathmoddb-Q6674591_6-n0;
   fg:skeleton "(Delimiter (Sequence (Equal ?0 (Divide ?1 (Norm ?1))) ?2) ?3)";
@@ -75279,7 +75898,7 @@ fgd:mathmoddb-Q6674591_6 a fg:Formula, mathmoddb:MathematicalFormulation;
   fg:status "ok";
   fg:structuralHash "5099b9c329c5e3f3";
   fg:varCount 4;
-  mathmoddb:definingFormulation "𝒕   =   \\frac{𝝃_{i j}}{\\left\\Vert𝝃_{i j}\\right\\Vert} ,".
+  mathmoddb:definingFormulation "𝒕   =   \\frac{𝝃_{i j}}{\\left\\Vert 𝝃_{i j}\\right\\Vert } ,".
 
 fgd:mathmoddb-Q6674591_6-n0 a fg:Operation;
   fg:arg
@@ -128208,8 +128827,9 @@ fgd:motif-0df6f55df9e5 a fg:Motif;
 
 fgd:motif-0e116d50765e a fg:Motif;
   rdfs:label "Abs(a)^2";
-  fg:lawCount 3;
+  fg:lawCount 4;
   fg:occursIn
+    fgd:wikidata-Q117679663,
     fgd:wikidata-Q3153998,
     fgd:wikidata-Q4121034,
     fgd:wikidata-Q5005965_2;
@@ -128898,10 +129518,11 @@ fgd:motif-30e4f7217168 a fg:Motif;
 
 fgd:motif-3111815a73ff a fg:Motif;
   rdfs:label "Abs(Braket(Delimiter(Sequence(a, b), c)))";
-  fg:lawCount 2;
+  fg:lawCount 3;
   fg:occursIn
     fgd:wikidata-Q190546,
-    fgd:wikidata-Q30716039;
+    fgd:wikidata-Q30716039,
+    fgd:wikidata-Q794042;
   fg:opCount 4;
   fg:skeleton "(Abs (Braket (Delimiter (Sequence ?0 ?1) ?2)))".
 
@@ -131569,6 +132190,15 @@ fgd:motif-c7eb6ae2741f a fg:Motif;
   fg:opCount 4;
   fg:skeleton "(Negate (Integrate (Multiply ?0 ?1) (Tuple ?1 ?2 ?3)))".
 
+fgd:motif-c89f1b91145f a fg:Motif;
+  rdfs:label "Abs(Braket(Delimiter(Sequence(a, b), c)))^2";
+  fg:lawCount 2;
+  fg:occursIn
+    fgd:wikidata-Q190546,
+    fgd:wikidata-Q794042;
+  fg:opCount 5;
+  fg:skeleton "(Power (Abs (Braket (Delimiter (Sequence ?0 ?1) ?2))) 2)".
+
 fgd:motif-c8a38b4dda0b a fg:Motif;
   rdfs:label "a · (b · c / d^2 + e · −f)";
   fg:lawCount 2;
@@ -131752,6 +132382,15 @@ fgd:motif-d4427ebf5161 a fg:Motif;
     fgd:mathmoddb-Q6775682_1;
   fg:opCount 8;
   fg:skeleton "(Multiply ?0 (Negate (Divide (Multiply ?1 ?2) (Y (Add ?3 ?2 (Divide (Power ?2 2) ?4))))))".
+
+fgd:motif-d4594c19ddf0 a fg:Motif;
+  rdfs:label "Norm(a)^2";
+  fg:lawCount 2;
+  fg:occursIn
+    fgd:wikidata-Q794042,
+    fgd:wikidata-Q919125;
+  fg:opCount 2;
+  fg:skeleton "(Power (Norm ?0) 2)".
 
 fgd:motif-d55e0339c491 a fg:Motif;
   rdfs:label "(a + −1) / 2";
@@ -143739,14 +144378,86 @@ fgd:wikidata-Q117679663 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "Mantel's theorem";
   rdfs:seeAlso <https://en.wikipedia.org/wiki/Mantel's_theorem>;
   prov:wasDerivedFrom <http://www.wikidata.org/entity/Q117679663>;
-  fg:latex "\\left\\VertG\\right\\Vert \\leq \\frac{\\left|G\\right|^{2}}{4}";
-  fg:mathjson "[\"LessEqual\",[\"InvisibleOperator\",[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\left'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\VertG'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\right'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vert'\"]]],[\"Divide\",[\"Power\",[\"Abs\",\"CatalanConstant\"],2],4]]";
+  fg:latex "\\left\\Vert G\\right\\Vert  \\leq \\frac{\\left|G\\right|^{2}}{4}";
+  fg:mathjson "[\"LessEqual\",[\"Norm\",\"CatalanConstant\"],[\"Divide\",[\"Power\",[\"Abs\",\"CatalanConstant\"],2],4]]";
+  fg:root fgd:wikidata-Q117679663-n0;
+  fg:skeleton "(LessEqual (Norm ?0) (Divide (Power (Abs ?0) 2) 4))";
   fg:source "wikidata";
-  fg:status "partial";
+  fg:status "ok";
+  fg:structuralHash "071d6db335d38781";
   fg:topic
     "Extremal graph theory",
     "Theorems in graph theory";
-  mathmoddb:definingFormulation "\\left\\VertG\\right\\Vert \\leq \\frac{\\left|G\\right|^{2}}{4}".
+  fg:varCount 1;
+  mathmoddb:definingFormulation "\\left\\Vert G\\right\\Vert  \\leq \\frac{\\left|G\\right|^{2}}{4}".
+
+fgd:wikidata-Q117679663-n0 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q117679663-n1,
+    fgd:wikidata-Q117679663-n3;
+  fg:hash "071d6db335d38781";
+  fg:inFormula fgd:wikidata-Q117679663;
+  fg:op "LessEqual".
+
+fgd:wikidata-Q117679663-n1 a fg:Operation;
+  fg:arg fgd:wikidata-Q117679663-n2;
+  fg:hash "5b03b2893d874f77";
+  fg:inFormula fgd:wikidata-Q117679663;
+  fg:op "Norm";
+  fg:pos 0.
+
+fgd:wikidata-Q117679663-n2 a fg:Variable;
+  fg:hash "36100dcc5adbcee0";
+  fg:inFormula fgd:wikidata-Q117679663;
+  fg:name "G";
+  fg:pos 0;
+  fg:quantityKind <http://www.wikidata.org/entity/Q7840044>;
+  fg:slot 0.
+
+fgd:wikidata-Q117679663-n3 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q117679663-n4,
+    fgd:wikidata-Q117679663-n8;
+  fg:hash "0365e4a95cacd620";
+  fg:inFormula fgd:wikidata-Q117679663;
+  fg:op "Divide";
+  fg:pos 1.
+
+fgd:wikidata-Q117679663-n4 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q117679663-n5,
+    fgd:wikidata-Q117679663-n7;
+  fg:hash "0e116d50765eecad";
+  fg:inFormula fgd:wikidata-Q117679663;
+  fg:op "Power";
+  fg:pos 0.
+
+fgd:wikidata-Q117679663-n5 a fg:Operation;
+  fg:arg fgd:wikidata-Q117679663-n6;
+  fg:hash "075dc4b7608787ce";
+  fg:inFormula fgd:wikidata-Q117679663;
+  fg:op "Abs";
+  fg:pos 0.
+
+fgd:wikidata-Q117679663-n6 a fg:Variable;
+  fg:hash "36100dcc5adbcee0";
+  fg:inFormula fgd:wikidata-Q117679663;
+  fg:name "G";
+  fg:pos 0;
+  fg:quantityKind <http://www.wikidata.org/entity/Q7840044>;
+  fg:slot 0.
+
+fgd:wikidata-Q117679663-n7 a fg:Number;
+  fg:hash "d4735e3a265e16ee";
+  fg:inFormula fgd:wikidata-Q117679663;
+  fg:pos 1;
+  fg:value 2.
+
+fgd:wikidata-Q117679663-n8 a fg:Number;
+  fg:hash "4b227777d4dd1fc6";
+  fg:inFormula fgd:wikidata-Q117679663;
+  fg:pos 1;
+  fg:value 4.
 
 fgd:wikidata-Q11773690 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "Coulomb force";
@@ -149379,31 +150090,37 @@ fgd:wikidata-Q1305766 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:seeAlso <https://en.wikipedia.org/wiki/Poincar%C3%A9%E2%80%93Hopf_theorem>;
   prov:wasDerivedFrom <http://www.wikidata.org/entity/Q1305766>;
   fg:latex
-    "\\sum_{x \\in M, v \\left(x\\right) = 0} \\mathrm{deg}_{\\partial ball \\left(x , \\epsilon\\right) \\rightarrow \\mathbb{S}^{dim M - 1}} \\left(y \\mapsto \\frac{v \\left(y\\right)}{\\left\\Vertv \\left(y\\right)\\right\\Vert}\\right) = \\chi \\left(M\\right)",
+    "\\sum_{x \\in M, v \\left(x\\right) = 0} \\mathrm{deg}_{\\partial ball \\left(x , \\epsilon\\right) \\rightarrow \\mathbb{S}^{dim M - 1}} \\left(y \\mapsto \\frac{v \\left(y\\right)}{\\left\\Vert v \\left(y\\right)\\right\\Vert }\\right) = \\chi \\left(M\\right)",
     "\\sum_{x \\in M, v \\left(x\\right) = 0} \\mathrm{ind}_{x} \\left(v\\right) = \\chi \\left(M\\right)";
   fg:mathjson
-    "[\"Equal\",[\"Sum\",[\"InvisibleOperator\",[\"Subscript\",\"deg\",[\"Implies\",[\"InvisibleOperator\",[\"PartialDerivative\",\"Nothing\",\"Nothing\",\"Nothing\"],\"b\",\"a\",\"l\",\"l\",[\"Delimiter\",[\"Sequence\",\"x\",\"epsilon\"],\"'(,)'\"]],[\"Power\",\"S_doublestruck\",[\"Add\",[\"InvisibleOperator\",\"d\",\"i\",\"m\",\"M\"],[\"Negate\",1]]]]],[\"Delimiter\",[\"Function\",[\"Divide\",[\"InvisibleOperator\",\"v\",[\"Delimiter\",\"y\"]],[\"InvisibleOperator\",[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\left'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vertv'\"]],[\"Delimiter\",\"y\"],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\right'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vert'\"]]]],\"y\"]]],[\"Element\",\"x\",\"M\"],[\"Tuple\",\"Nothing\",0]],[\"InvisibleOperator\",\"chi\",[\"Delimiter\",\"M\"]]]",
+    "[\"Equal\",[\"Sum\",[\"InvisibleOperator\",[\"Subscript\",\"deg\",[\"Implies\",[\"InvisibleOperator\",[\"PartialDerivative\",\"Nothing\",\"Nothing\",\"Nothing\"],\"b\",\"a\",\"l\",\"l\",[\"Delimiter\",[\"Sequence\",\"x\",\"epsilon\"],\"'(,)'\"]],[\"Power\",\"S_doublestruck\",[\"Add\",[\"InvisibleOperator\",\"d\",\"i\",\"m\",\"M\"],[\"Negate\",1]]]]],[\"Delimiter\",[\"Function\",[\"Divide\",[\"InvisibleOperator\",\"v\",[\"Delimiter\",\"y\"]],[\"Norm\",[\"InvisibleOperator\",\"v\",[\"Delimiter\",\"y\"]]]],\"y\"]]],[\"Element\",\"x\",\"M\"],[\"Tuple\",\"Nothing\",0]],[\"InvisibleOperator\",\"chi\",[\"Delimiter\",\"M\"]]]",
     "[\"Equal\",[\"Sum\",[\"InvisibleOperator\",[\"Subscript\",\"ind\",\"x\"],[\"Delimiter\",\"v\"]],[\"Element\",\"x\",\"M\"],[\"Tuple\",\"Nothing\",0]],[\"InvisibleOperator\",\"chi\",[\"Delimiter\",\"M\"]]]";
   fg:root fgd:wikidata-Q1305766-n0;
-  fg:skeleton "(Equal (Multiply ?0 ?1) (Sum (Multiply ?2 ?3) (Element ?4 ?1) (Tuple ?5 0)))";
+  fg:skeleton
+    "(Equal (Multiply ?0 ?1) (Sum (Multiply ?2 ?3) (Element ?4 ?1) (Tuple ?5 0)))",
+    "(Equal (Multiply ?0 ?1) (Sum (Multiply ?2 (Function (Divide (Multiply ?3 ?4) (Norm (Multiply ?3 ?4))) ?4)) (Element ?5 ?1) (Tuple ?6 0)))";
   fg:source "wikidata";
-  fg:status
-    "ok",
-    "partial";
-  fg:structuralHash "f48fd9f47fd44202";
+  fg:status "ok";
+  fg:structuralHash
+    "948fd24fc5456d1f",
+    "f48fd9f47fd44202";
   fg:topic
     "Differential topology",
     "Theorems in differential topology";
-  fg:varCount 6;
+  fg:varCount
+    6,
+    7;
   mathmoddb:definingFormulation
-    "\\sum_{x \\in M, v \\left(x\\right) = 0} \\mathrm{deg}_{\\partial ball \\left(x , \\epsilon\\right) \\rightarrow \\mathbb{S}^{dim M - 1}} \\left(y \\mapsto \\frac{v \\left(y\\right)}{\\left\\Vertv \\left(y\\right)\\right\\Vert}\\right) = \\chi \\left(M\\right)",
+    "\\sum_{x \\in M, v \\left(x\\right) = 0} \\mathrm{deg}_{\\partial ball \\left(x , \\epsilon\\right) \\rightarrow \\mathbb{S}^{dim M - 1}} \\left(y \\mapsto \\frac{v \\left(y\\right)}{\\left\\Vert v \\left(y\\right)\\right\\Vert }\\right) = \\chi \\left(M\\right)",
     "\\sum_{x \\in M, v \\left(x\\right) = 0} \\mathrm{ind}_{x} \\left(v\\right) = \\chi \\left(M\\right)".
 
 fgd:wikidata-Q1305766-n0 a fg:Operation;
   fg:arg
     fgd:wikidata-Q1305766-n1,
     fgd:wikidata-Q1305766-n4;
-  fg:hash "f48fd9f47fd44202";
+  fg:hash
+    "948fd24fc5456d1f",
+    "f48fd9f47fd44202";
   fg:inFormula fgd:wikidata-Q1305766;
   fg:op "Equal".
 
@@ -149417,6 +150134,104 @@ fgd:wikidata-Q1305766-n1 a fg:Operation;
   fg:pos 0.
 
 fgd:wikidata-Q1305766-n10 a fg:Variable;
+  fg:hash
+    "309ad80dda6c9232",
+    "b71a80db33fdfadb";
+  fg:inFormula fgd:wikidata-Q1305766;
+  fg:name
+    "M",
+    "v";
+  fg:pos
+    0,
+    1;
+  fg:quantityKind
+    <http://www.wikidata.org/entity/Q1517914>,
+    <http://www.wikidata.org/entity/Q186247>;
+  fg:slot
+    1,
+    3.
+
+fgd:wikidata-Q1305766-n11 a fg:Operation, fg:Variable;
+  fg:arg
+    fgd:wikidata-Q1305766-n12,
+    fgd:wikidata-Q1305766-n13;
+  fg:hash
+    "34d26e4baa061701",
+    "dca72b3f690ab370";
+  fg:inFormula fgd:wikidata-Q1305766;
+  fg:name "y";
+  fg:op "Tuple";
+  fg:pos
+    1,
+    2;
+  fg:slot 4.
+
+fgd:wikidata-Q1305766-n12 a fg:Operation, fg:Variable;
+  fg:arg fgd:wikidata-Q1305766-n13;
+  fg:hash
+    "490a9df9b25bf1bf",
+    "e18426876f472879";
+  fg:inFormula fgd:wikidata-Q1305766;
+  fg:name "Nothing";
+  fg:op "Norm";
+  fg:pos
+    0,
+    1;
+  fg:slot 5.
+
+fgd:wikidata-Q1305766-n13 a fg:Number, fg:Operation;
+  fg:arg
+    fgd:wikidata-Q1305766-n14,
+    fgd:wikidata-Q1305766-n15;
+  fg:hash
+    "5feceb66ffc86f38",
+    "77bdb8bfdb6baf8d";
+  fg:inFormula fgd:wikidata-Q1305766;
+  fg:op "Multiply";
+  fg:pos
+    0,
+    1;
+  fg:value 0.
+
+fgd:wikidata-Q1305766-n14 a fg:Variable;
+  fg:hash "309ad80dda6c9232";
+  fg:inFormula fgd:wikidata-Q1305766;
+  fg:name "v";
+  fg:pos 0;
+  fg:quantityKind <http://www.wikidata.org/entity/Q186247>;
+  fg:slot 3.
+
+fgd:wikidata-Q1305766-n15 a fg:Variable;
+  fg:hash "dca72b3f690ab370";
+  fg:inFormula fgd:wikidata-Q1305766;
+  fg:name "y";
+  fg:pos 1;
+  fg:slot 4.
+
+fgd:wikidata-Q1305766-n16 a fg:Variable;
+  fg:hash "dca72b3f690ab370";
+  fg:inFormula fgd:wikidata-Q1305766;
+  fg:name "y";
+  fg:pos 1;
+  fg:slot 4.
+
+fgd:wikidata-Q1305766-n17 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q1305766-n18,
+    fgd:wikidata-Q1305766-n19;
+  fg:hash "3884f86ef9763671";
+  fg:inFormula fgd:wikidata-Q1305766;
+  fg:op "Element";
+  fg:pos 1.
+
+fgd:wikidata-Q1305766-n18 a fg:Variable;
+  fg:hash "490a9df9b25bf1bf";
+  fg:inFormula fgd:wikidata-Q1305766;
+  fg:name "x";
+  fg:pos 0;
+  fg:slot 5.
+
+fgd:wikidata-Q1305766-n19 a fg:Variable;
   fg:hash "b71a80db33fdfadb";
   fg:inFormula fgd:wikidata-Q1305766;
   fg:name "M";
@@ -149424,34 +150239,34 @@ fgd:wikidata-Q1305766-n10 a fg:Variable;
   fg:quantityKind <http://www.wikidata.org/entity/Q1517914>;
   fg:slot 1.
 
-fgd:wikidata-Q1305766-n11 a fg:Operation;
-  fg:arg
-    fgd:wikidata-Q1305766-n12,
-    fgd:wikidata-Q1305766-n13;
-  fg:hash "34d26e4baa061701";
-  fg:inFormula fgd:wikidata-Q1305766;
-  fg:op "Tuple";
-  fg:pos 2.
-
-fgd:wikidata-Q1305766-n12 a fg:Variable;
-  fg:hash "490a9df9b25bf1bf";
-  fg:inFormula fgd:wikidata-Q1305766;
-  fg:name "Nothing";
-  fg:pos 0;
-  fg:slot 5.
-
-fgd:wikidata-Q1305766-n13 a fg:Number;
-  fg:hash "5feceb66ffc86f38";
-  fg:inFormula fgd:wikidata-Q1305766;
-  fg:pos 1;
-  fg:value 0.
-
 fgd:wikidata-Q1305766-n2 a fg:Variable;
   fg:hash "36100dcc5adbcee0";
   fg:inFormula fgd:wikidata-Q1305766;
   fg:name "chi";
   fg:pos 0;
   fg:slot 0.
+
+fgd:wikidata-Q1305766-n20 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q1305766-n21,
+    fgd:wikidata-Q1305766-n22;
+  fg:hash "8063a8270e81576d";
+  fg:inFormula fgd:wikidata-Q1305766;
+  fg:op "Tuple";
+  fg:pos 2.
+
+fgd:wikidata-Q1305766-n21 a fg:Variable;
+  fg:hash "37d56781cc042c2a";
+  fg:inFormula fgd:wikidata-Q1305766;
+  fg:name "Nothing";
+  fg:pos 0;
+  fg:slot 6.
+
+fgd:wikidata-Q1305766-n22 a fg:Number;
+  fg:hash "5feceb66ffc86f38";
+  fg:inFormula fgd:wikidata-Q1305766;
+  fg:pos 1;
+  fg:value 0.
 
 fgd:wikidata-Q1305766-n3 a fg:Variable;
   fg:hash "b71a80db33fdfadb";
@@ -149464,9 +150279,13 @@ fgd:wikidata-Q1305766-n3 a fg:Variable;
 fgd:wikidata-Q1305766-n4 a fg:Operation;
   fg:arg
     fgd:wikidata-Q1305766-n11,
+    fgd:wikidata-Q1305766-n17,
+    fgd:wikidata-Q1305766-n20,
     fgd:wikidata-Q1305766-n5,
     fgd:wikidata-Q1305766-n8;
-  fg:hash "8b14b8ff3087f7ad";
+  fg:hash
+    "8b14b8ff3087f7ad",
+    "b5adb6e60b180714";
   fg:inFormula fgd:wikidata-Q1305766;
   fg:op "Sum";
   fg:pos 1.
@@ -149475,7 +150294,9 @@ fgd:wikidata-Q1305766-n5 a fg:Operation;
   fg:arg
     fgd:wikidata-Q1305766-n6,
     fgd:wikidata-Q1305766-n7;
-  fg:hash "d9e778ef6a075e18";
+  fg:hash
+    "101e318a75bbf684",
+    "d9e778ef6a075e18";
   fg:inFormula fgd:wikidata-Q1305766;
   fg:op "Multiply";
   fg:pos 0.
@@ -149483,14 +150304,22 @@ fgd:wikidata-Q1305766-n5 a fg:Operation;
 fgd:wikidata-Q1305766-n6 a fg:Variable;
   fg:hash "ecfe1e19e4ddd549";
   fg:inFormula fgd:wikidata-Q1305766;
-  fg:name "ind_x";
+  fg:name
+    "deg_NothingNothingNothingballxepsilon'(,)'S_doublestruckdimM+-1",
+    "ind_x";
   fg:pos 0;
   fg:slot 2.
 
-fgd:wikidata-Q1305766-n7 a fg:Variable;
-  fg:hash "309ad80dda6c9232";
+fgd:wikidata-Q1305766-n7 a fg:Operation, fg:Variable;
+  fg:arg
+    fgd:wikidata-Q1305766-n16,
+    fgd:wikidata-Q1305766-n8;
+  fg:hash
+    "309ad80dda6c9232",
+    "a08201a763815798";
   fg:inFormula fgd:wikidata-Q1305766;
   fg:name "v";
+  fg:op "Function";
   fg:pos 1;
   fg:quantityKind <http://www.wikidata.org/entity/Q186247>;
   fg:slot 3.
@@ -149498,16 +150327,29 @@ fgd:wikidata-Q1305766-n7 a fg:Variable;
 fgd:wikidata-Q1305766-n8 a fg:Operation;
   fg:arg
     fgd:wikidata-Q1305766-n10,
+    fgd:wikidata-Q1305766-n12,
     fgd:wikidata-Q1305766-n9;
-  fg:hash "02cf0c3e10f82716";
+  fg:hash
+    "02cf0c3e10f82716",
+    "d776d201dda9ffde";
   fg:inFormula fgd:wikidata-Q1305766;
-  fg:op "Element";
-  fg:pos 1.
+  fg:op
+    "Divide",
+    "Element";
+  fg:pos
+    0,
+    1.
 
-fgd:wikidata-Q1305766-n9 a fg:Variable;
-  fg:hash "dca72b3f690ab370";
+fgd:wikidata-Q1305766-n9 a fg:Operation, fg:Variable;
+  fg:arg
+    fgd:wikidata-Q1305766-n10,
+    fgd:wikidata-Q1305766-n11;
+  fg:hash
+    "77bdb8bfdb6baf8d",
+    "dca72b3f690ab370";
   fg:inFormula fgd:wikidata-Q1305766;
   fg:name "x";
+  fg:op "Multiply";
   fg:pos 0;
   fg:slot 4.
 
@@ -155242,15 +156084,186 @@ fgd:wikidata-Q1426292 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "uniform boundedness principle";
   rdfs:seeAlso <https://en.wikipedia.org/wiki/Uniform_boundedness_principle>;
   prov:wasDerivedFrom <http://www.wikidata.org/entity/Q1426292>;
-  fg:latex "\\forall F \\subset B \\left(X , Y\\right) : \\left(\\left(\\forall x \\in X : {\\sup }_{T \\in F} \\left\\VertT \\left(x\\right)\\right\\Vert_{Y} < \\infty\\right) \\Longrightarrow {\\sup }_{T \\in F} \\left\\VertT\\right\\Vert_{B \\left(X , Y\\right)} < \\infty\\right)";
-  fg:mathjson "[\"ForAll\",[\"Subset\",\"F\",[\"B\",\"X\",\"Y\"]],[\"Delimiter\",[\"Implies\",[\"Delimiter\",[\"ForAll\",[\"Element\",\"x\",\"X\"],[\"Less\",[\"InvisibleOperator\",[\"Subscript\",\"Supremum\",[\"Element\",\"T\",\"F\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\left'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\VertT'\"]],[\"Delimiter\",\"x\"],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\right'\"]],[\"Subscript\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vert'\"]],\"Y\"],\"PositiveInfinity\"]]],[\"Less\",[\"InvisibleOperator\",[\"Subscript\",\"Supremum\",[\"Element\",\"T\",\"F\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\left'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\VertT'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\right'\"]],[\"Subscript\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vert'\"]],[\"Predicate\",\"B\",\"X\",\"Y\"]],\"PositiveInfinity\"]]]]";
+  fg:latex "\\forall F \\subset B \\left(X , Y\\right) : \\left(\\left(\\forall x \\in X : {\\sup }_{T \\in F} \\left\\Vert T \\left(x\\right)\\right\\Vert _{Y} < \\infty\\right) \\Longrightarrow {\\sup }_{T \\in F} \\left\\Vert T\\right\\Vert _{B \\left(X , Y\\right)} < \\infty\\right)";
+  fg:mathjson "[\"ForAll\",[\"Subset\",\"F\",[\"B\",\"X\",\"Y\"]],[\"Delimiter\",[\"Implies\",[\"Delimiter\",[\"ForAll\",[\"Element\",\"x\",\"X\"],[\"Less\",[\"InvisibleOperator\",[\"Subscript\",\"Supremum\",[\"Element\",\"T\",\"F\"]],[\"Subscript\",[\"Norm\",[\"Predicate\",\"T\",\"x\"]],\"Y\"]],\"PositiveInfinity\"]]],[\"Less\",[\"InvisibleOperator\",[\"Subscript\",\"Supremum\",[\"Element\",\"T\",\"F\"]],[\"Subscript\",[\"Norm\",\"T\"],[\"Predicate\",\"B\",\"X\",\"Y\"]]],\"PositiveInfinity\"]]]]";
+  fg:root fgd:wikidata-Q1426292-n0;
+  fg:skeleton "(ForAll (Subset ?0 (B ?1 ?2)) (Implies (ForAll (Element ?3 ?1) (Less (Multiply ?4 ?5) Infinity)) (Less (Multiply ?4 ?6) Infinity)))";
   fg:source "wikidata";
-  fg:status "partial";
+  fg:status "ok";
+  fg:structuralHash "f8d202b75d378d0e";
   fg:topic
     "Functional analysis",
     "Mathematical principles",
     "Theorems in functional analysis";
-  mathmoddb:definingFormulation "\\forall F \\subset B \\left(X , Y\\right) : \\left(\\left(\\forall x \\in X : {\\sup }_{T \\in F} \\left\\VertT \\left(x\\right)\\right\\Vert_{Y} < \\infty\\right) \\Longrightarrow {\\sup }_{T \\in F} \\left\\VertT\\right\\Vert_{B \\left(X , Y\\right)} < \\infty\\right)".
+  fg:varCount 7;
+  mathmoddb:definingFormulation "\\forall F \\subset B \\left(X , Y\\right) : \\left(\\left(\\forall x \\in X : {\\sup }_{T \\in F} \\left\\Vert T \\left(x\\right)\\right\\Vert _{Y} < \\infty\\right) \\Longrightarrow {\\sup }_{T \\in F} \\left\\Vert T\\right\\Vert _{B \\left(X , Y\\right)} < \\infty\\right)".
+
+fgd:wikidata-Q1426292-n0 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q1426292-n1,
+    fgd:wikidata-Q1426292-n6;
+  fg:hash "f8d202b75d378d0e";
+  fg:inFormula fgd:wikidata-Q1426292;
+  fg:op "ForAll".
+
+fgd:wikidata-Q1426292-n1 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q1426292-n2,
+    fgd:wikidata-Q1426292-n3;
+  fg:hash "f90232b448f93cb4";
+  fg:inFormula fgd:wikidata-Q1426292;
+  fg:op "Subset";
+  fg:pos 0.
+
+fgd:wikidata-Q1426292-n10 a fg:Variable;
+  fg:hash "b71a80db33fdfadb";
+  fg:inFormula fgd:wikidata-Q1426292;
+  fg:name "X";
+  fg:pos 1;
+  fg:quantityKind <http://www.wikidata.org/entity/Q194397>;
+  fg:slot 1.
+
+fgd:wikidata-Q1426292-n11 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q1426292-n12,
+    fgd:wikidata-Q1426292-n15;
+  fg:hash "73875689daa1bbec";
+  fg:inFormula fgd:wikidata-Q1426292;
+  fg:op "Less";
+  fg:pos 1.
+
+fgd:wikidata-Q1426292-n12 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q1426292-n13,
+    fgd:wikidata-Q1426292-n14;
+  fg:hash "93d26cf1b913ee53";
+  fg:inFormula fgd:wikidata-Q1426292;
+  fg:op "Multiply";
+  fg:pos 0.
+
+fgd:wikidata-Q1426292-n13 a fg:Variable;
+  fg:hash "dca72b3f690ab370";
+  fg:inFormula fgd:wikidata-Q1426292;
+  fg:name "Supremum_TF";
+  fg:pos 0;
+  fg:slot 4.
+
+fgd:wikidata-Q1426292-n14 a fg:Variable;
+  fg:hash "490a9df9b25bf1bf";
+  fg:inFormula fgd:wikidata-Q1426292;
+  fg:name "Tx_Y";
+  fg:pos 1;
+  fg:slot 5.
+
+fgd:wikidata-Q1426292-n15 a fg:Constant;
+  fg:hash "d0067cad9a63e081";
+  fg:inFormula fgd:wikidata-Q1426292;
+  fg:name "Infinity";
+  fg:pos 1.
+
+fgd:wikidata-Q1426292-n16 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q1426292-n17,
+    fgd:wikidata-Q1426292-n20;
+  fg:hash "85e59310a36f5132";
+  fg:inFormula fgd:wikidata-Q1426292;
+  fg:op "Less";
+  fg:pos 1.
+
+fgd:wikidata-Q1426292-n17 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q1426292-n18,
+    fgd:wikidata-Q1426292-n19;
+  fg:hash "bd9af134535ff7cd";
+  fg:inFormula fgd:wikidata-Q1426292;
+  fg:op "Multiply";
+  fg:pos 0.
+
+fgd:wikidata-Q1426292-n18 a fg:Variable;
+  fg:hash "dca72b3f690ab370";
+  fg:inFormula fgd:wikidata-Q1426292;
+  fg:name "Supremum_TF";
+  fg:pos 0;
+  fg:slot 4.
+
+fgd:wikidata-Q1426292-n19 a fg:Variable;
+  fg:hash "37d56781cc042c2a";
+  fg:inFormula fgd:wikidata-Q1426292;
+  fg:name "T_BXY";
+  fg:pos 1;
+  fg:slot 6.
+
+fgd:wikidata-Q1426292-n2 a fg:Variable;
+  fg:hash "36100dcc5adbcee0";
+  fg:inFormula fgd:wikidata-Q1426292;
+  fg:name "F";
+  fg:pos 0;
+  fg:slot 0.
+
+fgd:wikidata-Q1426292-n20 a fg:Constant;
+  fg:hash "d0067cad9a63e081";
+  fg:inFormula fgd:wikidata-Q1426292;
+  fg:name "Infinity";
+  fg:pos 1.
+
+fgd:wikidata-Q1426292-n3 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q1426292-n4,
+    fgd:wikidata-Q1426292-n5;
+  fg:hash "4d8a4587829b12a9";
+  fg:inFormula fgd:wikidata-Q1426292;
+  fg:op "B";
+  fg:pos 1.
+
+fgd:wikidata-Q1426292-n4 a fg:Variable;
+  fg:hash "b71a80db33fdfadb";
+  fg:inFormula fgd:wikidata-Q1426292;
+  fg:name "X";
+  fg:pos 0;
+  fg:quantityKind <http://www.wikidata.org/entity/Q194397>;
+  fg:slot 1.
+
+fgd:wikidata-Q1426292-n5 a fg:Variable;
+  fg:hash "ecfe1e19e4ddd549";
+  fg:inFormula fgd:wikidata-Q1426292;
+  fg:name "Y";
+  fg:pos 1;
+  fg:quantityKind <http://www.wikidata.org/entity/Q726210>;
+  fg:slot 2.
+
+fgd:wikidata-Q1426292-n6 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q1426292-n16,
+    fgd:wikidata-Q1426292-n7;
+  fg:hash "19e38aafdeeed7b5";
+  fg:inFormula fgd:wikidata-Q1426292;
+  fg:op "Implies";
+  fg:pos 1.
+
+fgd:wikidata-Q1426292-n7 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q1426292-n11,
+    fgd:wikidata-Q1426292-n8;
+  fg:hash "7a89384596cf1057";
+  fg:inFormula fgd:wikidata-Q1426292;
+  fg:op "ForAll";
+  fg:pos 0.
+
+fgd:wikidata-Q1426292-n8 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q1426292-n10,
+    fgd:wikidata-Q1426292-n9;
+  fg:hash "b5418f6ceb6b78e1";
+  fg:inFormula fgd:wikidata-Q1426292;
+  fg:op "Element";
+  fg:pos 0.
+
+fgd:wikidata-Q1426292-n9 a fg:Variable;
+  fg:hash "309ad80dda6c9232";
+  fg:inFormula fgd:wikidata-Q1426292;
+  fg:name "x";
+  fg:pos 0;
+  fg:slot 3.
 
 fgd:wikidata-Q1428292 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "Sellmeier equation";
@@ -161803,26 +162816,26 @@ fgd:wikidata-Q1751496 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "Poincaré inequality";
   rdfs:seeAlso <https://en.wikipedia.org/wiki/Poincar%C3%A9_inequality>;
   prov:wasDerivedFrom <http://www.wikidata.org/entity/Q1751496>;
-  fg:latex "\\Vert u \\Vert_{L^{p} (\\Omega)} \\leq C \\Vert \\operatorname{Grad} u \\Vert_{L^{p} (\\Omega)}";
-  fg:mathjson "[\"LessEqual\",[\"Subscript\",[\"Norm\",\"u\"],[\"InvisibleOperator\",[\"Power\",\"L\",\"p\"],[\"Delimiter\",\"Omega\"]]],[\"InvisibleOperator\",\"C\",[\"Subscript\",[\"Norm\",[\"InvisibleOperator\",\"Grad\",\"u\"]],[\"InvisibleOperator\",[\"Power\",\"L\",\"p\"],[\"Delimiter\",\"Omega\"]]]]]";
+  fg:latex "\\left\\Vert u\\right\\Vert _{L^{p} \\left(\\Omega\\right)} \\leq C \\left\\Vert \\operatorname{Grad} u\\right\\Vert _{L^{p} \\left(\\Omega\\right)}";
+  fg:mathjson "[\"LessEqual\",[\"Subscript\",[\"Norm\",\"u\"],[\"InvisibleOperator\",[\"Power\",\"L\",\"p\"],[\"Delimiter\",\"Omega\"]]],[\"Subscript\",[\"C\"],[\"InvisibleOperator\",[\"Power\",\"L\",\"p\"],[\"Delimiter\",\"Omega\"]]]]";
   fg:root fgd:wikidata-Q1751496-n0;
-  fg:skeleton "(LessEqual ?0 (Multiply ?1 ?2))";
+  fg:skeleton "(LessEqual ?0 ?1)";
   fg:source "wikidata";
   fg:status "ok";
-  fg:structuralHash "6bb67c1f206cdfb0";
+  fg:structuralHash "4f48079f13459b51";
   fg:topic
     "Henri Poincaré",
     "Inequalities (mathematics)",
     "Sobolev spaces",
     "Theorems in mathematical analysis";
-  fg:varCount 3;
-  mathmoddb:definingFormulation "\\Vert u \\Vert_{L^{p} (\\Omega)} \\leq C \\Vert \\operatorname{Grad} u \\Vert_{L^{p} (\\Omega)}".
+  fg:varCount 2;
+  mathmoddb:definingFormulation "\\left\\Vert u\\right\\Vert _{L^{p} \\left(\\Omega\\right)} \\leq C \\left\\Vert \\operatorname{Grad} u\\right\\Vert _{L^{p} \\left(\\Omega\\right)}".
 
 fgd:wikidata-Q1751496-n0 a fg:Operation;
   fg:arg
     fgd:wikidata-Q1751496-n1,
     fgd:wikidata-Q1751496-n2;
-  fg:hash "6bb67c1f206cdfb0";
+  fg:hash "4f48079f13459b51";
   fg:inFormula fgd:wikidata-Q1751496;
   fg:op "LessEqual".
 
@@ -161833,28 +162846,12 @@ fgd:wikidata-Q1751496-n1 a fg:Variable;
   fg:pos 0;
   fg:slot 0.
 
-fgd:wikidata-Q1751496-n2 a fg:Operation;
-  fg:arg
-    fgd:wikidata-Q1751496-n3,
-    fgd:wikidata-Q1751496-n4;
-  fg:hash "78a880601aebb14d";
-  fg:inFormula fgd:wikidata-Q1751496;
-  fg:op "Multiply";
-  fg:pos 1.
-
-fgd:wikidata-Q1751496-n3 a fg:Variable;
+fgd:wikidata-Q1751496-n2 a fg:Variable;
   fg:hash "b71a80db33fdfadb";
   fg:inFormula fgd:wikidata-Q1751496;
-  fg:name "C";
-  fg:pos 0;
-  fg:slot 1.
-
-fgd:wikidata-Q1751496-n4 a fg:Variable;
-  fg:hash "ecfe1e19e4ddd549";
-  fg:inFormula fgd:wikidata-Q1751496;
-  fg:name "Gradu_LpOmega";
+  fg:name "_LpOmega";
   fg:pos 1;
-  fg:slot 2.
+  fg:slot 1.
 
 fgd:wikidata-Q1753699 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "equation of exchange";
@@ -175178,7 +176175,7 @@ fgd:wikidata-Q25100274 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "Littlewood's 4/3 inequality";
   rdfs:seeAlso <https://en.wikipedia.org/wiki/Littlewood's_4%2F3_inequality>;
   prov:wasDerivedFrom <http://www.wikidata.org/entity/Q25100274>;
-  fg:latex "\\left( \\sum_{i,j=1}^\\infty |B(e_i,e_j)|^{4/3} \\right)^{3/4} \\le \\sqrt{2} \\Vert B \\Vert";
+  fg:latex "\\left(\\sum_{i , j = 1}^{\\infty} \\left|B \\left(e_{i} , e_{j}\\right)\\right|^{4 / 3}\\right)^{3 / 4} \\leq \\sqrt{2} \\left\\Vert B\\right\\Vert ";
   fg:mathjson "[\"LessEqual\",[\"Power\",[\"Delimiter\",[\"Sum\",[\"Power\",[\"Abs\",[\"B\",\"e_i\",\"e_j\"]],[\"Divide\",4,3]],[\"Tuple\",\"i\",1,\"PositiveInfinity\"],[\"Tuple\",\"j\",1]]],[\"Divide\",3,4]],[\"InvisibleOperator\",[\"Sqrt\",2],[\"Norm\",\"B\"]]]";
   fg:root fgd:wikidata-Q25100274-n0;
   fg:skeleton "(LessEqual (Power (Sum (Power (Abs (B ?0 ?1)) (Divide 4 3)) (Tuple ?2 1 Infinity) (Tuple ?3 1)) (Divide 3 4)) (Multiply (Norm ?4) (Sqrt 2)))";
@@ -175189,7 +176186,7 @@ fgd:wikidata-Q25100274 a fg:Formula, mathmoddb:MathematicalFormulation;
     "Inequalities (mathematics)",
     "Theorems in mathematical analysis";
   fg:varCount 5;
-  mathmoddb:definingFormulation "\\left( \\sum_{i,j=1}^\\infty |B(e_i,e_j)|^{4/3} \\right)^{3/4} \\le \\sqrt{2} \\Vert B \\Vert".
+  mathmoddb:definingFormulation "\\left(\\sum_{i , j = 1}^{\\infty} \\left|B \\left(e_{i} , e_{j}\\right)\\right|^{4 / 3}\\right)^{3 / 4} \\leq \\sqrt{2} \\left\\Vert B\\right\\Vert ".
 
 fgd:wikidata-Q25100274-n0 a fg:Operation;
   fg:arg
@@ -181555,7 +182552,7 @@ fgd:wikidata-Q2908602 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:seeAlso <https://en.wikipedia.org/wiki/Retarded_time>;
   prov:wasDerivedFrom <http://www.wikidata.org/entity/Q2908602>;
   fg:domain "Electromagnetism";
-  fg:latex "t_{r} = t - c^{- 1} \\left\\Vert𝐫 - 𝐫'\\right\\Vert";
+  fg:latex "t_{r} = t - c^{- 1} \\left\\Vert 𝐫 - 𝐫'\\right\\Vert ";
   fg:mathjson "[\"Equal\",\"t_r\",[\"Add\",\"t\",[\"InvisibleOperator\",[\"Negate\",[\"Power\",\"c\",[\"Negate\",1]]],[\"Norm\",[\"Add\",\"'𝐫'\",[\"Negate\",[\"Prime\",\"'𝐫'\"]]]]]]]";
   fg:root fgd:wikidata-Q2908602-n0;
   fg:skeleton "(Equal ?0 (Add ?1 (Multiply (Negate (Power ?2 (Negate 1))) (Norm (Add ?3 (Negate (Prime ?3)))))))";
@@ -181566,7 +182563,7 @@ fgd:wikidata-Q2908602 a fg:Formula, mathmoddb:MathematicalFormulation;
     "Electromagnetic radiation",
     "Time";
   fg:varCount 4;
-  mathmoddb:definingFormulation "t_{r} = t - c^{- 1} \\left\\Vert𝐫 - 𝐫'\\right\\Vert".
+  mathmoddb:definingFormulation "t_{r} = t - c^{- 1} \\left\\Vert 𝐫 - 𝐫'\\right\\Vert ".
 
 fgd:wikidata-Q2908602-n0 a fg:Operation;
   fg:arg
@@ -203120,12 +204117,117 @@ fgd:wikidata-Q5178096 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "Courant minimax principle";
   rdfs:seeAlso <https://en.wikipedia.org/wiki/Courant_minimax_principle>;
   prov:wasDerivedFrom <http://www.wikidata.org/entity/Q5178096>;
-  fg:latex "\\lambda_{k} = {\\min }_{C \\in \\mathrm{Mat} \\left(k - 1 , n\\right)} {\\max }_{\\left\\Vertx\\right\\Vert = 1 , C x = 0} \\operatorname{Braket}(A x , x)";
-  fg:mathjson "[\"Equal\",[\"Subscript\",\"lambda\",\"k\"],[\"InvisibleOperator\",[\"Subscript\",\"Min\",[\"Element\",\"C\",[\"InvisibleOperator\",\"Mat\",[\"Delimiter\",[\"Sequence\",[\"Add\",\"k\",[\"Negate\",1]],\"n\"],\"'(,)'\"]]]],[\"Subscript\",\"Max\",[\"Delimiter\",[\"Sequence\",[\"Equal\",[\"InvisibleOperator\",[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\left'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vertx'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\right'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vert'\"]]],1],[\"Equal\",[\"InvisibleOperator\",\"C\",\"x\"],0]],\"','\"]],\"Braket\",[\"Delimiter\",[\"Sequence\",[\"InvisibleOperator\",\"A\",\"x\"],\"x\"],\"'(,)'\"]]]";
+  fg:latex "\\lambda_{k} = {\\min }_{C \\in \\mathrm{Mat} \\left(k - 1 , n\\right)} {\\max }_{\\left\\Vert x\\right\\Vert  = 1 , C x = 0} \\operatorname{Braket}(A x , x)";
+  fg:mathjson "[\"Equal\",[\"Subscript\",\"lambda\",\"k\"],[\"InvisibleOperator\",[\"Subscript\",\"Min\",[\"Element\",\"C\",[\"InvisibleOperator\",\"Mat\",[\"Delimiter\",[\"Sequence\",[\"Add\",\"k\",[\"Negate\",1]],\"n\"],\"'(,)'\"]]]],[\"Subscript\",\"Max\",[\"Delimiter\",[\"Sequence\",[\"Equal\",[\"Norm\",\"x\"],1],[\"Equal\",[\"InvisibleOperator\",\"C\",\"x\"],0]],\"','\"]],\"Braket\",[\"Delimiter\",[\"Sequence\",[\"InvisibleOperator\",\"A\",\"x\"],\"x\"],\"'(,)'\"]]]";
+  fg:root fgd:wikidata-Q5178096-n0;
+  fg:skeleton "(Equal ?0 (Multiply ?1 ?2 (Braket (Delimiter (Sequence (Multiply ?3 ?4) ?4) ?5))))";
   fg:source "wikidata";
-  fg:status "partial";
+  fg:status "ok";
+  fg:structuralHash "a8086a45ad8607c9";
   fg:topic "Mathematical principles";
-  mathmoddb:definingFormulation "\\lambda_{k} = {\\min }_{C \\in \\mathrm{Mat} \\left(k - 1 , n\\right)} {\\max }_{\\left\\Vertx\\right\\Vert = 1 , C x = 0} \\operatorname{Braket}(A x , x)".
+  fg:varCount 6;
+  mathmoddb:definingFormulation "\\lambda_{k} = {\\min }_{C \\in \\mathrm{Mat} \\left(k - 1 , n\\right)} {\\max }_{\\left\\Vert x\\right\\Vert  = 1 , C x = 0} \\operatorname{Braket}(A x , x)".
+
+fgd:wikidata-Q5178096-n0 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q5178096-n1,
+    fgd:wikidata-Q5178096-n2;
+  fg:hash "a8086a45ad8607c9";
+  fg:inFormula fgd:wikidata-Q5178096;
+  fg:op "Equal".
+
+fgd:wikidata-Q5178096-n1 a fg:Variable;
+  fg:hash "36100dcc5adbcee0";
+  fg:inFormula fgd:wikidata-Q5178096;
+  fg:name "lambda_k";
+  fg:pos 0;
+  fg:slot 0.
+
+fgd:wikidata-Q5178096-n10 a fg:Variable;
+  fg:hash "dca72b3f690ab370";
+  fg:inFormula fgd:wikidata-Q5178096;
+  fg:name "x";
+  fg:pos 1;
+  fg:slot 4.
+
+fgd:wikidata-Q5178096-n11 a fg:Variable;
+  fg:hash "dca72b3f690ab370";
+  fg:inFormula fgd:wikidata-Q5178096;
+  fg:name "x";
+  fg:pos 1;
+  fg:slot 4.
+
+fgd:wikidata-Q5178096-n12 a fg:Variable;
+  fg:hash "490a9df9b25bf1bf";
+  fg:inFormula fgd:wikidata-Q5178096;
+  fg:name "'(,)'";
+  fg:pos 1;
+  fg:slot 5.
+
+fgd:wikidata-Q5178096-n2 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q5178096-n3,
+    fgd:wikidata-Q5178096-n4,
+    fgd:wikidata-Q5178096-n5;
+  fg:hash "e7e06a252dfd75d5";
+  fg:inFormula fgd:wikidata-Q5178096;
+  fg:op "Multiply";
+  fg:pos 1.
+
+fgd:wikidata-Q5178096-n3 a fg:Variable;
+  fg:hash "b71a80db33fdfadb";
+  fg:inFormula fgd:wikidata-Q5178096;
+  fg:name "Min_CMatk+-1n'(,)'";
+  fg:pos 0;
+  fg:slot 1.
+
+fgd:wikidata-Q5178096-n4 a fg:Variable;
+  fg:hash "ecfe1e19e4ddd549";
+  fg:inFormula fgd:wikidata-Q5178096;
+  fg:name "Max_x1Cx0','";
+  fg:pos 1;
+  fg:slot 2.
+
+fgd:wikidata-Q5178096-n5 a fg:Operation;
+  fg:arg fgd:wikidata-Q5178096-n6;
+  fg:hash "08284b0a6db3b704";
+  fg:inFormula fgd:wikidata-Q5178096;
+  fg:op "Braket";
+  fg:pos 2.
+
+fgd:wikidata-Q5178096-n6 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q5178096-n12,
+    fgd:wikidata-Q5178096-n7;
+  fg:hash "7159ce15da415eb5";
+  fg:inFormula fgd:wikidata-Q5178096;
+  fg:op "Delimiter";
+  fg:pos 0.
+
+fgd:wikidata-Q5178096-n7 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q5178096-n11,
+    fgd:wikidata-Q5178096-n8;
+  fg:hash "440ee6fd09e0104c";
+  fg:inFormula fgd:wikidata-Q5178096;
+  fg:op "Sequence";
+  fg:pos 0.
+
+fgd:wikidata-Q5178096-n8 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q5178096-n10,
+    fgd:wikidata-Q5178096-n9;
+  fg:hash "77bdb8bfdb6baf8d";
+  fg:inFormula fgd:wikidata-Q5178096;
+  fg:op "Multiply";
+  fg:pos 0.
+
+fgd:wikidata-Q5178096-n9 a fg:Variable;
+  fg:hash "309ad80dda6c9232";
+  fg:inFormula fgd:wikidata-Q5178096;
+  fg:name "A";
+  fg:pos 0;
+  fg:slot 3.
 
 fgd:wikidata-Q518131 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "Jensen's inequality";
@@ -214816,24 +215918,24 @@ fgd:wikidata-Q6675607 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "Loomis–Whitney inequality";
   rdfs:seeAlso <https://en.wikipedia.org/wiki/Loomis%E2%80%93Whitney_inequality>;
   prov:wasDerivedFrom <http://www.wikidata.org/entity/Q6675607>;
-  fg:latex "\\int_{\\mathbb{R}^{d}} \\prod_{j = 1}^{d} g_{j} ( \\pi_{j} (x) ) \\, \\mathrm{d} x \\leq \\prod_{j = 1}^{d} \\Vert g_{j} \\Vert_{L^{d - 1} (\\mathbb{R}^{d - 1})}";
-  fg:mathjson "[\"LessEqual\",[\"Integrate\",[\"Product\",[\"InvisibleOperator\",\"g_j\",[\"Delimiter\",[\"InvisibleOperator\",[\"Subscript\",\"Pi\",\"j\"],[\"Delimiter\",\"x\"]]],[\"HorizontalSpacing\",3],\"d_upright\",\"x\"],[\"Tuple\",\"j\",1,\"d\"]],[\"Tuple\",\"Nothing\",[\"Power\",\"RealNumbers\",\"d\"],\"Nothing\"]],[\"Product\",[\"Subscript\",[\"Norm\",\"g_j\"],[\"InvisibleOperator\",[\"Power\",\"L\",[\"Add\",\"d\",[\"Negate\",1]]],[\"Delimiter\",[\"Power\",\"RealNumbers\",[\"Add\",\"d\",[\"Negate\",1]]]]]],[\"Tuple\",\"j\",1,\"d\"]]]";
+  fg:latex "\\int_{\\mathbb{R}^{d}} \\prod_{j = 1}^{d} g_{j} \\left(\\pi_{j} \\left(x\\right)\\right) d x \\leq \\prod_{j = 1}^{d} \\left\\Vert g_{j}\\right\\Vert _{L^{d - 1} \\left(\\mathbb{R}^{d - 1}\\right)}";
+  fg:mathjson "[\"LessEqual\",[\"Integrate\",[\"Product\",[\"InvisibleOperator\",\"g_j\",[\"Delimiter\",[\"InvisibleOperator\",[\"Subscript\",\"Pi\",\"j\"],[\"Delimiter\",\"x\"]]],\"d\",\"x\"],[\"Tuple\",\"j\",1,\"d\"]],[\"Tuple\",\"Nothing\",[\"Power\",\"RealNumbers\",\"d\"],\"Nothing\"]],[\"Product\",[\"Subscript\",[\"Norm\",\"g_j\"],[\"InvisibleOperator\",[\"Power\",\"L\",[\"Add\",\"d\",[\"Negate\",1]]],[\"Delimiter\",[\"Power\",\"RealNumbers\",[\"Add\",\"d\",[\"Negate\",1]]]]]],[\"Tuple\",\"j\",1,\"d\"]]]";
   fg:root fgd:wikidata-Q6675607-n0;
-  fg:skeleton "(LessEqual (Integrate (Product (Multiply ?0 ?1 ?2 ?3 ?2) (Tuple ?4 1 ?5)) (Tuple ?6 (Power ?7 ?5) ?6)) (Product ?8 (Tuple ?4 1 ?5)))";
+  fg:skeleton "(LessEqual (Integrate (Product (Multiply ?0 ?1 ?2 ?3 ?2) (Tuple ?4 1 ?3)) (Tuple ?5 (Power ?6 ?3) ?5)) (Product ?7 (Tuple ?4 1 ?3)))";
   fg:source "wikidata";
   fg:status "ok";
-  fg:structuralHash "264e398d3321990c";
+  fg:structuralHash "808cca07cc23effc";
   fg:topic
     "Geometric inequalities",
     "Incidence geometry";
-  fg:varCount 9;
-  mathmoddb:definingFormulation "\\int_{\\mathbb{R}^{d}} \\prod_{j = 1}^{d} g_{j} ( \\pi_{j} (x) ) \\, \\mathrm{d} x \\leq \\prod_{j = 1}^{d} \\Vert g_{j} \\Vert_{L^{d - 1} (\\mathbb{R}^{d - 1})}".
+  fg:varCount 8;
+  mathmoddb:definingFormulation "\\int_{\\mathbb{R}^{d}} \\prod_{j = 1}^{d} g_{j} \\left(\\pi_{j} \\left(x\\right)\\right) d x \\leq \\prod_{j = 1}^{d} \\left\\Vert g_{j}\\right\\Vert _{L^{d - 1} \\left(\\mathbb{R}^{d - 1}\\right)}".
 
 fgd:wikidata-Q6675607-n0 a fg:Operation;
   fg:arg
     fgd:wikidata-Q6675607-n1,
     fgd:wikidata-Q6675607-n19;
-  fg:hash "264e398d3321990c";
+  fg:hash "808cca07cc23effc";
   fg:inFormula fgd:wikidata-Q6675607;
   fg:op "LessEqual".
 
@@ -214841,7 +215943,7 @@ fgd:wikidata-Q6675607-n1 a fg:Operation;
   fg:arg
     fgd:wikidata-Q6675607-n13,
     fgd:wikidata-Q6675607-n2;
-  fg:hash "92188d63bb2ed5be";
+  fg:hash "80503698736ae4a7";
   fg:inFormula fgd:wikidata-Q6675607;
   fg:op "Integrate";
   fg:pos 0.
@@ -214860,64 +215962,64 @@ fgd:wikidata-Q6675607-n11 a fg:Number;
   fg:value 1.
 
 fgd:wikidata-Q6675607-n12 a fg:Variable;
-  fg:hash "490a9df9b25bf1bf";
+  fg:hash "309ad80dda6c9232";
   fg:inFormula fgd:wikidata-Q6675607;
   fg:name "d";
   fg:pos 2;
-  fg:slot 5.
+  fg:slot 3.
 
 fgd:wikidata-Q6675607-n13 a fg:Operation;
   fg:arg
     fgd:wikidata-Q6675607-n14,
     fgd:wikidata-Q6675607-n15,
     fgd:wikidata-Q6675607-n18;
-  fg:hash "63cdc73e8f8a2cb6";
+  fg:hash "15bd2aa7be90e0d7";
   fg:inFormula fgd:wikidata-Q6675607;
   fg:op "Tuple";
   fg:pos 1.
 
 fgd:wikidata-Q6675607-n14 a fg:Variable;
-  fg:hash "37d56781cc042c2a";
+  fg:hash "490a9df9b25bf1bf";
   fg:inFormula fgd:wikidata-Q6675607;
   fg:name "Nothing";
   fg:pos 0;
-  fg:slot 6.
+  fg:slot 5.
 
 fgd:wikidata-Q6675607-n15 a fg:Operation;
   fg:arg
     fgd:wikidata-Q6675607-n16,
     fgd:wikidata-Q6675607-n17;
-  fg:hash "71c0c6588b67a74d";
+  fg:hash "5be0383fe9b8a271";
   fg:inFormula fgd:wikidata-Q6675607;
   fg:op "Power";
   fg:pos 1.
 
 fgd:wikidata-Q6675607-n16 a fg:Variable;
-  fg:hash "e96fa19b69cef8f6";
+  fg:hash "37d56781cc042c2a";
   fg:inFormula fgd:wikidata-Q6675607;
   fg:name "RealNumbers";
   fg:pos 0;
-  fg:slot 7.
+  fg:slot 6.
 
 fgd:wikidata-Q6675607-n17 a fg:Variable;
-  fg:hash "490a9df9b25bf1bf";
+  fg:hash "309ad80dda6c9232";
   fg:inFormula fgd:wikidata-Q6675607;
   fg:name "d";
   fg:pos 1;
-  fg:slot 5.
+  fg:slot 3.
 
 fgd:wikidata-Q6675607-n18 a fg:Variable;
-  fg:hash "37d56781cc042c2a";
+  fg:hash "490a9df9b25bf1bf";
   fg:inFormula fgd:wikidata-Q6675607;
   fg:name "Nothing";
   fg:pos 2;
-  fg:slot 6.
+  fg:slot 5.
 
 fgd:wikidata-Q6675607-n19 a fg:Operation;
   fg:arg
     fgd:wikidata-Q6675607-n20,
     fgd:wikidata-Q6675607-n21;
-  fg:hash "52f7e63efedeb90e";
+  fg:hash "458d839d84f47300";
   fg:inFormula fgd:wikidata-Q6675607;
   fg:op "Product";
   fg:pos 1.
@@ -214926,24 +216028,24 @@ fgd:wikidata-Q6675607-n2 a fg:Operation;
   fg:arg
     fgd:wikidata-Q6675607-n3,
     fgd:wikidata-Q6675607-n9;
-  fg:hash "19a37cecafe5b899";
+  fg:hash "f607344f96121765";
   fg:inFormula fgd:wikidata-Q6675607;
   fg:op "Product";
   fg:pos 0.
 
 fgd:wikidata-Q6675607-n20 a fg:Variable;
-  fg:hash "102b48849d228fb3";
+  fg:hash "e96fa19b69cef8f6";
   fg:inFormula fgd:wikidata-Q6675607;
   fg:name "g_j_Ld+-1RealNumbersd+-1";
   fg:pos 0;
-  fg:slot 8.
+  fg:slot 7.
 
 fgd:wikidata-Q6675607-n21 a fg:Operation;
   fg:arg
     fgd:wikidata-Q6675607-n22,
     fgd:wikidata-Q6675607-n23,
     fgd:wikidata-Q6675607-n24;
-  fg:hash "0ea58b119f569219";
+  fg:hash "8ff5f2a859a533d7";
   fg:inFormula fgd:wikidata-Q6675607;
   fg:op "Tuple";
   fg:pos 1.
@@ -214962,11 +216064,11 @@ fgd:wikidata-Q6675607-n23 a fg:Number;
   fg:value 1.
 
 fgd:wikidata-Q6675607-n24 a fg:Variable;
-  fg:hash "490a9df9b25bf1bf";
+  fg:hash "309ad80dda6c9232";
   fg:inFormula fgd:wikidata-Q6675607;
   fg:name "d";
   fg:pos 2;
-  fg:slot 5.
+  fg:slot 3.
 
 fgd:wikidata-Q6675607-n3 a fg:Operation;
   fg:arg
@@ -215004,7 +216106,7 @@ fgd:wikidata-Q6675607-n6 a fg:Variable;
 fgd:wikidata-Q6675607-n7 a fg:Variable;
   fg:hash "309ad80dda6c9232";
   fg:inFormula fgd:wikidata-Q6675607;
-  fg:name "d_upright";
+  fg:name "d";
   fg:pos 3;
   fg:slot 3.
 
@@ -215020,7 +216122,7 @@ fgd:wikidata-Q6675607-n9 a fg:Operation;
     fgd:wikidata-Q6675607-n10,
     fgd:wikidata-Q6675607-n11,
     fgd:wikidata-Q6675607-n12;
-  fg:hash "0ea58b119f569219";
+  fg:hash "8ff5f2a859a533d7";
   fg:inFormula fgd:wikidata-Q6675607;
   fg:op "Tuple";
   fg:pos 1.
@@ -215600,16 +216702,134 @@ fgd:wikidata-Q6722024 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "MacMahon Master theorem";
   rdfs:seeAlso <https://en.wikipedia.org/wiki/MacMahon's_master_theorem>;
   prov:wasDerivedFrom <http://www.wikidata.org/entity/Q6722024>;
-  fg:latex "S^{7} = \\left\\{x \\in \\mathbb{R}^{8} \\left\\Vertx\\right\\Vert = r\\right\\}";
-  fg:mathjson "[\"Equal\",[\"Power\",\"S\",7],[\"Set\",[\"Element\",\"x\",[\"Equal\",[\"InvisibleOperator\",[\"Power\",\"RealNumbers\",8],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\left'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vertx'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\right'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vert'\"]]],\"r\"]]]]";
+  fg:latex "S^{7} = \\left\\{x \\in \\mathbb{R}^{8} \\left\\Vert x\\right\\Vert  = r\\right\\}";
+  fg:mathjson "[\"Equal\",[\"Power\",\"S\",7],[\"Set\",[\"Element\",\"x\",[\"Equal\",[\"InvisibleOperator\",[\"Power\",\"RealNumbers\",8],[\"Norm\",\"x\"]],\"r\"]]]]";
+  fg:root fgd:wikidata-Q6722024-n0;
+  fg:skeleton "(Equal (Power ?0 7) (Set (Element ?1 (Equal ?2 (Multiply (Norm ?1) (Power ?3 8))))))";
   fg:source "wikidata";
-  fg:status "partial";
+  fg:status "ok";
+  fg:structuralHash "48bf5414a6278aa3";
   fg:topic
     "Enumerative combinatorics",
     "Factorial and binomial topics",
     "Theorems in combinatorics",
     "Theorems in linear algebra";
-  mathmoddb:definingFormulation "S^{7} = \\left\\{x \\in \\mathbb{R}^{8} \\left\\Vertx\\right\\Vert = r\\right\\}".
+  fg:varCount 4;
+  mathmoddb:definingFormulation "S^{7} = \\left\\{x \\in \\mathbb{R}^{8} \\left\\Vert x\\right\\Vert  = r\\right\\}".
+
+fgd:wikidata-Q6722024-n0 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q6722024-n1,
+    fgd:wikidata-Q6722024-n4;
+  fg:hash "48bf5414a6278aa3";
+  fg:inFormula fgd:wikidata-Q6722024;
+  fg:op "Equal".
+
+fgd:wikidata-Q6722024-n1 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q6722024-n2,
+    fgd:wikidata-Q6722024-n3;
+  fg:hash "a4060bbe429d44dd";
+  fg:inFormula fgd:wikidata-Q6722024;
+  fg:op "Power";
+  fg:pos 0.
+
+fgd:wikidata-Q6722024-n10 a fg:Operation;
+  fg:arg fgd:wikidata-Q6722024-n11;
+  fg:hash "cfa34eebde1112c8";
+  fg:inFormula fgd:wikidata-Q6722024;
+  fg:op "Norm";
+  fg:pos 0.
+
+fgd:wikidata-Q6722024-n11 a fg:Variable;
+  fg:hash "b71a80db33fdfadb";
+  fg:inFormula fgd:wikidata-Q6722024;
+  fg:name "x";
+  fg:pos 0;
+  fg:slot 1.
+
+fgd:wikidata-Q6722024-n12 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q6722024-n13,
+    fgd:wikidata-Q6722024-n14;
+  fg:hash "bb1745b1aa1fe824";
+  fg:inFormula fgd:wikidata-Q6722024;
+  fg:op "Power";
+  fg:pos 1.
+
+fgd:wikidata-Q6722024-n13 a fg:Variable;
+  fg:hash "309ad80dda6c9232";
+  fg:inFormula fgd:wikidata-Q6722024;
+  fg:name "RealNumbers";
+  fg:pos 0;
+  fg:slot 3.
+
+fgd:wikidata-Q6722024-n14 a fg:Number;
+  fg:hash "2c624232cdd22177";
+  fg:inFormula fgd:wikidata-Q6722024;
+  fg:pos 1;
+  fg:value 8.
+
+fgd:wikidata-Q6722024-n2 a fg:Variable;
+  fg:hash "36100dcc5adbcee0";
+  fg:inFormula fgd:wikidata-Q6722024;
+  fg:name "S";
+  fg:pos 0;
+  fg:slot 0.
+
+fgd:wikidata-Q6722024-n3 a fg:Number;
+  fg:hash "7902699be42c8a8e";
+  fg:inFormula fgd:wikidata-Q6722024;
+  fg:pos 1;
+  fg:value 7.
+
+fgd:wikidata-Q6722024-n4 a fg:Operation;
+  fg:arg fgd:wikidata-Q6722024-n5;
+  fg:hash "b3f6144656b387e4";
+  fg:inFormula fgd:wikidata-Q6722024;
+  fg:op "Set";
+  fg:pos 1.
+
+fgd:wikidata-Q6722024-n5 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q6722024-n6,
+    fgd:wikidata-Q6722024-n7;
+  fg:hash "e631112b86256067";
+  fg:inFormula fgd:wikidata-Q6722024;
+  fg:op "Element";
+  fg:pos 0.
+
+fgd:wikidata-Q6722024-n6 a fg:Variable;
+  fg:hash "b71a80db33fdfadb";
+  fg:inFormula fgd:wikidata-Q6722024;
+  fg:name "x";
+  fg:pos 0;
+  fg:slot 1.
+
+fgd:wikidata-Q6722024-n7 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q6722024-n8,
+    fgd:wikidata-Q6722024-n9;
+  fg:hash "f688e76b068f81b1";
+  fg:inFormula fgd:wikidata-Q6722024;
+  fg:op "Equal";
+  fg:pos 1.
+
+fgd:wikidata-Q6722024-n8 a fg:Variable;
+  fg:hash "ecfe1e19e4ddd549";
+  fg:inFormula fgd:wikidata-Q6722024;
+  fg:name "r";
+  fg:pos 0;
+  fg:slot 2.
+
+fgd:wikidata-Q6722024-n9 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q6722024-n10,
+    fgd:wikidata-Q6722024-n12;
+  fg:hash "066845609355b229";
+  fg:inFormula fgd:wikidata-Q6722024;
+  fg:op "Multiply";
+  fg:pos 1.
 
 fgd:wikidata-Q6730900 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "magic angle";
@@ -218924,16 +220144,58 @@ fgd:wikidata-Q731894 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "Hölder's inequality";
   rdfs:seeAlso <https://en.wikipedia.org/wiki/H%C3%B6lder's_inequality>;
   prov:wasDerivedFrom <http://www.wikidata.org/entity/Q731894>;
-  fg:latex "\\left\\Vertf g\\right\\Vert_{1} \\leq \\left\\Vertf\\right\\Vert_{p} \\left\\Vertg\\right\\Vert_{q}";
-  fg:mathjson "[\"InvisibleOperator\",[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\left'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vertf'\"]],\"g\",[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\right'\"]],[\"Subscript\",[\"Norm\",[\"LessEqual\",[\"InvisibleOperator\",\"_\",1],[\"InvisibleOperator\",[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\left'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vertf'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\right'\"]]]]],\"p\"],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\left'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vertg'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\right'\"]],[\"Subscript\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vert'\"]],\"q\"]";
+  fg:latex "\\left\\Vert f g\\right\\Vert _{1} \\leq \\left\\Vert f\\right\\Vert _{p} \\left\\Vert g\\right\\Vert _{q}";
+  fg:mathjson "[\"LessEqual\",[\"Subscript\",[\"Norm\",[\"InvisibleOperator\",\"f\",\"g\"]],1],[\"InvisibleOperator\",[\"Subscript\",[\"Norm\",\"f\"],\"p\"],[\"Subscript\",[\"Norm\",\"g\"],\"q\"]]]";
+  fg:root fgd:wikidata-Q731894-n0;
+  fg:skeleton "(LessEqual ?0 (Multiply ?1 ?2))";
   fg:source "wikidata";
-  fg:status "partial";
+  fg:status "ok";
+  fg:structuralHash "6bb67c1f206cdfb0";
   fg:topic
     "Inequalities (mathematics)",
     "Lp spaces",
     "Probabilistic inequalities",
     "Theorems in functional analysis";
-  mathmoddb:definingFormulation "\\left\\Vertf g\\right\\Vert_{1} \\leq \\left\\Vertf\\right\\Vert_{p} \\left\\Vertg\\right\\Vert_{q}".
+  fg:varCount 3;
+  mathmoddb:definingFormulation "\\left\\Vert f g\\right\\Vert _{1} \\leq \\left\\Vert f\\right\\Vert _{p} \\left\\Vert g\\right\\Vert _{q}".
+
+fgd:wikidata-Q731894-n0 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q731894-n1,
+    fgd:wikidata-Q731894-n2;
+  fg:hash "6bb67c1f206cdfb0";
+  fg:inFormula fgd:wikidata-Q731894;
+  fg:op "LessEqual".
+
+fgd:wikidata-Q731894-n1 a fg:Variable;
+  fg:hash "36100dcc5adbcee0";
+  fg:inFormula fgd:wikidata-Q731894;
+  fg:name "fg_1";
+  fg:pos 0;
+  fg:slot 0.
+
+fgd:wikidata-Q731894-n2 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q731894-n3,
+    fgd:wikidata-Q731894-n4;
+  fg:hash "78a880601aebb14d";
+  fg:inFormula fgd:wikidata-Q731894;
+  fg:op "Multiply";
+  fg:pos 1.
+
+fgd:wikidata-Q731894-n3 a fg:Variable;
+  fg:hash "b71a80db33fdfadb";
+  fg:inFormula fgd:wikidata-Q731894;
+  fg:name "f_p";
+  fg:pos 0;
+  fg:slot 1.
+
+fgd:wikidata-Q731894-n4 a fg:Variable;
+  fg:hash "ecfe1e19e4ddd549";
+  fg:inFormula fgd:wikidata-Q731894;
+  fg:name "g_q";
+  fg:pos 1;
+  fg:slot 2.
 
 fgd:wikidata-Q732442 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "tug";
@@ -221441,15 +222703,57 @@ fgd:wikidata-Q755092 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "Minkowski inequality";
   rdfs:seeAlso <https://en.wikipedia.org/wiki/Minkowski_inequality>;
   prov:wasDerivedFrom <http://www.wikidata.org/entity/Q755092>;
-  fg:latex "\\left\\Vertf + g\\right\\Vert_{p} \\leq \\left\\Vertf\\right\\Vert_{p} + \\left\\Vertg\\right\\Vert_{p}";
-  fg:mathjson "[\"Add\",[\"InvisibleOperator\",[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\left'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vertf'\"]]],[\"InvisibleOperator\",\"g\",[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\right'\"]],[\"Subscript\",[\"Norm\",[\"LessEqual\",[\"InvisibleOperator\",\"_\",\"p\"],[\"InvisibleOperator\",[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\left'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vertf'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\right'\"]]]]],\"p\"]],[\"InvisibleOperator\",[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\left'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vertg'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\right'\"]],[\"Subscript\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vert'\"]],\"p\"]]";
+  fg:latex "\\left\\Vert f + g\\right\\Vert _{p} \\leq \\left\\Vert f\\right\\Vert _{p} + \\left\\Vert g\\right\\Vert _{p}";
+  fg:mathjson "[\"LessEqual\",[\"Subscript\",[\"Norm\",[\"Add\",\"f\",\"g\"]],\"p\"],[\"Add\",[\"Subscript\",[\"Norm\",\"f\"],\"p\"],[\"Subscript\",[\"Norm\",\"g\"],\"p\"]]]";
+  fg:root fgd:wikidata-Q755092-n0;
+  fg:skeleton "(LessEqual ?0 (Add ?1 ?2))";
   fg:source "wikidata";
-  fg:status "partial";
+  fg:status "ok";
+  fg:structuralHash "11cb0fa8dc25779a";
   fg:topic
     "Inequalities (mathematics)",
     "Lp spaces",
     "Measure theory";
-  mathmoddb:definingFormulation "\\left\\Vertf + g\\right\\Vert_{p} \\leq \\left\\Vertf\\right\\Vert_{p} + \\left\\Vertg\\right\\Vert_{p}".
+  fg:varCount 3;
+  mathmoddb:definingFormulation "\\left\\Vert f + g\\right\\Vert _{p} \\leq \\left\\Vert f\\right\\Vert _{p} + \\left\\Vert g\\right\\Vert _{p}".
+
+fgd:wikidata-Q755092-n0 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q755092-n1,
+    fgd:wikidata-Q755092-n2;
+  fg:hash "11cb0fa8dc25779a";
+  fg:inFormula fgd:wikidata-Q755092;
+  fg:op "LessEqual".
+
+fgd:wikidata-Q755092-n1 a fg:Variable;
+  fg:hash "36100dcc5adbcee0";
+  fg:inFormula fgd:wikidata-Q755092;
+  fg:name "f+g_p";
+  fg:pos 0;
+  fg:slot 0.
+
+fgd:wikidata-Q755092-n2 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q755092-n3,
+    fgd:wikidata-Q755092-n4;
+  fg:hash "f68d196c65a2e207";
+  fg:inFormula fgd:wikidata-Q755092;
+  fg:op "Add";
+  fg:pos 1.
+
+fgd:wikidata-Q755092-n3 a fg:Variable;
+  fg:hash "b71a80db33fdfadb";
+  fg:inFormula fgd:wikidata-Q755092;
+  fg:name "f_p";
+  fg:pos 0;
+  fg:slot 1.
+
+fgd:wikidata-Q755092-n4 a fg:Variable;
+  fg:hash "ecfe1e19e4ddd549";
+  fg:inFormula fgd:wikidata-Q755092;
+  fg:name "g_p";
+  fg:pos 1;
+  fg:slot 2.
 
 fgd:wikidata-Q755991 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "Atiyah–Singer index theorem";
@@ -223418,7 +224722,7 @@ fgd:wikidata-Q7936769 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "Vitale's random Brunn–Minkowski inequality";
   rdfs:seeAlso <https://en.wikipedia.org/wiki/Vitale's_random_Brunn%E2%80%93Minkowski_inequality>;
   prov:wasDerivedFrom <http://www.wikidata.org/entity/Q7936769>;
-  fg:latex "\\Vert K \\Vert = \\max\\left( \\left. \\Vert v \\Vert_{\\mathbb{R}^{n}} \\right| v \\in K \\right)";
+  fg:latex "\\Vert  K \\Vert  = \\max\\left( \\left. \\Vert  v \\Vert _{\\mathbb{R}^{n}} \\right| v \\in K \\right)";
   fg:mathjson "[\"Equal\",[\"Norm\",\"K\"],[\"Max\",[\"Element\",[\"InvisibleOperator\",[\"EvaluateAt\",[\"Subscript\",[\"Norm\",\"v\"],[\"Power\",\"RealNumbers\",\"n\"]]],\"v\"],\"K\"]]]";
   fg:root fgd:wikidata-Q7936769-n0;
   fg:skeleton "(Equal (Max (Element (Multiply ?0 (EvaluateAt ?1)) ?2)) (Norm ?2))";
@@ -223429,7 +224733,7 @@ fgd:wikidata-Q7936769 a fg:Formula, mathmoddb:MathematicalFormulation;
     "Probabilistic inequalities",
     "Theorems in measure theory";
   fg:varCount 3;
-  mathmoddb:definingFormulation "\\Vert K \\Vert = \\max\\left( \\left. \\Vert v \\Vert_{\\mathbb{R}^{n}} \\right| v \\in K \\right)".
+  mathmoddb:definingFormulation "\\Vert  K \\Vert  = \\max\\left( \\left. \\Vert  v \\Vert _{\\mathbb{R}^{n}} \\right| v \\in K \\right)".
 
 fgd:wikidata-Q7936769-n0 a fg:Operation;
   fg:arg
@@ -223510,16 +224814,163 @@ fgd:wikidata-Q794042 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "Bessel's inequality";
   rdfs:seeAlso <https://en.wikipedia.org/wiki/Bessel's_inequality>;
   prov:wasDerivedFrom <http://www.wikidata.org/entity/Q794042>;
-  fg:latex "\\sum_{k = 1}^{\\infty} \\left|\\operatorname{Braket}(x , e_{k})\\right|^{2} \\leq \\left\\Vertx\\right\\Vert^{2}";
-  fg:mathjson "[\"LessEqual\",[\"Sum\",[\"Power\",[\"Abs\",[\"InvisibleOperator\",\"Braket\",[\"Delimiter\",[\"Sequence\",\"x\",\"e_k\"],\"'(,)'\"]]],2],[\"Tuple\",\"k\",1,\"PositiveInfinity\"]],[\"InvisibleOperator\",[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\left'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vertx'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\right'\"]],[\"Power\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vert'\"]],2]]";
+  fg:latex "\\sum_{k = 1}^{\\infty} \\left|\\operatorname{Braket}(x , e_{k})\\right|^{2} \\leq \\left\\Vert x\\right\\Vert ^{2}";
+  fg:mathjson "[\"LessEqual\",[\"Sum\",[\"Power\",[\"Abs\",[\"InvisibleOperator\",\"Braket\",[\"Delimiter\",[\"Sequence\",\"x\",\"e_k\"],\"'(,)'\"]]],2],[\"Tuple\",\"k\",1,\"PositiveInfinity\"]],[\"Power\",[\"Norm\",\"x\"],2]]";
+  fg:root fgd:wikidata-Q794042-n0;
+  fg:skeleton "(LessEqual (Sum (Power (Abs (Braket (Delimiter (Sequence ?0 ?1) ?2))) 2) (Tuple ?3 1 Infinity)) (Power (Norm ?0) 2))";
   fg:source "wikidata";
-  fg:status "partial";
+  fg:status "ok";
+  fg:structuralHash "3070c80816a7f4c3";
   fg:topic
     "Fourier analysis",
     "Hilbert spaces",
     "Inequalities (mathematics)",
     "Theorems in functional analysis";
-  mathmoddb:definingFormulation "\\sum_{k = 1}^{\\infty} \\left|\\operatorname{Braket}(x , e_{k})\\right|^{2} \\leq \\left\\Vertx\\right\\Vert^{2}".
+  fg:varCount 4;
+  mathmoddb:definingFormulation "\\sum_{k = 1}^{\\infty} \\left|\\operatorname{Braket}(x , e_{k})\\right|^{2} \\leq \\left\\Vert x\\right\\Vert ^{2}".
+
+fgd:wikidata-Q794042-n0 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q794042-n1,
+    fgd:wikidata-Q794042-n15;
+  fg:hash "3070c80816a7f4c3";
+  fg:inFormula fgd:wikidata-Q794042;
+  fg:op "LessEqual".
+
+fgd:wikidata-Q794042-n1 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q794042-n11,
+    fgd:wikidata-Q794042-n2;
+  fg:hash "e6693d4deda5dc53";
+  fg:inFormula fgd:wikidata-Q794042;
+  fg:op "Sum";
+  fg:pos 0.
+
+fgd:wikidata-Q794042-n10 a fg:Number;
+  fg:hash "d4735e3a265e16ee";
+  fg:inFormula fgd:wikidata-Q794042;
+  fg:pos 1;
+  fg:value 2.
+
+fgd:wikidata-Q794042-n11 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q794042-n12,
+    fgd:wikidata-Q794042-n13,
+    fgd:wikidata-Q794042-n14;
+  fg:hash "ab19e3f7b07f49e3";
+  fg:inFormula fgd:wikidata-Q794042;
+  fg:op "Tuple";
+  fg:pos 1.
+
+fgd:wikidata-Q794042-n12 a fg:Variable;
+  fg:hash "309ad80dda6c9232";
+  fg:inFormula fgd:wikidata-Q794042;
+  fg:name "k";
+  fg:pos 0;
+  fg:slot 3.
+
+fgd:wikidata-Q794042-n13 a fg:Number;
+  fg:hash "6b86b273ff34fce1";
+  fg:inFormula fgd:wikidata-Q794042;
+  fg:pos 1;
+  fg:value 1.
+
+fgd:wikidata-Q794042-n14 a fg:Constant;
+  fg:hash "d0067cad9a63e081";
+  fg:inFormula fgd:wikidata-Q794042;
+  fg:name "Infinity";
+  fg:pos 2.
+
+fgd:wikidata-Q794042-n15 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q794042-n16,
+    fgd:wikidata-Q794042-n18;
+  fg:hash "d4594c19ddf0cdc5";
+  fg:inFormula fgd:wikidata-Q794042;
+  fg:op "Power";
+  fg:pos 1.
+
+fgd:wikidata-Q794042-n16 a fg:Operation;
+  fg:arg fgd:wikidata-Q794042-n17;
+  fg:hash "5b03b2893d874f77";
+  fg:inFormula fgd:wikidata-Q794042;
+  fg:op "Norm";
+  fg:pos 0.
+
+fgd:wikidata-Q794042-n17 a fg:Variable;
+  fg:hash "36100dcc5adbcee0";
+  fg:inFormula fgd:wikidata-Q794042;
+  fg:name "x";
+  fg:pos 0;
+  fg:slot 0.
+
+fgd:wikidata-Q794042-n18 a fg:Number;
+  fg:hash "d4735e3a265e16ee";
+  fg:inFormula fgd:wikidata-Q794042;
+  fg:pos 1;
+  fg:value 2.
+
+fgd:wikidata-Q794042-n2 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q794042-n10,
+    fgd:wikidata-Q794042-n3;
+  fg:hash "c89f1b91145f81c1";
+  fg:inFormula fgd:wikidata-Q794042;
+  fg:op "Power";
+  fg:pos 0.
+
+fgd:wikidata-Q794042-n3 a fg:Operation;
+  fg:arg fgd:wikidata-Q794042-n4;
+  fg:hash "3111815a73fffa18";
+  fg:inFormula fgd:wikidata-Q794042;
+  fg:op "Abs";
+  fg:pos 0.
+
+fgd:wikidata-Q794042-n4 a fg:Operation;
+  fg:arg fgd:wikidata-Q794042-n5;
+  fg:hash "022a64d2f35d3b43";
+  fg:inFormula fgd:wikidata-Q794042;
+  fg:op "Braket";
+  fg:pos 0.
+
+fgd:wikidata-Q794042-n5 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q794042-n6,
+    fgd:wikidata-Q794042-n9;
+  fg:hash "63f1508d2da4f5fc";
+  fg:inFormula fgd:wikidata-Q794042;
+  fg:op "Delimiter";
+  fg:pos 0.
+
+fgd:wikidata-Q794042-n6 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q794042-n7,
+    fgd:wikidata-Q794042-n8;
+  fg:hash "8942616d11a5f79e";
+  fg:inFormula fgd:wikidata-Q794042;
+  fg:op "Sequence";
+  fg:pos 0.
+
+fgd:wikidata-Q794042-n7 a fg:Variable;
+  fg:hash "36100dcc5adbcee0";
+  fg:inFormula fgd:wikidata-Q794042;
+  fg:name "x";
+  fg:pos 0;
+  fg:slot 0.
+
+fgd:wikidata-Q794042-n8 a fg:Variable;
+  fg:hash "b71a80db33fdfadb";
+  fg:inFormula fgd:wikidata-Q794042;
+  fg:name "e_k";
+  fg:pos 1;
+  fg:slot 1.
+
+fgd:wikidata-Q794042-n9 a fg:Variable;
+  fg:hash "ecfe1e19e4ddd549";
+  fg:inFormula fgd:wikidata-Q794042;
+  fg:name "'(,)'";
+  fg:pos 1;
+  fg:slot 2.
 
 fgd:wikidata-Q7941491 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "Von Neumann's theorem";
@@ -230788,38 +232239,48 @@ fgd:wikidata-Q919125 a fg:Formula, mathmoddb:MathematicalFormulation;
   prov:wasDerivedFrom <http://www.wikidata.org/entity/Q919125>;
   fg:latex
     "2 \\left( A B \\right)^{2} + 2 \\left( B C \\right)^{2} = \\left( A C \\right)^{2} + \\left( B D \\right)^{2}",
-    "2 \\left\\Vertx\\right\\Vert^{2} + 2 \\left\\Verty\\right\\Vert^{2} = \\left\\Vertx + y\\right\\Vert^{2} + \\left\\Vertx - y\\right\\Vert^{2}";
+    "2 \\left\\Vert x\\right\\Vert ^{2} + 2 \\left\\Vert y\\right\\Vert ^{2} = \\left\\Vert x + y\\right\\Vert ^{2} + \\left\\Vert x - y\\right\\Vert ^{2}";
   fg:mathjson
-    "[\"Equal\",[\"Add\",[\"InvisibleOperator\",2,[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\left'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vertx'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\right'\"]],[\"Power\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vert'\"]],2],[\"InvisibleOperator\",2,[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\left'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Verty'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\right'\"]],[\"Power\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vert'\"]],2]],[\"Add\",[\"InvisibleOperator\",[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\left'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vertx'\"]]],[\"InvisibleOperator\",\"y\",[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\right'\"]],[\"Power\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vert'\"]],2],[\"InvisibleOperator\",[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\left'\"]],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vertx'\"]]],[\"InvisibleOperator\",[\"Negate\",\"y\"],[\"Error\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\right'\"]],[\"Power\",\"'unexpected-command'\",[\"LatexString\",\"'\\\\Vert'\"]],2]]]",
-    "[\"Equal\",[\"Add\",[\"InvisibleOperator\",2,[\"Power\",[\"Delimiter\",[\"InvisibleOperator\",\"A\",\"B\"]],2]],[\"InvisibleOperator\",2,[\"Power\",[\"Delimiter\",[\"InvisibleOperator\",\"B\",\"C\"]],2]]],[\"Add\",[\"Power\",[\"Delimiter\",[\"InvisibleOperator\",\"A\",\"C\"]],2],[\"Power\",[\"Delimiter\",[\"InvisibleOperator\",\"B\",\"D\"]],2]]]";
+    "[\"Equal\",[\"Add\",[\"InvisibleOperator\",2,[\"Power\",[\"Delimiter\",[\"InvisibleOperator\",\"A\",\"B\"]],2]],[\"InvisibleOperator\",2,[\"Power\",[\"Delimiter\",[\"InvisibleOperator\",\"B\",\"C\"]],2]]],[\"Add\",[\"Power\",[\"Delimiter\",[\"InvisibleOperator\",\"A\",\"C\"]],2],[\"Power\",[\"Delimiter\",[\"InvisibleOperator\",\"B\",\"D\"]],2]]]",
+    "[\"Equal\",[\"Add\",[\"InvisibleOperator\",2,[\"Power\",[\"Norm\",\"x\"],2]],[\"InvisibleOperator\",2,[\"Power\",[\"Norm\",\"y\"],2]]],[\"Add\",[\"Power\",[\"Norm\",[\"Add\",\"x\",\"y\"]],2],[\"Power\",[\"Norm\",[\"Add\",\"x\",[\"Negate\",\"y\"]]],2]]]";
   fg:root fgd:wikidata-Q919125-n0;
-  fg:skeleton "(Equal (Add (Multiply (Power (Multiply ?0 ?1) 2) 2) (Multiply (Power (Multiply ?1 ?2) 2) 2)) (Add (Power (Multiply ?0 ?2) 2) (Power (Multiply ?1 ?3) 2)))";
+  fg:skeleton
+    "(Equal (Add (Multiply (Power (Multiply ?0 ?1) 2) 2) (Multiply (Power (Multiply ?1 ?2) 2) 2)) (Add (Power (Multiply ?0 ?2) 2) (Power (Multiply ?1 ?3) 2)))",
+    "(Equal (Add (Multiply (Power (Norm ?0) 2) 2) (Multiply (Power (Norm ?1) 2) 2)) (Add (Power (Norm (Add ?0 ?1)) 2) (Power (Norm (Add ?0 (Negate ?1))) 2)))";
   fg:source "wikidata";
-  fg:status
-    "ok",
-    "partial";
-  fg:structuralHash "4f9444b7b509cc7e";
+  fg:status "ok";
+  fg:structuralHash
+    "4f9444b7b509cc7e",
+    "533a94fe22dbe3e3";
   fg:topic
     "Euclidean geometry",
     "Theorems about quadrilaterals";
-  fg:varCount 4;
+  fg:varCount
+    2,
+    4;
   mathmoddb:definingFormulation
     "2 \\left( A B \\right)^{2} + 2 \\left( B C \\right)^{2} = \\left( A C \\right)^{2} + \\left( B D \\right)^{2}",
-    "2 \\left\\Vertx\\right\\Vert^{2} + 2 \\left\\Verty\\right\\Vert^{2} = \\left\\Vertx + y\\right\\Vert^{2} + \\left\\Vertx - y\\right\\Vert^{2}".
+    "2 \\left\\Vert x\\right\\Vert ^{2} + 2 \\left\\Vert y\\right\\Vert ^{2} = \\left\\Vert x + y\\right\\Vert ^{2} + \\left\\Vert x - y\\right\\Vert ^{2}".
 
 fgd:wikidata-Q919125-n0 a fg:Operation;
   fg:arg
     fgd:wikidata-Q919125-n1,
+    fgd:wikidata-Q919125-n14,
     fgd:wikidata-Q919125-n16;
-  fg:hash "4f9444b7b509cc7e";
+  fg:hash
+    "4f9444b7b509cc7e",
+    "533a94fe22dbe3e3";
   fg:inFormula fgd:wikidata-Q919125;
   fg:op "Equal".
 
 fgd:wikidata-Q919125-n1 a fg:Operation;
   fg:arg
     fgd:wikidata-Q919125-n2,
+    fgd:wikidata-Q919125-n8,
     fgd:wikidata-Q919125-n9;
-  fg:hash "9b417a23dd1a0a08";
+  fg:hash
+    "31ffdaca4950b277",
+    "9b417a23dd1a0a08";
   fg:inFormula fgd:wikidata-Q919125;
   fg:op "Add";
   fg:pos 0.
@@ -230828,99 +232289,164 @@ fgd:wikidata-Q919125-n10 a fg:Operation;
   fg:arg
     fgd:wikidata-Q919125-n11,
     fgd:wikidata-Q919125-n14;
-  fg:hash "a069c9a789389f73";
+  fg:hash
+    "a069c9a789389f73",
+    "cfa34eebde1112c8";
   fg:inFormula fgd:wikidata-Q919125;
-  fg:op "Power";
+  fg:op
+    "Norm",
+    "Power";
   fg:pos 0.
 
-fgd:wikidata-Q919125-n11 a fg:Operation;
+fgd:wikidata-Q919125-n11 a fg:Operation, fg:Variable;
   fg:arg
     fgd:wikidata-Q919125-n12,
     fgd:wikidata-Q919125-n13;
-  fg:hash "78a880601aebb14d";
+  fg:hash
+    "78a880601aebb14d",
+    "b71a80db33fdfadb";
   fg:inFormula fgd:wikidata-Q919125;
+  fg:name "y";
   fg:op "Multiply";
-  fg:pos 0.
-
-fgd:wikidata-Q919125-n12 a fg:Variable;
-  fg:hash "b71a80db33fdfadb";
-  fg:inFormula fgd:wikidata-Q919125;
-  fg:name "B";
   fg:pos 0;
   fg:slot 1.
 
-fgd:wikidata-Q919125-n13 a fg:Variable;
-  fg:hash "ecfe1e19e4ddd549";
+fgd:wikidata-Q919125-n12 a fg:Number, fg:Variable;
+  fg:hash
+    "b71a80db33fdfadb",
+    "d4735e3a265e16ee";
+  fg:inFormula fgd:wikidata-Q919125;
+  fg:name "B";
+  fg:pos
+    0,
+    1;
+  fg:slot 1;
+  fg:value 2.
+
+fgd:wikidata-Q919125-n13 a fg:Number, fg:Variable;
+  fg:hash
+    "d4735e3a265e16ee",
+    "ecfe1e19e4ddd549";
   fg:inFormula fgd:wikidata-Q919125;
   fg:name "C";
   fg:pos 1;
-  fg:slot 2.
+  fg:slot 2;
+  fg:value 2.
 
-fgd:wikidata-Q919125-n14 a fg:Number;
-  fg:hash "d4735e3a265e16ee";
+fgd:wikidata-Q919125-n14 a fg:Number, fg:Operation;
+  fg:arg
+    fgd:wikidata-Q919125-n15,
+    fgd:wikidata-Q919125-n21;
+  fg:hash
+    "b7523aac4a2595ac",
+    "d4735e3a265e16ee";
   fg:inFormula fgd:wikidata-Q919125;
+  fg:op "Add";
   fg:pos 1;
   fg:value 2.
 
-fgd:wikidata-Q919125-n15 a fg:Number;
-  fg:hash "d4735e3a265e16ee";
+fgd:wikidata-Q919125-n15 a fg:Number, fg:Operation;
+  fg:arg
+    fgd:wikidata-Q919125-n16,
+    fgd:wikidata-Q919125-n20;
+  fg:hash
+    "d4735e3a265e16ee",
+    "e833e3a0c649a698";
   fg:inFormula fgd:wikidata-Q919125;
-  fg:pos 1;
+  fg:op "Power";
+  fg:pos
+    0,
+    1;
   fg:value 2.
 
 fgd:wikidata-Q919125-n16 a fg:Operation;
   fg:arg
     fgd:wikidata-Q919125-n17,
     fgd:wikidata-Q919125-n22;
-  fg:hash "f575a1093d0cca25";
+  fg:hash
+    "d6fc163799ca0107",
+    "f575a1093d0cca25";
   fg:inFormula fgd:wikidata-Q919125;
-  fg:op "Add";
-  fg:pos 1.
+  fg:op
+    "Add",
+    "Norm";
+  fg:pos
+    0,
+    1.
 
 fgd:wikidata-Q919125-n17 a fg:Operation;
   fg:arg
     fgd:wikidata-Q919125-n18,
+    fgd:wikidata-Q919125-n19,
     fgd:wikidata-Q919125-n21;
-  fg:hash "57c9296ffeabacec";
+  fg:hash
+    "57c9296ffeabacec",
+    "ce22c07cc17e84bd";
   fg:inFormula fgd:wikidata-Q919125;
-  fg:op "Power";
+  fg:op
+    "Add",
+    "Power";
   fg:pos 0.
 
-fgd:wikidata-Q919125-n18 a fg:Operation;
+fgd:wikidata-Q919125-n18 a fg:Operation, fg:Variable;
   fg:arg
     fgd:wikidata-Q919125-n19,
     fgd:wikidata-Q919125-n20;
-  fg:hash "a6f1ad69acd028b8";
+  fg:hash
+    "36100dcc5adbcee0",
+    "a6f1ad69acd028b8";
   fg:inFormula fgd:wikidata-Q919125;
+  fg:name "x";
   fg:op "Multiply";
-  fg:pos 0.
-
-fgd:wikidata-Q919125-n19 a fg:Variable;
-  fg:hash "36100dcc5adbcee0";
-  fg:inFormula fgd:wikidata-Q919125;
-  fg:name "A";
   fg:pos 0;
   fg:slot 0.
+
+fgd:wikidata-Q919125-n19 a fg:Variable;
+  fg:hash
+    "36100dcc5adbcee0",
+    "b71a80db33fdfadb";
+  fg:inFormula fgd:wikidata-Q919125;
+  fg:name
+    "A",
+    "y";
+  fg:pos
+    0,
+    1;
+  fg:slot
+    0,
+    1.
 
 fgd:wikidata-Q919125-n2 a fg:Operation;
   fg:arg
     fgd:wikidata-Q919125-n3,
+    fgd:wikidata-Q919125-n7,
     fgd:wikidata-Q919125-n8;
-  fg:hash "fb4eea57390e736a";
+  fg:hash
+    "c304624b5e52f368",
+    "fb4eea57390e736a";
   fg:inFormula fgd:wikidata-Q919125;
   fg:op "Multiply";
   fg:pos 0.
 
-fgd:wikidata-Q919125-n20 a fg:Variable;
-  fg:hash "ecfe1e19e4ddd549";
+fgd:wikidata-Q919125-n20 a fg:Number, fg:Variable;
+  fg:hash
+    "d4735e3a265e16ee",
+    "ecfe1e19e4ddd549";
   fg:inFormula fgd:wikidata-Q919125;
   fg:name "C";
   fg:pos 1;
-  fg:slot 2.
+  fg:slot 2;
+  fg:value 2.
 
-fgd:wikidata-Q919125-n21 a fg:Number;
-  fg:hash "d4735e3a265e16ee";
+fgd:wikidata-Q919125-n21 a fg:Number, fg:Operation;
+  fg:arg
+    fgd:wikidata-Q919125-n22,
+    fgd:wikidata-Q919125-n27;
+  fg:hash
+    "78eb783be5ccaa8f",
+    "d4735e3a265e16ee";
   fg:inFormula fgd:wikidata-Q919125;
+  fg:op "Power";
   fg:pos 1;
   fg:value 2.
 
@@ -230928,35 +232454,67 @@ fgd:wikidata-Q919125-n22 a fg:Operation;
   fg:arg
     fgd:wikidata-Q919125-n23,
     fgd:wikidata-Q919125-n26;
-  fg:hash "8ec1d7adb3e8ad24";
+  fg:hash
+    "8ec1d7adb3e8ad24",
+    "edab0195d530b637";
   fg:inFormula fgd:wikidata-Q919125;
-  fg:op "Power";
-  fg:pos 1.
+  fg:op
+    "Norm",
+    "Power";
+  fg:pos
+    0,
+    1.
 
 fgd:wikidata-Q919125-n23 a fg:Operation;
   fg:arg
     fgd:wikidata-Q919125-n24,
     fgd:wikidata-Q919125-n25;
-  fg:hash "33d545267efd8c03";
+  fg:hash
+    "33d545267efd8c03",
+    "de2aa4cdeefc266f";
   fg:inFormula fgd:wikidata-Q919125;
-  fg:op "Multiply";
+  fg:op
+    "Add",
+    "Multiply";
   fg:pos 0.
 
 fgd:wikidata-Q919125-n24 a fg:Variable;
-  fg:hash "b71a80db33fdfadb";
+  fg:hash
+    "36100dcc5adbcee0",
+    "b71a80db33fdfadb";
   fg:inFormula fgd:wikidata-Q919125;
-  fg:name "B";
+  fg:name
+    "B",
+    "x";
   fg:pos 0;
-  fg:slot 1.
+  fg:slot
+    0,
+    1.
 
-fgd:wikidata-Q919125-n25 a fg:Variable;
-  fg:hash "309ad80dda6c9232";
+fgd:wikidata-Q919125-n25 a fg:Operation, fg:Variable;
+  fg:arg fgd:wikidata-Q919125-n26;
+  fg:hash
+    "309ad80dda6c9232",
+    "dc79aa6aa8d9e506";
   fg:inFormula fgd:wikidata-Q919125;
   fg:name "D";
+  fg:op "Negate";
   fg:pos 1;
   fg:slot 3.
 
-fgd:wikidata-Q919125-n26 a fg:Number;
+fgd:wikidata-Q919125-n26 a fg:Number, fg:Variable;
+  fg:hash
+    "b71a80db33fdfadb",
+    "d4735e3a265e16ee";
+  fg:inFormula fgd:wikidata-Q919125;
+  fg:name "y";
+  fg:pos
+    0,
+    1;
+  fg:slot 1;
+  fg:value 2.
+
+fgd:wikidata-Q919125-n27 a fg:Number;
   fg:hash "d4735e3a265e16ee";
   fg:inFormula fgd:wikidata-Q919125;
   fg:pos 1;
@@ -230965,8 +232523,11 @@ fgd:wikidata-Q919125-n26 a fg:Number;
 fgd:wikidata-Q919125-n3 a fg:Operation;
   fg:arg
     fgd:wikidata-Q919125-n4,
+    fgd:wikidata-Q919125-n6,
     fgd:wikidata-Q919125-n7;
-  fg:hash "6485abe9f22c3461";
+  fg:hash
+    "6485abe9f22c3461",
+    "d4594c19ddf0cdc5";
   fg:inFormula fgd:wikidata-Q919125;
   fg:op "Power";
   fg:pos 0.
@@ -230975,24 +232536,33 @@ fgd:wikidata-Q919125-n4 a fg:Operation;
   fg:arg
     fgd:wikidata-Q919125-n5,
     fgd:wikidata-Q919125-n6;
-  fg:hash "855373cf0ab769d3";
+  fg:hash
+    "5b03b2893d874f77",
+    "855373cf0ab769d3";
   fg:inFormula fgd:wikidata-Q919125;
-  fg:op "Multiply";
+  fg:op
+    "Multiply",
+    "Norm";
   fg:pos 0.
 
 fgd:wikidata-Q919125-n5 a fg:Variable;
   fg:hash "36100dcc5adbcee0";
   fg:inFormula fgd:wikidata-Q919125;
-  fg:name "A";
+  fg:name
+    "A",
+    "x";
   fg:pos 0;
   fg:slot 0.
 
-fgd:wikidata-Q919125-n6 a fg:Variable;
-  fg:hash "b71a80db33fdfadb";
+fgd:wikidata-Q919125-n6 a fg:Number, fg:Variable;
+  fg:hash
+    "b71a80db33fdfadb",
+    "d4735e3a265e16ee";
   fg:inFormula fgd:wikidata-Q919125;
   fg:name "B";
   fg:pos 1;
-  fg:slot 1.
+  fg:slot 1;
+  fg:value 2.
 
 fgd:wikidata-Q919125-n7 a fg:Number;
   fg:hash "d4735e3a265e16ee";
@@ -231000,20 +232570,33 @@ fgd:wikidata-Q919125-n7 a fg:Number;
   fg:pos 1;
   fg:value 2.
 
-fgd:wikidata-Q919125-n8 a fg:Number;
-  fg:hash "d4735e3a265e16ee";
+fgd:wikidata-Q919125-n8 a fg:Number, fg:Operation;
+  fg:arg
+    fgd:wikidata-Q919125-n13,
+    fgd:wikidata-Q919125-n9;
+  fg:hash
+    "47fb23d7680d97d1",
+    "d4735e3a265e16ee";
   fg:inFormula fgd:wikidata-Q919125;
+  fg:op "Multiply";
   fg:pos 1;
   fg:value 2.
 
 fgd:wikidata-Q919125-n9 a fg:Operation;
   fg:arg
     fgd:wikidata-Q919125-n10,
+    fgd:wikidata-Q919125-n12,
     fgd:wikidata-Q919125-n15;
-  fg:hash "1c5acc8e9438fba6";
+  fg:hash
+    "1c5acc8e9438fba6",
+    "5fa1479b08f4876f";
   fg:inFormula fgd:wikidata-Q919125;
-  fg:op "Multiply";
-  fg:pos 1.
+  fg:op
+    "Multiply",
+    "Power";
+  fg:pos
+    0,
+    1.
 
 fgd:wikidata-Q924148 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "yank";

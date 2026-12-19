@@ -11529,7 +11529,7 @@
     "source": "wikidata",
     "field": null,
     "url": "https://www.wikidata.org/wiki/Q2908602",
-    "latex": "t_{r} = t - c^{- 1} \\left\\Vert𝐫 - 𝐫'\\right\\Vert",
+    "latex": "t_{r} = t - c^{- 1} \\left\\Vert 𝐫 - 𝐫'\\right\\Vert ",
     "signature": "speed of light in vacuum^−1",
     "variables": [
      {
@@ -14391,6 +14391,105 @@
      "url": "https://en.wikipedia.org/wiki/Euler's_theorem_(differential_geometry)"
     },
     "coverage": 27
+   }
+  ]
+ },
+ {
+  "shape": "Abs(a)^2",
+  "skeleton": "(Power (Abs ?0) 2)",
+  "opCount": 2,
+  "entryCount": 2,
+  "quantityDiversity": 2,
+  "avgCoverage": 26,
+  "totalEquations": 4,
+  "fieldCount": 0,
+  "fields": [],
+  "occurrences": [
+   {
+    "formula": "Mantel's theorem",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q117679663",
+    "latex": "\\left\\Vert G\\right\\Vert  \\leq \\frac{\\left|G\\right|^{2}}{4}",
+    "signature": "Abs(triangle-free graph)^2",
+    "variables": [
+     {
+      "sym": "G",
+      "label": "triangle-free graph"
+     }
+    ],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Extremal graph theory",
+      "Theorems in graph theory"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Mantel's_theorem"
+    },
+    "coverage": 44
+   },
+   {
+    "formula": "C-theorem",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q5005965#2",
+    "latex": "H_{i} \\left(g\\right)   = z^{2} \\left|z\\right|^{2} \\operatorname{Braket}(T_{z z} \\left(z , \\bar{z}\\right) \\Phi_{i} \\left(0\\right))_{\\left|z\\right| = 1}",
+    "signature": "Abs(complex number)^2",
+    "variables": [
+     {
+      "sym": "z",
+      "label": "complex number"
+     }
+    ],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Conformal field theory",
+      "Mathematical physics",
+      "Renormalization group",
+      "Theorems in quantum mechanics"
+     ],
+     "url": "https://en.wikipedia.org/wiki/C-theorem"
+    },
+    "coverage": 29
+   },
+   {
+    "formula": "Hilbert's inequality",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q3153998",
+    "latex": "\\left|\\sum_{r \\ne s} \\frac{u_{r} {u_{s}}}{r - s}\\right| \\leq \\pi \\sum_{r} \\left|u_{r}\\right|^{2}",
+    "signature": null,
+    "variables": [],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Complex analysis",
+      "Inequalities (mathematics)",
+      "Number theory"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Hilbert's_inequality"
+    },
+    "coverage": 20
+   },
+   {
+    "formula": "Peetre's inequality",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q4121034",
+    "latex": "\\left(\\frac{1 + \\left|x\\right|^{2}}{1 + \\left|y\\right|^{2}}\\right)^{t} \\leq 2^{\\left|t\\right|} \\left( 1 + \\left|x - y\\right|^{2} \\right)^{\\left|t\\right|}",
+    "signature": null,
+    "variables": [],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Functional analysis",
+      "Inequalities (mathematics)",
+      "Linear algebra"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Peetre's_inequality"
+    },
+    "coverage": 12
    }
   ]
  },

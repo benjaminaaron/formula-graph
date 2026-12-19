@@ -10,9 +10,7 @@
 // Usage: npm run fetch:quantities
 
 import { QueryEngine } from "@comunica/query-sparql"
-import { MathMLToLaTeX } from "mathml-to-latex"
-import { cleanLatex, createEngine } from "../core/mathml-pipeline.js"
-import { toCanonical } from "../core/normalise.js"
+import { createEngine, symbolName } from "../core/mathml-pipeline.js"
 import { writeFileSync } from "fs"
 import { fileURLToPath } from "url"
 import { dirname, resolve } from "path"
@@ -37,19 +35,13 @@ const rows = await (await new QueryEngine().queryBindings(query, {
     sources: [{ type: "sparql", value: ENDPOINT }], httpTimeout: 120_000,
 })).toArray()
 
-// Parse a symbol's MathML into the same canonical variable name the normalizer uses.
+// Parse each symbol's MathML into the same canonical variable name the normalizer uses.
 const ce = createEngine()
-function symbolName(mathml) {
-    try {
-        const node = toCanonical(ce.parse(cleanLatex(MathMLToLaTeX.convert(mathml)), { canonical: false }).json)
-        return node.kind === "var" || node.kind === "const" ? node.name : null
-    } catch { return null }
-}
 
 const map = {}
 let linked = 0, unparsed = 0
 for (const r of rows) {
-    const name = symbolName(r.get("sym").value)
+    const name = symbolName(ce, r.get("sym").value)
     if (!name) { unparsed++; continue }
     const f = r.get("f").value
     ;(map[f] ??= {})[name] = { qk: r.get("qk").value, label: r.get("qkLabel").value }

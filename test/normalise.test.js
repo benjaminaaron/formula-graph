@@ -2,7 +2,7 @@
 // Each case pins a concrete parse problem found in the real sources.
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { createEngine, normaliseLatex, cleanLatex } from "../src/core/mathml-pipeline.js"
+import { createEngine, normaliseLatex, cleanLatex, mathmlToLatex, markIdentifiers } from "../src/core/mathml-pipeline.js"
 import { toCanonical } from "../src/core/normalise.js"
 import { render } from "../src/core/motifs-lib.js"
 
@@ -56,4 +56,33 @@ test("commutative operands are ordered: F = ma and F = am share a skeleton", () 
 
 test("co-reference is kept: a = b/c differs from a = b/b", () => {
     assert.notEqual(skel(String.raw`a = \frac{b}{c}`), skel(String.raw`a = \frac{b}{b}`))
+})
+
+// ── MathML-derived LaTeX: multi-letter identifiers ──────────────────────────
+const fromMathml = mathml => skel(mathmlToLatex(mathml))
+
+test("a MathML function name is a function, not a product of letters (sin ≠ s·i·n)", () => {
+    const sk = fromMathml("<math><mi>θ</mi><mo>=</mo><mi>arctan</mi><mo>&#x2061;</mo><mfrac><mi>y</mi><mi>x</mi></mfrac></math>")
+    assert.equal(sk, "(Equal ?0 (Arctan (Divide ?1 ?2)))")
+    assert.match(fromMathml("<math><mi>sin</mi><mo>&#x2061;</mo><mi>x</mi></math>"), /^\(Sin /)
+})
+
+test("a multi-letter MathML identifier is one variable; separate identifiers stay separate", () => {
+    assert.equal(fromMathml("<math><mi>Re</mi><mo>=</mo><mi>u</mi><mi>L</mi></math>"), "(Equal ?0 (Multiply ?1 ?2))")
+    assert.equal(markIdentifiers("m g h"), "m g h")
+})
+
+test("subscript labels, text and TeX dimensions are not rewritten", () => {
+    assert.equal(markIdentifiers("x_{max} = exp(x)"), "x_{max} = \\exp (x)")
+    assert.equal(markIdentifiers("\\text{if max}"), "\\text{if max}")
+    assert.equal(markIdentifiers("\\genfrac{}{}{0pt}{}{n}{k}"), "\\genfrac{}{}{0pt}{}{n}{k}")
+})
+
+test("MathML binomial coefficients become Binomial", () => {
+    assert.match(skel(String.raw`\left( \genfrac{}{}{0pt}{}{n}{k} \right) x^{k}`), /\(Binomial \?0 \?1\)/)
+})
+
+test("\\max with bracketed arguments keeps them (CE would silently drop them)", () => {
+    assert.equal(skel(String.raw`P = \max \left[0 , a\right]`), "(Equal ?0 (Max 0 ?1))")
+    assert.equal(skel(String.raw`P = \max \{0, a\}`), "(Equal ?0 (Max 0 ?1))")
 })

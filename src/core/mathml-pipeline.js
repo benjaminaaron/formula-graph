@@ -6,7 +6,7 @@
 
 import { ComputeEngine } from "@cortex-js/compute-engine"
 import { MathMLToLaTeX } from "mathml-to-latex"
-import { normalise } from "./normalise.js"
+import { normalise, toCanonical } from "./normalise.js"
 
 // Relations Compute Engine's LaTeX dictionary lacks. Registered as infix
 // operators so they parse into named nodes instead of Error placeholders.
@@ -14,6 +14,8 @@ const EXTRA_LATEX = [
     { name: "Proportional", latexTrigger: ["\\propto"], kind: "infix", precedence: 245 },
     { name: "Similar", latexTrigger: ["\\sim"], kind: "infix", precedence: 245 },
     { name: "Given", latexTrigger: ["\\mid"], kind: "infix", precedence: 241 },
+    { name: "Binomial", latexTrigger: ["\\binom"], kind: "expression",
+      parse: p => ["Binomial", p.parseGroup() ?? "Nothing", p.parseGroup() ?? "Nothing"] },
 ]
 // One engine configuration for formulas AND symbols, so both parse identically.
 export function createEngine() {
@@ -52,31 +54,123 @@ function underset(latex) {
     return out + latex.slice(i)
 }
 
+// mathml-to-latex writes ONE multi-letter MathML identifier as an unspaced run
+// (<mi>sin</mi> → "sin", <mi>Re</mi> → "Re") but separate identifiers spaced
+// ("m g h"). Compute Engine reads any bare run as a product of letters (s·i·n),
+// so mark the runs: known functions become commands (\sin → Sin), any other
+// word one upright symbol (\mathrm{Re} → "Re"). Only for MathML-derived LaTeX —
+// in hand-written TeX "ab" does mean a·b. Subscript labels (x_{max}) and the
+// arguments of text/font commands are left alone.
+const FUNCTIONS = new Set(("sin cos tan cot sec csc sinh cosh tanh coth arcsin arccos arctan " +
+    "exp ln log lg gcd lcm max min sup inf arg").split(" "))
+const VERBATIM_ARG = /^\\(text\w*|mathrm|mathbf|mathit|mathsf|mathtt|mathcal|mathbb|mathfrak|boldsymbol|operatorname|begin|end)$/
+export function markIdentifiers(latex) {
+    let out = "", i = 0
+    const stack = [] // per open brace: { verbatim, begin }
+    let pending = false // the next "{" opens a verbatim group ("begin" for \begin)
+    while (i < latex.length) {
+        const c = latex[i]
+        if (c === "\\") { // copy a whole command; note if its argument is verbatim
+            const m = /^\\([A-Za-z]+|.)/.exec(latex.slice(i))
+            out += m[0]; i += m[0].length
+            pending = m[0] === "\\begin" ? "begin" : VERBATIM_ARG.test(m[0])
+            continue
+        }
+        if (c === "{") {
+            const sub = /[_]\s*$/.test(out)
+            stack.push({ verbatim: !!pending || sub || !!stack.at(-1)?.verbatim, begin: pending === "begin" })
+            pending = false
+            out += c; i++
+            continue
+        }
+        if (c === "}") { // \begin{array}{lcr}: the column spec after the name is verbatim too
+            pending = stack.pop()?.begin && latex[i + 1] === "{"
+            out += c; i++
+            continue
+        }
+        if (c === "_" && /[A-Za-z]/.test(latex[i + 1] || "")) { out += c + latex[i + 1]; i += 2; continue } // x_m
+        const run = /^[A-Za-z]{2,}/.exec(latex.slice(i))
+        if (run && !stack.at(-1)?.verbatim && !/\d$/.test(out)) { // "0pt" is a TeX dimension
+            out += FUNCTIONS.has(run[0]) ? `\\${run[0]} ` : `\\mathrm{${run[0]}}`
+            i += run[0].length
+            continue
+        }
+        if (!/\s/.test(c)) pending = false
+        out += c; i++
+    }
+    return out
+}
+
+// \genfrac{}{}{0pt}{}{a}{b} is MathML's stacked layout: inside ( ) a binomial
+// coefficient, otherwise stacked conditions (under a sum) → "a, b".
+function genfrac(latex) {
+    let out = "", i = 0
+    for (let k; (k = latex.indexOf("\\genfrac{}{}{0pt}{}", i)) >= 0;) {
+        const top = group(latex, k + 19), bot = top && group(latex, top[1])
+        if (!bot) break
+        const open = /\\left\s*\(\s*$/.exec(latex.slice(i, k)), close = /^\s*\\right\s*\)/.exec(latex.slice(bot[1]))
+        if (open && close) {
+            out += latex.slice(i, k - open[0].length) + `\\binom{${top[0]}}{${bot[0]}}`
+            i = bot[1] + close[0].length
+        } else {
+            out += latex.slice(i, k) + `${top[0]}, ${bot[0]}`
+            i = bot[1]
+        }
+    }
+    return out + latex.slice(i)
+}
+
+// Compute Engine silently DROPS the arguments of \max, \min, \sup and \inf when
+// they come in [ ] or { } — "\max\{0, a\}" parses to an empty Max, no error.
+// Rewrite those argument brackets to parentheses, matching \left…\right depth.
+const EXTREMUM_OPEN = { "\\left[": ["\\left", /^\\right\s*\]/], "\\left\\{": ["\\left", /^\\right\s*\\\}/], "[": ["[", /^\]/], "\\{": ["\\{", /^\\\}/] }
+function extremumArgs(latex) {
+    const re = /\\(max|min|sup|inf)\s*(\\left\s*\[|\\left\s*\\\{|\[|\\\{)/g
+    let out = "", i = 0
+    for (let m; (m = re.exec(latex));) {
+        const [opener, closer] = EXTREMUM_OPEN[m[2].replace(/\s+/g, "")]
+        const sized = opener === "\\left", start = m.index + m[0].length
+        // Find the matching close: count openers of the same kind (sized: any \left/\right).
+        let depth = 1, j = start
+        for (; j < latex.length; j++) {
+            const rest = latex.slice(j)
+            if (sized ? rest.startsWith("\\left") : rest.startsWith(opener)) depth++
+            else if (sized ? rest.startsWith("\\right") : closer.test(rest)) { if (--depth === 0) break }
+        }
+        const after = depth === 0 && closer.exec(latex.slice(j))
+        if (!after) continue // unbalanced or mismatched — leave it to the parser
+        out += latex.slice(i, m.index) + `\\${m[1]}${sized ? "\\left(" : "("}` +
+            extremumArgs(latex.slice(start, j)) + (sized ? "\\right)" : ")")
+        i = j + after[0].length
+        re.lastIndex = i
+    }
+    return out + latex.slice(i)
+}
+
 // Compute Engine can't parse several constructs that mathml-to-latex emits.
 // Rewrite them at the LaTeX level (structure-preserving) before parsing:
 //   - accents \overset{̂}{H} → {H}  (styling, irrelevant)
 //   - vector calculus \nabla·/×/²/  → single operator symbols we recognise later
-//   - \underset{k}{\sum} → \sum_{k};  \genfrac stacked conditions → a list
+//   - \underset{k}{\sum} → \sum_{k};  \genfrac → \binom or a list (see genfrac)
 //   - MathJax fences split across rows: \left(\right. … \left.\right) → \left( … \right)
 //   - spellings CE lacks: \neq → \ne,  \| → \Vert,  \hdots → \ldots,  \textrm → \text
 //   - Dirac bra-ket ⟨ψ|H|ψ⟩ → Braket(ψ, H, ψ)
 const FENCE = String.raw`(\\[{}|]|\\[lr]?[vV]ert|[()[\]|])`
 export function cleanLatex(latex) {
-    return braket(underset(latex
+    return braket(extremumArgs(underset(genfrac(latex
         .replace(/\\overset\{[^{}]*\}/g, "")
         .replace(/[̀-ͯ⃐-⃿]/g, "")
         .replace(/\\nabla\s*\^\s*\{?2\}?/g, "\\operatorname{Laplacian}")
         .replace(/\\nabla\s*\\cdot/g, "\\operatorname{Div}")
         .replace(/\\nabla\s*\\times/g, "\\operatorname{Curl}")
-        .replace(/\\nabla/g, "\\operatorname{Grad}")
-        .replace(/\\genfrac\{\}\{\}\{0pt\}\{\}\{([^{}]*)\}\{([^{}]*)\}/g, "$1, $2"))
+        .replace(/\\nabla/g, "\\operatorname{Grad}")))
         .replace(new RegExp(String.raw`\\left\s*${FENCE}\s*\\right\.`, "g"), "\\left$1")
         .replace(new RegExp(String.raw`\\left\.\s*\\right\s*${FENCE}`, "g"), "\\right$1")
         .replace(/\\neq\b/g, "\\ne")
         .replace(/\\\|/g, "\\Vert")
         .replace(/\\hdots/g, "\\ldots")
         .replace(/\\textrm\{\s*\}/g, " ")
-        .replace(/\\textrm\{/g, "\\text{"))
+        .replace(/\\textrm\{/g, "\\text{")))
 }
 
 // Dirac notation → function-call form Compute Engine can parse. The bars | that
@@ -117,6 +211,19 @@ export function normaliseLatex(ce, latex) {
     return { mathjson, ...normalise(mathjson) }
 }
 
+// MathML → LaTeX with multi-letter identifiers marked (see markIdentifiers).
+export const mathmlToLatex = mathml => markIdentifiers(MathMLToLaTeX.convert(mathml))
+
+// A symbol's MathML (as stored in "in defining formula" statements) → the same
+// canonical variable name the formula's own parse produces, so symbol meanings
+// join onto formula variables exactly. null if it isn't a single symbol.
+export function symbolName(ce, mathml) {
+    try {
+        const node = toCanonical(ce.parse(cleanLatex(mathmlToLatex(mathml)), { canonical: false }).json)
+        return node.kind === "var" || node.kind === "const" ? node.name : null
+    } catch { return null }
+}
+
 // formulas: [{ id, label, subject, mathml }]  →  { records, stats, failures }
 export function processFormulas(formulas, source) {
     const ce = createEngine()
@@ -127,7 +234,7 @@ export function processFormulas(formulas, source) {
     for (const f of formulas) {
         let rows
         try {
-            rows = splitSystems(cleanLatex(MathMLToLaTeX.convert(f.mathml)))
+            rows = splitSystems(cleanLatex(mathmlToLatex(f.mathml)))
         } catch (err) {
             stats.failed++
             failures.push({ ...f, error: err.message })
@@ -169,6 +276,19 @@ export function report(source, stats, failures, records) {
     console.log(`  failed  ${String(stats.failed).padStart(4)}  ${pct(stats.failed)}   (MathML→LaTeX or parse threw)`)
     for (const [k, n] of Object.entries(stats))
         if (k !== "ok" && k !== "partial" && k !== "failed") console.log(`  ${k.padEnd(7)} ${String(n).padStart(4)}  ${pct(n)}`)
+
+    // How well symbol meanings join onto the parsed variables.
+    const ok = records.filter(r => r.status === "ok")
+    let vars = 0, known = 0
+    const walk = (n, q, seen) => {
+        if (n.kind === "op") return n.args.forEach(c => walk(c, q, seen))
+        if (n.kind !== "var" || seen.has(n.name)) return
+        seen.add(n.name); vars++
+        if (q?.[n.name]) known++
+    }
+    for (const r of ok) walk(r.canonical, r.quantities, new Set())
+    const withMeaning = ok.filter(r => r.quantities).length
+    console.log(`  symbol meanings: ${withMeaning}/${ok.length} parsed formulas; ${known}/${vars} variables (${(100 * known / (vars || 1)).toFixed(0)}%) know what they stand for`)
 
     const byHash = new Map()
     for (const r of records) if (r.status === "ok") (byHash.get(r.structuralHash) ?? byHash.set(r.structuralHash, []).get(r.structuralHash)).push(r)

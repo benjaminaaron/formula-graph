@@ -98,6 +98,24 @@ webapp/          the Vite web app
 This project was developed with [Claude Code](https://claude.com/claude-code), Anthropic's agentic
 coding tool.
 
+## Data sources and licences
+
+Each source keeps its own terms; `data/provenance.json` records exactly what was fetched, from where and when.
+
+- **MathModDB** — A. Shehu, B. Schembera, B. Schmidt, C. Biedinger, J. Fiedler, M. Reidelbach and
+  T. Koprucki, *MathModDB – An Ontology and Knowledge Graph for Mathematical Models*, v2.0.0, MaRDI,
+  [doi:10.5281/zenodo.22010129](https://doi.org/10.5281/zenodo.22010129). Fetched from the
+  [MaRDI portal](https://portal.mardi4nfdi.de/), whose structured data is available under
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- **Wikidata** — [Wikidata](https://www.wikidata.org/) contributors; structured data under
+  [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- **Wikipedia** — article titles, topic-sidebar titles and category names (the Wikidata domains), by English
+  [Wikipedia](https://en.wikipedia.org/) contributors, under
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); each entry links to its article.
+
+The data in `data/` and `webapp/public/` is derived from these sources. Because the MaRDI portal and
+Wikipedia licences are ShareAlike, it is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## License
 
-Data from MathModDB / MaRDI and Wikidata. Code released under the [MIT License](LICENSE).
+Code released under the [MIT License](LICENSE). Data: see [Data sources and licences](#data-sources-and-licences).

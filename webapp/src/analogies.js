@@ -158,7 +158,7 @@ function occurrenceEl(o) {
     const legend = o.variables.length
         ? `<ul class="legend">${o.variables.map(v =>
             `<li><span class="legend-sym" data-sym="${escapeHtml(v.sym)}"></span><span class="legend-name">${escapeHtml(v.label)}</span></li>`).join("")}</ul>`
-        : `<p class="legend-none">No symbol annotations for this equation (Wikidata).</p>`
+        : `<p class="legend-none">The source records no symbol meanings for this equation.</p>`
     // How much of the whole equation this shape spans — and, when it's only a part
     // and we know the quantities, which sub-expression matched.
     const partial = o.coverage != null && o.coverage < 100

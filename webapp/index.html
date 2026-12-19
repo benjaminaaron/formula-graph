@@ -89,8 +89,9 @@ fgd:mathmoddb-Q6674255-n0 a fg:Operation ;
 
             <h2><span class="step">4</span>Meaning: what each symbol stands for</h2>
             <p>
-                Structure alone can't tell an analogy from a coincidence. MathModDB records what each symbol
-                represents, so we link every variable to its
+                Structure alone can't tell an analogy from a coincidence. Both sources record what symbols
+                represent — MathModDB per formula, Wikidata through each symbol's "symbol represents"
+                (<code>P9758</code>) qualifier — so we link every variable we can to its
                 <span class="term" data-tip="What a symbol physically stands for — e.g. electrical conductivity.">quantity kind</span>.
                 The graph then knows that in Ohm's law <span class="fx">σ</span> is electrical conductivity and
                 <span class="fx">E</span> an electric field — not just "slot&nbsp;1" and "slot&nbsp;2".
@@ -99,10 +100,10 @@ fgd:mathmoddb-Q6674255-n0 a fg:Operation ;
     fg:name        "sigma" ;
     fg:quantityKind  &lt;…/entity/Q6673713&gt; .   # electrical conductivity</code></pre>
             <p class="muted">
-                Wikidata equations carry no symbol annotations. For those, the graph reads the <em>domain</em> off
-                each equation's English Wikipedia article instead — the topic sidebar ("Electromagnetism" on
-                Ampère's law) and the article's categories — every label taken verbatim from a page the formula
-                links back to. Traceable, not inferred.
+                Wikidata annotates far fewer symbols than MathModDB (about one in five, against two in three), and
+                records no research field. So the graph also reads each Wikidata equation's <em>domain</em> off its
+                English Wikipedia article — the topic sidebar ("Electromagnetism" on Ampère's law) and the article's
+                categories — every label taken verbatim from a page the formula links back to. Traceable, not inferred.
             </p>
 
             <h2><span class="step">5</span>Motifs across fields</h2>

@@ -100,9 +100,10 @@ function setQuery(text) { ta().value = text; updateHighlight() }
 const escapeHtml = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]))
 const tip = (word, text) => `<span class="term" data-tip="${escapeHtml(text)}">${word}</span>`
 
-async function count(where) {
+async function count(where, distinct) {
     try {
-        const r = await sparqlSelect(`${PREFIXES}\nSELECT (COUNT(*) AS ?n) WHERE { ${where} }`, [store])
+        const what = distinct ? `DISTINCT ${distinct}` : "*"
+        const r = await sparqlSelect(`${PREFIXES}\nSELECT (COUNT(${what}) AS ?n) WHERE { ${where} }`, [store])
         return Number(r[0]?.n ?? 0)
     } catch { return 0 }
 }
@@ -111,7 +112,7 @@ async function renderSummary() {
     const [formulae, motifs, kinds, links] = await Promise.all([
         count("?f a fg:Formula ."),
         count("?m a fg:Motif ."),
-        count("?k a mathmoddb:QuantityKind ."),
+        count("?v fg:quantityKind ?k .", "?k"),
         count("?a owl:sameAs ?b ."),
     ])
     const n = x => `<b>${x.toLocaleString()}</b>`
@@ -120,7 +121,7 @@ async function renderSummary() {
         `${tip("formulae", "Central scientific equations, each normalised to a typed syntax tree.")} ` +
         `normalised into ${n(store.size)} ${tip("triples", "Subject–predicate–object statements — the graph's data model.")}, ` +
         `with ${n(motifs)} shared ${tip("motifs", "Subtree shapes that recur across different formulae.")}, ` +
-        `${n(kinds)} ${tip("quantity kinds", "What a symbol physically stands for, e.g. electrical conductivity.")}, ` +
+        `${n(kinds)} ${tip("quantity kinds", "What a symbol stands for, e.g. electrical conductivity — read from MathModDB and Wikidata.")}, ` +
         `and ${n(links)} cross-source ${tip("identity links", "owl:sameAs links joining the same law across both sources.")}.`
 }
 

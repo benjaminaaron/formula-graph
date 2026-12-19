@@ -8,6 +8,7 @@ import { execSync } from "child_process"
 import { existsSync, readFileSync, statSync, writeFileSync } from "fs"
 import { dirname, resolve } from "path"
 import { fileURLToPath } from "url"
+import { SOURCES } from "../core/sources.js"
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..")
 const at = f => resolve(ROOT, f)
@@ -26,7 +27,7 @@ const inputs = Object.fromEntries(Object.entries(provenance).map(([f, r]) => [f,
 
 // Per-source counts, read from the normalised records.
 const sources = {}
-for (const src of ["mathmoddb", "wikidata", "wikipedia", "arxiv", "biomodels", "arqmath"]) {
+for (const src of SOURCES) {
     const f = at(`data/${src}/normalised.jsonl`)
     if (!existsSync(f)) continue
     const recs = readFileSync(f, "utf8").trim().split("\n").map(l => JSON.parse(l))
@@ -35,8 +36,7 @@ for (const src of ["mathmoddb", "wikidata", "wikipedia", "arxiv", "biomodels", "
 }
 
 const OUTPUTS = [
-    "data/mathmoddb/normalised.jsonl", "data/wikidata/normalised.jsonl", "data/wikipedia/normalised.jsonl",
-    "data/arxiv/normalised.jsonl", "data/biomodels/normalised.jsonl", "data/arqmath/normalised.jsonl",
+    ...SOURCES.map(s => `data/${s}/normalised.jsonl`),
     "data/motifs.ttl", "data/knowledge-graph.ttl", "data/analogies.json", "data/review.jsonl",
 ]
 const outputs = Object.fromEntries(OUTPUTS.filter(f => existsSync(at(f))).map(f => [f, { bytes: statSync(at(f)).size, sha256: sha256(f) }]))

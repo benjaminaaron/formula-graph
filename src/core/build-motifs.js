@@ -15,7 +15,8 @@
 import { newStore, storeToTurtle, getRdf } from "@foerderfunke/sem-ops-utils"
 import { computeMotifs, persistable, render, renderWith, sanitize, parse } from "./motifs-lib.js"
 import { FG, FGD } from "./ast-to-rdf.js"
-import { readFileSync, writeFileSync } from "fs"
+import { writeFileSync } from "fs"
+import { loadRecords, webUrl as recordUrl } from "./sources.js"
 import { fileURLToPath } from "url"
 import { dirname, resolve } from "path"
 
@@ -24,8 +25,7 @@ const RDF = "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 const RDFS = "http://www.w3.org/2000/01/rdf-schema#"
 const XSD = "http://www.w3.org/2001/XMLSchema#"
 
-const load = f => readFileSync(resolve(DIR, "../../data", f), "utf8").trim().split("\n").map(l => JSON.parse(l))
-const recs = [...load("mathmoddb/normalised.jsonl"), ...load("wikidata/normalised.jsonl")]
+const recs = loadRecords()
 
 // Keep motifs that bridge ≥2 distinct laws and are real shapes (not glue/notation).
 const motifs = computeMotifs(recs).filter(d => d.families >= 2 && persistable(d))
@@ -60,13 +60,8 @@ console.log(`  top reach: ${motifs.slice(0, 3).map(d => `${render(d.key)} (${d.f
 // explaining each symbol (from the quantity kinds). The shared structure is drawn
 // once per shape from its skeleton, not per equation. Fillings are deduped by
 // their dimensional signature so we list distinct physics, not variants.
-// Human-facing "normal view". Wikidata's /wiki/Q… is already the public page,
-// but the MaRDI portal's /wiki/Item:Q… is the internal editing view (it warns and
-// redirects to /wiki/<Label>) — so link MathModDB by its label instead.
-const wikiTitle = s => encodeURIComponent((s.charAt(0).toUpperCase() + s.slice(1)).replace(/ /g, "_"))
-const webUrl = o => o.source === "wikidata"
-    ? "https://www.wikidata.org/wiki/" + o.id
-    : "https://portal.mardi4nfdi.de/wiki/" + wikiTitle(o.label)
+// Human-facing page of an occurrence (see sources.js).
+const webUrl = o => recordUrl(o.rec || o)
 
 // AST node counts (operators + operands) — coverage = how much of the whole
 // equation the matched subtree spans. The matched subtree is shape-congruent to
@@ -119,11 +114,11 @@ for (const d of motifs) {
     }
     if (bySig.size < 2) continue // needs ≥2 distinct physics to be an analogy
 
-    // Wikidata equations without full symbol meanings can't be deduped by
-    // signature — keep them by name; each still renders its real equation.
+    // Equations without full symbol meanings can't be deduped by signature —
+    // keep them by name; each still renders its real equation.
     const named = new Set([...bySig.values()].map(o => o.label)), wd = []
     for (const o of d.occ) {
-        if (o.source !== "wikidata" || named.has(o.label) || o.sig.every(Boolean)) continue
+        if (named.has(o.label) || o.sig.every(Boolean)) continue
         named.add(o.label)
         wd.push(o)
     }

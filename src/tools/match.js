@@ -3,15 +3,14 @@
 // hash, and reports non-trivial skeletons shared across sources.
 //   npm run match   (node src/tools/match.js)
 
-import { readFileSync } from "fs"
+import { loadRecords } from "../core/sources.js"
 import { fileURLToPath } from "url"
 import { dirname, resolve } from "path"
 
 const DIR = dirname(fileURLToPath(import.meta.url))
-const load = f => readFileSync(resolve(DIR, "../../data", f), "utf8").trim().split("\n")
     .map(l => JSON.parse(l)).filter(r => r.status === "ok")
 
-const recs = [...load("mathmoddb/normalised.jsonl"), ...load("wikidata/normalised.jsonl")]
+const recs = loadRecords()
 
 // Complexity of a skeleton = number of operator nodes. Filter out trivial shapes
 // (bare equalities, single products) that match everything and mean nothing.

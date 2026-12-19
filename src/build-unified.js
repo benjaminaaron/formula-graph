@@ -1,4 +1,4 @@
-// Merge both source graphs + the vocabulary into one queryable store, and add
+// Merge the source graphs + the vocabulary into one queryable store, and add
 // cross-source identity links: a MathModDB formula and a Wikidata formula that
 // are the SAME law (MathModDB items carry the Wikidata QID via portal P12) are
 // linked with owl:sameAs. This is deduplication-by-identity — structural twins
@@ -7,7 +7,8 @@
 
 import { storeFromTurtles, storeToTurtle, turtleToDataset, getRdf } from "@foerderfunke/sem-ops-utils"
 import { FG, FGD, MMODDB } from "./core/ast-to-rdf.js"
-import { readFileSync, writeFileSync } from "fs"
+import { existsSync, readFileSync, writeFileSync } from "fs"
+import { SOURCES } from "./core/sources.js"
 import { fileURLToPath } from "url"
 import { dirname, resolve } from "path"
 
@@ -20,11 +21,11 @@ const OWL_SAMEAS = "http://www.w3.org/2002/07/owl#sameAs"
 const P12 = "https://portal.mardi4nfdi.de/prop/direct/P12" // portal → Wikidata QID
 const WD_ENTITY = "http://www.wikidata.org/entity/"
 
-// Merge vocabulary + both graphs + the cross-source motif layer.
+// Merge vocabulary + every built source graph + the cross-source motif layer.
+const graphs = SOURCES.map(s => d(`${s}/graph.ttl`)).filter(existsSync)
 const store = storeFromTurtles([
     readFileSync(d("formula-graph-vocab.ttl"), "utf8"),
-    readFileSync(d("mathmoddb/graph.ttl"), "utf8"),
-    readFileSync(d("wikidata/graph.ttl"), "utf8"),
+    ...graphs.map(f => readFileSync(f, "utf8")),
     readFileSync(d("motifs.ttl"), "utf8"),
 ])
 

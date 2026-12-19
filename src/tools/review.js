@@ -5,6 +5,7 @@
 //
 // Usage: npm run review   (also part of npm run build)
 import { existsSync, readFileSync, writeFileSync } from "fs"
+import { SOURCES, webUrl } from "../core/sources.js"
 import { dirname, resolve } from "path"
 import { fileURLToPath } from "url"
 
@@ -35,12 +36,10 @@ const causeOf = ({ code, at }) => {
     return head ? `${code} ${head}` : code
 }
 
-const urlOf = r => r.source === "wikidata"
-    ? `https://www.wikidata.org/wiki/${r.id.split("#")[0]}`
-    : r.sourceItem.replace("/entity/", "/wiki/Item:")
+const urlOf = r => r.source === "mathmoddb" && r.sourceItem ? r.sourceItem.replace("/entity/", "/wiki/Item:") : webUrl(r)
 
 const queue = []
-for (const src of ["mathmoddb", "wikidata"]) {
+for (const src of SOURCES) {
     const file = resolve(DATA, src, "normalised.jsonl")
     if (!existsSync(file)) continue
     for (const line of readFileSync(file, "utf8").trim().split("\n")) {

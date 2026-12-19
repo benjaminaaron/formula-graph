@@ -8,13 +8,12 @@
 //   node src/tools/motifs.js
 
 import { computeMotifs, render, meaningful } from "../core/motifs-lib.js"
-import { readFileSync } from "fs"
+import { loadRecords } from "../core/sources.js"
 import { fileURLToPath } from "url"
 import { dirname, resolve } from "path"
 
 const DIR = dirname(fileURLToPath(import.meta.url))
-const load = f => readFileSync(resolve(DIR, "../../data", f), "utf8").trim().split("\n").map(l => JSON.parse(l))
-const recs = [...load("mathmoddb/normalised.jsonl"), ...load("wikidata/normalised.jsonl")]
+const recs = loadRecords()
 
 const all = computeMotifs(recs)
 const digested = all.filter(d => d.families >= 2)

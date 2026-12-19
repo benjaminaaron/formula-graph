@@ -1,0 +1,189 @@
+// Normalise raw MathJSON (from Compute Engine) into a canonical, typed AST for
+// structural comparison. Source-agnostic: LaTeX (Wikidata) and MathML→LaTeX
+// (MathModDB) both arrive here as MathJSON.
+//
+// Canonical node kinds:
+//   { kind: "op",    op: "Multiply", args: [ … ], hash }   internal / operator
+//   { kind: "var",   name: "sigma", slot: 0, hash }         free symbol (slot = abstraction)
+//   { kind: "num",   value: 2, hash }                        numeric literal
+//   { kind: "const", name: "Pi", hash }                      true mathematical constant
+//
+// Returns a `skeleton` (variable-abstracted S-expr, the comparison key), a
+// `structuralHash`, per-node Merkle `hash`es (for subtree indexing), and a
+// `status` (ok | partial | empty). "partial" = the parser left an Error node.
+
+import { createHash } from "crypto"
+
+const OP_RENAME = { InvisibleOperator: "Multiply", Equivalent: "Equal", Assign: "Equal" }
+
+// Genuine math constants kept as constants; everything else Compute Engine calls
+// a "constant" (e.g. letter G → CatalanConstant) is a domain variable — downgrade.
+const REAL_CONSTANTS = new Set(["Pi", "ExponentialE", "ImaginaryUnit", "Infinity"])
+const CONST_TO_GLYPH = { CatalanConstant: "G", GoldenRatio: "φ", EulerGamma: "γ" }
+
+const STYLE_WRAPPERS = new Set(["Hat", "Vec", "OverBar", "Overline", "Bar", "Tilde", "OverArrow", "OverRightArrow", "Underline", "Underbar"])
+const DIFF_SYMS = new Set(["d", "partial", "PartialDifferentialD", "differentialD", "∂"])
+// Prefix operator symbols injected by the driver's LaTeX preprocessing
+// (vector calculus + Dirac bra-ket): a leading InvisibleOperator factor.
+const NABLA_OPS = { Grad: "Grad", Div: "Div", Curl: "Curl", Laplacian: "Laplacian", Braket: "Braket", Bra: "Bra", Ket: "Ket" }
+
+const COMMUTATIVE = new Set(["Add", "Multiply", "Equal", "And", "Or"])
+const FLATTEN = new Set(["Add", "Multiply", "And", "Or"])
+
+export function containsError(node) {
+    if (Array.isArray(node)) return node[0] === "Error" || node.some(containsError)
+    if (node && typeof node === "object") return Object.values(node).some(containsError)
+    return false
+}
+
+const isDict = n => n && typeof n === "object" && !Array.isArray(n)
+const isNode = (n, head) => Array.isArray(n) && n[0] === head
+
+// Render a subscript / index expression to a compact identifier suffix so that
+// c_{S2}, k_{-1}, H_0 each become ONE variable name rather than an operation.
+function flattenSub(node) {
+    if (typeof node === "number") return String(node)
+    if (typeof node === "string") return node
+    if (isDict(node)) return String(node.num ?? node.sym ?? node.str ?? "")
+    if (Array.isArray(node)) {
+        const [h, ...a] = node
+        if (h === "Negate") return "-" + flattenSub(a[0])
+        if (h === "Subtract") return flattenSub(a[0]) + "-" + flattenSub(a[1])
+        if (h === "Add") return a.map(flattenSub).join("+")
+        return a.map(flattenSub).join("")
+    }
+    return String(node)
+}
+
+const symName = node => (typeof node === "string" ? node : isDict(node) ? String(node.sym ?? "") : flattenSub(node))
+
+function classifySymbol(raw) {
+    if (REAL_CONSTANTS.has(raw)) return { kind: "const", name: raw }
+    if (raw in CONST_TO_GLYPH) return { kind: "var", name: CONST_TO_GLYPH[raw] }
+    return { kind: "var", name: raw }
+}
+
+// Is `node` a differential factor (d, ∂, or a PartialDerivative node)?
+const isDiffFactor = n => (typeof n === "string" && DIFF_SYMS.has(n)) || isNode(n, "PartialDerivative")
+
+// Match a product whose leading factor is a differential:  d·f / ∂·f  → f
+function matchDiff(node) {
+    if (!Array.isArray(node)) return null
+    const [h, ...factors] = node
+    if ((h !== "InvisibleOperator" && h !== "Multiply") || factors.length < 2) return null
+    if (!isDiffFactor(factors[0])) return null
+    const rest = factors.slice(1)
+    return { expr: rest.length === 1 ? rest[0] : ["InvisibleOperator", ...rest] }
+}
+
+// Divide(d·f, d·x) → Derivative(f, x).
+function tryDerivative(head, args) {
+    if (head !== "Divide") return null
+    const num = matchDiff(args[0]), den = matchDiff(args[1])
+    if (num && den) return { kind: "op", op: "Derivative", args: [toCanonical(num.expr), toCanonical(den.expr)] }
+    return null
+}
+
+// ∂_t u  =  InvisibleOp(PartialDerivative(_, t, _), u)  → Derivative(u, t)
+function tryPartialProduct(args) {
+    const pd = args[0]
+    if (!isNode(pd, "PartialDerivative")) return null
+    const wrt = pd[2] // the variable slot; "Nothing" when absent
+    if (wrt === "Nothing" || wrt == null) return null
+    const rest = args.slice(1)
+    const operand = rest.length === 1 ? rest[0] : ["InvisibleOperator", ...rest]
+    return { kind: "op", op: "Derivative", args: [toCanonical(operand), toCanonical(wrt)] }
+}
+
+// InvisibleOp(Grad|Div|Curl|Laplacian, f)  → the vector-calculus operator on f.
+function tryNabla(args) {
+    if (typeof args[0] !== "string" || !(args[0] in NABLA_OPS)) return null
+    const rest = args.slice(1)
+    if (!rest.length) return null
+    const operand = rest.length === 1 ? rest[0] : ["InvisibleOperator", ...rest]
+    return { kind: "op", op: NABLA_OPS[args[0]], args: [toCanonical(operand)] }
+}
+
+// ── raw MathJSON → canonical AST ──────────────────────────────────────────────
+export function toCanonical(node) {
+    if (typeof node === "number") return { kind: "num", value: node }
+    if (typeof node === "string") return classifySymbol(node)
+    if (isDict(node)) {
+        if ("num" in node) return { kind: "num", value: Number(node.num) }
+        if ("sym" in node) return classifySymbol(String(node.sym))
+        if ("str" in node) return { kind: "var", name: String(node.str) }
+    }
+    if (Array.isArray(node)) {
+        let [h, ...args] = node
+        if (typeof h !== "string") return { kind: "op", op: "Apply", args: node.map(toCanonical) }
+        if (STYLE_WRAPPERS.has(h)) return toCanonical(args[0])
+        if (h === "Delimiter" && args.length === 1) return toCanonical(args[0]) // strip grouping parens
+        if (h === "Subscript") return classifySymbol(symName(args[0]) + "_" + flattenSub(args[1]))
+        const deriv = tryDerivative(h, args)
+        if (deriv) return deriv
+        if (h === "InvisibleOperator" || h === "Multiply") {
+            return tryNabla(args) || tryPartialProduct(args) || finishOp(h, args)
+        }
+        return finishOp(h, args)
+    }
+    return { kind: "var", name: String(node) }
+}
+
+function finishOp(h, args) {
+    h = OP_RENAME[h] || h
+    let cArgs = args.map(toCanonical)
+    if (FLATTEN.has(h)) cArgs = cArgs.flatMap(c => (c.kind === "op" && c.op === h ? c.args : [c]))
+    if (COMMUTATIVE.has(h)) cArgs = cArgs.slice().sort((a, b) => shapeSkeleton(a).localeCompare(shapeSkeleton(b)))
+    return { kind: "op", op: h, args: cArgs }
+}
+
+// ── skeletons ─────────────────────────────────────────────────────────────────
+function shapeSkeleton(n) {
+    if (n.kind === "op") return `(${n.op} ${n.args.map(shapeSkeleton).join(" ")})`
+    if (n.kind === "num") return String(n.value)
+    if (n.kind === "const") return n.name
+    return "?"
+}
+
+function slotSkeleton(n) {
+    if (n.kind === "op") return `(${n.op} ${n.args.map(slotSkeleton).join(" ")})`
+    if (n.kind === "num") return String(n.value)
+    if (n.kind === "const") return n.name
+    return `?${n.slot}`
+}
+
+function assignSlots(root) {
+    const map = new Map()
+    const walk = n => {
+        if (n.kind === "var") { if (!map.has(n.name)) map.set(n.name, map.size); n.slot = map.get(n.name) }
+        else if (n.kind === "op") n.args.forEach(walk)
+    }
+    walk(root)
+    return map.size
+}
+
+const sha = s => createHash("sha256").update(s).digest("hex").slice(0, 16)
+
+// Per-node Merkle hash of the slot skeleton — enables subtree indexing.
+function annotateHashes(node) {
+    if (node.kind === "op") node.args.forEach(annotateHashes)
+    node.hash = sha(slotSkeleton(node))
+    return node
+}
+
+// ── public entry ──────────────────────────────────────────────────────────────
+export function normalise(mathjson) {
+    if (mathjson === null || mathjson === undefined) return { status: "empty" }
+    const canonical = toCanonical(mathjson)
+    const varCount = assignSlots(canonical)
+    annotateHashes(canonical)
+    const skeleton = slotSkeleton(canonical)
+    return {
+        status: containsError(mathjson) ? "partial" : "ok",
+        canonical,
+        skeleton,
+        shape: shapeSkeleton(canonical),
+        structuralHash: canonical.hash,
+        varCount,
+    }
+}

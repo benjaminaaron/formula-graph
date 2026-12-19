@@ -1,0 +1,163 @@
+// Persist shared structural motifs as first-class nodes in the graph, so the
+// cross-domain analogies the CLI report surfaces become QUERYABLE in the unified
+// store instead of living only in a script's output.
+//
+//   fgd:motif-<hash>  a fg:Motif ;
+//       rdfs:label "a = b / c" ;          # readable form
+//       fg:skeleton "(Equal ?0 (Divide ?1 ?2))" ;
+//       fg:opCount 2 ; fg:lawCount 26 ;   # reach across DISTINCT laws
+//       fg:occursIn fgd:mathmoddb-Q…, fgd:wikidata-Q… .
+//
+// With the variables already carrying fg:quantityKind, a motif + its formulas is
+// a dimensional analogy in one join: same shape, the quantities each slot means.
+//   node src/core/build-motifs.js  →  data/motifs.ttl
+
+import { newStore, storeToTurtle, getRdf } from "@foerderfunke/sem-ops-utils"
+import { computeMotifs, persistable, render, renderWith, sanitize, parse } from "./motifs-lib.js"
+import { FG, FGD } from "./ast-to-rdf.js"
+import { readFileSync, writeFileSync } from "fs"
+import { fileURLToPath } from "url"
+import { dirname, resolve } from "path"
+
+const DIR = dirname(fileURLToPath(import.meta.url))
+const RDF = "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+const RDFS = "http://www.w3.org/2000/01/rdf-schema#"
+const XSD = "http://www.w3.org/2001/XMLSchema#"
+
+const load = f => readFileSync(resolve(DIR, "../../data", f), "utf8").trim().split("\n").map(l => JSON.parse(l))
+const recs = [...load("mathmoddb/normalised.jsonl"), ...load("wikidata/normalised.jsonl")]
+
+// Keep motifs that bridge ≥2 distinct laws and are real shapes (not glue/notation).
+const motifs = computeMotifs(recs).filter(d => d.families >= 2 && persistable(d))
+    .sort((a, b) => b.families - a.families || b.ops - a.ops)
+
+const rdf = getRdf()
+const store = newStore()
+const nn = uri => rdf.namedNode(uri)
+const str = s => rdf.literal(String(s))
+const int = n => rdf.literal(String(n), nn(XSD + "integer"))
+const add = (s, p, o) => store.addQuad(rdf.quad(nn(s), nn(p), o))
+
+for (const d of motifs) {
+    const M = FGD + "motif-" + d.id
+    add(M, RDF + "type", nn(FG + "Motif"))
+    add(M, RDFS + "label", str(render(d.key)))
+    add(M, FG + "skeleton", str(d.key))
+    add(M, FG + "opCount", int(d.ops))
+    add(M, FG + "lawCount", int(d.families))
+    const forms = new Set(d.occ.map(o => FGD + o.source + "-" + sanitize(o.id)))
+    for (const f of forms) add(M, FG + "occursIn", nn(f))
+}
+
+const ttl = await storeToTurtle(store, { fg: FG, fgd: FGD })
+writeFileSync(resolve(DIR, "../../data/motifs.ttl"), ttl)
+console.log(`✓ ${motifs.length} shared motifs → data/motifs.ttl (${store.size} triples)`)
+console.log(`  top reach: ${motifs.slice(0, 3).map(d => `${render(d.key)} (${d.families})`).join(", ")}`)
+
+// Cross-field analogies for the webapp: a shape whose slots are filled by
+// genuinely DIFFERENT quantities in different named equations. Every occurrence
+// carries the ACTUAL equation — its LaTeX (rendered in the browser) and a legend
+// explaining each symbol (from the quantity kinds). The shared structure is drawn
+// once per shape from its skeleton, not per equation. MathModDB fillings are
+// deduped by their dimensional signature so we list distinct physics, not variants.
+// Human-facing "normal view". Wikidata's /wiki/Q… is already the public page,
+// but the MaRDI portal's /wiki/Item:Q… is the internal editing view (it warns and
+// redirects to /wiki/<Label>) — so link MathModDB by its label instead.
+const wikiTitle = s => encodeURIComponent((s.charAt(0).toUpperCase() + s.slice(1)).replace(/ /g, "_"))
+const webUrl = o => o.source === "wikidata"
+    ? "https://www.wikidata.org/wiki/" + o.id
+    : "https://portal.mardi4nfdi.de/wiki/" + wikiTitle(o.label)
+
+// AST node counts (operators + operands) — coverage = how much of the whole
+// equation the matched subtree spans. The matched subtree is shape-congruent to
+// the motif skeleton, so its node count is a property of the motif; the formula's
+// is counted from its canonical tree. Whole-formula matches come out at 100%.
+const nodeCount = n => 1 + (n.kind === "op" ? n.args.reduce((s, c) => s + nodeCount(c), 0) : 0)
+const skelNodes = node => 1 + (node.args ? node.args.reduce((s, c) => s + skelNodes(c), 0) : 0)
+
+// Ordered distinct leaf symbols of a formula, each with its quantity kind if known.
+const legendOf = rec => {
+    const q = rec.quantities || {}, seen = new Set(), out = []
+    const walk = n => {
+        if (n.kind === "op") return n.args.forEach(walk)
+        if (n.kind !== "var" && n.kind !== "const") return
+        if (seen.has(n.name)) return
+        seen.add(n.name)
+        if (q[n.name]?.label) out.push({ sym: n.name, label: q[n.name].label })
+    }
+    walk(rec.canonical)
+    return out
+}
+// Enrich a single occurrence into a self-contained, renderable entry.
+const enrich = (o, motifKey, motifNodes) => {
+    const rec = o.rec // the exact record this occurrence came from (not an id lookup)
+    const fmNodes = rec?.canonical ? nodeCount(rec.canonical) : null
+    return {
+        formula: o.label, source: o.source, field: o.field, url: webUrl(o),
+        latex: rec?.latex || o.latex || null,
+        signature: o.sig?.every(Boolean) ? renderWith(motifKey, o.sig) : null,
+        variables: rec ? legendOf(rec) : [],
+        // Wikipedia-sourced domain (Wikidata equations): { primary, tags, url }.
+        domain: rec?.domain || null,
+        // Percent of the whole equation this shape spans (100% = it IS the equation).
+        coverage: fmNodes ? Math.round(motifNodes / fmNodes * 100) : null,
+    }
+}
+
+const analogies = []
+for (const d of motifs) {
+    // MathModDB fillings, deduped by DIMENSIONAL signature: for a result form
+    // (a = …) the left slot is just the named result, so "X = rate/rate" for many
+    // enzyme variants collapses to one; genuinely different right-hand physics stays.
+    const bySig = new Map()
+    for (const o of d.occ) {
+        if (o.source !== "mathmoddb" || !o.sig.length || !o.sig.every(Boolean)) continue
+        const dimKey = (d.info.top === "Equal" ? o.sig.slice(1) : o.sig).join(" · ")
+        if (!bySig.has(dimKey)) bySig.set(dimKey, o)
+    }
+    if (bySig.size < 2) continue // needs ≥2 distinct physics to be an analogy
+
+    // Wikidata carries no quantity kinds, so it can't be deduped by signature —
+    // keep its occurrences by name; each still renders its real equation + tree.
+    const wdSeen = new Set(), wd = []
+    for (const o of d.occ) {
+        if (o.source !== "wikidata" || wdSeen.has(o.label)) continue
+        wdSeen.add(o.label)
+        wd.push(o)
+    }
+
+    // One flat, deduped list of the actual equations behind this shape. Its length
+    // IS the headline count, so what the card says matches what it lists.
+    const motifNodes = skelNodes(parse(d.key))
+    const occurrences = [...[...bySig.values()].slice(0, 12), ...wd.slice(0, 8)].map(o => enrich(o, d.key, motifNodes))
+    // Per-shape average coverage: low = this shape tends to be a small fragment of
+    // much larger equations; 100 = it tends to be the whole equation.
+    const covs = occurrences.map(o => o.coverage).filter(c => c != null)
+    const avgCoverage = covs.length ? Math.round(covs.reduce((s, c) => s + c, 0) / covs.length) : 100
+
+    // Distinct quantity kinds across all fillings = how much different physics this
+    // one shape stands in for. High when a shape spans real fields (a=b/c: permittivity,
+    // viscosity, momentum, stress…); low when one field restates it (enzyme kinetics
+    // reuses the same few quantities), which structural size alone can't tell apart.
+    const quantityDiversity = new Set(
+        d.occ.filter(o => o.sig.every(Boolean)).flatMap(o => o.sig)
+    ).size
+
+    analogies.push({
+        shape: render(d.key),
+        skeleton: d.key,
+        opCount: d.ops,                                            // structural size
+        entryCount: bySig.size,                                    // distinct physics fillings
+        quantityDiversity,                                         // distinct quantities across fillings
+        avgCoverage,                                               // mean % of the equation the shape spans
+        totalEquations: new Set(d.occ.map(o => o.source + ":" + o.id)).size, // every distinct equation, restatements included
+        fieldCount: new Set(d.occ.map(o => o.field).filter(Boolean)).size,  // distinct domains
+        fields: [...new Set(d.occ.map(o => o.field).filter(Boolean))].slice(0, 20),
+        occurrences,
+    })
+}
+// Default order: "most interesting" = the shape standing in for the widest range
+// of different physics. Other orders are applied in the webapp.
+analogies.sort((a, b) => b.quantityDiversity - a.quantityDiversity || b.entryCount - a.entryCount)
+writeFileSync(resolve(DIR, "../../data/analogies.json"), JSON.stringify(analogies, null, 1))
+console.log(`✓ ${analogies.length} cross-field analogies → data/analogies.json`)

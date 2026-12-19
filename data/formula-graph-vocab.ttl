@@ -1,0 +1,86 @@
+@prefix fg:        <https://formula-graph.org/vocab#> .
+@prefix rdf:       <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:       <http://www.w3.org/2002/07/owl#> .
+@prefix prov:      <http://www.w3.org/ns/prov#> .
+@prefix xsd:       <http://www.w3.org/2001/XMLSchema#> .
+@prefix mathmoddb: <https://mardi4nfdi.de/mathmoddb#> .
+
+# Formula-Graph vocabulary.
+# Scope: the OPERATOR STRUCTURE inside a formula — the layer MaRDI/MathModDB and
+# Wikidata do not model. The formula's "outside" (provenance, labels, and the
+# eventual symbol→quantity links) deliberately reuses existing terms so this
+# graph joins onto MaRDI's leaf semantics rather than duplicating them.
+
+fg: a owl:Ontology ;
+    rdfs:label "Formula Graph vocabulary" ;
+    rdfs:comment "Typed abstract syntax trees of scientific formulae for cross-domain structural comparison." .
+
+## Classes ####################################################################
+
+fg:Formula a rdfs:Class ;
+    rdfs:subClassOf mathmoddb:MathematicalFormulation ;
+    rdfs:label "Formula" ;
+    rdfs:comment "A normalized formula: metadata + a typed AST rooted at fg:root. Aligned to the MathModDB ontology — every fg:Formula is asserted as a mathmoddb:MathematicalFormulation and carries mathmoddb:definingFormulation; the AST (fg:root …) is the operator-tree layer MathModDB lacks. Links to its source item via prov:wasDerivedFrom, and to the same formula in another source via owl:sameAs." .
+
+fg:Node a rdfs:Class ;
+    rdfs:label "AST node" ;
+    rdfs:comment "Abstract superclass of all abstract-syntax-tree nodes." .
+
+fg:Operation a rdfs:Class ; rdfs:subClassOf fg:Node ;
+    rdfs:label "Operation" ;
+    rdfs:comment "Internal node: an operator (fg:op) applied to ordered fg:arg children (order via fg:pos). Operators include arithmetic (Add, Multiply, Divide, Power, Sqrt), relations (Equal, Less), calculus (Derivative, Grad, Div, Curl, Laplacian, Integrate) and named functions (Sin, Exp, …)." .
+
+fg:Variable a rdfs:Class ; rdfs:subClassOf fg:Node ;
+    rdfs:label "Variable" ;
+    rdfs:comment "A free symbol, abstracted to a positional fg:slot (co-reference preserved) with its original glyph kept in fg:name. When known, fg:quantityKind links it to the mathmoddb:QuantityKind it represents (e.g. σ → electrical conductivity)." .
+
+fg:Number a rdfs:Class ; rdfs:subClassOf fg:Node ;
+    rdfs:label "Number" ; rdfs:comment "A numeric literal (fg:value); kept, not abstracted, so r^2 ≠ r^3." .
+
+fg:Constant a rdfs:Class ; rdfs:subClassOf fg:Node ;
+    rdfs:label "Constant" ; rdfs:comment "A genuine mathematical constant (fg:name): Pi, ExponentialE, ImaginaryUnit, Infinity." .
+
+fg:Motif a rdfs:Class ;
+    rdfs:label "Motif" ;
+    rdfs:comment "A recurring structural motif: a variable-abstracted subtree SHAPE shared across formulas from different laws (fg:occursIn). rdfs:label is the readable form (a = b · c), fg:skeleton the S-expression, fg:lawCount its reach across distinct laws. A motif plus its formulas' fg:quantityKind links is a dimensional analogy — one shape, different physics." .
+
+## Properties #################################################################
+
+fg:root   a rdf:Property ; rdfs:domain fg:Formula ; rdfs:range fg:Node ; rdfs:label "root" .
+fg:arg    a rdf:Property ; rdfs:domain fg:Operation ; rdfs:range fg:Node ; rdfs:label "argument" .
+fg:pos    a rdf:Property ; rdfs:domain fg:Node ; rdfs:range xsd:integer ; rdfs:label "position" ;
+    rdfs:comment "Index of this node among its parent's fg:arg children (ordering for non-commutative operators)." .
+fg:op     a rdf:Property ; rdfs:domain fg:Operation ; rdfs:range xsd:string ; rdfs:label "operator" .
+fg:slot   a rdf:Property ; rdfs:domain fg:Variable ; rdfs:range xsd:integer ; rdfs:label "slot" .
+fg:name   a rdf:Property ; rdfs:range xsd:string ; rdfs:label "name" .
+fg:value  a rdf:Property ; rdfs:domain fg:Number ; rdfs:label "value" .
+
+fg:hash   a rdf:Property ; rdfs:domain fg:Node ; rdfs:range xsd:string ; rdfs:label "structural hash" ;
+    rdfs:comment "Merkle hash of this node's variable-abstracted subtree. Equal hashes ⇒ structurally identical subexpressions — the basis for cross-domain matching." .
+fg:inFormula a rdf:Property ; rdfs:domain fg:Node ; rdfs:range fg:Formula ; rdfs:label "in formula" .
+fg:quantityKind a rdf:Property ; rdfs:domain fg:Variable ; rdfs:range mathmoddb:QuantityKind ; rdfs:label "quantity kind" ;
+    rdfs:comment "The physical/mathematical quantity this variable represents, reused from MathModDB — the leaf-level meaning under the structure." .
+fg:mathjson a rdf:Property ; rdfs:domain fg:Formula ; rdfs:range xsd:string ; rdfs:label "MathJSON" ;
+    rdfs:comment "The raw MathJSON parse as a JSON string (round-trip/debugging); the same content the fg:root AST expresses as triples." .
+
+fg:occursIn a rdf:Property ; rdfs:domain fg:Motif ; rdfs:range fg:Formula ; rdfs:label "occurs in" ;
+    rdfs:comment "A formula that contains this motif as a subtree." .
+fg:opCount  a rdf:Property ; rdfs:domain fg:Motif ; rdfs:range xsd:integer ; rdfs:label "operator count" .
+fg:lawCount a rdf:Property ; rdfs:domain fg:Motif ; rdfs:range xsd:integer ; rdfs:label "law count" ;
+    rdfs:comment "Number of DISTINCT law families the motif spans — its cross-domain reach." .
+
+fg:skeleton       a rdf:Property ; rdfs:domain fg:Formula ; rdfs:label "skeleton" ;
+    rdfs:comment "Variable-abstracted S-expression. On an fg:Formula: the whole-formula comparison key; on an fg:Motif: the shared subtree shape." .
+fg:structuralHash a rdf:Property ; rdfs:domain fg:Formula ; rdfs:label "structural hash" .
+fg:latex          a rdf:Property ; rdfs:domain fg:Formula ; rdfs:label "LaTeX" .
+fg:source         a rdf:Property ; rdfs:domain fg:Formula ; rdfs:label "source" .
+fg:field          a rdf:Property ; rdfs:domain fg:Formula ; rdfs:label "field" ;
+    rdfs:comment "The domain the formula belongs to — MathModDB's research problem (or its model when no problem is recorded), e.g. \"charge transport\", \"opinion dynamics\"." .
+fg:domain         a rdf:Property ; rdfs:domain fg:Formula ; rdfs:label "domain" ;
+    rdfs:comment "A broad scientific domain read verbatim from the formula's English Wikipedia article — the topic-sidebar title (e.g. \"Electromagnetism\" on Ampère's law). Traceable, not inferred; the source page is rdfs:seeAlso." .
+fg:topic          a rdf:Property ; rdfs:domain fg:Formula ; rdfs:label "topic" ;
+    rdfs:comment "A subject tag taken verbatim from the Wikipedia article's category bar (e.g. \"Electrostatics\", \"Maxwell's equations\"). Finer-grained supporting labels under fg:domain." .
+fg:status         a rdf:Property ; rdfs:domain fg:Formula ; rdfs:label "parse status" ;
+    rdfs:comment "ok | partial | failed. Only ok formulas carry an AST." .
+fg:varCount       a rdf:Property ; rdfs:domain fg:Formula ; rdfs:label "variable count" .

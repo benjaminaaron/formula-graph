@@ -2,7 +2,27 @@
   "name": "formula-graph",
   "author": "benjaminaaron",
   "type": "module",
+  "scripts": {
+    "fetch:mathmoddb": "node src/mathmoddb/fetch.js",
+    "fetch:quantities": "node src/mathmoddb/fetch-quantities.js",
+    "fetch:fields": "node src/mathmoddb/fetch-fields.js",
+    "fetch:wikidata": "node src/wikidata/fetch.js",
+    "fetch:domains": "node src/wikidata/fetch-domains.js",
+    "normalise:mathmoddb": "node src/mathmoddb/normalise.js",
+    "normalise:wikidata": "node src/wikidata/normalise.js",
+    "graph:mathmoddb": "node src/core/build-graph.js data/mathmoddb/normalised.jsonl data/mathmoddb/graph.ttl",
+    "graph:wikidata": "node src/core/build-graph.js data/wikidata/normalised.jsonl data/wikidata/graph.ttl",
+    "graph:motifs": "node src/core/build-motifs.js",
+    "unify": "node src/build-unified.js",
+    "match": "node src/tools/match.js",
+    "motifs": "node src/tools/motifs.js",
+    "query": "node src/tools/query.js",
+    "build": "npm run normalise:mathmoddb && npm run normalise:wikidata && npm run graph:mathmoddb && npm run graph:wikidata && npm run graph:motifs && npm run unify"
+  },
   "dependencies": {
-    "@cortex-js/compute-engine": "^0.33.0"
+    "@comunica/query-sparql": "^5.2.4",
+    "@cortex-js/compute-engine": "^0.33.0",
+    "@foerderfunke/sem-ops-utils": "^0.5.1",
+    "mathml-to-latex": "^1.8.0"
   }
 }

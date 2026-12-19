@@ -2,3 +2,20 @@
 .idea/
 node_modules/
 package-lock.json
+_local
+
+# large / regenerable data artifacts (reproduce via npm run fetch:* / normalise:* / graph:* / unify)
+data/wikidata/source.ttl
+data/*/normalised.jsonl
+data/*/graph.ttl
+data/motifs.ttl
+data/knowledge-graph.ttl
+
+# web app (Vite)
+webapp/node_modules/
+webapp/dist/
+# webapp/public/knowledge-graph.ttl and analogies.json are the data the site serves —
+# commit them (refresh with `npm run data` in webapp/) so GitHub Pages has data to load.
+
+# personal briefing notes (kept local)
+what-is-this-about_formula-graph.md

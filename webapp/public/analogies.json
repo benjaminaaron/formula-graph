@@ -6,7 +6,7 @@
   "entryCount": 24,
   "quantityDiversity": 64,
   "avgCoverage": 89,
-  "totalEquations": 37,
+  "totalEquations": 39,
   "fieldCount": 11,
   "fields": [
    "Michaelis Menten model",
@@ -332,7 +332,7 @@
     "source": "wikidata",
     "field": null,
     "url": "https://www.wikidata.org/wiki/Q4381882",
-    "latex": "\\Theta = \\mathfrak{R}_{m} \\cdot \\Phi",
+    "latex": "\\Theta = \\mathfrak R_m \\cdot \\Phi",
     "signature": null,
     "variables": [],
     "domain": null,
@@ -444,6 +444,24 @@
      "url": "https://en.wikipedia.org/wiki/Rydberg_constant"
     },
     "coverage": 29
+   },
+   {
+    "formula": "molar mass constant",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q6895682",
+    "latex": "M_\\text{u} = N_\\text{A} m_\\text{u}",
+    "signature": null,
+    "variables": [],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Molar quantities",
+      "Physical constants"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Molar_mass_constant"
+    },
+    "coverage": 100
    }
   ]
  },
@@ -851,594 +869,13 @@
   ]
  },
  {
-  "shape": "a · b^c",
-  "skeleton": "(Multiply ?0 (Power ?1 ?2))",
-  "opCount": 2,
-  "entryCount": 12,
-  "quantityDiversity": 26,
-  "avgCoverage": 32,
-  "totalEquations": 27,
-  "fieldCount": 6,
-  "fields": [
-   "balanced truncation",
-   "spreading of infectious diseases",
-   "linear discrete element method",
-   "chemical wastewater treatment",
-   "initial reaction rate of uni uni reaction without product",
-   "dose-response analysis"
-  ],
-  "occurrences": [
-   {
-    "formula": "Hill isotherm equation",
-    "source": "mathmoddb",
-    "field": "chemical wastewater treatment",
-    "url": "https://portal.mardi4nfdi.de/wiki/Hill_isotherm_equation",
-    "latex": "q_{e} = \\frac{q_{S H} C_{e}^{n_{H}}}{K_{D}^{n_{H}} + C_{e}^{n_{H}}}",
-    "signature": "Hill theoretical isotherm saturation capacity · solute concentration (equilibrium)^Hill coefficient",
-    "variables": [
-     {
-      "sym": "q_e",
-      "label": "adsorbed solute (equilibrium)"
-     },
-     {
-      "sym": "'q_S<space>H'",
-      "label": "Hill theoretical isotherm saturation capacity"
-     },
-     {
-      "sym": "C_e",
-      "label": "solute concentration (equilibrium)"
-     },
-     {
-      "sym": "n_H",
-      "label": "Hill coefficient"
-     },
-     {
-      "sym": "K_D",
-      "label": "Hill constant"
-     }
-    ],
-    "domain": null,
-    "coverage": 33
-   },
-   {
-    "formula": "Hill velocity equation",
-    "source": "mathmoddb",
-    "field": "initial reaction rate of uni uni reaction without product",
-    "url": "https://portal.mardi4nfdi.de/wiki/Hill_velocity_equation",
-    "latex": "v_{0} = \\frac{V_{m a x} c_{S}^{n_{H}}}{K_{0.5}^{n_{H}} + c_{S}^{n_{H}}}",
-    "signature": "Hill limiting reaction rate · substrate concentration^Hill coefficient",
-    "variables": [
-     {
-      "sym": "v_0",
-      "label": "initial reaction rate"
-     },
-     {
-      "sym": "'V_m<space>a<space>x'",
-      "label": "Hill limiting reaction rate"
-     },
-     {
-      "sym": "c_S",
-      "label": "substrate concentration"
-     },
-     {
-      "sym": "n_H",
-      "label": "Hill coefficient"
-     },
-     {
-      "sym": "'K_0.5'",
-      "label": "half saturation constant (Hill kinetics)"
-     }
-    ],
-    "domain": null,
-    "coverage": 33
-   },
-   {
-    "formula": "Hill dose-response equation",
-    "source": "mathmoddb",
-    "field": "dose-response analysis",
-    "url": "https://portal.mardi4nfdi.de/wiki/Hill_dose-response_equation",
-    "latex": "E = \\frac{E_{m a x} c_{D}^{n_{H}}}{E C_{50}^{n_{H}} + c_{D}^{n_{H}}}",
-    "signature": "maximal response · drug concentration^Hill coefficient",
-    "variables": [
-     {
-      "sym": "E",
-      "label": "observed response"
-     },
-     {
-      "sym": "'E_m<space>a<space>x'",
-      "label": "maximal response"
-     },
-     {
-      "sym": "c_D",
-      "label": "drug concentration"
-     },
-     {
-      "sym": "n_H",
-      "label": "Hill coefficient"
-     }
-    ],
-    "domain": null,
-    "coverage": 29
-   },
-   {
-    "formula": "Redlich-Peterson equation",
-    "source": "mathmoddb",
-    "field": "chemical wastewater treatment",
-    "url": "https://portal.mardi4nfdi.de/wiki/Redlich-Peterson_equation",
-    "latex": "q_{e} = \\frac{A C_{e}}{1 + B C_{e}^{\\beta}}",
-    "signature": "Redlich-Peterson coefficient · solute concentration (equilibrium)^Redlich-Peterson exponent",
-    "variables": [
-     {
-      "sym": "q_e",
-      "label": "adsorbed solute (equilibrium)"
-     },
-     {
-      "sym": "A",
-      "label": "Redlich-Peterson constant"
-     },
-     {
-      "sym": "C_e",
-      "label": "solute concentration (equilibrium)"
-     },
-     {
-      "sym": "B",
-      "label": "Redlich-Peterson coefficient"
-     },
-     {
-      "sym": "beta",
-      "label": "Redlich-Peterson exponent"
-     }
-    ],
-    "domain": null,
-    "coverage": 38
-   },
-   {
-    "formula": "Sips equation",
-    "source": "mathmoddb",
-    "field": "chemical wastewater treatment",
-    "url": "https://portal.mardi4nfdi.de/wiki/Sips_equation",
-    "latex": "q_{e} = q_{m} \\frac{K_{S} C_{e}^{m}}{1 + K_{S} C_{e}^{m}}",
-    "signature": "Sips equilibrium constant · solute concentration (equilibrium)^Sips heterogeneity exponent",
-    "variables": [
-     {
-      "sym": "q_e",
-      "label": "adsorbed solute (equilibrium)"
-     },
-     {
-      "sym": "q_m",
-      "label": "maximum monolayer adsorption capacity"
-     },
-     {
-      "sym": "K_S",
-      "label": "Sips equilibrium constant"
-     },
-     {
-      "sym": "C_e",
-      "label": "solute concentration (equilibrium)"
-     },
-     {
-      "sym": "m",
-      "label": "Sips heterogeneity exponent"
-     }
-    ],
-    "domain": null,
-    "coverage": 29
-   },
-   {
-    "formula": "Fritz-Schlunder 3-parameter equation",
-    "source": "mathmoddb",
-    "field": "chemical wastewater treatment",
-    "url": "https://portal.mardi4nfdi.de/wiki/Fritz-Schlunder_3-parameter_equation",
-    "latex": "q_{e} = \\frac{q_{m} K_{F S} C_{e}}{1 + q_{m} C_{e}^{n_{F S}}}",
-    "signature": "maximum monolayer adsorption capacity · solute concentration (equilibrium)^Fritz-Schlunder model exponent",
-    "variables": [
-     {
-      "sym": "q_e",
-      "label": "adsorbed solute (equilibrium)"
-     },
-     {
-      "sym": "q_m",
-      "label": "maximum monolayer adsorption capacity"
-     },
-     {
-      "sym": "'K_F<space>S'",
-      "label": "Fritz-Schlunder equilibrium constant"
-     },
-     {
-      "sym": "C_e",
-      "label": "solute concentration (equilibrium)"
-     },
-     {
-      "sym": "'n_F<space>S'",
-      "label": "Fritz-Schlunder model exponent"
-     }
-    ],
-    "domain": null,
-    "coverage": 36
-   },
-   {
-    "formula": "Fritz-Schlunder 4-parameter equation",
-    "source": "mathmoddb",
-    "field": "chemical wastewater treatment",
-    "url": "https://portal.mardi4nfdi.de/wiki/Fritz-Schlunder_4-parameter_equation",
-    "latex": "q_{e} = \\frac{A C_{e}^{a}}{1 + B C_{e}^{b}}",
-    "signature": "Fritz-Schlunder constant A · solute concentration (equilibrium)^Fritz-Schlunder exponent a",
-    "variables": [
-     {
-      "sym": "q_e",
-      "label": "adsorbed solute (equilibrium)"
-     },
-     {
-      "sym": "A",
-      "label": "Fritz-Schlunder constant A"
-     },
-     {
-      "sym": "C_e",
-      "label": "solute concentration (equilibrium)"
-     },
-     {
-      "sym": "a",
-      "label": "Fritz-Schlunder exponent a"
-     },
-     {
-      "sym": "B",
-      "label": "Fritz-Schlunder constant B"
-     },
-     {
-      "sym": "b",
-      "label": "Fritz-Schlunder exponent b"
-     }
-    ],
-    "domain": null,
-    "coverage": 33
-   },
-   {
-    "formula": "Jossens isotherm equation",
-    "source": "mathmoddb",
-    "field": "chemical wastewater treatment",
-    "url": "https://portal.mardi4nfdi.de/wiki/Jossens_isotherm_equation",
-    "latex": "C_{e} = \\frac{q_{e}}{H} e^{F q_{e}^{p}}",
-    "signature": "Jossens energy parameter · adsorbed solute (equilibrium)^Jossens heterogeneity exponent",
-    "variables": [
-     {
-      "sym": "C_e",
-      "label": "solute concentration (equilibrium)"
-     },
-     {
-      "sym": "q_e",
-      "label": "adsorbed solute (equilibrium)"
-     },
-     {
-      "sym": "H",
-      "label": "Jossens equilibrium constant"
-     },
-     {
-      "sym": "F",
-      "label": "Jossens energy parameter"
-     },
-     {
-      "sym": "p",
-      "label": "Jossens heterogeneity exponent"
-     }
-    ],
-    "domain": null,
-    "coverage": 38
-   },
-   {
-    "formula": "Koble-Corrigan isotherm equation",
-    "source": "mathmoddb",
-    "field": "chemical wastewater treatment",
-    "url": "https://portal.mardi4nfdi.de/wiki/Koble-Corrigan_isotherm_equation",
-    "latex": "q_{e} = \\frac{A C_{e}^{n_{K}}}{B + C_{e}^{n_{K}}}",
-    "signature": "Koble-Corrigan constant A · solute concentration (equilibrium)^Koble-Corrigan heterogeneity exponent",
-    "variables": [
-     {
-      "sym": "q_e",
-      "label": "adsorbed solute (equilibrium)"
-     },
-     {
-      "sym": "A",
-      "label": "Koble-Corrigan constant A"
-     },
-     {
-      "sym": "C_e",
-      "label": "solute concentration (equilibrium)"
-     },
-     {
-      "sym": "n_K",
-      "label": "Koble-Corrigan heterogeneity exponent"
-     },
-     {
-      "sym": "B",
-      "label": "Koble-Corrigan constant B"
-     }
-    ],
-    "domain": null,
-    "coverage": 38
-   },
-   {
-    "formula": "Baudu concentration-dependent affinity formulation",
-    "source": "mathmoddb",
-    "field": "chemical wastewater treatment",
-    "url": "https://portal.mardi4nfdi.de/wiki/Baudu_concentration-dependent_affinity_formulation",
-    "latex": "b = b_{0} C_{e}^{x}",
-    "signature": "Baudu affinity constant · solute concentration (equilibrium)^Baudu affinity exponent",
-    "variables": [
-     {
-      "sym": "b",
-      "label": "Langmuir adsorption constant"
-     },
-     {
-      "sym": "b_0",
-      "label": "Baudu affinity constant"
-     },
-     {
-      "sym": "C_e",
-      "label": "solute concentration (equilibrium)"
-     },
-     {
-      "sym": "x",
-      "label": "Baudu affinity exponent"
-     }
-    ],
-    "domain": null,
-    "coverage": 71
-   },
-   {
-    "formula": "Baudu concentration-dependent capacity formulation",
-    "source": "mathmoddb",
-    "field": "chemical wastewater treatment",
-    "url": "https://portal.mardi4nfdi.de/wiki/Baudu_concentration-dependent_capacity_formulation",
-    "latex": "q_{m} = q_{m B} C_{e}^{y}",
-    "signature": "Baudu monolayer adsorption capacity · solute concentration (equilibrium)^Baudu capacity exponent",
-    "variables": [
-     {
-      "sym": "q_m",
-      "label": "maximum monolayer adsorption capacity"
-     },
-     {
-      "sym": "'q_m<space>B'",
-      "label": "Baudu monolayer adsorption capacity"
-     },
-     {
-      "sym": "C_e",
-      "label": "solute concentration (equilibrium)"
-     },
-     {
-      "sym": "y",
-      "label": "Baudu capacity exponent"
-     }
-    ],
-    "domain": null,
-    "coverage": 71
-   },
-   {
-    "formula": "Weber-van Vliet equation",
-    "source": "mathmoddb",
-    "field": "chemical wastewater treatment",
-    "url": "https://portal.mardi4nfdi.de/wiki/Weber-van_Vliet_equation",
-    "latex": "C_{e} = P_{1} q_{e}^{P_{2} q_{e}^{P_{3}} + P_{4}}",
-    "signature": "Weber-van Vliet Parameter 2 · adsorbed solute (equilibrium)^Weber-van Vliet Parameter 3",
-    "variables": [
-     {
-      "sym": "C_e",
-      "label": "solute concentration (equilibrium)"
-     },
-     {
-      "sym": "P_1",
-      "label": "Weber-van Vliet Parameter 1"
-     },
-     {
-      "sym": "q_e",
-      "label": "adsorbed solute (equilibrium)"
-     },
-     {
-      "sym": "P_4",
-      "label": "Weber-van Vliet Parameter 4"
-     },
-     {
-      "sym": "P_2",
-      "label": "Weber-van Vliet Parameter 2"
-     },
-     {
-      "sym": "P_3",
-      "label": "Weber-van Vliet Parameter 3"
-     }
-    ],
-    "domain": null,
-    "coverage": 38
-   },
-   {
-    "formula": "associated Laguerre polynomial",
-    "source": "wikidata",
-    "field": null,
-    "url": "https://www.wikidata.org/wiki/Q109497177",
-    "latex": "L_{n}^{m} \\left(z\\right) = \\left( - 1 \\right)^{m} \\frac{d^{m}}{d z^{m}} L_{n + m} \\left(z\\right) , m , n \\in \\mathsf{N} , m \\leq n",
-    "signature": null,
-    "variables": [
-     {
-      "sym": "N_sansserif",
-      "label": "set of non-negative integers"
-     }
-    ],
-    "domain": {
-     "primary": null,
-     "tags": [
-      "Orthogonal polynomials",
-      "Polynomials",
-      "Special hypergeometric functions"
-     ],
-     "url": "https://en.wikipedia.org/wiki/Generalized_Laguerre_polynomial"
-    },
-    "coverage": 16
-   },
-   {
-    "formula": "Laguerre polynomial",
-    "source": "wikidata",
-    "field": null,
-    "url": "https://www.wikidata.org/wiki/Q1124546",
-    "latex": "L_{n} \\left(z\\right) = \\frac{e^{z}}{n!} \\frac{d^{n}}{d z^{n}} \\left(z^{n} e^{- z}\\right) , n \\in \\mathsf{N}",
-    "signature": null,
-    "variables": [
-     {
-      "sym": "N_sansserif",
-      "label": "set of non-negative integers"
-     }
-    ],
-    "domain": {
-     "primary": null,
-     "tags": [
-      "Orthogonal polynomials",
-      "Polynomials",
-      "Special hypergeometric functions"
-     ],
-     "url": "https://en.wikipedia.org/wiki/Laguerre_polynomials"
-    },
-    "coverage": 15
-   },
-   {
-    "formula": "Goodstein's theorem",
-    "source": "wikidata",
-    "field": null,
-    "url": "https://www.wikidata.org/wiki/Q1149185",
-    "latex": "m = a_{k} n^{k} + a_{k - 1} n^{k - 1} + \\ldots + a_{0} ,",
-    "signature": null,
-    "variables": [],
-    "domain": {
-     "primary": null,
-     "tags": [
-      "Independence results",
-      "Integer sequences",
-      "Large integers",
-      "Large numbers",
-      "Numeral systems",
-      "Set theory",
-      "Theorems in the foundations of mathematics"
-     ],
-     "url": "https://en.wikipedia.org/wiki/Goodstein's_theorem"
-    },
-    "coverage": 23
-   },
-   {
-    "formula": "Markov brothers' inequality",
-    "source": "wikidata",
-    "field": null,
-    "url": "https://www.wikidata.org/wiki/Q176674",
-    "latex": "{\\max }_{- 1 \\leq x \\leq 1} \\left|P^{\\left(k\\right)} \\left(x\\right)\\right| \\leq \\frac{n^{2} \\left(n^{2} - 1^{2}\\right) \\left(n^{2} - 2^{2}\\right) \\ldots \\left( n^{2} - \\left(k - 1 \\right)^{2}\\right)}{1 \\cdot 3 \\cdot 5 \\ldots \\left(2 k - 1\\right)} {\\max }_{- 1 \\leq x \\leq 1} \\left|P \\left(x\\right)\\right|",
-    "signature": null,
-    "variables": [
-     {
-      "sym": "P",
-      "label": "polynomial"
-     }
-    ],
-    "domain": {
-     "primary": null,
-     "tags": [
-      "Inequalities (mathematics)",
-      "Theorems in mathematical analysis"
-     ],
-     "url": "https://en.wikipedia.org/wiki/Markov_brothers'_inequality"
-    },
-    "coverage": 9
-   },
-   {
-    "formula": "Chomsky–Schützenberger enumeration theorem",
-    "source": "wikidata",
-    "field": null,
-    "url": "https://www.wikidata.org/wiki/Q19323571",
-    "latex": "f = f \\left(x\\right) = \\sum_{k = 0}^{\\infty} a_{k} x^{k} = a_{0} + a_{1} x^{1} + a_{2} x^{2} + a_{3} x^{3} + \\ldots",
-    "signature": null,
-    "variables": [],
-    "domain": {
-     "primary": null,
-     "tags": [
-      "Formal languages",
-      "Noam Chomsky",
-      "Theorems in discrete mathematics"
-     ],
-     "url": "https://en.wikipedia.org/wiki/Chomsky%E2%80%93Sch%C3%BCtzenberger_enumeration_theorem"
-    },
-    "coverage": 14
-   },
-   {
-    "formula": "Legendre polynomial",
-    "source": "wikidata",
-    "field": null,
-    "url": "https://www.wikidata.org/wiki/Q215405",
-    "latex": "P_{n} \\left(z\\right) = \\frac{1}{2^{n} n!} \\frac{d^{n}}{d z^{n}} \\left( z^{2} - 1 \\right)^{n} , n \\in \\mathsf{N}",
-    "signature": null,
-    "variables": [
-     {
-      "sym": "N_sansserif",
-      "label": "set of non-negative integers"
-     }
-    ],
-    "domain": {
-     "primary": null,
-     "tags": [
-      "Orthogonal polynomials",
-      "Polynomials",
-      "Special hypergeometric functions"
-     ],
-     "url": "https://en.wikipedia.org/wiki/Legendre_polynomials"
-    },
-    "coverage": 14
-   },
-   {
-    "formula": "Heaps' law",
-    "source": "wikidata",
-    "field": null,
-    "url": "https://www.wikidata.org/wiki/Q5691531",
-    "latex": "V_{R} \\left(n\\right) = K n^{\\beta}",
-    "signature": null,
-    "variables": [],
-    "domain": {
-     "primary": null,
-     "tags": [
-      "Computational linguistics",
-      "Empirical laws",
-      "Eponymous rules",
-      "Statistical laws"
-     ],
-     "url": "https://en.wikipedia.org/wiki/Heaps's_law"
-    },
-    "coverage": 56
-   },
-   {
-    "formula": "Hermite polynomial",
-    "source": "wikidata",
-    "field": null,
-    "url": "https://www.wikidata.org/wiki/Q658574",
-    "latex": "H_{n} \\left(z\\right) = \\left( - 1 \\right)^{n} e^{z^{2}} \\frac{d^{n}}{d z^{n}} e^{- z^{2}} , n \\in \\mathsf{N}",
-    "signature": null,
-    "variables": [
-     {
-      "sym": "N_sansserif",
-      "label": "set of non-negative integers"
-     }
-    ],
-    "domain": {
-     "primary": null,
-     "tags": [
-      "Orthogonal polynomials",
-      "Polynomials",
-      "Special hypergeometric functions"
-     ],
-     "url": "https://en.wikipedia.org/wiki/Hermite_polynomials"
-    },
-    "coverage": 14
-   }
-  ]
- },
- {
   "shape": "a · b / c",
   "skeleton": "(Divide (Multiply ?0 ?1) ?2)",
   "opCount": 2,
-  "entryCount": 12,
-  "quantityDiversity": 26,
-  "avgCoverage": 31,
-  "totalEquations": 27,
+  "entryCount": 13,
+  "quantityDiversity": 28,
+  "avgCoverage": 30,
+  "totalEquations": 29,
   "fieldCount": 17,
   "fields": [
    "quantum eigen energy (anharmonic)",
@@ -2091,6 +1528,23 @@
     "coverage": 56
    },
    {
+    "formula": "Eilenberg's inequality",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q5349486",
+    "latex": "\\int_Y^* H_{m-n}(A\\cap f^{-1}(y)) \\, dH_n(y) \\leq \\frac{v_{m-n}v_n}{v_m}(\\text{Lip }f)^n H_m(A)",
+    "signature": null,
+    "variables": [],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Inequalities (mathematics)"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Eilenberg's_inequality"
+    },
+    "coverage": 16
+   },
+   {
     "formula": "Planck mass",
     "source": "wikidata",
     "field": null,
@@ -2157,6 +1611,587 @@
      "url": "https://en.wikipedia.org/wiki/Redshift"
     },
     "coverage": 71
+   }
+  ]
+ },
+ {
+  "shape": "a · b^c",
+  "skeleton": "(Multiply ?0 (Power ?1 ?2))",
+  "opCount": 2,
+  "entryCount": 12,
+  "quantityDiversity": 26,
+  "avgCoverage": 32,
+  "totalEquations": 27,
+  "fieldCount": 6,
+  "fields": [
+   "balanced truncation",
+   "spreading of infectious diseases",
+   "linear discrete element method",
+   "chemical wastewater treatment",
+   "initial reaction rate of uni uni reaction without product",
+   "dose-response analysis"
+  ],
+  "occurrences": [
+   {
+    "formula": "Hill isotherm equation",
+    "source": "mathmoddb",
+    "field": "chemical wastewater treatment",
+    "url": "https://portal.mardi4nfdi.de/wiki/Hill_isotherm_equation",
+    "latex": "q_{e} = \\frac{q_{S H} C_{e}^{n_{H}}}{K_{D}^{n_{H}} + C_{e}^{n_{H}}}",
+    "signature": "Hill theoretical isotherm saturation capacity · solute concentration (equilibrium)^Hill coefficient",
+    "variables": [
+     {
+      "sym": "q_e",
+      "label": "adsorbed solute (equilibrium)"
+     },
+     {
+      "sym": "'q_S<space>H'",
+      "label": "Hill theoretical isotherm saturation capacity"
+     },
+     {
+      "sym": "C_e",
+      "label": "solute concentration (equilibrium)"
+     },
+     {
+      "sym": "n_H",
+      "label": "Hill coefficient"
+     },
+     {
+      "sym": "K_D",
+      "label": "Hill constant"
+     }
+    ],
+    "domain": null,
+    "coverage": 33
+   },
+   {
+    "formula": "Hill velocity equation",
+    "source": "mathmoddb",
+    "field": "initial reaction rate of uni uni reaction without product",
+    "url": "https://portal.mardi4nfdi.de/wiki/Hill_velocity_equation",
+    "latex": "v_{0} = \\frac{V_{m a x} c_{S}^{n_{H}}}{K_{0.5}^{n_{H}} + c_{S}^{n_{H}}}",
+    "signature": "Hill limiting reaction rate · substrate concentration^Hill coefficient",
+    "variables": [
+     {
+      "sym": "v_0",
+      "label": "initial reaction rate"
+     },
+     {
+      "sym": "'V_m<space>a<space>x'",
+      "label": "Hill limiting reaction rate"
+     },
+     {
+      "sym": "c_S",
+      "label": "substrate concentration"
+     },
+     {
+      "sym": "n_H",
+      "label": "Hill coefficient"
+     },
+     {
+      "sym": "'K_0.5'",
+      "label": "half saturation constant (Hill kinetics)"
+     }
+    ],
+    "domain": null,
+    "coverage": 33
+   },
+   {
+    "formula": "Hill dose-response equation",
+    "source": "mathmoddb",
+    "field": "dose-response analysis",
+    "url": "https://portal.mardi4nfdi.de/wiki/Hill_dose-response_equation",
+    "latex": "E = \\frac{E_{m a x} c_{D}^{n_{H}}}{E C_{50}^{n_{H}} + c_{D}^{n_{H}}}",
+    "signature": "maximal response · drug concentration^Hill coefficient",
+    "variables": [
+     {
+      "sym": "E",
+      "label": "observed response"
+     },
+     {
+      "sym": "'E_m<space>a<space>x'",
+      "label": "maximal response"
+     },
+     {
+      "sym": "c_D",
+      "label": "drug concentration"
+     },
+     {
+      "sym": "n_H",
+      "label": "Hill coefficient"
+     }
+    ],
+    "domain": null,
+    "coverage": 29
+   },
+   {
+    "formula": "Redlich-Peterson equation",
+    "source": "mathmoddb",
+    "field": "chemical wastewater treatment",
+    "url": "https://portal.mardi4nfdi.de/wiki/Redlich-Peterson_equation",
+    "latex": "q_{e} = \\frac{A C_{e}}{1 + B C_{e}^{\\beta}}",
+    "signature": "Redlich-Peterson coefficient · solute concentration (equilibrium)^Redlich-Peterson exponent",
+    "variables": [
+     {
+      "sym": "q_e",
+      "label": "adsorbed solute (equilibrium)"
+     },
+     {
+      "sym": "A",
+      "label": "Redlich-Peterson constant"
+     },
+     {
+      "sym": "C_e",
+      "label": "solute concentration (equilibrium)"
+     },
+     {
+      "sym": "B",
+      "label": "Redlich-Peterson coefficient"
+     },
+     {
+      "sym": "beta",
+      "label": "Redlich-Peterson exponent"
+     }
+    ],
+    "domain": null,
+    "coverage": 38
+   },
+   {
+    "formula": "Sips equation",
+    "source": "mathmoddb",
+    "field": "chemical wastewater treatment",
+    "url": "https://portal.mardi4nfdi.de/wiki/Sips_equation",
+    "latex": "q_{e} = q_{m} \\frac{K_{S} C_{e}^{m}}{1 + K_{S} C_{e}^{m}}",
+    "signature": "Sips equilibrium constant · solute concentration (equilibrium)^Sips heterogeneity exponent",
+    "variables": [
+     {
+      "sym": "q_e",
+      "label": "adsorbed solute (equilibrium)"
+     },
+     {
+      "sym": "q_m",
+      "label": "maximum monolayer adsorption capacity"
+     },
+     {
+      "sym": "K_S",
+      "label": "Sips equilibrium constant"
+     },
+     {
+      "sym": "C_e",
+      "label": "solute concentration (equilibrium)"
+     },
+     {
+      "sym": "m",
+      "label": "Sips heterogeneity exponent"
+     }
+    ],
+    "domain": null,
+    "coverage": 29
+   },
+   {
+    "formula": "Fritz-Schlunder 3-parameter equation",
+    "source": "mathmoddb",
+    "field": "chemical wastewater treatment",
+    "url": "https://portal.mardi4nfdi.de/wiki/Fritz-Schlunder_3-parameter_equation",
+    "latex": "q_{e} = \\frac{q_{m} K_{F S} C_{e}}{1 + q_{m} C_{e}^{n_{F S}}}",
+    "signature": "maximum monolayer adsorption capacity · solute concentration (equilibrium)^Fritz-Schlunder model exponent",
+    "variables": [
+     {
+      "sym": "q_e",
+      "label": "adsorbed solute (equilibrium)"
+     },
+     {
+      "sym": "q_m",
+      "label": "maximum monolayer adsorption capacity"
+     },
+     {
+      "sym": "'K_F<space>S'",
+      "label": "Fritz-Schlunder equilibrium constant"
+     },
+     {
+      "sym": "C_e",
+      "label": "solute concentration (equilibrium)"
+     },
+     {
+      "sym": "'n_F<space>S'",
+      "label": "Fritz-Schlunder model exponent"
+     }
+    ],
+    "domain": null,
+    "coverage": 36
+   },
+   {
+    "formula": "Fritz-Schlunder 4-parameter equation",
+    "source": "mathmoddb",
+    "field": "chemical wastewater treatment",
+    "url": "https://portal.mardi4nfdi.de/wiki/Fritz-Schlunder_4-parameter_equation",
+    "latex": "q_{e} = \\frac{A C_{e}^{a}}{1 + B C_{e}^{b}}",
+    "signature": "Fritz-Schlunder constant A · solute concentration (equilibrium)^Fritz-Schlunder exponent a",
+    "variables": [
+     {
+      "sym": "q_e",
+      "label": "adsorbed solute (equilibrium)"
+     },
+     {
+      "sym": "A",
+      "label": "Fritz-Schlunder constant A"
+     },
+     {
+      "sym": "C_e",
+      "label": "solute concentration (equilibrium)"
+     },
+     {
+      "sym": "a",
+      "label": "Fritz-Schlunder exponent a"
+     },
+     {
+      "sym": "B",
+      "label": "Fritz-Schlunder constant B"
+     },
+     {
+      "sym": "b",
+      "label": "Fritz-Schlunder exponent b"
+     }
+    ],
+    "domain": null,
+    "coverage": 33
+   },
+   {
+    "formula": "Jossens isotherm equation",
+    "source": "mathmoddb",
+    "field": "chemical wastewater treatment",
+    "url": "https://portal.mardi4nfdi.de/wiki/Jossens_isotherm_equation",
+    "latex": "C_{e} = \\frac{q_{e}}{H} e^{F q_{e}^{p}}",
+    "signature": "Jossens energy parameter · adsorbed solute (equilibrium)^Jossens heterogeneity exponent",
+    "variables": [
+     {
+      "sym": "C_e",
+      "label": "solute concentration (equilibrium)"
+     },
+     {
+      "sym": "q_e",
+      "label": "adsorbed solute (equilibrium)"
+     },
+     {
+      "sym": "H",
+      "label": "Jossens equilibrium constant"
+     },
+     {
+      "sym": "F",
+      "label": "Jossens energy parameter"
+     },
+     {
+      "sym": "p",
+      "label": "Jossens heterogeneity exponent"
+     }
+    ],
+    "domain": null,
+    "coverage": 38
+   },
+   {
+    "formula": "Koble-Corrigan isotherm equation",
+    "source": "mathmoddb",
+    "field": "chemical wastewater treatment",
+    "url": "https://portal.mardi4nfdi.de/wiki/Koble-Corrigan_isotherm_equation",
+    "latex": "q_{e} = \\frac{A C_{e}^{n_{K}}}{B + C_{e}^{n_{K}}}",
+    "signature": "Koble-Corrigan constant A · solute concentration (equilibrium)^Koble-Corrigan heterogeneity exponent",
+    "variables": [
+     {
+      "sym": "q_e",
+      "label": "adsorbed solute (equilibrium)"
+     },
+     {
+      "sym": "A",
+      "label": "Koble-Corrigan constant A"
+     },
+     {
+      "sym": "C_e",
+      "label": "solute concentration (equilibrium)"
+     },
+     {
+      "sym": "n_K",
+      "label": "Koble-Corrigan heterogeneity exponent"
+     },
+     {
+      "sym": "B",
+      "label": "Koble-Corrigan constant B"
+     }
+    ],
+    "domain": null,
+    "coverage": 38
+   },
+   {
+    "formula": "Baudu concentration-dependent affinity formulation",
+    "source": "mathmoddb",
+    "field": "chemical wastewater treatment",
+    "url": "https://portal.mardi4nfdi.de/wiki/Baudu_concentration-dependent_affinity_formulation",
+    "latex": "b = b_{0} C_{e}^{x}",
+    "signature": "Baudu affinity constant · solute concentration (equilibrium)^Baudu affinity exponent",
+    "variables": [
+     {
+      "sym": "b",
+      "label": "Langmuir adsorption constant"
+     },
+     {
+      "sym": "b_0",
+      "label": "Baudu affinity constant"
+     },
+     {
+      "sym": "C_e",
+      "label": "solute concentration (equilibrium)"
+     },
+     {
+      "sym": "x",
+      "label": "Baudu affinity exponent"
+     }
+    ],
+    "domain": null,
+    "coverage": 71
+   },
+   {
+    "formula": "Baudu concentration-dependent capacity formulation",
+    "source": "mathmoddb",
+    "field": "chemical wastewater treatment",
+    "url": "https://portal.mardi4nfdi.de/wiki/Baudu_concentration-dependent_capacity_formulation",
+    "latex": "q_{m} = q_{m B} C_{e}^{y}",
+    "signature": "Baudu monolayer adsorption capacity · solute concentration (equilibrium)^Baudu capacity exponent",
+    "variables": [
+     {
+      "sym": "q_m",
+      "label": "maximum monolayer adsorption capacity"
+     },
+     {
+      "sym": "'q_m<space>B'",
+      "label": "Baudu monolayer adsorption capacity"
+     },
+     {
+      "sym": "C_e",
+      "label": "solute concentration (equilibrium)"
+     },
+     {
+      "sym": "y",
+      "label": "Baudu capacity exponent"
+     }
+    ],
+    "domain": null,
+    "coverage": 71
+   },
+   {
+    "formula": "Weber-van Vliet equation",
+    "source": "mathmoddb",
+    "field": "chemical wastewater treatment",
+    "url": "https://portal.mardi4nfdi.de/wiki/Weber-van_Vliet_equation",
+    "latex": "C_{e} = P_{1} q_{e}^{P_{2} q_{e}^{P_{3}} + P_{4}}",
+    "signature": "Weber-van Vliet Parameter 2 · adsorbed solute (equilibrium)^Weber-van Vliet Parameter 3",
+    "variables": [
+     {
+      "sym": "C_e",
+      "label": "solute concentration (equilibrium)"
+     },
+     {
+      "sym": "P_1",
+      "label": "Weber-van Vliet Parameter 1"
+     },
+     {
+      "sym": "q_e",
+      "label": "adsorbed solute (equilibrium)"
+     },
+     {
+      "sym": "P_4",
+      "label": "Weber-van Vliet Parameter 4"
+     },
+     {
+      "sym": "P_2",
+      "label": "Weber-van Vliet Parameter 2"
+     },
+     {
+      "sym": "P_3",
+      "label": "Weber-van Vliet Parameter 3"
+     }
+    ],
+    "domain": null,
+    "coverage": 38
+   },
+   {
+    "formula": "associated Laguerre polynomial",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q109497177",
+    "latex": "L_{n}^{m} \\left(z\\right) = \\left( - 1 \\right)^{m} \\frac{d^{m}}{d z^{m}} L_{n + m} \\left(z\\right) , m , n \\in \\mathsf{N} , m \\leq n",
+    "signature": null,
+    "variables": [
+     {
+      "sym": "N_sansserif",
+      "label": "set of non-negative integers"
+     }
+    ],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Orthogonal polynomials",
+      "Polynomials",
+      "Special hypergeometric functions"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Generalized_Laguerre_polynomial"
+    },
+    "coverage": 16
+   },
+   {
+    "formula": "Laguerre polynomial",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q1124546",
+    "latex": "L_{n} \\left(z\\right) = \\frac{e^{z}}{n!} \\frac{d^{n}}{d z^{n}} \\left(z^{n} e^{- z}\\right) , n \\in \\mathsf{N}",
+    "signature": null,
+    "variables": [
+     {
+      "sym": "N_sansserif",
+      "label": "set of non-negative integers"
+     }
+    ],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Orthogonal polynomials",
+      "Polynomials",
+      "Special hypergeometric functions"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Laguerre_polynomials"
+    },
+    "coverage": 15
+   },
+   {
+    "formula": "Goodstein's theorem",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q1149185",
+    "latex": "m = a_{k} n^{k} + a_{k - 1} n^{k - 1} + \\ldots + a_{0} ,",
+    "signature": null,
+    "variables": [],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Independence results",
+      "Integer sequences",
+      "Large integers",
+      "Large numbers",
+      "Numeral systems",
+      "Set theory",
+      "Theorems in the foundations of mathematics"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Goodstein's_theorem"
+    },
+    "coverage": 23
+   },
+   {
+    "formula": "Markov brothers' inequality",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q176674",
+    "latex": "{\\max }_{- 1 \\leq x \\leq 1} \\left|P^{\\left(k\\right)} \\left(x\\right)\\right| \\leq \\frac{n^{2} \\left(n^{2} - 1^{2}\\right) \\left(n^{2} - 2^{2}\\right) \\ldots \\left( n^{2} - \\left(k - 1 \\right)^{2}\\right)}{1 \\cdot 3 \\cdot 5 \\ldots \\left(2 k - 1\\right)} {\\max }_{- 1 \\leq x \\leq 1} \\left|P \\left(x\\right)\\right|",
+    "signature": null,
+    "variables": [
+     {
+      "sym": "P",
+      "label": "polynomial"
+     }
+    ],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Inequalities (mathematics)",
+      "Theorems in mathematical analysis"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Markov_brothers'_inequality"
+    },
+    "coverage": 9
+   },
+   {
+    "formula": "Chomsky–Schützenberger enumeration theorem",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q19323571",
+    "latex": "f = f \\left(x\\right) = \\sum_{k = 0}^{\\infty} a_{k} x^{k} = a_{0} + a_{1} x^{1} + a_{2} x^{2} + a_{3} x^{3} + \\ldots",
+    "signature": null,
+    "variables": [],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Formal languages",
+      "Noam Chomsky",
+      "Theorems in discrete mathematics"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Chomsky%E2%80%93Sch%C3%BCtzenberger_enumeration_theorem"
+    },
+    "coverage": 14
+   },
+   {
+    "formula": "Legendre polynomial",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q215405",
+    "latex": "P_{n} \\left(z\\right) = \\frac{1}{2^{n} n!} \\frac{d^{n}}{d z^{n}} \\left( z^{2} - 1 \\right)^{n} , n \\in \\mathsf{N}",
+    "signature": null,
+    "variables": [
+     {
+      "sym": "N_sansserif",
+      "label": "set of non-negative integers"
+     }
+    ],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Orthogonal polynomials",
+      "Polynomials",
+      "Special hypergeometric functions"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Legendre_polynomials"
+    },
+    "coverage": 14
+   },
+   {
+    "formula": "Heaps' law",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q5691531",
+    "latex": "V_{R} \\left(n\\right) = K n^{\\beta}",
+    "signature": null,
+    "variables": [],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Computational linguistics",
+      "Empirical laws",
+      "Eponymous rules",
+      "Statistical laws"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Heaps's_law"
+    },
+    "coverage": 56
+   },
+   {
+    "formula": "Hermite polynomial",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q658574",
+    "latex": "H_{n} \\left(z\\right) = \\left( - 1 \\right)^{n} e^{z^{2}} \\frac{d^{n}}{d z^{n}} e^{- z^{2}} , n \\in \\mathsf{N}",
+    "signature": null,
+    "variables": [
+     {
+      "sym": "N_sansserif",
+      "label": "set of non-negative integers"
+     }
+    ],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Orthogonal polynomials",
+      "Polynomials",
+      "Special hypergeometric functions"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Hermite_polynomials"
+    },
+    "coverage": 14
    }
   ]
  },
@@ -6459,7 +6494,7 @@
     "source": "wikidata",
     "field": null,
     "url": "https://www.wikidata.org/wiki/Q132469",
-    "latex": "\\forall a , b , c \\in \\mathbb{N}^{\\star} , \\forall n \\in \\mathbb{N} : a^{n} + b^{n} = c^{n} \\Rightarrow n < 3",
+    "latex": "\\forall a,b,c\\in\\mathbb{N}^*, \\forall n\\in\\mathbb{N}: a^n + b^n = c^n\\Rightarrow n<3",
     "signature": "positive integer^non-negative integer + positive integer^non-negative integer",
     "variables": [
      {
@@ -7049,8 +7084,8 @@
   "opCount": 2,
   "entryCount": 5,
   "quantityDiversity": 8,
-  "avgCoverage": 31,
-  "totalEquations": 16,
+  "avgCoverage": 30,
+  "totalEquations": 20,
   "fieldCount": 2,
   "fields": [
    "molecular dynamics simulation",
@@ -7303,6 +7338,85 @@
     "coverage": 17
    },
    {
+    "formula": "fine-structure constant",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q5997",
+    "latex": "\\alpha = \\frac{1}{4 \\pi \\varepsilon_0} \\frac{e^2}{\\hbar c} = \\frac{\\mu_0}{4 \\pi} \\frac{e^2 c}{\\hbar} = \\frac{k_\\text{e} e^2}{\\hbar c} = \\frac{c \\mu_0}{2 R_\\text{K}} = \\frac{e^2}{4 \\pi}\\frac{Z_0}{\\hbar}",
+    "signature": null,
+    "variables": [
+     {
+      "sym": "alpha",
+      "label": "fine-structure constant"
+     },
+     {
+      "sym": "e",
+      "label": "elementary charge"
+     },
+     {
+      "sym": "hBar",
+      "label": "reduced Planck constant"
+     },
+     {
+      "sym": "c",
+      "label": "speed of light in vacuum"
+     },
+     {
+      "sym": "Pi",
+      "label": "pi"
+     }
+    ],
+    "domain": {
+     "primary": "Quantum field theory",
+     "tags": [
+      "Arnold Sommerfeld",
+      "Dimensionless constants",
+      "Electromagnetism",
+      "Fundamental constants"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Fine-structure_constant"
+    },
+    "coverage": 8
+   },
+   {
+    "formula": "Jørgensen's inequality",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q6321608",
+    "latex": "|\\text{Tr}(A)^2 -4| + |\\text{Tr}(ABA^{-1}B^{-1})-2|\\ge 1",
+    "signature": null,
+    "variables": [],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Inequalities (mathematics)",
+      "Kleinian groups",
+      "Theorems in geometry"
+     ],
+     "url": "https://en.wikipedia.org/wiki/J%C3%B8rgensen's_inequality"
+    },
+    "coverage": 18
+   },
+   {
+    "formula": "Planck temperature",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q720055",
+    "latex": "T_\\text{P} = \\sqrt{\\frac{\\hbar c^5}{G k_\\text{B}^2}}",
+    "signature": null,
+    "variables": [],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Max Planck",
+      "Natural units",
+      "Quantum gravity"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Planck_temperature"
+    },
+    "coverage": 36
+   },
+   {
     "formula": "Pu's inequality",
     "source": "wikidata",
     "field": null,
@@ -7321,42 +7435,6 @@
      "url": "https://en.wikipedia.org/wiki/Pu's_inequality"
     },
     "coverage": 25
-   },
-   {
-    "formula": "Tunnell's theorem",
-    "source": "wikidata",
-    "field": null,
-    "url": "https://www.wikidata.org/wiki/Q7853325",
-    "latex": "\\omega_{1} \\approx \\sqrt{\\frac{g \\sum_{i = 1}^{n} w_{i} y_{i}}{\\sum_{i = 1}^{n} w_{i} y_{i}^{2}}}",
-    "signature": null,
-    "variables": [],
-    "domain": {
-     "primary": null,
-     "tags": [
-      "Diophantine equations",
-      "Theorems in number theory"
-     ],
-     "url": "https://en.wikipedia.org/wiki/Tunnell's_theorem"
-    },
-    "coverage": 21
-   },
-   {
-    "formula": "Apollonius' theorem",
-    "source": "wikidata",
-    "field": null,
-    "url": "https://www.wikidata.org/wiki/Q877489",
-    "latex": "A B^{2} + A C^{2} = 2 \\left(A D^{2} + B D^{2}\\right)",
-    "signature": null,
-    "variables": [],
-    "domain": {
-     "primary": null,
-     "tags": [
-      "Euclidean geometry",
-      "Theorems about triangles"
-     ],
-     "url": "https://en.wikipedia.org/wiki/Apollonius's_theorem"
-    },
-    "coverage": 20
    }
   ]
  },
@@ -11360,8 +11438,8 @@
   "opCount": 2,
   "entryCount": 4,
   "quantityDiversity": 4,
-  "avgCoverage": 23,
-  "totalEquations": 14,
+  "avgCoverage": 21,
+  "totalEquations": 16,
   "fieldCount": 4,
   "fields": [
    "balanced truncation (linear)",
@@ -11549,6 +11627,42 @@
      "url": "https://en.wikipedia.org/wiki/Herbrand%E2%80%93Ribet_theorem"
     },
     "coverage": 15
+   },
+   {
+    "formula": "Eilenberg's inequality",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q5349486",
+    "latex": "\\int_Y^* H_{m-n}(A\\cap f^{-1}(y)) \\, dH_n(y) \\leq \\frac{v_{m-n}v_n}{v_m}(\\text{Lip }f)^n H_m(A)",
+    "signature": null,
+    "variables": [],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Inequalities (mathematics)"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Eilenberg's_inequality"
+    },
+    "coverage": 13
+   },
+   {
+    "formula": "Jørgensen's inequality",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q6321608",
+    "latex": "|\\text{Tr}(A)^2 -4| + |\\text{Tr}(ABA^{-1}B^{-1})-2|\\ge 1",
+    "signature": null,
+    "variables": [],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Inequalities (mathematics)",
+      "Kleinian groups",
+      "Theorems in geometry"
+     ],
+     "url": "https://en.wikipedia.org/wiki/J%C3%B8rgensen's_inequality"
+    },
+    "coverage": 14
    },
    {
     "formula": "Brun's theorem",
@@ -12610,6 +12724,132 @@
   ]
  },
  {
+  "shape": "a · b / c · 2",
+  "skeleton": "(Divide (Multiply ?0 ?1) (Multiply ?2 2))",
+  "opCount": 3,
+  "entryCount": 2,
+  "quantityDiversity": 4,
+  "avgCoverage": 56,
+  "totalEquations": 3,
+  "fieldCount": 0,
+  "fields": [],
+  "occurrences": [
+   {
+    "formula": "nuclear magneton",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q1166093",
+    "latex": "\\mu_{N} = \\frac{e \\hbar}{2 m_{p}}",
+    "signature": "elementary charge · reduced Planck constant / proton mass · 2",
+    "variables": [
+     {
+      "sym": "mu_N",
+      "label": "nuclear magneton"
+     },
+     {
+      "sym": "e",
+      "label": "elementary charge"
+     },
+     {
+      "sym": "hBar",
+      "label": "reduced Planck constant"
+     },
+     {
+      "sym": "m_p",
+      "label": "proton mass"
+     }
+    ],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Magnetism"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Nuclear_magneton"
+    },
+    "coverage": 78
+   },
+   {
+    "formula": "Bohr magneton",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q737120",
+    "latex": "\\mu_{B} = \\frac{e \\hbar}{2 m_{e}}",
+    "signature": "elementary charge · reduced Planck constant / electron mass · 2",
+    "variables": [
+     {
+      "sym": "mu_B",
+      "label": "Bohr magneton"
+     },
+     {
+      "sym": "e",
+      "label": "elementary charge"
+     },
+     {
+      "sym": "hBar",
+      "label": "reduced Planck constant"
+     },
+     {
+      "sym": "m_e",
+      "label": "electron mass"
+     }
+    ],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Atomic physics",
+      "Magnetic moment",
+      "Niels Bohr",
+      "Physical constants",
+      "Quantum magnetism"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Bohr_magneton"
+    },
+    "coverage": 78
+   },
+   {
+    "formula": "fine-structure constant",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q5997",
+    "latex": "\\alpha = \\frac{1}{4 \\pi \\varepsilon_0} \\frac{e^2}{\\hbar c} = \\frac{\\mu_0}{4 \\pi} \\frac{e^2 c}{\\hbar} = \\frac{k_\\text{e} e^2}{\\hbar c} = \\frac{c \\mu_0}{2 R_\\text{K}} = \\frac{e^2}{4 \\pi}\\frac{Z_0}{\\hbar}",
+    "signature": null,
+    "variables": [
+     {
+      "sym": "alpha",
+      "label": "fine-structure constant"
+     },
+     {
+      "sym": "e",
+      "label": "elementary charge"
+     },
+     {
+      "sym": "hBar",
+      "label": "reduced Planck constant"
+     },
+     {
+      "sym": "c",
+      "label": "speed of light in vacuum"
+     },
+     {
+      "sym": "Pi",
+      "label": "pi"
+     }
+    ],
+    "domain": {
+     "primary": "Quantum field theory",
+     "tags": [
+      "Arnold Sommerfeld",
+      "Dimensionless constants",
+      "Electromagnetism",
+      "Fundamental constants"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Fine-structure_constant"
+    },
+    "coverage": 12
+   }
+  ]
+ },
+ {
   "shape": "a · db/dc",
   "skeleton": "(Multiply ?0 (Derivative ?1 ?2))",
   "opCount": 2,
@@ -13063,91 +13303,6 @@
   ]
  },
  {
-  "shape": "a · b / c · 2",
-  "skeleton": "(Divide (Multiply ?0 ?1) (Multiply ?2 2))",
-  "opCount": 3,
-  "entryCount": 2,
-  "quantityDiversity": 4,
-  "avgCoverage": 78,
-  "totalEquations": 2,
-  "fieldCount": 0,
-  "fields": [],
-  "occurrences": [
-   {
-    "formula": "nuclear magneton",
-    "source": "wikidata",
-    "field": null,
-    "url": "https://www.wikidata.org/wiki/Q1166093",
-    "latex": "\\mu_{N} = \\frac{e \\hbar}{2 m_{p}}",
-    "signature": "elementary charge · reduced Planck constant / proton mass · 2",
-    "variables": [
-     {
-      "sym": "mu_N",
-      "label": "nuclear magneton"
-     },
-     {
-      "sym": "e",
-      "label": "elementary charge"
-     },
-     {
-      "sym": "hBar",
-      "label": "reduced Planck constant"
-     },
-     {
-      "sym": "m_p",
-      "label": "proton mass"
-     }
-    ],
-    "domain": {
-     "primary": null,
-     "tags": [
-      "Magnetism"
-     ],
-     "url": "https://en.wikipedia.org/wiki/Nuclear_magneton"
-    },
-    "coverage": 78
-   },
-   {
-    "formula": "Bohr magneton",
-    "source": "wikidata",
-    "field": null,
-    "url": "https://www.wikidata.org/wiki/Q737120",
-    "latex": "\\mu_{B} = \\frac{e \\hbar}{2 m_{e}}",
-    "signature": "elementary charge · reduced Planck constant / electron mass · 2",
-    "variables": [
-     {
-      "sym": "mu_B",
-      "label": "Bohr magneton"
-     },
-     {
-      "sym": "e",
-      "label": "elementary charge"
-     },
-     {
-      "sym": "hBar",
-      "label": "reduced Planck constant"
-     },
-     {
-      "sym": "m_e",
-      "label": "electron mass"
-     }
-    ],
-    "domain": {
-     "primary": null,
-     "tags": [
-      "Atomic physics",
-      "Magnetic moment",
-      "Niels Bohr",
-      "Physical constants",
-      "Quantum magnetism"
-     ],
-     "url": "https://en.wikipedia.org/wiki/Bohr_magneton"
-    },
-    "coverage": 78
-   }
-  ]
- },
- {
   "shape": "a = 1 / b",
   "skeleton": "(Equal ?0 (Divide 1 ?1))",
   "opCount": 2,
@@ -13443,6 +13598,164 @@
      "url": "https://en.wikipedia.org/wiki/Heath-Brown%E2%80%93Moroz_constant"
     },
     "coverage": 16
+   }
+  ]
+ },
+ {
+  "shape": "Sin(a)^2",
+  "skeleton": "(Power (Sin ?0) 2)",
+  "opCount": 2,
+  "entryCount": 3,
+  "quantityDiversity": 3,
+  "avgCoverage": 36,
+  "totalEquations": 7,
+  "fieldCount": 0,
+  "fields": [],
+  "occurrences": [
+   {
+    "formula": "Clairaut's theorem",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q1068385",
+    "latex": "g(\\varphi )=G_\\text{equator}\\left(1+\\left(\\frac52m-f\\right)\\sin^2\\varphi\\right)",
+    "signature": "Sin(latitude)^2",
+    "variables": [
+     {
+      "sym": "φ",
+      "label": "latitude"
+     },
+     {
+      "sym": "f",
+      "label": "flatness"
+     }
+    ],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Ellipsoids",
+      "Geodesy",
+      "Gravimetry",
+      "Navigation",
+      "Physics theorems",
+      "Surveying"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Clairaut's_theorem_(gravity)"
+    },
+    "coverage": 19
+   },
+   {
+    "formula": "Pythagorean trigonometric identity",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q2039117",
+    "latex": "\\sin ^{2} \\theta + \\cos ^{2} \\theta = 1",
+    "signature": "Sin(angular measure)^2",
+    "variables": [
+     {
+      "sym": "theta",
+      "label": "angular measure"
+     }
+    ],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Mathematical identities",
+      "Pythagorean theorem",
+      "Trigonometry"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Pythagorean_trigonometric_identity"
+    },
+    "coverage": 36
+   },
+   {
+    "formula": "weak mixing angle constant",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q97060889",
+    "latex": "\\sin ^{2} \\theta_{W}",
+    "signature": "Sin(Weinberg angle)^2",
+    "variables": [
+     {
+      "sym": "theta_W",
+      "label": "Weinberg angle"
+     }
+    ],
+    "domain": null,
+    "coverage": 100
+   },
+   {
+    "formula": "incomplete elliptic integral of the first kind",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q109752309",
+    "latex": "F \\left(\\varphi , k\\right) = \\int_{0}^{\\varphi} \\frac{d \\sigma}{\\sqrt{1 - k^{2} \\sin ^{2} \\sigma}} , 0 < k < 1",
+    "signature": null,
+    "variables": [],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Elliptic functions",
+      "Special hypergeometric functions"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Incomplete_elliptic_integral_of_the_first_kind"
+    },
+    "coverage": 13
+   },
+   {
+    "formula": "incomplete elliptic integral of the second kind",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q109752773",
+    "latex": "E \\left(\\varphi , k\\right) = \\int_{0}^{\\varphi} \\sqrt{1 - k^{2} \\sin ^{2} \\sigma} d \\sigma , 0 < k < 1",
+    "signature": null,
+    "variables": [],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Elliptic functions",
+      "Special hypergeometric functions"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Incomplete_elliptic_integral_of_the_second_kind"
+    },
+    "coverage": 14
+   },
+   {
+    "formula": "Euler's theorem",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q3526990",
+    "latex": "\\kappa_{e} = \\kappa_{1} \\cos ^{2} \\alpha + \\kappa_{2} \\sin ^{2} \\alpha",
+    "signature": null,
+    "variables": [],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Differential geometry of surfaces",
+      "Leonhard Euler",
+      "Theorems in differential geometry"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Euler's_theorem_(differential_geometry)"
+    },
+    "coverage": 27
+   },
+   {
+    "formula": "Erdős–Turán inequality",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q5385327",
+    "latex": "C_{m a x} = \\frac{n^{2}}{\\sin ^{2} \\theta}",
+    "signature": null,
+    "variables": [],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Inequalities (mathematics)",
+      "Paul Erdős",
+      "Theorems in approximation theory"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93Tur%C3%A1n_inequality"
+    },
+    "coverage": 40
    }
   ]
  },
@@ -13763,6 +14076,76 @@
   ]
  },
  {
+  "shape": "a · b^−1",
+  "skeleton": "(Multiply ?0 (Power ?1 (Negate 1)))",
+  "opCount": 3,
+  "entryCount": 2,
+  "quantityDiversity": 3,
+  "avgCoverage": 56,
+  "totalEquations": 3,
+  "fieldCount": 0,
+  "fields": [],
+  "occurrences": [
+   {
+    "formula": "control system state (reduced)",
+    "source": "mathmoddb",
+    "field": null,
+    "url": "https://portal.mardi4nfdi.de/wiki/Control_system_state_(reduced)",
+    "latex": "{x} \\equiv T^{- 1} x",
+    "signature": "control system state (reduced) · MOR transformation matrix^−1",
+    "variables": [
+     {
+      "sym": "x",
+      "label": "control system state (reduced)"
+     },
+     {
+      "sym": "T",
+      "label": "MOR transformation matrix"
+     }
+    ],
+    "domain": null,
+    "coverage": 75
+   },
+   {
+    "formula": "control system initial (reduced)",
+    "source": "mathmoddb",
+    "field": null,
+    "url": "https://portal.mardi4nfdi.de/wiki/Control_system_initial_(reduced)",
+    "latex": "\\left({x}\\right)_{0} = T^{- 1} x_{0}",
+    "signature": "initial value of control system · MOR transformation matrix^−1",
+    "variables": [
+     {
+      "sym": "x_0",
+      "label": "initial value of control system"
+     },
+     {
+      "sym": "T",
+      "label": "MOR transformation matrix"
+     }
+    ],
+    "domain": null,
+    "coverage": 75
+   },
+   {
+    "formula": "Eilenberg's inequality",
+    "source": "wikidata",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q5349486",
+    "latex": "\\int_Y^* H_{m-n}(A\\cap f^{-1}(y)) \\, dH_n(y) \\leq \\frac{v_{m-n}v_n}{v_m}(\\text{Lip }f)^n H_m(A)",
+    "signature": null,
+    "variables": [],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Inequalities (mathematics)"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Eilenberg's_inequality"
+    },
+    "coverage": 19
+   }
+  ]
+ },
+ {
   "shape": "a / b · (−a + 1)",
   "skeleton": "(Divide ?0 (Multiply ?1 (Add (Negate ?0) 1)))",
   "opCount": 4,
@@ -13826,186 +14209,6 @@
     ],
     "domain": null,
     "coverage": 47
-   }
-  ]
- },
- {
-  "shape": "a · b^−1",
-  "skeleton": "(Multiply ?0 (Power ?1 (Negate 1)))",
-  "opCount": 3,
-  "entryCount": 2,
-  "quantityDiversity": 3,
-  "avgCoverage": 75,
-  "totalEquations": 2,
-  "fieldCount": 0,
-  "fields": [],
-  "occurrences": [
-   {
-    "formula": "control system state (reduced)",
-    "source": "mathmoddb",
-    "field": null,
-    "url": "https://portal.mardi4nfdi.de/wiki/Control_system_state_(reduced)",
-    "latex": "{x} \\equiv T^{- 1} x",
-    "signature": "control system state (reduced) · MOR transformation matrix^−1",
-    "variables": [
-     {
-      "sym": "x",
-      "label": "control system state (reduced)"
-     },
-     {
-      "sym": "T",
-      "label": "MOR transformation matrix"
-     }
-    ],
-    "domain": null,
-    "coverage": 75
-   },
-   {
-    "formula": "control system initial (reduced)",
-    "source": "mathmoddb",
-    "field": null,
-    "url": "https://portal.mardi4nfdi.de/wiki/Control_system_initial_(reduced)",
-    "latex": "\\left({x}\\right)_{0} = T^{- 1} x_{0}",
-    "signature": "initial value of control system · MOR transformation matrix^−1",
-    "variables": [
-     {
-      "sym": "x_0",
-      "label": "initial value of control system"
-     },
-     {
-      "sym": "T",
-      "label": "MOR transformation matrix"
-     }
-    ],
-    "domain": null,
-    "coverage": 75
-   }
-  ]
- },
- {
-  "shape": "Sin(a)^2",
-  "skeleton": "(Power (Sin ?0) 2)",
-  "opCount": 2,
-  "entryCount": 2,
-  "quantityDiversity": 2,
-  "avgCoverage": 38,
-  "totalEquations": 6,
-  "fieldCount": 0,
-  "fields": [],
-  "occurrences": [
-   {
-    "formula": "Pythagorean trigonometric identity",
-    "source": "wikidata",
-    "field": null,
-    "url": "https://www.wikidata.org/wiki/Q2039117",
-    "latex": "\\sin ^{2} \\theta + \\cos ^{2} \\theta = 1",
-    "signature": "Sin(angular measure)^2",
-    "variables": [
-     {
-      "sym": "theta",
-      "label": "angular measure"
-     }
-    ],
-    "domain": {
-     "primary": null,
-     "tags": [
-      "Mathematical identities",
-      "Pythagorean theorem",
-      "Trigonometry"
-     ],
-     "url": "https://en.wikipedia.org/wiki/Pythagorean_trigonometric_identity"
-    },
-    "coverage": 36
-   },
-   {
-    "formula": "weak mixing angle constant",
-    "source": "wikidata",
-    "field": null,
-    "url": "https://www.wikidata.org/wiki/Q97060889",
-    "latex": "\\sin ^{2} \\theta_{W}",
-    "signature": "Sin(Weinberg angle)^2",
-    "variables": [
-     {
-      "sym": "theta_W",
-      "label": "Weinberg angle"
-     }
-    ],
-    "domain": null,
-    "coverage": 100
-   },
-   {
-    "formula": "incomplete elliptic integral of the first kind",
-    "source": "wikidata",
-    "field": null,
-    "url": "https://www.wikidata.org/wiki/Q109752309",
-    "latex": "F \\left(\\varphi , k\\right) = \\int_{0}^{\\varphi} \\frac{d \\sigma}{\\sqrt{1 - k^{2} \\sin ^{2} \\sigma}} , 0 < k < 1",
-    "signature": null,
-    "variables": [],
-    "domain": {
-     "primary": null,
-     "tags": [
-      "Elliptic functions",
-      "Special hypergeometric functions"
-     ],
-     "url": "https://en.wikipedia.org/wiki/Incomplete_elliptic_integral_of_the_first_kind"
-    },
-    "coverage": 13
-   },
-   {
-    "formula": "incomplete elliptic integral of the second kind",
-    "source": "wikidata",
-    "field": null,
-    "url": "https://www.wikidata.org/wiki/Q109752773",
-    "latex": "E \\left(\\varphi , k\\right) = \\int_{0}^{\\varphi} \\sqrt{1 - k^{2} \\sin ^{2} \\sigma} d \\sigma , 0 < k < 1",
-    "signature": null,
-    "variables": [],
-    "domain": {
-     "primary": null,
-     "tags": [
-      "Elliptic functions",
-      "Special hypergeometric functions"
-     ],
-     "url": "https://en.wikipedia.org/wiki/Incomplete_elliptic_integral_of_the_second_kind"
-    },
-    "coverage": 14
-   },
-   {
-    "formula": "Euler's theorem",
-    "source": "wikidata",
-    "field": null,
-    "url": "https://www.wikidata.org/wiki/Q3526990",
-    "latex": "\\kappa_{e} = \\kappa_{1} \\cos ^{2} \\alpha + \\kappa_{2} \\sin ^{2} \\alpha",
-    "signature": null,
-    "variables": [],
-    "domain": {
-     "primary": null,
-     "tags": [
-      "Differential geometry of surfaces",
-      "Leonhard Euler",
-      "Theorems in differential geometry"
-     ],
-     "url": "https://en.wikipedia.org/wiki/Euler's_theorem_(differential_geometry)"
-    },
-    "coverage": 27
-   },
-   {
-    "formula": "Erdős–Turán inequality",
-    "source": "wikidata",
-    "field": null,
-    "url": "https://www.wikidata.org/wiki/Q5385327",
-    "latex": "C_{m a x} = \\frac{n^{2}}{\\sin ^{2} \\theta}",
-    "signature": null,
-    "variables": [],
-    "domain": {
-     "primary": null,
-     "tags": [
-      "Inequalities (mathematics)",
-      "Paul Erdős",
-      "Theorems in approximation theory"
-     ],
-     "url": "https://en.wikipedia.org/wiki/Erd%C5%91s%E2%80%93Tur%C3%A1n_inequality"
-    },
-    "coverage": 40
    }
   ]
  },

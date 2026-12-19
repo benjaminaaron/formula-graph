@@ -46,5 +46,13 @@
     "count": "1429 triples",
     "bytes": 871389,
     "sha256": "a4ab895bb41d12b3404de77277c0d1cd1c73e3b816dce459d4b515b67bc00f7e"
+  },
+  "data/wikidata/tex.json": {
+    "fetchedAt": "2026-12-19T23:03:44.423Z",
+    "source": "https://www.wikidata.org/w/api.php",
+    "query": "action=wbgetentities props=claims (QIDs from source.ttl); best-rank P2534 mainsnak values",
+    "count": "739 TeX formulas for 672 items",
+    "bytes": 71356,
+    "sha256": "b84e008b5407bf0e107af9746282c32bd2d82e4c2a1a1d283ab977795c8eb5b3"
   }
 }

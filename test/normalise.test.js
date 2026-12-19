@@ -106,3 +106,9 @@ test("an integral over a primed variable is an integral, not a derivative of one
     const sk = skel(String.raw`W = \int_{0}^{t} f \left(t^{'}\right) d t^{'}`)
     assert.match(sk, /^\(Equal \?0 \(Integrate /)
 })
+
+test("x(0) is evaluation (an initial condition), not x times 0", () => {
+    const sk = skel(String.raw`c_{S} \left(0\right) = c_{S_{0}}`)
+    assert.equal(sk, "(Equal ?0 (Apply ?1 0))") // Equal's sides are ordered canonically
+    assert.equal(render(sk), "a = b(0)")
+})

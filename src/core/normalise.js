@@ -141,11 +141,27 @@ export function toCanonical(node) {
         const deriv = tryDerivative(h, args)
         if (deriv) return deriv
         if (h === "InvisibleOperator" || h === "Multiply") {
+            args = evaluations(args)
+            if (args.length === 1) return toCanonical(args[0])
             return tryNabla(args) || tryPartialProduct(args) || finishOp(h, args)
         }
         return finishOp(h, args)
     }
     return { kind: "var", name: String(node) }
+}
+
+// x(0): a symbol directly followed by a parenthesised number is evaluation — an
+// initial condition — not multiplication by that number. → ["Apply", x, 0]
+const isNum = n => typeof n === "number" || (isDict(n) && "num" in n)
+const isSym = n => typeof n === "string" || isNode(n, "Subscript")
+function evaluations(args) {
+    const out = []
+    for (let i = 0; i < args.length; i++) {
+        const a = args[i], b = args[i + 1]
+        if (isSym(a) && isNode(b, "Delimiter") && b.length === 2 && isNum(b[1])) { out.push(["Apply", a, b[1]]); i++ }
+        else out.push(a)
+    }
+    return out
 }
 
 const finishOp = (h, args) => finishCanonical(OP_RENAME[h] || h, args.map(toCanonical))

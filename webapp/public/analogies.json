@@ -3,23 +3,25 @@
   "shape": "a = b · c^d / (e^d + c^d)",
   "skeleton": "(Equal ?0 (Divide (Multiply ?1 (Power ?2 ?3)) (Add (Power ?4 ?3) (Power ?2 ?3))))",
   "latex": "a = \\frac{b \\cdot c^{d}}{e^{d} + c^{d}}",
-  "score": 74.57,
-  "bits": 47.05,
-  "disciplineCount": 2,
+  "score": 117.66,
+  "bits": 47.06,
+  "disciplineCount": 3,
   "disciplines": [
    "Biology",
-   "Engineering"
+   "Engineering",
+   "Health"
   ],
-  "quantities": null,
+  "quantities": "different",
   "opCount": 7,
   "entryCount": 2,
   "quantityDiversity": 9,
   "avgCoverage": 100,
-  "totalEquations": 19,
-  "fieldCount": 3,
+  "totalEquations": 20,
+  "fieldCount": 4,
   "fields": [
    "environmental engineering",
    "enzyme kinetics",
+   "pharmacodynamics",
    "Systems biology"
   ],
   "occurrences": [
@@ -85,6 +87,36 @@
      {
       "sym": "'K_0.5'",
       "label": "half saturation constant (Hill kinetics)"
+     }
+    ],
+    "domain": null,
+    "coverage": 100,
+    "via": null
+   },
+   {
+    "formula": "Hill dose-response equation",
+    "source": "mathmoddb",
+    "id": "Q6775838",
+    "field": "pharmacodynamics",
+    "url": "https://portal.mardi4nfdi.de/wiki/Hill_dose-response_equation",
+    "latex": "E = \\frac{E_{m a x} c_{D}^{n_{H}}}{E C_{50}^{n_{H}} + c_{D}^{n_{H}}}",
+    "signature": null,
+    "variables": [
+     {
+      "sym": "E",
+      "label": "observed response"
+     },
+     {
+      "sym": "'E_m<space>a<space>x'",
+      "label": "maximal response"
+     },
+     {
+      "sym": "c_D",
+      "label": "drug concentration"
+     },
+     {
+      "sym": "n_H",
+      "label": "Hill coefficient"
      }
     ],
     "domain": null,
@@ -173,23 +205,25 @@
   "shape": "a · b^c / (d^c + b^c)",
   "skeleton": "(Divide (Multiply ?0 (Power ?1 ?2)) (Add (Power ?3 ?2) (Power ?1 ?2)))",
   "latex": "\\frac{a \\cdot b^{c}}{d^{c} + b^{c}}",
-  "score": 63.24,
-  "bits": 41.32,
-  "disciplineCount": 2,
+  "score": 99.78,
+  "bits": 41.34,
+  "disciplineCount": 3,
   "disciplines": [
    "Biology",
-   "Engineering"
+   "Engineering",
+   "Health"
   ],
-  "quantities": null,
+  "quantities": "different",
   "opCount": 6,
   "entryCount": 9,
   "quantityDiversity": 14,
-  "avgCoverage": 74,
-  "totalEquations": 298,
-  "fieldCount": 4,
+  "avgCoverage": 75,
+  "totalEquations": 299,
+  "fieldCount": 5,
   "fields": [
    "environmental engineering",
    "enzyme kinetics",
+   "pharmacodynamics",
    "Systems biology",
    "Molecular Networks"
   ],
@@ -419,6 +453,36 @@
     "via": null
    },
    {
+    "formula": "Hill dose-response equation",
+    "source": "mathmoddb",
+    "id": "Q6775838",
+    "field": "pharmacodynamics",
+    "url": "https://portal.mardi4nfdi.de/wiki/Hill_dose-response_equation",
+    "latex": "E = \\frac{E_{m a x} c_{D}^{n_{H}}}{E C_{50}^{n_{H}} + c_{D}^{n_{H}}}",
+    "signature": null,
+    "variables": [
+     {
+      "sym": "E",
+      "label": "observed response"
+     },
+     {
+      "sym": "'E_m<space>a<space>x'",
+      "label": "maximal response"
+     },
+     {
+      "sym": "c_D",
+      "label": "drug concentration"
+     },
+     {
+      "sym": "n_H",
+      "label": "Hill coefficient"
+     }
+    ],
+    "domain": null,
+    "coverage": 87,
+    "via": null
+   },
+   {
     "formula": "arXiv 2505.13703 — A novel model class for bowtie biological networks with universal classification: equation 7",
     "source": "arxiv",
     "id": "2505.13703~7",
@@ -612,6 +676,568 @@
     "variables": [],
     "domain": null,
     "coverage": 39,
+    "via": null
+   }
+  ]
+ },
+ {
+  "shape": "a^b + c^b",
+  "skeleton": "(Add (Power ?0 ?1) (Power ?2 ?1))",
+  "latex": "a^{b} + c^{b}",
+  "score": 53.68,
+  "bits": 21.59,
+  "disciplineCount": 4,
+  "disciplines": [
+   "Biology",
+   "Economics",
+   "Engineering",
+   "Health"
+  ],
+  "quantities": "different",
+  "opCount": 3,
+  "entryCount": 15,
+  "quantityDiversity": 19,
+  "avgCoverage": 46,
+  "totalEquations": 693,
+  "fieldCount": 8,
+  "fields": [
+   "environmental engineering",
+   "enzyme kinetics",
+   "pharmacodynamics",
+   "biochemistry",
+   "Systems biology",
+   "Theoretical Economics",
+   "Molecular Networks",
+   "Math Stack Exchange"
+  ],
+  "occurrences": [
+   {
+    "formula": "Hill isotherm equation",
+    "source": "mathmoddb",
+    "id": "Q6775831",
+    "field": "environmental engineering",
+    "url": "https://portal.mardi4nfdi.de/wiki/Hill_isotherm_equation",
+    "latex": "q_{e} = \\frac{q_{S H} C_{e}^{n_{H}}}{K_{D}^{n_{H}} + C_{e}^{n_{H}}}",
+    "signature": "solute concentration (equilibrium)^Hill coefficient + Hill constant^Hill coefficient",
+    "variables": [
+     {
+      "sym": "q_e",
+      "label": "adsorbed solute (equilibrium)"
+     },
+     {
+      "sym": "'q_S<space>H'",
+      "label": "Hill theoretical isotherm saturation capacity"
+     },
+     {
+      "sym": "C_e",
+      "label": "solute concentration (equilibrium)"
+     },
+     {
+      "sym": "n_H",
+      "label": "Hill coefficient"
+     },
+     {
+      "sym": "K_D",
+      "label": "Hill constant"
+     }
+    ],
+    "domain": null,
+    "coverage": 47,
+    "via": null
+   },
+   {
+    "formula": "Hill velocity equation",
+    "source": "mathmoddb",
+    "id": "Q6775835",
+    "field": "enzyme kinetics",
+    "url": "https://portal.mardi4nfdi.de/wiki/Hill_velocity_equation",
+    "latex": "v_{0} = \\frac{V_{m a x} c_{S}^{n_{H}}}{K_{0.5}^{n_{H}} + c_{S}^{n_{H}}}",
+    "signature": "substrate concentration^Hill coefficient + half saturation constant (Hill kinetics)^Hill coefficient",
+    "variables": [
+     {
+      "sym": "v_0",
+      "label": "initial reaction rate"
+     },
+     {
+      "sym": "'V_m<space>a<space>x'",
+      "label": "Hill limiting reaction rate"
+     },
+     {
+      "sym": "c_S",
+      "label": "substrate concentration"
+     },
+     {
+      "sym": "n_H",
+      "label": "Hill coefficient"
+     },
+     {
+      "sym": "'K_0.5'",
+      "label": "half saturation constant (Hill kinetics)"
+     }
+    ],
+    "domain": null,
+    "coverage": 47,
+    "via": null
+   },
+   {
+    "formula": "Hill equation",
+    "source": "mathmoddb",
+    "id": "Q6775844",
+    "field": "biochemistry",
+    "url": "https://portal.mardi4nfdi.de/wiki/Hill_equation",
+    "latex": "\\theta = \\frac{c_{L}^{n_{H}}}{K_{A}^{n_{H}} + c_{L}^{n_{H}}}",
+    "signature": "ligand concentration^Hill coefficient + half saturation constant (Hill binding)^Hill coefficient",
+    "variables": [
+     {
+      "sym": "theta",
+      "label": "fractional occupancy"
+     },
+     {
+      "sym": "c_L",
+      "label": "ligand concentration"
+     },
+     {
+      "sym": "n_H",
+      "label": "Hill coefficient"
+     },
+     {
+      "sym": "K_A",
+      "label": "half saturation constant (Hill binding)"
+     }
+    ],
+    "domain": null,
+    "coverage": 54,
+    "via": null
+   },
+   {
+    "formula": "Fermat's Last Theorem",
+    "source": "wikidata",
+    "id": "Q132469",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q132469",
+    "latex": "\\forall a , b , c \\in \\mathbb{N}^{*} , \\forall n \\in \\mathbb{N} : a^{n} + b^{n} = c^{n} \\Rightarrow n < 3",
+    "signature": "positive integer^non-negative integer + positive integer^non-negative integer",
+    "variables": [
+     {
+      "sym": "a",
+      "label": "positive integer"
+     },
+     {
+      "sym": "b",
+      "label": "positive integer"
+     },
+     {
+      "sym": "c",
+      "label": "positive integer"
+     },
+     {
+      "sym": "n",
+      "label": "non-negative integer"
+     }
+    ],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "1637 beginnings",
+      "1637 in science",
+      "17th-century introductions",
+      "1995 in science",
+      "20th century in mathematics",
+      "Abc conjecture",
+      "Conjectures that have been proved",
+      "Fermat's Last Theorem",
+      "Pierre de Fermat",
+      "Pythagorean theorem",
+      "Theorems in number theory"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Fermat's_Last_Theorem"
+    },
+    "coverage": 26,
+    "via": null
+   },
+   {
+    "formula": "Elowitz2000 - Repressilator: rate of transcription of LacI",
+    "source": "biomodels",
+    "id": "BIOMD0000000012#9",
+    "field": "Systems biology",
+    "url": "https://www.biomodels.org/BIOMD0000000012",
+    "latex": "v_{\\mathrm{Reaction10}} = \\mathrm{a0\\_tr} + \\frac{a_{\\mathrm{tr}} \\cdot \\mathrm{KM}^{n}}{\\mathrm{KM}^{n} + \\mathrm{PZ}^{n}}",
+    "signature": "IC50^Hill coefficient + amount of an entity pool^Hill coefficient",
+    "variables": [
+     {
+      "sym": "v_Reaction10",
+      "label": "rate of reaction"
+     },
+     {
+      "sym": "a0_tr",
+      "label": "basal rate constant"
+     },
+     {
+      "sym": "a_tr",
+      "label": "maximal velocity"
+     },
+     {
+      "sym": "KM",
+      "label": "IC50"
+     },
+     {
+      "sym": "n",
+      "label": "Hill coefficient"
+     },
+     {
+      "sym": "PZ",
+      "label": "amount of an entity pool (cI protein)"
+     }
+    ],
+    "domain": null,
+    "coverage": 41,
+    "via": null
+   },
+   {
+    "formula": "Borghans1997 - Calcium Oscillation - Model 2: rate of Ca dependent IP3 degradation",
+    "source": "biomodels",
+    "id": "BIOMD0000000044#6",
+    "field": "Systems biology",
+    "url": "https://www.biomodels.org/BIOMD0000000044",
+    "latex": "v_{\\mathrm{v7}} = \\frac{\\mathrm{cytosol} \\cdot \\mathrm{Vd} \\cdot A^{2} \\cdot Z^{n}}{\\left(\\mathrm{Kp}^{2} + A^{2}\\right) \\cdot \\left(\\mathrm{Kd}^{n} + Z^{n}\\right)}",
+    "signature": "concentration of an entity pool^Hill coefficient + pseudo-dissociation constant^Hill coefficient",
+    "variables": [
+     {
+      "sym": "v_v7",
+      "label": "rate of reaction"
+     },
+     {
+      "sym": "cytosol",
+      "label": "volume (cytosol)"
+     },
+     {
+      "sym": "Vd",
+      "label": "forward maximal velocity"
+     },
+     {
+      "sym": "A",
+      "label": "concentration of an entity pool (A)"
+     },
+     {
+      "sym": "Z",
+      "label": "concentration of an entity pool (Z)"
+     },
+     {
+      "sym": "n",
+      "label": "Hill coefficient"
+     },
+     {
+      "sym": "Kp",
+      "label": "pseudo-dissociation constant for substrate"
+     },
+     {
+      "sym": "Kd",
+      "label": "pseudo-dissociation constant"
+     }
+    ],
+    "domain": null,
+    "coverage": 26,
+    "via": null
+   },
+   {
+    "formula": "Locke2005 - Circadian Clock: rate of Light independent LHY transcription",
+    "source": "biomodels",
+    "id": "BIOMD0000000055#1",
+    "field": "Systems biology",
+    "url": "https://www.biomodels.org/BIOMD0000000055",
+    "latex": "v_{\\mathrm{two11}} = \\mathrm{compartment} \\cdot \\frac{\\mathrm{n1} \\cdot \\mathrm{cXn}^{a}}{\\mathrm{g1}^{a} + \\mathrm{cXn}^{a}}",
+    "signature": "activation constant^Hill coefficient + concentration of an entity pool^Hill coefficient",
+    "variables": [
+     {
+      "sym": "v_two11",
+      "label": "rate of reaction"
+     },
+     {
+      "sym": "compartment",
+      "label": "volume (compartment)"
+     },
+     {
+      "sym": "n1",
+      "label": "maximal velocity"
+     },
+     {
+      "sym": "cXn",
+      "label": "concentration of an entity pool (X protein in nucleus)"
+     },
+     {
+      "sym": "a",
+      "label": "Hill coefficient"
+     },
+     {
+      "sym": "g1",
+      "label": "activation constant"
+     }
+    ],
+    "domain": null,
+    "coverage": 41,
+    "via": null
+   },
+   {
+    "formula": "Locke2005 - Circadian Clock: rate of Protein Y transcription",
+    "source": "biomodels",
+    "id": "BIOMD0000000055#22",
+    "field": "Systems biology",
+    "url": "https://www.biomodels.org/BIOMD0000000055",
+    "latex": "v_{\\mathrm{one20}} = \\mathrm{compartment} \\cdot \\left(\\lceil \\frac{\\sin\\left(\\frac{\\pi \\cdot t}{\\mathrm{dayLength}} + 0.001\\right)}{2} \\rceil \\cdot \\mathrm{q2} \\cdot \\mathrm{cPn} + \\frac{\\left(\\lceil \\frac{\\sin\\left(\\frac{\\pi \\cdot t}{\\mathrm{dayLength}} + 0.001\\right)}{2} \\rceil \\cdot \\mathrm{n4} + \\mathrm{n5}\\right) \\cdot \\mathrm{g5}^{e}}{\\mathrm{g5}^{e} + \\mathrm{cTn}^{e}}\\right) \\cdot \\frac{\\mathrm{g6}^{f}}{\\mathrm{g6}^{f} + \\mathrm{cLn}^{f}}",
+    "signature": "inhibitory constant^Hill coefficient + concentration of an entity pool^Hill coefficient",
+    "variables": [
+     {
+      "sym": "v_one20",
+      "label": "rate of reaction"
+     },
+     {
+      "sym": "compartment",
+      "label": "volume (compartment)"
+     },
+     {
+      "sym": "n5",
+      "label": "maximal velocity"
+     },
+     {
+      "sym": "n4",
+      "label": "maximal velocity"
+     },
+     {
+      "sym": "t",
+      "label": "time"
+     },
+     {
+      "sym": "g5",
+      "label": "inhibitory constant"
+     },
+     {
+      "sym": "e",
+      "label": "Hill coefficient"
+     },
+     {
+      "sym": "cTn",
+      "label": "concentration of an entity pool (TOC1 protein in nucleus)"
+     },
+     {
+      "sym": "q2",
+      "label": "association constant"
+     },
+     {
+      "sym": "cPn",
+      "label": "concentration of an entity pool (light sensitive protein P)"
+     },
+     {
+      "sym": "g6",
+      "label": "inhibitory constant"
+     },
+     {
+      "sym": "f",
+      "label": "Hill coefficient"
+     },
+     {
+      "sym": "cLn",
+      "label": "concentration of an entity pool (LHY protein in nucleus)"
+     }
+    ],
+    "domain": null,
+    "coverage": 12,
+    "via": null
+   },
+   {
+    "formula": "Hill dose-response equation",
+    "source": "mathmoddb",
+    "id": "Q6775838",
+    "field": "pharmacodynamics",
+    "url": "https://portal.mardi4nfdi.de/wiki/Hill_dose-response_equation",
+    "latex": "E = \\frac{E_{m a x} c_{D}^{n_{H}}}{E C_{50}^{n_{H}} + c_{D}^{n_{H}}}",
+    "signature": null,
+    "variables": [
+     {
+      "sym": "E",
+      "label": "observed response"
+     },
+     {
+      "sym": "'E_m<space>a<space>x'",
+      "label": "maximal response"
+     },
+     {
+      "sym": "c_D",
+      "label": "drug concentration"
+     },
+     {
+      "sym": "n_H",
+      "label": "Hill coefficient"
+     }
+    ],
+    "domain": null,
+    "coverage": 47,
+    "via": null
+   },
+   {
+    "formula": "Fermat's Last Theorem: formula 4 (Other exponents)",
+    "source": "wikipedia",
+    "id": "Fermat's_Last_Theorem~4",
+    "field": null,
+    "url": "https://en.wikipedia.org/w/index.php?title=Fermat's_Last_Theorem&oldid=1387368917",
+    "latex": "a^{n} + b^{n} = c^{n}",
+    "signature": null,
+    "variables": [],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "1637 beginnings",
+      "1637 in science",
+      "17th-century introductions",
+      "1995 in science",
+      "20th century in mathematics",
+      "Abc conjecture",
+      "Conjectures that have been proved",
+      "Fermat's Last Theorem",
+      "Pierre de Fermat",
+      "Pythagorean theorem",
+      "Theorems in number theory"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Fermat's_Last_Theorem"
+    },
+    "coverage": 64,
+    "via": null
+   },
+   {
+    "formula": "Fermat's Last Theorem: formula 7 (Relationship to other problems and generalizations)",
+    "source": "wikipedia",
+    "id": "Fermat's_Last_Theorem~7",
+    "field": null,
+    "url": "https://en.wikipedia.org/w/index.php?title=Fermat's_Last_Theorem&oldid=1387368917",
+    "latex": "a^{n} + b^{n} = c^{n}",
+    "signature": null,
+    "variables": [],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "1637 beginnings",
+      "1637 in science",
+      "17th-century introductions",
+      "1995 in science",
+      "20th century in mathematics",
+      "Abc conjecture",
+      "Conjectures that have been proved",
+      "Fermat's Last Theorem",
+      "Pierre de Fermat",
+      "Pythagorean theorem",
+      "Theorems in number theory"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Fermat's_Last_Theorem"
+    },
+    "coverage": 64,
+    "via": null
+   },
+   {
+    "formula": "Fermat's Last Theorem: formula 10 (Inverse Fermat equation)",
+    "source": "wikipedia",
+    "id": "Fermat's_Last_Theorem~10",
+    "field": null,
+    "url": "https://en.wikipedia.org/w/index.php?title=Fermat's_Last_Theorem&oldid=1387368917",
+    "latex": "a^{\\frac{1}{m}} + b^{\\frac{1}{m}} = c^{\\frac{1}{m}}",
+    "signature": null,
+    "variables": [],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "1637 beginnings",
+      "1637 in science",
+      "17th-century introductions",
+      "1995 in science",
+      "20th century in mathematics",
+      "Abc conjecture",
+      "Conjectures that have been proved",
+      "Fermat's Last Theorem",
+      "Pierre de Fermat",
+      "Pythagorean theorem",
+      "Theorems in number theory"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Fermat's_Last_Theorem"
+    },
+    "coverage": 65,
+    "via": {
+     "slot": "b",
+     "latex": "\\frac{1}{m}"
+    }
+   },
+   {
+    "formula": "Fermat's Last Theorem: formula 12 (Rational exponents)",
+    "source": "wikipedia",
+    "id": "Fermat's_Last_Theorem~12",
+    "field": null,
+    "url": "https://en.wikipedia.org/w/index.php?title=Fermat's_Last_Theorem&oldid=1387368917",
+    "latex": "a^{\\frac{n}{m}} + b^{\\frac{n}{m}} = c^{\\frac{n}{m}}",
+    "signature": null,
+    "variables": [],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "1637 beginnings",
+      "1637 in science",
+      "17th-century introductions",
+      "1995 in science",
+      "20th century in mathematics",
+      "Abc conjecture",
+      "Conjectures that have been proved",
+      "Fermat's Last Theorem",
+      "Pierre de Fermat",
+      "Pythagorean theorem",
+      "Theorems in number theory"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Fermat's_Last_Theorem"
+    },
+    "coverage": 65,
+    "via": {
+     "slot": "b",
+     "latex": "\\frac{n}{m}"
+    }
+   },
+   {
+    "formula": "arXiv 2410.06501 — Impact of Artificial Intelligence on Environmental Quality through Technical Cha: equation 1",
+    "source": "arxiv",
+    "id": "2410.06501~1",
+    "field": "Theoretical Economics",
+    "url": "https://arxiv.org/html/2410.06501v2#S3.E1",
+    "latex": "Y_{t} = \\left(Y_{c t}^{\\frac{\\sigma - 1}{\\sigma}} + Y_{d t}^{\\frac{\\sigma - 1}{\\sigma}}\\right)^{\\frac{\\sigma}{\\sigma - 1}}",
+    "signature": null,
+    "variables": [],
+    "domain": null,
+    "coverage": 65,
+    "via": {
+     "slot": "b",
+     "latex": "\\frac{\\sigma - 1}{\\sigma}"
+    }
+   },
+   {
+    "formula": "arXiv 2410.06501 — Impact of Artificial Intelligence on Environmental Quality through Technical Cha: equation 6",
+    "source": "arxiv",
+    "id": "2410.06501~6",
+    "field": "Theoretical Economics",
+    "url": "https://arxiv.org/html/2410.06501v2#S3.E6",
+    "latex": "\\left(p_{c t}^{1 - \\sigma} + p_{d t}^{1 - \\sigma}\\right)^{\\frac{1}{1 - \\sigma}} = 1",
+    "signature": null,
+    "variables": [],
+    "domain": null,
+    "coverage": 59,
+    "via": {
+     "slot": "b",
+     "latex": "1 - \\sigma"
+    }
+   },
+   {
+    "formula": "arXiv 2410.06501 — Impact of Artificial Intelligence on Environmental Quality through Technical Cha: equation 30",
+    "source": "arxiv",
+    "id": "2410.06501~30",
+    "field": "Theoretical Economics",
+    "url": "https://arxiv.org/html/2410.06501v2#S4.E25",
+    "latex": "Y_{c t} = \\left(\\frac{\\alpha^{2}}{\\psi}\\right)^{\\frac{\\alpha}{1 - \\alpha}} \\left(A_{c t}^{\\varphi} + A_{d t}^{\\varphi}\\right)^{- \\frac{\\alpha + \\varphi}{\\varphi}} A_{c t} A_{d t}^{\\alpha + \\varphi}",
+    "signature": null,
+    "variables": [],
+    "domain": null,
+    "coverage": 20,
     "via": null
    }
   ]
@@ -1019,8 +1645,8 @@
   "shape": "Exp(a · −b)",
   "skeleton": "(Exp (Multiply ?0 (Negate ?1)))",
   "latex": "e^{-a \\cdot b}",
-  "score": 50.62,
-  "bits": 19.22,
+  "score": 50.63,
+  "bits": 19.23,
   "disciplineCount": 5,
   "disciplines": [
    "Biology",
@@ -1322,7 +1948,7 @@
   "shape": "a = b · c",
   "skeleton": "(Equal ?0 (Multiply ?1 ?2))",
   "latex": "a = b \\cdot c",
-  "score": 49.96,
+  "score": 49.97,
   "bits": 12.03,
   "disciplineCount": 9,
   "disciplines": [
@@ -1341,7 +1967,7 @@
   "entryCount": 63,
   "quantityDiversity": 95,
   "avgCoverage": 89,
-  "totalEquations": 5080,
+  "totalEquations": 5079,
   "fieldCount": 18,
   "fields": [
    "continuum mechanics",
@@ -1852,7 +2478,7 @@
   "shape": "a · b^2",
   "skeleton": "(Multiply ?0 (Power ?1 2))",
   "latex": "a \\cdot b^{2}",
-  "score": 48.7,
+  "score": 48.71,
   "bits": 16.65,
   "disciplineCount": 8,
   "disciplines": [
@@ -1870,7 +2496,7 @@
   "entryCount": 15,
   "quantityDiversity": 17,
   "avgCoverage": 34,
-  "totalEquations": 625,
+  "totalEquations": 624,
   "fieldCount": 15,
   "fields": [
    "continuum mechanics",
@@ -2415,7 +3041,7 @@
   "shape": "a · b^c",
   "skeleton": "(Multiply ?0 (Power ?1 ?2))",
   "latex": "a \\cdot b^{c}",
-  "score": 47.96,
+  "score": 47.97,
   "bits": 12.79,
   "disciplineCount": 7,
   "disciplines": [
@@ -2549,7 +3175,7 @@
      }
     ],
     "domain": null,
-    "coverage": 29,
+    "coverage": 33,
     "via": null
    },
    {
@@ -3024,7 +3650,7 @@
   "shape": "−a^2 + 1",
   "skeleton": "(Add (Negate (Power ?0 2)) 1)",
   "latex": "1 - a^{2}",
-  "score": 47.63,
+  "score": 47.62,
   "bits": 24.99,
   "disciplineCount": 5,
   "disciplines": [
@@ -3243,6 +3869,343 @@
     "variables": [],
     "domain": null,
     "coverage": 9,
+    "via": null
+   }
+  ]
+ },
+ {
+  "shape": "a · b / (c + a)",
+  "skeleton": "(Divide (Multiply ?0 ?1) (Add ?2 ?0))",
+  "latex": "\\frac{a \\cdot b}{c + a}",
+  "score": 44.49,
+  "bits": 18.91,
+  "disciplineCount": 3,
+  "disciplines": [
+   "Biology",
+   "Engineering",
+   "Health"
+  ],
+  "quantities": "different",
+  "opCount": 3,
+  "entryCount": 15,
+  "quantityDiversity": 18,
+  "avgCoverage": 71,
+  "totalEquations": 1438,
+  "fieldCount": 5,
+  "fields": [
+   "enzyme kinetics",
+   "environmental engineering",
+   "pharmacodynamics",
+   "Systems biology",
+   "Molecular Networks"
+  ],
+  "occurrences": [
+   {
+    "formula": "Michaelis Menten equation (uni uni reaction without product - irreversibility assumption)",
+    "source": "mathmoddb",
+    "id": "Q6674332",
+    "field": "enzyme kinetics",
+    "url": "https://portal.mardi4nfdi.de/wiki/Michaelis_Menten_equation_(uni_uni_reaction_without_product_-_irreversibility_assumption)",
+    "latex": "v_{0} = \\frac{V_{m a x , f} c_{S}}{K_{S} + c_{S}}",
+    "signature": "substrate concentration · limiting reaction rate (uni uni reaction - forward) / (Michaelis constant substrate (uni uni reaction - irreversibility assumption) + substrate concentration)",
+    "variables": [
+     {
+      "sym": "v_0",
+      "label": "initial reaction rate"
+     },
+     {
+      "sym": "c_S",
+      "label": "substrate concentration"
+     },
+     {
+      "sym": "V_maxf','",
+      "label": "limiting reaction rate (uni uni reaction - forward)"
+     },
+     {
+      "sym": "K_S",
+      "label": "Michaelis constant substrate (uni uni reaction - irreversibility assumption)"
+     }
+    ],
+    "domain": null,
+    "coverage": 78,
+    "via": null
+   },
+   {
+    "formula": "Michaelis Menten equation (uni uni reaction without product - rapid equilibrium assumption)",
+    "source": "mathmoddb",
+    "id": "Q6674334",
+    "field": "enzyme kinetics",
+    "url": "https://portal.mardi4nfdi.de/wiki/Michaelis_Menten_equation_(uni_uni_reaction_without_product_-_rapid_equilibrium_assumption)",
+    "latex": "v_{0} = \\frac{V_{m a x , f} c_{S}}{K_{S} + c_{S}}",
+    "signature": "substrate concentration · limiting reaction rate (uni uni reaction - forward) / (Michaelis constant substrate (uni uni reaction - rapid equilibrium assumption) + substrate concentration)",
+    "variables": [
+     {
+      "sym": "v_0",
+      "label": "initial reaction rate"
+     },
+     {
+      "sym": "c_S",
+      "label": "substrate concentration"
+     },
+     {
+      "sym": "V_maxf','",
+      "label": "limiting reaction rate (uni uni reaction - forward)"
+     },
+     {
+      "sym": "K_S",
+      "label": "Michaelis constant substrate (uni uni reaction - rapid equilibrium assumption)"
+     }
+    ],
+    "domain": null,
+    "coverage": 78,
+    "via": null
+   },
+   {
+    "formula": "Michaelis Menten equation (uni uni reaction without product  - steady state assumption)",
+    "source": "mathmoddb",
+    "id": "Q6674336",
+    "field": "enzyme kinetics",
+    "url": "https://portal.mardi4nfdi.de/wiki/Michaelis_Menten_equation_(uni_uni_reaction_without_product__-_steady_state_assumption)",
+    "latex": "v_{0} = \\frac{V_{m a x , f} c_{S}}{K_{S} + c_{S}}",
+    "signature": "substrate concentration · limiting reaction rate (uni uni reaction - forward) / (Michaelis constant substrate (uni uni reaction - steady state assumption) + substrate concentration)",
+    "variables": [
+     {
+      "sym": "v_0",
+      "label": "initial reaction rate"
+     },
+     {
+      "sym": "c_S",
+      "label": "substrate concentration"
+     },
+     {
+      "sym": "V_maxf','",
+      "label": "limiting reaction rate (uni uni reaction - forward)"
+     },
+     {
+      "sym": "K_S",
+      "label": "Michaelis constant substrate (uni uni reaction - steady state assumption)"
+     }
+    ],
+    "domain": null,
+    "coverage": 78,
+    "via": null
+   },
+   {
+    "formula": "biomass-substrate kinetic equations (Monod)",
+    "source": "mathmoddb",
+    "id": "Q6775681#0",
+    "field": "environmental engineering",
+    "url": "https://portal.mardi4nfdi.de/wiki/Biomass-substrate_kinetic_equations_(Monod)",
+    "latex": "\\frac{d X}{d t}   = \\frac{\\mu_{m a x} c_{S}}{K_{M} + c_{S}} X - k_{d} X",
+    "signature": "substrate concentration · maximum specific growth rate / (Monod constant + substrate concentration)",
+    "variables": [
+     {
+      "sym": "X",
+      "label": "biomass concentration"
+     },
+     {
+      "sym": "c_S",
+      "label": "substrate concentration"
+     },
+     {
+      "sym": "mu_max",
+      "label": "maximum specific growth rate"
+     },
+     {
+      "sym": "K_M",
+      "label": "Monod constant"
+     },
+     {
+      "sym": "k_d",
+      "label": "death rate coefficient"
+     }
+    ],
+    "domain": null,
+    "coverage": 39,
+    "via": null
+   },
+   {
+    "formula": "Locke2005 - Circadian Clock: rate of LHY mRNA degradation",
+    "source": "biomodels",
+    "id": "BIOMD0000000055#2",
+    "field": "Systems biology",
+    "url": "https://www.biomodels.org/BIOMD0000000055",
+    "latex": "v_{\\mathrm{three11}} = \\mathrm{compartment} \\cdot \\frac{\\mathrm{m1} \\cdot \\mathrm{cLm}}{\\mathrm{k1} + \\mathrm{cLm}}",
+    "signature": "concentration of an entity pool · forward maximal velocity / (Michaelis constant + concentration of an entity pool)",
+    "variables": [
+     {
+      "sym": "v_three11",
+      "label": "rate of reaction"
+     },
+     {
+      "sym": "compartment",
+      "label": "volume (compartment)"
+     },
+     {
+      "sym": "cLm",
+      "label": "concentration of an entity pool (LHY mRNA)"
+     },
+     {
+      "sym": "m1",
+      "label": "forward maximal velocity"
+     },
+     {
+      "sym": "k1",
+      "label": "Michaelis constant"
+     }
+    ],
+    "domain": null,
+    "coverage": 64,
+    "via": null
+   },
+   {
+    "formula": "Locke2005 - Circadian Clock: rate of Cytoplasmic LHY degradation",
+    "source": "biomodels",
+    "id": "BIOMD0000000055#5",
+    "field": "Systems biology",
+    "url": "https://www.biomodels.org/BIOMD0000000055",
+    "latex": "v_{\\mathrm{four12}} = \\mathrm{compartment} \\cdot \\frac{\\mathrm{m2} \\cdot \\mathrm{cLc}}{\\mathrm{k2} + \\mathrm{cLc}}",
+    "signature": "concentration of an entity pool · forward maximal velocity / (new term name + concentration of an entity pool)",
+    "variables": [
+     {
+      "sym": "v_four12",
+      "label": "rate of reaction"
+     },
+     {
+      "sym": "compartment",
+      "label": "volume (compartment)"
+     },
+     {
+      "sym": "cLc",
+      "label": "concentration of an entity pool (LHY protein in cytoplasm)"
+     },
+     {
+      "sym": "m2",
+      "label": "forward maximal velocity"
+     },
+     {
+      "sym": "k2",
+      "label": "new term name"
+     }
+    ],
+    "domain": null,
+    "coverage": 64,
+    "via": null
+   },
+   {
+    "formula": "Montañez2008_Arginine_catabolism: rate of Ornithine decarboxylase",
+    "source": "biomodels",
+    "id": "BIOMD0000000191#4",
+    "field": "Systems biology",
+    "url": "https://www.biomodels.org/BIOMD0000000191",
+    "latex": "v_{\\mathrm{ODC}} = \\mathrm{cytosol} \\cdot \\frac{\\mathrm{Vmaxodc} \\cdot \\mathrm{ORN}}{\\mathrm{Kmodc} + \\mathrm{ORN}}",
+    "signature": "concentration of an entity pool · forward maximal velocity / (Michaelis constant for substrate + concentration of an entity pool)",
+    "variables": [
+     {
+      "sym": "v_ODC",
+      "label": "rate of reaction"
+     },
+     {
+      "sym": "cytosol",
+      "label": "volume (cytosol)"
+     },
+     {
+      "sym": "ORN",
+      "label": "concentration of an entity pool (Ornithine)"
+     },
+     {
+      "sym": "Vmaxodc",
+      "label": "forward maximal velocity"
+     },
+     {
+      "sym": "Kmodc",
+      "label": "Michaelis constant for substrate"
+     }
+    ],
+    "domain": null,
+    "coverage": 64,
+    "via": null
+   },
+   {
+    "formula": "Wang2009 - PI3K Ras Crosstalk: r",
+    "source": "biomodels",
+    "id": "BIOMD0000000288#13",
+    "field": "Systems biology",
+    "url": "https://www.biomodels.org/BIOMD0000000288",
+    "latex": "r = \\frac{\\mathrm{KDL} \\cdot \\mathrm{sumrc1}}{\\mathrm{KDL} + L}",
+    "signature": "dissociation constant · concentration of an entity pool / (number of biochemical items + dissociation constant)",
+    "variables": [
+     {
+      "sym": "r",
+      "label": "concentration of an entity pool (r)"
+     },
+     {
+      "sym": "KDL",
+      "label": "dissociation constant"
+     },
+     {
+      "sym": "sumrc1",
+      "label": "concentration of an entity pool (sumrc1)"
+     },
+     {
+      "sym": "L",
+      "label": "number of biochemical items"
+     }
+    ],
+    "domain": null,
+    "coverage": 78,
+    "via": null
+   },
+   {
+    "formula": "Emax equation",
+    "source": "mathmoddb",
+    "id": "Q6775841",
+    "field": "pharmacodynamics",
+    "url": "https://portal.mardi4nfdi.de/wiki/Emax_equation",
+    "latex": "E = \\frac{E_{m a x} c_{D}}{E C_{50} + c_{D}}",
+    "signature": null,
+    "variables": [
+     {
+      "sym": "E",
+      "label": "observed response"
+     },
+     {
+      "sym": "c_D",
+      "label": "drug concentration"
+     },
+     {
+      "sym": "'E_m<space>a<space>x'",
+      "label": "maximal response"
+     }
+    ],
+    "domain": null,
+    "coverage": 78,
+    "via": null
+   },
+   {
+    "formula": "arXiv 2504.03684 — Deterministic and Stochastic Models in Enzyme Kinetics: equation 5",
+    "source": "arxiv",
+    "id": "2504.03684~5",
+    "field": "Molecular Networks",
+    "url": "https://arxiv.org/html/2504.03684v1#S3.Ex2",
+    "latex": "v = \\frac{V_{max} \\left[S\\right]}{K_{M} + \\left[S\\right]}",
+    "signature": null,
+    "variables": [],
+    "domain": null,
+    "coverage": 78,
+    "via": null
+   },
+   {
+    "formula": "arXiv 2504.03684 — Deterministic and Stochastic Models in Enzyme Kinetics: equation 11",
+    "source": "arxiv",
+    "id": "2504.03684~11",
+    "field": "Molecular Networks",
+    "url": "https://arxiv.org/html/2504.03684v1#S3.Ex13",
+    "latex": "v = \\frac{V_{max} \\left[S\\right]}{K_{M} + \\left[S\\right]}",
+    "signature": null,
+    "variables": [],
+    "domain": null,
+    "coverage": 78,
     "via": null
    }
   ]
@@ -3853,7 +4816,7 @@
   "shape": "a · b / c",
   "skeleton": "(Divide (Multiply ?0 ?1) ?2)",
   "latex": "\\frac{a \\cdot b}{c}",
-  "score": 43.5,
+  "score": 43.51,
   "bits": 11.9,
   "disciplineCount": 8,
   "disciplines": [
@@ -3871,7 +4834,7 @@
   "entryCount": 25,
   "quantityDiversity": 40,
   "avgCoverage": 25,
-  "totalEquations": 2768,
+  "totalEquations": 2767,
   "fieldCount": 17,
   "fields": [
    "enzyme kinetics",
@@ -5348,8 +6311,8 @@
   "shape": "a^b / (c^b + a^b)",
   "skeleton": "(Divide (Power ?0 ?1) (Add (Power ?2 ?1) (Power ?0 ?1)))",
   "latex": "\\frac{a^{b}}{c^{b} + a^{b}}",
-  "score": 40.85,
-  "bits": 36.63,
+  "score": 40.87,
+  "bits": 36.64,
   "disciplineCount": 2,
   "disciplines": [
    "Biology",
@@ -6163,6 +7126,295 @@
   ]
  },
  {
+  "shape": "a = b · c / (d + b)",
+  "skeleton": "(Equal ?0 (Divide (Multiply ?1 ?2) (Add ?3 ?1)))",
+  "latex": "a = \\frac{b \\cdot c}{d + b}",
+  "score": 39.05,
+  "bits": 24.64,
+  "disciplineCount": 2,
+  "disciplines": [
+   "Biology",
+   "Health"
+  ],
+  "quantities": null,
+  "opCount": 4,
+  "entryCount": 8,
+  "quantityDiversity": 14,
+  "avgCoverage": 100,
+  "totalEquations": 317,
+  "fieldCount": 4,
+  "fields": [
+   "enzyme kinetics",
+   "pharmacodynamics",
+   "Systems biology",
+   "Molecular Networks"
+  ],
+  "occurrences": [
+   {
+    "formula": "Michaelis Menten equation (uni uni reaction without product - irreversibility assumption)",
+    "source": "mathmoddb",
+    "id": "Q6674332",
+    "field": "enzyme kinetics",
+    "url": "https://portal.mardi4nfdi.de/wiki/Michaelis_Menten_equation_(uni_uni_reaction_without_product_-_irreversibility_assumption)",
+    "latex": "v_{0} = \\frac{V_{m a x , f} c_{S}}{K_{S} + c_{S}}",
+    "signature": "initial reaction rate = substrate concentration · limiting reaction rate (uni uni reaction - forward) / (Michaelis constant substrate (uni uni reaction - irreversibility assumption) + substrate concentration)",
+    "variables": [
+     {
+      "sym": "v_0",
+      "label": "initial reaction rate"
+     },
+     {
+      "sym": "c_S",
+      "label": "substrate concentration"
+     },
+     {
+      "sym": "V_maxf','",
+      "label": "limiting reaction rate (uni uni reaction - forward)"
+     },
+     {
+      "sym": "K_S",
+      "label": "Michaelis constant substrate (uni uni reaction - irreversibility assumption)"
+     }
+    ],
+    "domain": null,
+    "coverage": 100,
+    "via": null
+   },
+   {
+    "formula": "Michaelis Menten equation (uni uni reaction without product - rapid equilibrium assumption)",
+    "source": "mathmoddb",
+    "id": "Q6674334",
+    "field": "enzyme kinetics",
+    "url": "https://portal.mardi4nfdi.de/wiki/Michaelis_Menten_equation_(uni_uni_reaction_without_product_-_rapid_equilibrium_assumption)",
+    "latex": "v_{0} = \\frac{V_{m a x , f} c_{S}}{K_{S} + c_{S}}",
+    "signature": "initial reaction rate = substrate concentration · limiting reaction rate (uni uni reaction - forward) / (Michaelis constant substrate (uni uni reaction - rapid equilibrium assumption) + substrate concentration)",
+    "variables": [
+     {
+      "sym": "v_0",
+      "label": "initial reaction rate"
+     },
+     {
+      "sym": "c_S",
+      "label": "substrate concentration"
+     },
+     {
+      "sym": "V_maxf','",
+      "label": "limiting reaction rate (uni uni reaction - forward)"
+     },
+     {
+      "sym": "K_S",
+      "label": "Michaelis constant substrate (uni uni reaction - rapid equilibrium assumption)"
+     }
+    ],
+    "domain": null,
+    "coverage": 100,
+    "via": null
+   },
+   {
+    "formula": "Michaelis Menten equation (uni uni reaction without product  - steady state assumption)",
+    "source": "mathmoddb",
+    "id": "Q6674336",
+    "field": "enzyme kinetics",
+    "url": "https://portal.mardi4nfdi.de/wiki/Michaelis_Menten_equation_(uni_uni_reaction_without_product__-_steady_state_assumption)",
+    "latex": "v_{0} = \\frac{V_{m a x , f} c_{S}}{K_{S} + c_{S}}",
+    "signature": "initial reaction rate = substrate concentration · limiting reaction rate (uni uni reaction - forward) / (Michaelis constant substrate (uni uni reaction - steady state assumption) + substrate concentration)",
+    "variables": [
+     {
+      "sym": "v_0",
+      "label": "initial reaction rate"
+     },
+     {
+      "sym": "c_S",
+      "label": "substrate concentration"
+     },
+     {
+      "sym": "V_maxf','",
+      "label": "limiting reaction rate (uni uni reaction - forward)"
+     },
+     {
+      "sym": "K_S",
+      "label": "Michaelis constant substrate (uni uni reaction - steady state assumption)"
+     }
+    ],
+    "domain": null,
+    "coverage": 100,
+    "via": null
+   },
+   {
+    "formula": "Wang2009 - PI3K Ras Crosstalk: r",
+    "source": "biomodels",
+    "id": "BIOMD0000000288#13",
+    "field": "Systems biology",
+    "url": "https://www.biomodels.org/BIOMD0000000288",
+    "latex": "r = \\frac{\\mathrm{KDL} \\cdot \\mathrm{sumrc1}}{\\mathrm{KDL} + L}",
+    "signature": "concentration of an entity pool = dissociation constant · concentration of an entity pool / (number of biochemical items + dissociation constant)",
+    "variables": [
+     {
+      "sym": "r",
+      "label": "concentration of an entity pool (r)"
+     },
+     {
+      "sym": "KDL",
+      "label": "dissociation constant"
+     },
+     {
+      "sym": "sumrc1",
+      "label": "concentration of an entity pool (sumrc1)"
+     },
+     {
+      "sym": "L",
+      "label": "number of biochemical items"
+     }
+    ],
+    "domain": null,
+    "coverage": 100,
+    "via": null
+   },
+   {
+    "formula": "Akman2008_Circadian_Clock_Model1: rate of MFdeg",
+    "source": "biomodels",
+    "id": "BIOMD0000000295#1",
+    "field": "Systems biology",
+    "url": "https://www.biomodels.org/BIOMD0000000295",
+    "latex": "v_{\\mathrm{MFdeg}} = \\frac{\\mathrm{vm} \\cdot \\mathrm{MF}}{\\mathrm{km} + \\mathrm{MF}}",
+    "signature": "rate of reaction = concentration of an entity pool · maximal velocity / (Michaelis constant + concentration of an entity pool)",
+    "variables": [
+     {
+      "sym": "v_MFdeg",
+      "label": "rate of reaction"
+     },
+     {
+      "sym": "MF",
+      "label": "concentration of an entity pool (MF)"
+     },
+     {
+      "sym": "vm",
+      "label": "maximal velocity"
+     },
+     {
+      "sym": "km",
+      "label": "Michaelis constant"
+     }
+    ],
+    "domain": null,
+    "coverage": 100,
+    "via": null
+   },
+   {
+    "formula": "Ciliberto2003_Morphogenesis_Checkpoint: rate of IE inhibition",
+    "source": "biomodels",
+    "id": "BIOMD0000000297#12",
+    "field": "Systems biology",
+    "url": "https://www.biomodels.org/BIOMD0000000297",
+    "latex": "v_{\\mathrm{R13}} = \\frac{\\mathrm{IE} \\cdot \\mathrm{kiie}}{\\mathrm{jiie} + \\mathrm{IE}}",
+    "signature": "rate of reaction = concentration of an entity pool · inhibitory constant / (kinetic constant + concentration of an entity pool)",
+    "variables": [
+     {
+      "sym": "v_R13",
+      "label": "rate of reaction"
+     },
+     {
+      "sym": "IE",
+      "label": "concentration of an entity pool (Intermediary Enzyme)"
+     },
+     {
+      "sym": "kiie",
+      "label": "inhibitory constant"
+     },
+     {
+      "sym": "jiie",
+      "label": "kinetic constant"
+     }
+    ],
+    "domain": null,
+    "coverage": 100,
+    "via": null
+   },
+   {
+    "formula": "Ciliberto2003_Morphogenesis_Checkpoint: rate of PSwe1 dephosphorylation",
+    "source": "biomodels",
+    "id": "BIOMD0000000297#26",
+    "field": "Systems biology",
+    "url": "https://www.biomodels.org/BIOMD0000000297",
+    "latex": "v_{\\mathrm{R28}} = \\frac{\\mathrm{PSwe1} \\cdot \\mathrm{Vawee}}{\\mathrm{Jawee} + \\mathrm{PSwe1}}",
+    "signature": "rate of reaction = concentration of an entity pool · kinetic constant / (kinetic constant + concentration of an entity pool)",
+    "variables": [
+     {
+      "sym": "v_R28",
+      "label": "rate of reaction"
+     },
+     {
+      "sym": "PSwe1",
+      "label": "concentration of an entity pool (Phosphorylated Swe1)"
+     },
+     {
+      "sym": "Vawee",
+      "label": "kinetic constant"
+     },
+     {
+      "sym": "Jawee",
+      "label": "kinetic constant"
+     }
+    ],
+    "domain": null,
+    "coverage": 100,
+    "via": null
+   },
+   {
+    "formula": "Emax equation",
+    "source": "mathmoddb",
+    "id": "Q6775841",
+    "field": "pharmacodynamics",
+    "url": "https://portal.mardi4nfdi.de/wiki/Emax_equation",
+    "latex": "E = \\frac{E_{m a x} c_{D}}{E C_{50} + c_{D}}",
+    "signature": null,
+    "variables": [
+     {
+      "sym": "E",
+      "label": "observed response"
+     },
+     {
+      "sym": "c_D",
+      "label": "drug concentration"
+     },
+     {
+      "sym": "'E_m<space>a<space>x'",
+      "label": "maximal response"
+     }
+    ],
+    "domain": null,
+    "coverage": 100,
+    "via": null
+   },
+   {
+    "formula": "arXiv 2504.03684 — Deterministic and Stochastic Models in Enzyme Kinetics: equation 5",
+    "source": "arxiv",
+    "id": "2504.03684~5",
+    "field": "Molecular Networks",
+    "url": "https://arxiv.org/html/2504.03684v1#S3.Ex2",
+    "latex": "v = \\frac{V_{max} \\left[S\\right]}{K_{M} + \\left[S\\right]}",
+    "signature": null,
+    "variables": [],
+    "domain": null,
+    "coverage": 100,
+    "via": null
+   },
+   {
+    "formula": "arXiv 2504.03684 — Deterministic and Stochastic Models in Enzyme Kinetics: equation 11",
+    "source": "arxiv",
+    "id": "2504.03684~11",
+    "field": "Molecular Networks",
+    "url": "https://arxiv.org/html/2504.03684v1#S3.Ex13",
+    "latex": "v = \\frac{V_{max} \\left[S\\right]}{K_{M} + \\left[S\\right]}",
+    "signature": null,
+    "variables": [],
+    "domain": null,
+    "coverage": 100,
+    "via": null
+   }
+  ]
+ },
+ {
   "shape": "a = −(b / c) + 1",
   "skeleton": "(Equal ?0 (Add (Negate (Divide ?1 ?2)) 1))",
   "latex": "a = 1 - \\frac{b}{c}",
@@ -6693,7 +7945,7 @@
   "shape": "a · b / c",
   "skeleton": "(Multiply ?0 (Divide ?1 ?2))",
   "latex": "a \\cdot \\frac{b}{c}",
-  "score": 38.52,
+  "score": 38.53,
   "bits": 11.9,
   "disciplineCount": 6,
   "disciplines": [
@@ -7122,7 +8374,7 @@
   "shape": "a · db/dc",
   "skeleton": "(Multiply ?0 (Derivative ?1 ?2))",
   "latex": "a \\cdot \\frac{db}{dc}",
-  "score": 37.49,
+  "score": 37.5,
   "bits": 15.65,
   "disciplineCount": 7,
   "disciplines": [
@@ -7139,7 +8391,7 @@
   "entryCount": 2,
   "quantityDiversity": 4,
   "avgCoverage": 30,
-  "totalEquations": 130,
+  "totalEquations": 128,
   "fieldCount": 13,
   "fields": [
    "physical chemistry",
@@ -8041,549 +9293,6 @@
   ]
  },
  {
-  "shape": "a^b + c^b",
-  "skeleton": "(Add (Power ?0 ?1) (Power ?2 ?1))",
-  "latex": "a^{b} + c^{b}",
-  "score": 36.98,
-  "bits": 21.59,
-  "disciplineCount": 3,
-  "disciplines": [
-   "Biology",
-   "Economics",
-   "Engineering"
-  ],
-  "quantities": null,
-  "opCount": 3,
-  "entryCount": 15,
-  "quantityDiversity": 19,
-  "avgCoverage": 45,
-  "totalEquations": 692,
-  "fieldCount": 7,
-  "fields": [
-   "environmental engineering",
-   "enzyme kinetics",
-   "biochemistry",
-   "Systems biology",
-   "Theoretical Economics",
-   "Molecular Networks",
-   "Math Stack Exchange"
-  ],
-  "occurrences": [
-   {
-    "formula": "Hill isotherm equation",
-    "source": "mathmoddb",
-    "id": "Q6775831",
-    "field": "environmental engineering",
-    "url": "https://portal.mardi4nfdi.de/wiki/Hill_isotherm_equation",
-    "latex": "q_{e} = \\frac{q_{S H} C_{e}^{n_{H}}}{K_{D}^{n_{H}} + C_{e}^{n_{H}}}",
-    "signature": "solute concentration (equilibrium)^Hill coefficient + Hill constant^Hill coefficient",
-    "variables": [
-     {
-      "sym": "q_e",
-      "label": "adsorbed solute (equilibrium)"
-     },
-     {
-      "sym": "'q_S<space>H'",
-      "label": "Hill theoretical isotherm saturation capacity"
-     },
-     {
-      "sym": "C_e",
-      "label": "solute concentration (equilibrium)"
-     },
-     {
-      "sym": "n_H",
-      "label": "Hill coefficient"
-     },
-     {
-      "sym": "K_D",
-      "label": "Hill constant"
-     }
-    ],
-    "domain": null,
-    "coverage": 47,
-    "via": null
-   },
-   {
-    "formula": "Hill velocity equation",
-    "source": "mathmoddb",
-    "id": "Q6775835",
-    "field": "enzyme kinetics",
-    "url": "https://portal.mardi4nfdi.de/wiki/Hill_velocity_equation",
-    "latex": "v_{0} = \\frac{V_{m a x} c_{S}^{n_{H}}}{K_{0.5}^{n_{H}} + c_{S}^{n_{H}}}",
-    "signature": "substrate concentration^Hill coefficient + half saturation constant (Hill kinetics)^Hill coefficient",
-    "variables": [
-     {
-      "sym": "v_0",
-      "label": "initial reaction rate"
-     },
-     {
-      "sym": "'V_m<space>a<space>x'",
-      "label": "Hill limiting reaction rate"
-     },
-     {
-      "sym": "c_S",
-      "label": "substrate concentration"
-     },
-     {
-      "sym": "n_H",
-      "label": "Hill coefficient"
-     },
-     {
-      "sym": "'K_0.5'",
-      "label": "half saturation constant (Hill kinetics)"
-     }
-    ],
-    "domain": null,
-    "coverage": 47,
-    "via": null
-   },
-   {
-    "formula": "Hill equation",
-    "source": "mathmoddb",
-    "id": "Q6775844",
-    "field": "biochemistry",
-    "url": "https://portal.mardi4nfdi.de/wiki/Hill_equation",
-    "latex": "\\theta = \\frac{c_{L}^{n_{H}}}{K_{A}^{n_{H}} + c_{L}^{n_{H}}}",
-    "signature": "ligand concentration^Hill coefficient + half saturation constant (Hill binding)^Hill coefficient",
-    "variables": [
-     {
-      "sym": "theta",
-      "label": "fractional occupancy"
-     },
-     {
-      "sym": "c_L",
-      "label": "ligand concentration"
-     },
-     {
-      "sym": "n_H",
-      "label": "Hill coefficient"
-     },
-     {
-      "sym": "K_A",
-      "label": "half saturation constant (Hill binding)"
-     }
-    ],
-    "domain": null,
-    "coverage": 54,
-    "via": null
-   },
-   {
-    "formula": "Fermat's Last Theorem",
-    "source": "wikidata",
-    "id": "Q132469",
-    "field": null,
-    "url": "https://www.wikidata.org/wiki/Q132469",
-    "latex": "\\forall a , b , c \\in \\mathbb{N}^{*} , \\forall n \\in \\mathbb{N} : a^{n} + b^{n} = c^{n} \\Rightarrow n < 3",
-    "signature": "positive integer^non-negative integer + positive integer^non-negative integer",
-    "variables": [
-     {
-      "sym": "a",
-      "label": "positive integer"
-     },
-     {
-      "sym": "b",
-      "label": "positive integer"
-     },
-     {
-      "sym": "c",
-      "label": "positive integer"
-     },
-     {
-      "sym": "n",
-      "label": "non-negative integer"
-     }
-    ],
-    "domain": {
-     "primary": null,
-     "tags": [
-      "1637 beginnings",
-      "1637 in science",
-      "17th-century introductions",
-      "1995 in science",
-      "20th century in mathematics",
-      "Abc conjecture",
-      "Conjectures that have been proved",
-      "Fermat's Last Theorem",
-      "Pierre de Fermat",
-      "Pythagorean theorem",
-      "Theorems in number theory"
-     ],
-     "url": "https://en.wikipedia.org/wiki/Fermat's_Last_Theorem"
-    },
-    "coverage": 26,
-    "via": null
-   },
-   {
-    "formula": "Elowitz2000 - Repressilator: rate of transcription of LacI",
-    "source": "biomodels",
-    "id": "BIOMD0000000012#9",
-    "field": "Systems biology",
-    "url": "https://www.biomodels.org/BIOMD0000000012",
-    "latex": "v_{\\mathrm{Reaction10}} = \\mathrm{a0\\_tr} + \\frac{a_{\\mathrm{tr}} \\cdot \\mathrm{KM}^{n}}{\\mathrm{KM}^{n} + \\mathrm{PZ}^{n}}",
-    "signature": "IC50^Hill coefficient + amount of an entity pool^Hill coefficient",
-    "variables": [
-     {
-      "sym": "v_Reaction10",
-      "label": "rate of reaction"
-     },
-     {
-      "sym": "a0_tr",
-      "label": "basal rate constant"
-     },
-     {
-      "sym": "a_tr",
-      "label": "maximal velocity"
-     },
-     {
-      "sym": "KM",
-      "label": "IC50"
-     },
-     {
-      "sym": "n",
-      "label": "Hill coefficient"
-     },
-     {
-      "sym": "PZ",
-      "label": "amount of an entity pool (cI protein)"
-     }
-    ],
-    "domain": null,
-    "coverage": 41,
-    "via": null
-   },
-   {
-    "formula": "Borghans1997 - Calcium Oscillation - Model 2: rate of Ca dependent IP3 degradation",
-    "source": "biomodels",
-    "id": "BIOMD0000000044#6",
-    "field": "Systems biology",
-    "url": "https://www.biomodels.org/BIOMD0000000044",
-    "latex": "v_{\\mathrm{v7}} = \\frac{\\mathrm{cytosol} \\cdot \\mathrm{Vd} \\cdot A^{2} \\cdot Z^{n}}{\\left(\\mathrm{Kp}^{2} + A^{2}\\right) \\cdot \\left(\\mathrm{Kd}^{n} + Z^{n}\\right)}",
-    "signature": "concentration of an entity pool^Hill coefficient + pseudo-dissociation constant^Hill coefficient",
-    "variables": [
-     {
-      "sym": "v_v7",
-      "label": "rate of reaction"
-     },
-     {
-      "sym": "cytosol",
-      "label": "volume (cytosol)"
-     },
-     {
-      "sym": "Vd",
-      "label": "forward maximal velocity"
-     },
-     {
-      "sym": "A",
-      "label": "concentration of an entity pool (A)"
-     },
-     {
-      "sym": "Z",
-      "label": "concentration of an entity pool (Z)"
-     },
-     {
-      "sym": "n",
-      "label": "Hill coefficient"
-     },
-     {
-      "sym": "Kp",
-      "label": "pseudo-dissociation constant for substrate"
-     },
-     {
-      "sym": "Kd",
-      "label": "pseudo-dissociation constant"
-     }
-    ],
-    "domain": null,
-    "coverage": 26,
-    "via": null
-   },
-   {
-    "formula": "Locke2005 - Circadian Clock: rate of Light independent LHY transcription",
-    "source": "biomodels",
-    "id": "BIOMD0000000055#1",
-    "field": "Systems biology",
-    "url": "https://www.biomodels.org/BIOMD0000000055",
-    "latex": "v_{\\mathrm{two11}} = \\mathrm{compartment} \\cdot \\frac{\\mathrm{n1} \\cdot \\mathrm{cXn}^{a}}{\\mathrm{g1}^{a} + \\mathrm{cXn}^{a}}",
-    "signature": "activation constant^Hill coefficient + concentration of an entity pool^Hill coefficient",
-    "variables": [
-     {
-      "sym": "v_two11",
-      "label": "rate of reaction"
-     },
-     {
-      "sym": "compartment",
-      "label": "volume (compartment)"
-     },
-     {
-      "sym": "n1",
-      "label": "maximal velocity"
-     },
-     {
-      "sym": "cXn",
-      "label": "concentration of an entity pool (X protein in nucleus)"
-     },
-     {
-      "sym": "a",
-      "label": "Hill coefficient"
-     },
-     {
-      "sym": "g1",
-      "label": "activation constant"
-     }
-    ],
-    "domain": null,
-    "coverage": 41,
-    "via": null
-   },
-   {
-    "formula": "Locke2005 - Circadian Clock: rate of Protein Y transcription",
-    "source": "biomodels",
-    "id": "BIOMD0000000055#22",
-    "field": "Systems biology",
-    "url": "https://www.biomodels.org/BIOMD0000000055",
-    "latex": "v_{\\mathrm{one20}} = \\mathrm{compartment} \\cdot \\left(\\lceil \\frac{\\sin\\left(\\frac{\\pi \\cdot t}{\\mathrm{dayLength}} + 0.001\\right)}{2} \\rceil \\cdot \\mathrm{q2} \\cdot \\mathrm{cPn} + \\frac{\\left(\\lceil \\frac{\\sin\\left(\\frac{\\pi \\cdot t}{\\mathrm{dayLength}} + 0.001\\right)}{2} \\rceil \\cdot \\mathrm{n4} + \\mathrm{n5}\\right) \\cdot \\mathrm{g5}^{e}}{\\mathrm{g5}^{e} + \\mathrm{cTn}^{e}}\\right) \\cdot \\frac{\\mathrm{g6}^{f}}{\\mathrm{g6}^{f} + \\mathrm{cLn}^{f}}",
-    "signature": "inhibitory constant^Hill coefficient + concentration of an entity pool^Hill coefficient",
-    "variables": [
-     {
-      "sym": "v_one20",
-      "label": "rate of reaction"
-     },
-     {
-      "sym": "compartment",
-      "label": "volume (compartment)"
-     },
-     {
-      "sym": "n5",
-      "label": "maximal velocity"
-     },
-     {
-      "sym": "n4",
-      "label": "maximal velocity"
-     },
-     {
-      "sym": "t",
-      "label": "time"
-     },
-     {
-      "sym": "g5",
-      "label": "inhibitory constant"
-     },
-     {
-      "sym": "e",
-      "label": "Hill coefficient"
-     },
-     {
-      "sym": "cTn",
-      "label": "concentration of an entity pool (TOC1 protein in nucleus)"
-     },
-     {
-      "sym": "q2",
-      "label": "association constant"
-     },
-     {
-      "sym": "cPn",
-      "label": "concentration of an entity pool (light sensitive protein P)"
-     },
-     {
-      "sym": "g6",
-      "label": "inhibitory constant"
-     },
-     {
-      "sym": "f",
-      "label": "Hill coefficient"
-     },
-     {
-      "sym": "cLn",
-      "label": "concentration of an entity pool (LHY protein in nucleus)"
-     }
-    ],
-    "domain": null,
-    "coverage": 12,
-    "via": null
-   },
-   {
-    "formula": "Fermat's Last Theorem: formula 4 (Other exponents)",
-    "source": "wikipedia",
-    "id": "Fermat's_Last_Theorem~4",
-    "field": null,
-    "url": "https://en.wikipedia.org/w/index.php?title=Fermat's_Last_Theorem&oldid=1387368917",
-    "latex": "a^{n} + b^{n} = c^{n}",
-    "signature": null,
-    "variables": [],
-    "domain": {
-     "primary": null,
-     "tags": [
-      "1637 beginnings",
-      "1637 in science",
-      "17th-century introductions",
-      "1995 in science",
-      "20th century in mathematics",
-      "Abc conjecture",
-      "Conjectures that have been proved",
-      "Fermat's Last Theorem",
-      "Pierre de Fermat",
-      "Pythagorean theorem",
-      "Theorems in number theory"
-     ],
-     "url": "https://en.wikipedia.org/wiki/Fermat's_Last_Theorem"
-    },
-    "coverage": 64,
-    "via": null
-   },
-   {
-    "formula": "Fermat's Last Theorem: formula 7 (Relationship to other problems and generalizations)",
-    "source": "wikipedia",
-    "id": "Fermat's_Last_Theorem~7",
-    "field": null,
-    "url": "https://en.wikipedia.org/w/index.php?title=Fermat's_Last_Theorem&oldid=1387368917",
-    "latex": "a^{n} + b^{n} = c^{n}",
-    "signature": null,
-    "variables": [],
-    "domain": {
-     "primary": null,
-     "tags": [
-      "1637 beginnings",
-      "1637 in science",
-      "17th-century introductions",
-      "1995 in science",
-      "20th century in mathematics",
-      "Abc conjecture",
-      "Conjectures that have been proved",
-      "Fermat's Last Theorem",
-      "Pierre de Fermat",
-      "Pythagorean theorem",
-      "Theorems in number theory"
-     ],
-     "url": "https://en.wikipedia.org/wiki/Fermat's_Last_Theorem"
-    },
-    "coverage": 64,
-    "via": null
-   },
-   {
-    "formula": "Fermat's Last Theorem: formula 10 (Inverse Fermat equation)",
-    "source": "wikipedia",
-    "id": "Fermat's_Last_Theorem~10",
-    "field": null,
-    "url": "https://en.wikipedia.org/w/index.php?title=Fermat's_Last_Theorem&oldid=1387368917",
-    "latex": "a^{\\frac{1}{m}} + b^{\\frac{1}{m}} = c^{\\frac{1}{m}}",
-    "signature": null,
-    "variables": [],
-    "domain": {
-     "primary": null,
-     "tags": [
-      "1637 beginnings",
-      "1637 in science",
-      "17th-century introductions",
-      "1995 in science",
-      "20th century in mathematics",
-      "Abc conjecture",
-      "Conjectures that have been proved",
-      "Fermat's Last Theorem",
-      "Pierre de Fermat",
-      "Pythagorean theorem",
-      "Theorems in number theory"
-     ],
-     "url": "https://en.wikipedia.org/wiki/Fermat's_Last_Theorem"
-    },
-    "coverage": 65,
-    "via": {
-     "slot": "b",
-     "latex": "\\frac{1}{m}"
-    }
-   },
-   {
-    "formula": "Fermat's Last Theorem: formula 12 (Rational exponents)",
-    "source": "wikipedia",
-    "id": "Fermat's_Last_Theorem~12",
-    "field": null,
-    "url": "https://en.wikipedia.org/w/index.php?title=Fermat's_Last_Theorem&oldid=1387368917",
-    "latex": "a^{\\frac{n}{m}} + b^{\\frac{n}{m}} = c^{\\frac{n}{m}}",
-    "signature": null,
-    "variables": [],
-    "domain": {
-     "primary": null,
-     "tags": [
-      "1637 beginnings",
-      "1637 in science",
-      "17th-century introductions",
-      "1995 in science",
-      "20th century in mathematics",
-      "Abc conjecture",
-      "Conjectures that have been proved",
-      "Fermat's Last Theorem",
-      "Pierre de Fermat",
-      "Pythagorean theorem",
-      "Theorems in number theory"
-     ],
-     "url": "https://en.wikipedia.org/wiki/Fermat's_Last_Theorem"
-    },
-    "coverage": 65,
-    "via": {
-     "slot": "b",
-     "latex": "\\frac{n}{m}"
-    }
-   },
-   {
-    "formula": "arXiv 2410.06501 — Impact of Artificial Intelligence on Environmental Quality through Technical Cha: equation 1",
-    "source": "arxiv",
-    "id": "2410.06501~1",
-    "field": "Theoretical Economics",
-    "url": "https://arxiv.org/html/2410.06501v2#S3.E1",
-    "latex": "Y_{t} = \\left(Y_{c t}^{\\frac{\\sigma - 1}{\\sigma}} + Y_{d t}^{\\frac{\\sigma - 1}{\\sigma}}\\right)^{\\frac{\\sigma}{\\sigma - 1}}",
-    "signature": null,
-    "variables": [],
-    "domain": null,
-    "coverage": 65,
-    "via": {
-     "slot": "b",
-     "latex": "\\frac{\\sigma - 1}{\\sigma}"
-    }
-   },
-   {
-    "formula": "arXiv 2410.06501 — Impact of Artificial Intelligence on Environmental Quality through Technical Cha: equation 6",
-    "source": "arxiv",
-    "id": "2410.06501~6",
-    "field": "Theoretical Economics",
-    "url": "https://arxiv.org/html/2410.06501v2#S3.E6",
-    "latex": "\\left(p_{c t}^{1 - \\sigma} + p_{d t}^{1 - \\sigma}\\right)^{\\frac{1}{1 - \\sigma}} = 1",
-    "signature": null,
-    "variables": [],
-    "domain": null,
-    "coverage": 59,
-    "via": {
-     "slot": "b",
-     "latex": "1 - \\sigma"
-    }
-   },
-   {
-    "formula": "arXiv 2410.06501 — Impact of Artificial Intelligence on Environmental Quality through Technical Cha: equation 30",
-    "source": "arxiv",
-    "id": "2410.06501~30",
-    "field": "Theoretical Economics",
-    "url": "https://arxiv.org/html/2410.06501v2#S4.E25",
-    "latex": "Y_{c t} = \\left(\\frac{\\alpha^{2}}{\\psi}\\right)^{\\frac{\\alpha}{1 - \\alpha}} \\left(A_{c t}^{\\varphi} + A_{d t}^{\\varphi}\\right)^{- \\frac{\\alpha + \\varphi}{\\varphi}} A_{c t} A_{d t}^{\\alpha + \\varphi}",
-    "signature": null,
-    "variables": [],
-    "domain": null,
-    "coverage": 20,
-    "via": null
-   },
-   {
-    "formula": "arXiv 2410.06501 — Impact of Artificial Intelligence on Environmental Quality through Technical Cha: equation 31",
-    "source": "arxiv",
-    "id": "2410.06501~31",
-    "field": "Theoretical Economics",
-    "url": "https://arxiv.org/html/2410.06501v2#S4.E26",
-    "latex": "Y_{d t} = \\left(\\frac{\\alpha^{2}}{\\psi}\\right)^{\\frac{\\alpha}{1 - \\alpha}} \\left(A_{c t}^{\\varphi} + A_{d t}^{\\varphi}\\right)^{- \\frac{\\alpha + \\varphi}{\\varphi}} A_{c t}^{\\alpha + \\varphi} A_{d t}",
-    "signature": null,
-    "variables": [],
-    "domain": null,
-    "coverage": 20,
-    "via": null
-   }
-  ]
- },
- {
   "shape": "a = b / c^2",
   "skeleton": "(Equal ?0 (Divide ?1 (Power ?2 2)))",
   "latex": "a = \\frac{b}{c^{2}}",
@@ -8766,7 +9475,7 @@
   "shape": "Exp(a · b)",
   "skeleton": "(Exp (Multiply ?0 ?1))",
   "latex": "e^{a \\cdot b}",
-  "score": 36.88,
+  "score": 36.89,
   "bits": 14.53,
   "disciplineCount": 6,
   "disciplines": [
@@ -8782,7 +9491,7 @@
   "entryCount": 3,
   "quantityDiversity": 6,
   "avgCoverage": 25,
-  "totalEquations": 246,
+  "totalEquations": 245,
   "fieldCount": 11,
   "fields": [
    "demography",
@@ -9093,7 +9802,7 @@
   "shape": "d(d(OverVector(a))/db)/db",
   "skeleton": "(Derivative (Derivative (OverVector ?0) ?1) ?1)",
   "latex": "\\frac{d\\,\\frac{d\\,\\operatorname{OverVector}\\left(a\\right)}{db}}{db}",
-  "score": 36.72,
+  "score": 36.73,
   "bits": 32.75,
   "disciplineCount": 2,
   "disciplines": [
@@ -9200,7 +9909,7 @@
   "skeleton": "(Multiply ?0 (Power ?1 4))",
   "latex": "a \\cdot b^{4}",
   "score": 36.42,
-  "bits": 19.63,
+  "bits": 19.64,
   "disciplineCount": 4,
   "disciplines": [
    "Biology",
@@ -9809,7 +10518,7 @@
   "entryCount": 22,
   "quantityDiversity": 59,
   "avgCoverage": 92,
-  "totalEquations": 369,
+  "totalEquations": 368,
   "fieldCount": 12,
   "fields": [
    "Systems biology",
@@ -10534,6 +11243,222 @@
   ]
  },
  {
+  "shape": "a = b + c · −d",
+  "skeleton": "(Equal ?0 (Add ?1 (Multiply ?2 (Negate ?3))))",
+  "latex": "a = b - c \\cdot d",
+  "score": 35.28,
+  "bits": 22.26,
+  "disciplineCount": 2,
+  "disciplines": [
+   "Biology",
+   "Engineering"
+  ],
+  "quantities": null,
+  "opCount": 4,
+  "entryCount": 2,
+  "quantityDiversity": 6,
+  "avgCoverage": 88,
+  "totalEquations": 10,
+  "fieldCount": 4,
+  "fields": [
+   "Systems biology",
+   "Numerical analysis",
+   "Systems and Control",
+   "Math Stack Exchange"
+  ],
+  "occurrences": [
+   {
+    "formula": "quantum Hamiltonian (electric dipole)",
+    "source": "mathmoddb",
+    "id": "Q6674477",
+    "field": null,
+    "url": "https://portal.mardi4nfdi.de/wiki/Quantum_Hamiltonian_(electric_dipole)",
+    "latex": "H \\equiv H_{0} - \\mu \\cdot \\mathcal{E}",
+    "signature": "Hamiltonian operator = Hamiltonian operator (unperturbed) + electric field · −electric dipole moment",
+    "variables": [
+     {
+      "sym": "H",
+      "label": "Hamiltonian operator"
+     },
+     {
+      "sym": "H_0",
+      "label": "Hamiltonian operator (unperturbed)"
+     },
+     {
+      "sym": "E_calligraphic",
+      "label": "electric field"
+     },
+     {
+      "sym": "mu",
+      "label": "electric dipole moment"
+     }
+    ],
+    "domain": null,
+    "coverage": 100,
+    "via": null
+   },
+   {
+    "formula": "DallaMan2007_MealModel_GlucoseInsulinSystem: HE",
+    "source": "biomodels",
+    "id": "BIOMD0000000379#9",
+    "field": "Systems biology",
+    "url": "https://www.biomodels.org/BIOMD0000000379",
+    "latex": "\\mathrm{HE} = m_{6} - m_{5} \\cdot S",
+    "signature": "process = kinetic constant + process · −kinetic constant",
+    "variables": [
+     {
+      "sym": "HE",
+      "label": "process"
+     },
+     {
+      "sym": "m_6",
+      "label": "kinetic constant"
+     },
+     {
+      "sym": "S",
+      "label": "process"
+     },
+     {
+      "sym": "m_5",
+      "label": "kinetic constant"
+     }
+    ],
+    "domain": null,
+    "coverage": 100,
+    "via": null
+   },
+   {
+    "formula": "work-energy principle",
+    "source": "wikidata",
+    "id": "Q2642081~1",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q2642081",
+    "latex": "\\Delta U = W - \\Delta E_{c}",
+    "signature": null,
+    "variables": [],
+    "domain": null,
+    "coverage": 100,
+    "via": null
+   },
+   {
+    "formula": "Nyman2011_M3Hierarachical_InsulinGlucosedynamics: HE",
+    "source": "biomodels",
+    "id": "BIOMD0000000356#78",
+    "field": "Systems biology",
+    "url": "https://www.biomodels.org/BIOMD0000000356",
+    "latex": "\\mathrm{HE} = m_{6} - m_{5} \\cdot S",
+    "signature": null,
+    "variables": [
+     {
+      "sym": "m_6",
+      "label": "kinetic constant"
+     },
+     {
+      "sym": "m_5",
+      "label": "kinetic constant"
+     }
+    ],
+    "domain": null,
+    "coverage": 100,
+    "via": null
+   },
+   {
+    "formula": "Bézout's identity: formula 5 (Existence proof)",
+    "source": "wikipedia",
+    "id": "Bézout's_identity~5#0",
+    "field": null,
+    "url": "https://en.wikipedia.org/w/index.php?title=B%C3%A9zout's_identity&oldid=1381736260",
+    "latex": "r   = a - q d",
+    "signature": null,
+    "variables": [],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Diophantine equations",
+      "Lemmas in number theory"
+     ],
+     "url": "https://en.wikipedia.org/wiki/B%C3%A9zout's_identity"
+    },
+    "coverage": 100,
+    "via": null
+   },
+   {
+    "formula": "Cauchy momentum equation: formula 34 (Stresses)",
+    "source": "wikipedia",
+    "id": "Cauchy_momentum_equation~34",
+    "field": null,
+    "url": "https://en.wikipedia.org/w/index.php?title=Cauchy_momentum_equation&oldid=1392290158",
+    "latex": "\\mathbf{\\mathit{\\sigma}} = - p \\mathbf{I} + \\mathbf{\\mathit{\\tau}}",
+    "signature": null,
+    "variables": [],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Continuum mechanics",
+      "Equations of fluid dynamics",
+      "Momentum",
+      "Partial differential equations"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Cauchy_momentum_equation"
+    },
+    "coverage": 100,
+    "via": null
+   },
+   {
+    "formula": "All-serial CORDIC: formula 15 (Rotation mode)",
+    "source": "wikipedia",
+    "id": "All-serial_CORDIC~15",
+    "field": "Numerical analysis",
+    "url": "https://en.wikipedia.org/w/index.php?title=All-serial_CORDIC&oldid=1375750449",
+    "latex": "\\beta_{i + 1} = \\beta_{i} - \\sigma_{i} \\gamma_{i} , \\gamma_{i} = \\arctan  \\left(2^{- i}\\right)",
+    "signature": null,
+    "variables": [],
+    "domain": null,
+    "coverage": 50,
+    "via": null
+   },
+   {
+    "formula": "Padé approximant: formula 10 (Computation)",
+    "source": "wikipedia",
+    "id": "Padé_approximant~10",
+    "field": "Numerical analysis",
+    "url": "https://en.wikipedia.org/w/index.php?title=Pad%C3%A9_approximant&oldid=1388518756",
+    "latex": "u_{0} = 1 , v_{0} = 0 , u_{1} = 0 , v_{1} = 1 , u_{k + 1} = u_{k - 1} - q_{k} u_{k} , v_{k + 1} = v_{k - 1} - q_{k} v_{k}",
+    "signature": null,
+    "variables": [],
+    "domain": null,
+    "coverage": 28,
+    "via": null
+   },
+   {
+    "formula": "arXiv 2305.15549 — Sensitivity-Informed Parameter Selection for Improved Soil Moisture Estimation f: equation 24",
+    "source": "arxiv",
+    "id": "2305.15549~24",
+    "field": "Systems and Control",
+    "url": "https://arxiv.org/html/2305.15549v2#S5.E29",
+    "latex": "\\text{VWC} = - a \\text{T}_{\\mathrm{sys}} + b",
+    "signature": null,
+    "variables": [],
+    "domain": null,
+    "coverage": 100,
+    "via": null
+   },
+   {
+    "formula": "Math.SE thread 1656337: answer 1656453",
+    "source": "arqmath",
+    "id": "15310640",
+    "field": "Math Stack Exchange",
+    "url": "https://math.stackexchange.com/a/1656453",
+    "latex": "v_{n} = u_{n + 1} - \\alpha u_{n}",
+    "signature": null,
+    "variables": [],
+    "domain": null,
+    "coverage": 100,
+    "via": null
+   }
+  ]
+ },
+ {
   "shape": "a^−1",
   "skeleton": "(Power ?0 (Negate 1))",
   "latex": "a^{-1}",
@@ -10908,222 +11833,6 @@
   ]
  },
  {
-  "shape": "a = b + c · −d",
-  "skeleton": "(Equal ?0 (Add ?1 (Multiply ?2 (Negate ?3))))",
-  "latex": "a = b - c \\cdot d",
-  "score": 35.27,
-  "bits": 22.25,
-  "disciplineCount": 2,
-  "disciplines": [
-   "Biology",
-   "Engineering"
-  ],
-  "quantities": null,
-  "opCount": 4,
-  "entryCount": 2,
-  "quantityDiversity": 6,
-  "avgCoverage": 88,
-  "totalEquations": 10,
-  "fieldCount": 4,
-  "fields": [
-   "Systems biology",
-   "Numerical analysis",
-   "Systems and Control",
-   "Math Stack Exchange"
-  ],
-  "occurrences": [
-   {
-    "formula": "quantum Hamiltonian (electric dipole)",
-    "source": "mathmoddb",
-    "id": "Q6674477",
-    "field": null,
-    "url": "https://portal.mardi4nfdi.de/wiki/Quantum_Hamiltonian_(electric_dipole)",
-    "latex": "H \\equiv H_{0} - \\mu \\cdot \\mathcal{E}",
-    "signature": "Hamiltonian operator = Hamiltonian operator (unperturbed) + electric field · −electric dipole moment",
-    "variables": [
-     {
-      "sym": "H",
-      "label": "Hamiltonian operator"
-     },
-     {
-      "sym": "H_0",
-      "label": "Hamiltonian operator (unperturbed)"
-     },
-     {
-      "sym": "E_calligraphic",
-      "label": "electric field"
-     },
-     {
-      "sym": "mu",
-      "label": "electric dipole moment"
-     }
-    ],
-    "domain": null,
-    "coverage": 100,
-    "via": null
-   },
-   {
-    "formula": "DallaMan2007_MealModel_GlucoseInsulinSystem: HE",
-    "source": "biomodels",
-    "id": "BIOMD0000000379#9",
-    "field": "Systems biology",
-    "url": "https://www.biomodels.org/BIOMD0000000379",
-    "latex": "\\mathrm{HE} = m_{6} - m_{5} \\cdot S",
-    "signature": "process = kinetic constant + process · −kinetic constant",
-    "variables": [
-     {
-      "sym": "HE",
-      "label": "process"
-     },
-     {
-      "sym": "m_6",
-      "label": "kinetic constant"
-     },
-     {
-      "sym": "S",
-      "label": "process"
-     },
-     {
-      "sym": "m_5",
-      "label": "kinetic constant"
-     }
-    ],
-    "domain": null,
-    "coverage": 100,
-    "via": null
-   },
-   {
-    "formula": "work-energy principle",
-    "source": "wikidata",
-    "id": "Q2642081~1",
-    "field": null,
-    "url": "https://www.wikidata.org/wiki/Q2642081",
-    "latex": "\\Delta U = W - \\Delta E_{c}",
-    "signature": null,
-    "variables": [],
-    "domain": null,
-    "coverage": 100,
-    "via": null
-   },
-   {
-    "formula": "Nyman2011_M3Hierarachical_InsulinGlucosedynamics: HE",
-    "source": "biomodels",
-    "id": "BIOMD0000000356#78",
-    "field": "Systems biology",
-    "url": "https://www.biomodels.org/BIOMD0000000356",
-    "latex": "\\mathrm{HE} = m_{6} - m_{5} \\cdot S",
-    "signature": null,
-    "variables": [
-     {
-      "sym": "m_6",
-      "label": "kinetic constant"
-     },
-     {
-      "sym": "m_5",
-      "label": "kinetic constant"
-     }
-    ],
-    "domain": null,
-    "coverage": 100,
-    "via": null
-   },
-   {
-    "formula": "Bézout's identity: formula 5 (Existence proof)",
-    "source": "wikipedia",
-    "id": "Bézout's_identity~5#0",
-    "field": null,
-    "url": "https://en.wikipedia.org/w/index.php?title=B%C3%A9zout's_identity&oldid=1381736260",
-    "latex": "r   = a - q d",
-    "signature": null,
-    "variables": [],
-    "domain": {
-     "primary": null,
-     "tags": [
-      "Diophantine equations",
-      "Lemmas in number theory"
-     ],
-     "url": "https://en.wikipedia.org/wiki/B%C3%A9zout's_identity"
-    },
-    "coverage": 100,
-    "via": null
-   },
-   {
-    "formula": "Cauchy momentum equation: formula 34 (Stresses)",
-    "source": "wikipedia",
-    "id": "Cauchy_momentum_equation~34",
-    "field": null,
-    "url": "https://en.wikipedia.org/w/index.php?title=Cauchy_momentum_equation&oldid=1392290158",
-    "latex": "\\mathbf{\\mathit{\\sigma}} = - p \\mathbf{I} + \\mathbf{\\mathit{\\tau}}",
-    "signature": null,
-    "variables": [],
-    "domain": {
-     "primary": null,
-     "tags": [
-      "Continuum mechanics",
-      "Equations of fluid dynamics",
-      "Momentum",
-      "Partial differential equations"
-     ],
-     "url": "https://en.wikipedia.org/wiki/Cauchy_momentum_equation"
-    },
-    "coverage": 100,
-    "via": null
-   },
-   {
-    "formula": "All-serial CORDIC: formula 15 (Rotation mode)",
-    "source": "wikipedia",
-    "id": "All-serial_CORDIC~15",
-    "field": "Numerical analysis",
-    "url": "https://en.wikipedia.org/w/index.php?title=All-serial_CORDIC&oldid=1375750449",
-    "latex": "\\beta_{i + 1} = \\beta_{i} - \\sigma_{i} \\gamma_{i} , \\gamma_{i} = \\arctan  \\left(2^{- i}\\right)",
-    "signature": null,
-    "variables": [],
-    "domain": null,
-    "coverage": 50,
-    "via": null
-   },
-   {
-    "formula": "Padé approximant: formula 10 (Computation)",
-    "source": "wikipedia",
-    "id": "Padé_approximant~10",
-    "field": "Numerical analysis",
-    "url": "https://en.wikipedia.org/w/index.php?title=Pad%C3%A9_approximant&oldid=1388518756",
-    "latex": "u_{0} = 1 , v_{0} = 0 , u_{1} = 0 , v_{1} = 1 , u_{k + 1} = u_{k - 1} - q_{k} u_{k} , v_{k + 1} = v_{k - 1} - q_{k} v_{k}",
-    "signature": null,
-    "variables": [],
-    "domain": null,
-    "coverage": 28,
-    "via": null
-   },
-   {
-    "formula": "arXiv 2305.15549 — Sensitivity-Informed Parameter Selection for Improved Soil Moisture Estimation f: equation 24",
-    "source": "arxiv",
-    "id": "2305.15549~24",
-    "field": "Systems and Control",
-    "url": "https://arxiv.org/html/2305.15549v2#S5.E29",
-    "latex": "\\text{VWC} = - a \\text{T}_{\\mathrm{sys}} + b",
-    "signature": null,
-    "variables": [],
-    "domain": null,
-    "coverage": 100,
-    "via": null
-   },
-   {
-    "formula": "Math.SE thread 1656337: answer 1656453",
-    "source": "arqmath",
-    "id": "15310640",
-    "field": "Math Stack Exchange",
-    "url": "https://math.stackexchange.com/a/1656453",
-    "latex": "v_{n} = u_{n + 1} - \\alpha u_{n}",
-    "signature": null,
-    "variables": [],
-    "domain": null,
-    "coverage": 100,
-    "via": null
-   }
-  ]
- },
- {
   "shape": "−∇·(a · ∇b)",
   "skeleton": "(Negate (Div (Multiply ?0 (Grad ?1))))",
   "latex": "-\\nabla \\cdot \\left(a \\cdot \\nabla b\\right)",
@@ -11358,7 +12067,7 @@
   "skeleton": "(Multiply (Power ?0 2) 2)",
   "latex": "a^{2} \\cdot 2",
   "score": 34.8,
-  "bits": 20.51,
+  "bits": 20.52,
   "disciplineCount": 5,
   "disciplines": [
    "Biology",
@@ -12073,7 +12782,7 @@
   "shape": "Abs(a)^2",
   "skeleton": "(Power (Abs ?0) 2)",
   "latex": "\\left|a\\right|^{2}",
-  "score": 34.08,
+  "score": 34.07,
   "bits": 20.6,
   "disciplineCount": 5,
   "disciplines": [
@@ -12308,7 +13017,7 @@
   "shape": "a · b / c^2",
   "skeleton": "(Divide (Multiply ?0 ?1) (Power ?2 2))",
   "latex": "\\frac{a \\cdot b}{c^{2}}",
-  "score": 33.98,
+  "score": 33.99,
   "bits": 22.25,
   "disciplineCount": 3,
   "disciplines": [
@@ -12911,8 +13620,8 @@
   "shape": "(a + 1)^2",
   "skeleton": "(Power (Add ?0 1) 2)",
   "latex": "\\left(a + 1\\right)^{2}",
-  "score": 33.37,
-  "bits": 20.3,
+  "score": 33.36,
+  "bits": 20.29,
   "disciplineCount": 5,
   "disciplines": [
    "Biology",
@@ -13427,8 +14136,8 @@
   "shape": "a / (−a + 1)",
   "skeleton": "(Divide ?0 (Add (Negate ?0) 1))",
   "latex": "\\frac{a}{1 - a}",
-  "score": 32.58,
-  "bits": 21.72,
+  "score": 32.59,
+  "bits": 21.73,
   "disciplineCount": 3,
   "disciplines": [
    "Biology",
@@ -13680,8 +14389,8 @@
   "shape": "a · b · c / (d + b)",
   "skeleton": "(Multiply ?0 (Divide (Multiply ?1 ?2) (Add ?3 ?1)))",
   "latex": "a \\cdot \\frac{b \\cdot c}{d + b}",
-  "score": 31.93,
-  "bits": 23.6,
+  "score": 31.94,
+  "bits": 23.61,
   "disciplineCount": 2,
   "disciplines": [
    "Biology",
@@ -13875,8 +14584,8 @@
   "shape": "a · b / c · d",
   "skeleton": "(Divide (Multiply ?0 ?1) (Multiply ?2 ?3))",
   "latex": "\\frac{a \\cdot b}{c \\cdot d}",
-  "score": 31.73,
-  "bits": 16.59,
+  "score": 31.74,
+  "bits": 16.6,
   "disciplineCount": 4,
   "disciplines": [
    "Biology",
@@ -14657,7 +15366,7 @@
     "signature": null,
     "variables": [],
     "domain": null,
-    "coverage": 15,
+    "coverage": 14,
     "via": null
    }
   ]
@@ -14779,7 +15488,7 @@
   "shape": "∇·(a · ∇b)",
   "skeleton": "(Div (Multiply ?0 (Grad ?1)))",
   "latex": "\\nabla \\cdot \\left(a \\cdot \\nabla b\\right)",
-  "score": 30.96,
+  "score": 30.97,
   "bits": 29.51,
   "disciplineCount": 2,
   "disciplines": [
@@ -16234,8 +16943,8 @@
   "opCount": 2,
   "entryCount": 5,
   "quantityDiversity": 8,
-  "avgCoverage": 25,
-  "totalEquations": 67,
+  "avgCoverage": 29,
+  "totalEquations": 62,
   "fieldCount": 6,
   "fields": [
    "Systems biology",
@@ -16468,7 +17177,7 @@
      ],
      "url": "https://en.wikipedia.org/wiki/Adiabatic_theorem"
     },
-    "coverage": 9,
+    "coverage": 8,
     "via": null
    },
    {
@@ -16534,29 +17243,29 @@
     "via": null
    },
    {
-    "formula": "arXiv 2204.11753 — Asymmetric Number Partitioning with Splitting and Interval Targets: equation 4",
+    "formula": "arXiv 2204.11753 — Asymmetric Number Partitioning with Splitting and Interval Targets: equation 42",
     "source": "arxiv",
-    "id": "2204.11753~4#7",
+    "id": "2204.11753~42#2",
     "field": "Data Structures and Algorithms",
-    "url": "https://arxiv.org/html/2204.11753v7#S3.EGx4",
-    "latex": "b_{1} = \\overline{S_{1 : 2}} \\cdot \\left(1 + \\frac{1}{r_{2} \\overline{S_{1 : 2}}} \\cdot \\left(\\frac{r_{1} m_{2} - r_{2} m_{1}}{r_{1} + r_{2}} A M_{1 : 2} + r_{1} \\left(S + v S - S_{1 : 2}\\right)\\right)\\right)",
+    "url": "https://arxiv.org/html/2204.11753v7#S10.EGx38",
+    "latex": "m_{i} + 1 \\geq r_{i} \\left(m_{b} + n - 3\\right) / A + 1 / A i \\in \\left\\{3 , \\ldots , n\\right\\}",
     "signature": null,
     "variables": [],
     "domain": null,
-    "coverage": 14,
+    "coverage": 21,
     "via": null
    },
    {
-    "formula": "arXiv 2204.11753 — Asymmetric Number Partitioning with Splitting and Interval Targets: equation 5",
+    "formula": "arXiv 2308.10359 — Central Bank Digital Currency with Collateral-constrained Banks: equation 2",
     "source": "arxiv",
-    "id": "2204.11753~5#0",
-    "field": "Data Structures and Algorithms",
-    "url": "https://arxiv.org/html/2204.11753v7#S3.EGx5",
-    "latex": "\\overline{v_{1}} = \\frac{1}{r_{1} \\overline{S_{1 : 2}}} \\cdot \\left[\\frac{r_{2} m_{1} - r_{1} m_{2}}{r_{2} + r_{1}} A M_{1 : 2} + r_{2} \\left(S + v S - S_{1 : 2}\\right)\\right]",
+    "id": "2308.10359~2",
+    "field": "Theoretical Economics",
+    "url": "https://arxiv.org/html/2308.10359v7#S2.EGx2",
+    "latex": "R_{t + 1}^{f} = \\frac{1}{\\mathbb{E}_{t} \\Lambda_{t + 1}}",
     "signature": null,
     "variables": [],
     "domain": null,
-    "coverage": 15,
+    "coverage": 56,
     "via": null
    }
   ]
@@ -17037,7 +17746,7 @@
   "shape": "a · b^3",
   "skeleton": "(Multiply ?0 (Power ?1 3))",
   "latex": "a \\cdot b^{3}",
-  "score": 28.75,
+  "score": 28.76,
   "bits": 19.17,
   "disciplineCount": 3,
   "disciplines": [
@@ -17333,7 +18042,7 @@
   "shape": "a / b · c",
   "skeleton": "(Divide ?0 (Multiply ?1 ?2))",
   "latex": "\\frac{a}{b \\cdot c}",
-  "score": 28.63,
+  "score": 28.64,
   "bits": 11.9,
   "disciplineCount": 6,
   "disciplines": [
@@ -18336,8 +19045,8 @@
   "shape": "a = b · c / d",
   "skeleton": "(Equal ?0 (Divide (Multiply ?1 ?2) ?3))",
   "latex": "a = \\frac{b \\cdot c}{d}",
-  "score": 27.93,
-  "bits": 17.62,
+  "score": 27.94,
+  "bits": 17.63,
   "disciplineCount": 2,
   "disciplines": [
    "Biology",
@@ -18347,12 +19056,11 @@
   "opCount": 3,
   "entryCount": 2,
   "quantityDiversity": 8,
-  "avgCoverage": 93,
-  "totalEquations": 146,
-  "fieldCount": 7,
+  "avgCoverage": 90,
+  "totalEquations": 145,
+  "fieldCount": 6,
   "fields": [
    "Systems biology",
-   "Statistical Mechanics",
    "Populations and Evolution",
    "Fluid Dynamics",
    "Molecular Networks",
@@ -18597,16 +19305,16 @@
     "via": null
    },
    {
-    "formula": "arXiv 2205.15232 — Biased random walk on random networks in presence of stochastic resetting Exact : equation 14",
+    "formula": "arXiv 2209.08402 — Designing experimental conditions to use the Lotka-Volterra model to infer tumor: equation 12",
     "source": "arxiv",
-    "id": "2205.15232~14",
-    "field": "Statistical Mechanics",
-    "url": "https://arxiv.org/html/2205.15232v3#S0.EGx14",
-    "latex": "\\lim_{M \\to  \\infty} \\left(\\mathcal{R} \\equiv \\mathcal{P}_{M} \\overline{P_{n^{*} , M}^{s t}} / \\overline{P^{s t}}\\right) \\rightarrow \\infty",
+    "id": "2209.08402~12",
+    "field": "Populations and Evolution",
+    "url": "https://arxiv.org/html/2209.08402v1#S3.EGx8",
+    "latex": "p_{1} = r_{S} ,         p_{2} = r_{R} ,         p_{3} = \\frac{r_{S}}{K_{S}} ,         p_{4} = \\frac{r_{R}}{K_{R}} ,         p_{5} = \\frac{r_{s} \\gamma_{R}}{K_{S}} ,         p_{6} = \\frac{r_{R} \\gamma_{S}}{K_{R}}",
     "signature": null,
     "variables": [],
     "domain": null,
-    "coverage": 54,
+    "coverage": 23,
     "via": null
    }
   ]
@@ -19443,8 +20151,8 @@
   "shape": "a = b · c · d",
   "skeleton": "(Equal ?0 (Multiply ?1 ?2 ?3))",
   "latex": "a = b \\cdot c \\cdot d",
-  "score": 27.28,
-  "bits": 13.64,
+  "score": 27.29,
+  "bits": 13.65,
   "disciplineCount": 3,
   "disciplines": [
    "Agriculture",
@@ -21333,7 +22041,7 @@
   "entryCount": 2,
   "quantityDiversity": 4,
   "avgCoverage": 18,
-  "totalEquations": 120,
+  "totalEquations": 119,
   "fieldCount": 8,
   "fields": [
    "environmental engineering",
@@ -21584,7 +22292,7 @@
     "signature": null,
     "variables": [],
     "domain": null,
-    "coverage": 10,
+    "coverage": 9,
     "via": null
    },
    {
@@ -22096,7 +22804,7 @@
   "shape": "a · b · c / d",
   "skeleton": "(Multiply ?0 ?1 (Divide ?2 ?3))",
   "latex": "a \\cdot b \\cdot \\frac{c}{d}",
-  "score": 25.21,
+  "score": 25.22,
   "bits": 13.51,
   "disciplineCount": 3,
   "disciplines": [
@@ -23242,315 +23950,6 @@
   ]
  },
  {
-  "shape": "a · b / (c + a)",
-  "skeleton": "(Divide (Multiply ?0 ?1) (Add ?2 ?0))",
-  "latex": "\\frac{a \\cdot b}{c + a}",
-  "score": 24.33,
-  "bits": 18.91,
-  "disciplineCount": 2,
-  "disciplines": [
-   "Biology",
-   "Engineering"
-  ],
-  "quantities": null,
-  "opCount": 3,
-  "entryCount": 15,
-  "quantityDiversity": 18,
-  "avgCoverage": 70,
-  "totalEquations": 1437,
-  "fieldCount": 4,
-  "fields": [
-   "enzyme kinetics",
-   "environmental engineering",
-   "Systems biology",
-   "Molecular Networks"
-  ],
-  "occurrences": [
-   {
-    "formula": "Michaelis Menten equation (uni uni reaction without product - irreversibility assumption)",
-    "source": "mathmoddb",
-    "id": "Q6674332",
-    "field": "enzyme kinetics",
-    "url": "https://portal.mardi4nfdi.de/wiki/Michaelis_Menten_equation_(uni_uni_reaction_without_product_-_irreversibility_assumption)",
-    "latex": "v_{0} = \\frac{V_{m a x , f} c_{S}}{K_{S} + c_{S}}",
-    "signature": "substrate concentration · limiting reaction rate (uni uni reaction - forward) / (Michaelis constant substrate (uni uni reaction - irreversibility assumption) + substrate concentration)",
-    "variables": [
-     {
-      "sym": "v_0",
-      "label": "initial reaction rate"
-     },
-     {
-      "sym": "c_S",
-      "label": "substrate concentration"
-     },
-     {
-      "sym": "V_maxf','",
-      "label": "limiting reaction rate (uni uni reaction - forward)"
-     },
-     {
-      "sym": "K_S",
-      "label": "Michaelis constant substrate (uni uni reaction - irreversibility assumption)"
-     }
-    ],
-    "domain": null,
-    "coverage": 78,
-    "via": null
-   },
-   {
-    "formula": "Michaelis Menten equation (uni uni reaction without product - rapid equilibrium assumption)",
-    "source": "mathmoddb",
-    "id": "Q6674334",
-    "field": "enzyme kinetics",
-    "url": "https://portal.mardi4nfdi.de/wiki/Michaelis_Menten_equation_(uni_uni_reaction_without_product_-_rapid_equilibrium_assumption)",
-    "latex": "v_{0} = \\frac{V_{m a x , f} c_{S}}{K_{S} + c_{S}}",
-    "signature": "substrate concentration · limiting reaction rate (uni uni reaction - forward) / (Michaelis constant substrate (uni uni reaction - rapid equilibrium assumption) + substrate concentration)",
-    "variables": [
-     {
-      "sym": "v_0",
-      "label": "initial reaction rate"
-     },
-     {
-      "sym": "c_S",
-      "label": "substrate concentration"
-     },
-     {
-      "sym": "V_maxf','",
-      "label": "limiting reaction rate (uni uni reaction - forward)"
-     },
-     {
-      "sym": "K_S",
-      "label": "Michaelis constant substrate (uni uni reaction - rapid equilibrium assumption)"
-     }
-    ],
-    "domain": null,
-    "coverage": 78,
-    "via": null
-   },
-   {
-    "formula": "Michaelis Menten equation (uni uni reaction without product  - steady state assumption)",
-    "source": "mathmoddb",
-    "id": "Q6674336",
-    "field": "enzyme kinetics",
-    "url": "https://portal.mardi4nfdi.de/wiki/Michaelis_Menten_equation_(uni_uni_reaction_without_product__-_steady_state_assumption)",
-    "latex": "v_{0} = \\frac{V_{m a x , f} c_{S}}{K_{S} + c_{S}}",
-    "signature": "substrate concentration · limiting reaction rate (uni uni reaction - forward) / (Michaelis constant substrate (uni uni reaction - steady state assumption) + substrate concentration)",
-    "variables": [
-     {
-      "sym": "v_0",
-      "label": "initial reaction rate"
-     },
-     {
-      "sym": "c_S",
-      "label": "substrate concentration"
-     },
-     {
-      "sym": "V_maxf','",
-      "label": "limiting reaction rate (uni uni reaction - forward)"
-     },
-     {
-      "sym": "K_S",
-      "label": "Michaelis constant substrate (uni uni reaction - steady state assumption)"
-     }
-    ],
-    "domain": null,
-    "coverage": 78,
-    "via": null
-   },
-   {
-    "formula": "biomass-substrate kinetic equations (Monod)",
-    "source": "mathmoddb",
-    "id": "Q6775681#0",
-    "field": "environmental engineering",
-    "url": "https://portal.mardi4nfdi.de/wiki/Biomass-substrate_kinetic_equations_(Monod)",
-    "latex": "\\frac{d X}{d t}   = \\frac{\\mu_{m a x} c_{S}}{K_{M} + c_{S}} X - k_{d} X",
-    "signature": "substrate concentration · maximum specific growth rate / (Monod constant + substrate concentration)",
-    "variables": [
-     {
-      "sym": "X",
-      "label": "biomass concentration"
-     },
-     {
-      "sym": "c_S",
-      "label": "substrate concentration"
-     },
-     {
-      "sym": "mu_max",
-      "label": "maximum specific growth rate"
-     },
-     {
-      "sym": "K_M",
-      "label": "Monod constant"
-     },
-     {
-      "sym": "k_d",
-      "label": "death rate coefficient"
-     }
-    ],
-    "domain": null,
-    "coverage": 39,
-    "via": null
-   },
-   {
-    "formula": "Locke2005 - Circadian Clock: rate of LHY mRNA degradation",
-    "source": "biomodels",
-    "id": "BIOMD0000000055#2",
-    "field": "Systems biology",
-    "url": "https://www.biomodels.org/BIOMD0000000055",
-    "latex": "v_{\\mathrm{three11}} = \\mathrm{compartment} \\cdot \\frac{\\mathrm{m1} \\cdot \\mathrm{cLm}}{\\mathrm{k1} + \\mathrm{cLm}}",
-    "signature": "concentration of an entity pool · forward maximal velocity / (Michaelis constant + concentration of an entity pool)",
-    "variables": [
-     {
-      "sym": "v_three11",
-      "label": "rate of reaction"
-     },
-     {
-      "sym": "compartment",
-      "label": "volume (compartment)"
-     },
-     {
-      "sym": "cLm",
-      "label": "concentration of an entity pool (LHY mRNA)"
-     },
-     {
-      "sym": "m1",
-      "label": "forward maximal velocity"
-     },
-     {
-      "sym": "k1",
-      "label": "Michaelis constant"
-     }
-    ],
-    "domain": null,
-    "coverage": 64,
-    "via": null
-   },
-   {
-    "formula": "Locke2005 - Circadian Clock: rate of Cytoplasmic LHY degradation",
-    "source": "biomodels",
-    "id": "BIOMD0000000055#5",
-    "field": "Systems biology",
-    "url": "https://www.biomodels.org/BIOMD0000000055",
-    "latex": "v_{\\mathrm{four12}} = \\mathrm{compartment} \\cdot \\frac{\\mathrm{m2} \\cdot \\mathrm{cLc}}{\\mathrm{k2} + \\mathrm{cLc}}",
-    "signature": "concentration of an entity pool · forward maximal velocity / (new term name + concentration of an entity pool)",
-    "variables": [
-     {
-      "sym": "v_four12",
-      "label": "rate of reaction"
-     },
-     {
-      "sym": "compartment",
-      "label": "volume (compartment)"
-     },
-     {
-      "sym": "cLc",
-      "label": "concentration of an entity pool (LHY protein in cytoplasm)"
-     },
-     {
-      "sym": "m2",
-      "label": "forward maximal velocity"
-     },
-     {
-      "sym": "k2",
-      "label": "new term name"
-     }
-    ],
-    "domain": null,
-    "coverage": 64,
-    "via": null
-   },
-   {
-    "formula": "Montañez2008_Arginine_catabolism: rate of Ornithine decarboxylase",
-    "source": "biomodels",
-    "id": "BIOMD0000000191#4",
-    "field": "Systems biology",
-    "url": "https://www.biomodels.org/BIOMD0000000191",
-    "latex": "v_{\\mathrm{ODC}} = \\mathrm{cytosol} \\cdot \\frac{\\mathrm{Vmaxodc} \\cdot \\mathrm{ORN}}{\\mathrm{Kmodc} + \\mathrm{ORN}}",
-    "signature": "concentration of an entity pool · forward maximal velocity / (Michaelis constant for substrate + concentration of an entity pool)",
-    "variables": [
-     {
-      "sym": "v_ODC",
-      "label": "rate of reaction"
-     },
-     {
-      "sym": "cytosol",
-      "label": "volume (cytosol)"
-     },
-     {
-      "sym": "ORN",
-      "label": "concentration of an entity pool (Ornithine)"
-     },
-     {
-      "sym": "Vmaxodc",
-      "label": "forward maximal velocity"
-     },
-     {
-      "sym": "Kmodc",
-      "label": "Michaelis constant for substrate"
-     }
-    ],
-    "domain": null,
-    "coverage": 64,
-    "via": null
-   },
-   {
-    "formula": "Wang2009 - PI3K Ras Crosstalk: r",
-    "source": "biomodels",
-    "id": "BIOMD0000000288#13",
-    "field": "Systems biology",
-    "url": "https://www.biomodels.org/BIOMD0000000288",
-    "latex": "r = \\frac{\\mathrm{KDL} \\cdot \\mathrm{sumrc1}}{\\mathrm{KDL} + L}",
-    "signature": "dissociation constant · concentration of an entity pool / (number of biochemical items + dissociation constant)",
-    "variables": [
-     {
-      "sym": "r",
-      "label": "concentration of an entity pool (r)"
-     },
-     {
-      "sym": "KDL",
-      "label": "dissociation constant"
-     },
-     {
-      "sym": "sumrc1",
-      "label": "concentration of an entity pool (sumrc1)"
-     },
-     {
-      "sym": "L",
-      "label": "number of biochemical items"
-     }
-    ],
-    "domain": null,
-    "coverage": 78,
-    "via": null
-   },
-   {
-    "formula": "arXiv 2504.03684 — Deterministic and Stochastic Models in Enzyme Kinetics: equation 5",
-    "source": "arxiv",
-    "id": "2504.03684~5",
-    "field": "Molecular Networks",
-    "url": "https://arxiv.org/html/2504.03684v1#S3.Ex2",
-    "latex": "v = \\frac{V_{max} \\left[S\\right]}{K_{M} + \\left[S\\right]}",
-    "signature": null,
-    "variables": [],
-    "domain": null,
-    "coverage": 78,
-    "via": null
-   },
-   {
-    "formula": "arXiv 2504.03684 — Deterministic and Stochastic Models in Enzyme Kinetics: equation 11",
-    "source": "arxiv",
-    "id": "2504.03684~11",
-    "field": "Molecular Networks",
-    "url": "https://arxiv.org/html/2504.03684v1#S3.Ex13",
-    "latex": "v = \\frac{V_{max} \\left[S\\right]}{K_{M} + \\left[S\\right]}",
-    "signature": null,
-    "variables": [],
-    "domain": null,
-    "coverage": 78,
-    "via": null
-   }
-  ]
- },
- {
   "shape": "−(a · b / c)",
   "skeleton": "(Negate (Divide (Multiply ?0 ?1) ?2))",
   "latex": "-\\frac{a \\cdot b}{c}",
@@ -24176,8 +24575,8 @@
   "shape": "a · b · c / d",
   "skeleton": "(Multiply ?0 (Divide (Multiply ?1 ?2) ?3))",
   "latex": "a \\cdot \\frac{b \\cdot c}{d}",
-  "score": 22.8,
-  "bits": 16.59,
+  "score": 22.81,
+  "bits": 16.6,
   "disciplineCount": 2,
   "disciplines": [
    "Biology",
@@ -24896,7 +25295,7 @@
   "shape": "a · b · 2 / c · d",
   "skeleton": "(Divide (Multiply ?0 ?1 2) (Multiply ?2 ?3))",
   "latex": "\\frac{a \\cdot b \\cdot 2}{c \\cdot d}",
-  "score": 22.37,
+  "score": 22.38,
   "bits": 22.07,
   "disciplineCount": 2,
   "disciplines": [
@@ -25804,8 +26203,8 @@
   "shape": "a · ∇b",
   "skeleton": "(Multiply ?0 (Grad ?1))",
   "latex": "a \\cdot \\nabla b",
-  "score": 19.94,
-  "bits": 17.1,
+  "score": 19.95,
+  "bits": 17.11,
   "disciplineCount": 2,
   "disciplines": [
    "Biology",
@@ -27591,7 +27990,7 @@
   "shape": "Ln(a · b)",
   "skeleton": "(Ln (Multiply ?0 ?1))",
   "latex": "\\ln\\left(a \\cdot b\\right)",
-  "score": 14.2,
+  "score": 14.21,
   "bits": 14.32,
   "disciplineCount": 2,
   "disciplines": [
@@ -28113,7 +28512,7 @@
   "skeleton": "(Equal (Add (Multiply ?0 ?1 (Negate ?2)) (Multiply ?3 ?4)) (Derivative ?1 ?5))",
   "latex": "d \\cdot e - a \\cdot b \\cdot c = \\frac{db}{df}",
   "score": 0,
-  "bits": 39.38,
+  "bits": 39.39,
   "disciplineCount": 1,
   "disciplines": [
    "Biology"
@@ -28653,7 +29052,7 @@
   "skeleton": "(Equal ?0 (Apply ?1 0))",
   "latex": "a = b\\left(0\\right)",
   "score": 0,
-  "bits": 21.92,
+  "bits": 21.89,
   "disciplineCount": 0,
   "disciplines": [],
   "quantities": null,
@@ -29015,267 +29414,6 @@
     "variables": [],
     "domain": null,
     "coverage": 26,
-    "via": null
-   }
-  ]
- },
- {
-  "shape": "a = b · c / (d + b)",
-  "skeleton": "(Equal ?0 (Divide (Multiply ?1 ?2) (Add ?3 ?1)))",
-  "latex": "a = \\frac{b \\cdot c}{d + b}",
-  "score": 0,
-  "bits": 24.63,
-  "disciplineCount": 1,
-  "disciplines": [
-   "Biology"
-  ],
-  "quantities": null,
-  "opCount": 4,
-  "entryCount": 8,
-  "quantityDiversity": 14,
-  "avgCoverage": 100,
-  "totalEquations": 316,
-  "fieldCount": 3,
-  "fields": [
-   "enzyme kinetics",
-   "Systems biology",
-   "Molecular Networks"
-  ],
-  "occurrences": [
-   {
-    "formula": "Michaelis Menten equation (uni uni reaction without product - irreversibility assumption)",
-    "source": "mathmoddb",
-    "id": "Q6674332",
-    "field": "enzyme kinetics",
-    "url": "https://portal.mardi4nfdi.de/wiki/Michaelis_Menten_equation_(uni_uni_reaction_without_product_-_irreversibility_assumption)",
-    "latex": "v_{0} = \\frac{V_{m a x , f} c_{S}}{K_{S} + c_{S}}",
-    "signature": "initial reaction rate = substrate concentration · limiting reaction rate (uni uni reaction - forward) / (Michaelis constant substrate (uni uni reaction - irreversibility assumption) + substrate concentration)",
-    "variables": [
-     {
-      "sym": "v_0",
-      "label": "initial reaction rate"
-     },
-     {
-      "sym": "c_S",
-      "label": "substrate concentration"
-     },
-     {
-      "sym": "V_maxf','",
-      "label": "limiting reaction rate (uni uni reaction - forward)"
-     },
-     {
-      "sym": "K_S",
-      "label": "Michaelis constant substrate (uni uni reaction - irreversibility assumption)"
-     }
-    ],
-    "domain": null,
-    "coverage": 100,
-    "via": null
-   },
-   {
-    "formula": "Michaelis Menten equation (uni uni reaction without product - rapid equilibrium assumption)",
-    "source": "mathmoddb",
-    "id": "Q6674334",
-    "field": "enzyme kinetics",
-    "url": "https://portal.mardi4nfdi.de/wiki/Michaelis_Menten_equation_(uni_uni_reaction_without_product_-_rapid_equilibrium_assumption)",
-    "latex": "v_{0} = \\frac{V_{m a x , f} c_{S}}{K_{S} + c_{S}}",
-    "signature": "initial reaction rate = substrate concentration · limiting reaction rate (uni uni reaction - forward) / (Michaelis constant substrate (uni uni reaction - rapid equilibrium assumption) + substrate concentration)",
-    "variables": [
-     {
-      "sym": "v_0",
-      "label": "initial reaction rate"
-     },
-     {
-      "sym": "c_S",
-      "label": "substrate concentration"
-     },
-     {
-      "sym": "V_maxf','",
-      "label": "limiting reaction rate (uni uni reaction - forward)"
-     },
-     {
-      "sym": "K_S",
-      "label": "Michaelis constant substrate (uni uni reaction - rapid equilibrium assumption)"
-     }
-    ],
-    "domain": null,
-    "coverage": 100,
-    "via": null
-   },
-   {
-    "formula": "Michaelis Menten equation (uni uni reaction without product  - steady state assumption)",
-    "source": "mathmoddb",
-    "id": "Q6674336",
-    "field": "enzyme kinetics",
-    "url": "https://portal.mardi4nfdi.de/wiki/Michaelis_Menten_equation_(uni_uni_reaction_without_product__-_steady_state_assumption)",
-    "latex": "v_{0} = \\frac{V_{m a x , f} c_{S}}{K_{S} + c_{S}}",
-    "signature": "initial reaction rate = substrate concentration · limiting reaction rate (uni uni reaction - forward) / (Michaelis constant substrate (uni uni reaction - steady state assumption) + substrate concentration)",
-    "variables": [
-     {
-      "sym": "v_0",
-      "label": "initial reaction rate"
-     },
-     {
-      "sym": "c_S",
-      "label": "substrate concentration"
-     },
-     {
-      "sym": "V_maxf','",
-      "label": "limiting reaction rate (uni uni reaction - forward)"
-     },
-     {
-      "sym": "K_S",
-      "label": "Michaelis constant substrate (uni uni reaction - steady state assumption)"
-     }
-    ],
-    "domain": null,
-    "coverage": 100,
-    "via": null
-   },
-   {
-    "formula": "Wang2009 - PI3K Ras Crosstalk: r",
-    "source": "biomodels",
-    "id": "BIOMD0000000288#13",
-    "field": "Systems biology",
-    "url": "https://www.biomodels.org/BIOMD0000000288",
-    "latex": "r = \\frac{\\mathrm{KDL} \\cdot \\mathrm{sumrc1}}{\\mathrm{KDL} + L}",
-    "signature": "concentration of an entity pool = dissociation constant · concentration of an entity pool / (number of biochemical items + dissociation constant)",
-    "variables": [
-     {
-      "sym": "r",
-      "label": "concentration of an entity pool (r)"
-     },
-     {
-      "sym": "KDL",
-      "label": "dissociation constant"
-     },
-     {
-      "sym": "sumrc1",
-      "label": "concentration of an entity pool (sumrc1)"
-     },
-     {
-      "sym": "L",
-      "label": "number of biochemical items"
-     }
-    ],
-    "domain": null,
-    "coverage": 100,
-    "via": null
-   },
-   {
-    "formula": "Akman2008_Circadian_Clock_Model1: rate of MFdeg",
-    "source": "biomodels",
-    "id": "BIOMD0000000295#1",
-    "field": "Systems biology",
-    "url": "https://www.biomodels.org/BIOMD0000000295",
-    "latex": "v_{\\mathrm{MFdeg}} = \\frac{\\mathrm{vm} \\cdot \\mathrm{MF}}{\\mathrm{km} + \\mathrm{MF}}",
-    "signature": "rate of reaction = concentration of an entity pool · maximal velocity / (Michaelis constant + concentration of an entity pool)",
-    "variables": [
-     {
-      "sym": "v_MFdeg",
-      "label": "rate of reaction"
-     },
-     {
-      "sym": "MF",
-      "label": "concentration of an entity pool (MF)"
-     },
-     {
-      "sym": "vm",
-      "label": "maximal velocity"
-     },
-     {
-      "sym": "km",
-      "label": "Michaelis constant"
-     }
-    ],
-    "domain": null,
-    "coverage": 100,
-    "via": null
-   },
-   {
-    "formula": "Ciliberto2003_Morphogenesis_Checkpoint: rate of IE inhibition",
-    "source": "biomodels",
-    "id": "BIOMD0000000297#12",
-    "field": "Systems biology",
-    "url": "https://www.biomodels.org/BIOMD0000000297",
-    "latex": "v_{\\mathrm{R13}} = \\frac{\\mathrm{IE} \\cdot \\mathrm{kiie}}{\\mathrm{jiie} + \\mathrm{IE}}",
-    "signature": "rate of reaction = concentration of an entity pool · inhibitory constant / (kinetic constant + concentration of an entity pool)",
-    "variables": [
-     {
-      "sym": "v_R13",
-      "label": "rate of reaction"
-     },
-     {
-      "sym": "IE",
-      "label": "concentration of an entity pool (Intermediary Enzyme)"
-     },
-     {
-      "sym": "kiie",
-      "label": "inhibitory constant"
-     },
-     {
-      "sym": "jiie",
-      "label": "kinetic constant"
-     }
-    ],
-    "domain": null,
-    "coverage": 100,
-    "via": null
-   },
-   {
-    "formula": "Ciliberto2003_Morphogenesis_Checkpoint: rate of PSwe1 dephosphorylation",
-    "source": "biomodels",
-    "id": "BIOMD0000000297#26",
-    "field": "Systems biology",
-    "url": "https://www.biomodels.org/BIOMD0000000297",
-    "latex": "v_{\\mathrm{R28}} = \\frac{\\mathrm{PSwe1} \\cdot \\mathrm{Vawee}}{\\mathrm{Jawee} + \\mathrm{PSwe1}}",
-    "signature": "rate of reaction = concentration of an entity pool · kinetic constant / (kinetic constant + concentration of an entity pool)",
-    "variables": [
-     {
-      "sym": "v_R28",
-      "label": "rate of reaction"
-     },
-     {
-      "sym": "PSwe1",
-      "label": "concentration of an entity pool (Phosphorylated Swe1)"
-     },
-     {
-      "sym": "Vawee",
-      "label": "kinetic constant"
-     },
-     {
-      "sym": "Jawee",
-      "label": "kinetic constant"
-     }
-    ],
-    "domain": null,
-    "coverage": 100,
-    "via": null
-   },
-   {
-    "formula": "arXiv 2504.03684 — Deterministic and Stochastic Models in Enzyme Kinetics: equation 5",
-    "source": "arxiv",
-    "id": "2504.03684~5",
-    "field": "Molecular Networks",
-    "url": "https://arxiv.org/html/2504.03684v1#S3.Ex2",
-    "latex": "v = \\frac{V_{max} \\left[S\\right]}{K_{M} + \\left[S\\right]}",
-    "signature": null,
-    "variables": [],
-    "domain": null,
-    "coverage": 100,
-    "via": null
-   },
-   {
-    "formula": "arXiv 2504.03684 — Deterministic and Stochastic Models in Enzyme Kinetics: equation 11",
-    "source": "arxiv",
-    "id": "2504.03684~11",
-    "field": "Molecular Networks",
-    "url": "https://arxiv.org/html/2504.03684v1#S3.Ex13",
-    "latex": "v = \\frac{V_{max} \\left[S\\right]}{K_{M} + \\left[S\\right]}",
-    "signature": null,
-    "variables": [],
-    "domain": null,
-    "coverage": 100,
     "via": null
    }
   ]
@@ -29816,7 +29954,7 @@
   "skeleton": "(Equal (Add (Multiply ?0 ?1 (Negate ?2)) (Multiply ?3 ?1 (Negate ?4)) (Multiply ?5 ?6) (Multiply ?7 ?8)) (Derivative ?1 ?9))",
   "latex": "f \\cdot g - a \\cdot b \\cdot c - d \\cdot b \\cdot e + h \\cdot i = \\frac{db}{dj}",
   "score": 0,
-  "bits": 59.78,
+  "bits": 59.8,
   "disciplineCount": 0,
   "disciplines": [],
   "quantities": null,
@@ -30107,7 +30245,7 @@
   "skeleton": "(Equal (Add (Multiply ?0 (Negate ?1)) (Multiply ?2 ?0 (Negate ?3)) (Multiply ?4 ?5 ?6) (Multiply ?7 ?8)) (Derivative ?0 ?9))",
   "latex": "e \\cdot f \\cdot g - a \\cdot b - c \\cdot a \\cdot d + h \\cdot i = \\frac{da}{dj}",
   "score": 0,
-  "bits": 59.78,
+  "bits": 59.8,
   "disciplineCount": 0,
   "disciplines": [],
   "quantities": null,
@@ -30398,7 +30536,7 @@
   "skeleton": "(Multiply ?0 ?1 (Add (Multiply ?2 ?3) (Negate (Divide (Multiply ?4 ?5) ?6))))",
   "latex": "a \\cdot b \\cdot \\left(c \\cdot d - \\frac{e \\cdot f}{g}\\right)",
   "score": 0,
-  "bits": 33.12,
+  "bits": 33.13,
   "disciplineCount": 1,
   "disciplines": [
    "Biology"
@@ -30824,7 +30962,7 @@
   "skeleton": "(Equal (Add (Multiply ?0 (Negate ?1)) (Multiply ?0 (Negate ?2)) (Multiply ?3 ?4 ?5) (Multiply ?6 ?7 ?8)) (Derivative ?0 ?9))",
   "latex": "d \\cdot e \\cdot f - a \\cdot b - a \\cdot c + g \\cdot h \\cdot i = \\frac{da}{dj}",
   "score": 0,
-  "bits": 59.78,
+  "bits": 59.8,
   "disciplineCount": 0,
   "disciplines": [],
   "quantities": null,
@@ -31111,7 +31249,7 @@
   "skeleton": "(Divide (Multiply ?0 ?1 ?2) (Multiply ?3 ?4))",
   "latex": "\\frac{a \\cdot b \\cdot c}{d \\cdot e}",
   "score": 0,
-  "bits": 18.2,
+  "bits": 18.21,
   "disciplineCount": 1,
   "disciplines": [
    "Biology"
@@ -31804,7 +31942,7 @@
   "skeleton": "(Divide (Multiply ?0 ?1) (Add ?1 (Multiply ?2 (Add (Divide ?3 ?4) 1))))",
   "latex": "\\frac{a \\cdot b}{b + c \\cdot \\left(\\frac{d}{e} + 1\\right)}",
   "score": 0,
-  "bits": 37.53,
+  "bits": 37.54,
   "disciplineCount": 0,
   "disciplines": [],
   "quantities": null,
@@ -32015,7 +32153,7 @@
   "skeleton": "(Equal (Add (Multiply ?0 (Negate ?1)) (Multiply ?2 ?0 (Negate ?3)) (Multiply ?4 ?5 ?6) (Multiply ?7 ?8 ?9)) (Derivative ?0 ?10))",
   "latex": "e \\cdot f \\cdot g - a \\cdot b - c \\cdot a \\cdot d + h \\cdot i \\cdot j = \\frac{da}{dk}",
   "score": 0,
-  "bits": 61.39,
+  "bits": 61.41,
   "disciplineCount": 0,
   "disciplines": [],
   "quantities": null,
@@ -32264,7 +32402,7 @@
   "skeleton": "(Multiply ?0 (Add ?1 (Multiply (Exp (Divide (Add (Multiply ?2 ?0) (Negate ?3)) (Multiply ?4 ?5))) (Negate ?6)) (Multiply ?7 (Exp (Divide (Add ?8 (Multiply ?2 (Negate ?0))) (Multiply ?4 ?5))))))",
   "latex": "a \\cdot \\left(b - e^{\\frac{c \\cdot a - d}{e \\cdot f}} \\cdot g + h \\cdot e^{\\frac{i - c \\cdot a}{e \\cdot f}}\\right)",
   "score": 0,
-  "bits": 101.79,
+  "bits": 101.83,
   "disciplineCount": 0,
   "disciplines": [],
   "quantities": null,
@@ -32387,7 +32525,7 @@
   "skeleton": "(Add ?0 (Multiply (Exp (Divide (Add (Multiply ?1 ?2) (Negate ?3)) (Multiply ?4 ?5))) (Negate ?6)) (Multiply ?7 (Exp (Divide (Add ?8 (Multiply ?1 (Negate ?2))) (Multiply ?4 ?5)))))",
   "latex": "a - e^{\\frac{b \\cdot c - d}{e \\cdot f}} \\cdot g + h \\cdot e^{\\frac{i - b \\cdot c}{e \\cdot f}}",
   "score": 0,
-  "bits": 95.61,
+  "bits": 95.64,
   "disciplineCount": 0,
   "disciplines": [],
   "quantities": null,
@@ -32510,7 +32648,7 @@
   "skeleton": "(Add ?0 (Multiply ?1 (Add (Divide ?2 ?3) 1)))",
   "latex": "a + b \\cdot \\left(\\frac{c}{d} + 1\\right)",
   "score": 0,
-  "bits": 25.76,
+  "bits": 25.77,
   "disciplineCount": 0,
   "disciplines": [],
   "quantities": null,
@@ -32759,7 +32897,7 @@
   "skeleton": "(Equal (Add (Multiply ?0 (Negate ?1)) (Multiply ?0 (Negate ?2)) (Multiply ?3 ?4 ?5) (Multiply ?6 ?7)) (Derivative ?0 ?8))",
   "latex": "d \\cdot e \\cdot f - a \\cdot b - a \\cdot c + g \\cdot h = \\frac{da}{di}",
   "score": 0,
-  "bits": 58.17,
+  "bits": 58.19,
   "disciplineCount": 0,
   "disciplines": [],
   "quantities": null,
@@ -32930,7 +33068,7 @@
   "skeleton": "(Multiply ?0 (Divide (Multiply ?1 ?2 ?3) (Multiply ?4 ?5)))",
   "latex": "a \\cdot \\frac{b \\cdot c \\cdot d}{e \\cdot f}",
   "score": 0,
-  "bits": 22.9,
+  "bits": 22.91,
   "disciplineCount": 0,
   "disciplines": [],
   "quantities": null,
@@ -33470,7 +33608,7 @@
   "skeleton": "(Equal (Add (Multiply ?0 ?1 (Negate ?2)) (Multiply ?3 ?4 ?5)) (Derivative ?1 ?6))",
   "latex": "d \\cdot e \\cdot f - a \\cdot b \\cdot c = \\frac{db}{dg}",
   "score": 0,
-  "bits": 40.99,
+  "bits": 41,
   "disciplineCount": 0,
   "disciplines": [],
   "quantities": null,
@@ -33617,7 +33755,7 @@
   "skeleton": "(Add (Multiply ?0 (Add (Divide ?1 ?2) 1)) (Multiply ?3 (Add (Divide ?1 ?4) 1)))",
   "latex": "a \\cdot \\left(\\frac{b}{c} + 1\\right) + d \\cdot \\left(\\frac{b}{e} + 1\\right)",
   "score": 0,
-  "bits": 45.87,
+  "bits": 45.88,
   "disciplineCount": 0,
   "disciplines": [],
   "quantities": null,
@@ -33826,7 +33964,7 @@
   "skeleton": "(Multiply (Exp (Divide (Add (Multiply ?0 ?1) (Negate ?2)) (Multiply ?3 ?4))) (Negate ?5))",
   "latex": "-e^{\\frac{a \\cdot b - c}{d \\cdot e}} \\cdot f",
   "score": 0,
-  "bits": 44.43,
+  "bits": 44.44,
   "disciplineCount": 0,
   "disciplines": [],
   "quantities": null,
@@ -33949,7 +34087,7 @@
   "skeleton": "(Multiply ?0 (Exp (Divide (Add ?1 (Multiply ?2 (Negate ?3))) (Multiply ?4 ?5))))",
   "latex": "a \\cdot e^{\\frac{b - c \\cdot d}{e \\cdot f}}",
   "score": 0,
-  "bits": 39.73,
+  "bits": 39.74,
   "disciplineCount": 0,
   "disciplines": [],
   "quantities": null,
@@ -34072,7 +34210,7 @@
   "skeleton": "(Equal (Derivative (Derivative (OverVector ?0) ?1) ?1) (Divide (OverVector ?2) ?3))",
   "latex": "\\frac{d\\,\\frac{d\\,\\operatorname{OverVector}\\left(a\\right)}{db}}{db} = \\frac{\\operatorname{OverVector}\\left(c\\right)}{d}",
   "score": 0,
-  "bits": 55.04,
+  "bits": 55.05,
   "disciplineCount": 0,
   "disciplines": [],
   "quantities": null,
@@ -34460,7 +34598,7 @@
   "skeleton": "(Grad (Multiply ?0 ?1))",
   "latex": "\\nabla \\left(a \\cdot b\\right)",
   "score": 0,
-  "bits": 17.1,
+  "bits": 17.11,
   "disciplineCount": 1,
   "disciplines": [
    "Physics"
@@ -35185,7 +35323,7 @@
   "skeleton": "(Equal ?0 (Multiply ?1 (Divide (Multiply ?2 ?3) (Add ?2 ?3))))",
   "latex": "a = b \\cdot \\frac{c \\cdot d}{c + d}",
   "score": 0,
-  "bits": 30.81,
+  "bits": 30.82,
   "disciplineCount": 0,
   "disciplines": [],
   "quantities": null,
@@ -35756,7 +35894,7 @@
   "skeleton": "(Equal ?0 (Divide (Multiply ?1 ?2) (Multiply ?3 2)))",
   "latex": "a = \\frac{b \\cdot c}{d \\cdot 2}",
   "score": 0,
-  "bits": 26.18,
+  "bits": 26.19,
   "disciplineCount": 0,
   "disciplines": [],
   "quantities": null,
@@ -35870,7 +36008,7 @@
   "skeleton": "(Multiply ?0 ?1 (Power ?1 (Negate 1)))",
   "latex": "a \\cdot b \\cdot b^{-1}",
   "score": 0,
-  "bits": 23.39,
+  "bits": 23.4,
   "disciplineCount": 1,
   "disciplines": [
    "Physics"
@@ -36118,7 +36256,7 @@
   "skeleton": "(Equal (Add (Multiply ?0 (Superstar ?0)) (Multiply ?1 (Superstar ?2)) (Multiply ?2 ?1)) 0)",
   "latex": "a \\cdot \\operatorname{Superstar}\\left(a\\right) + b \\cdot \\operatorname{Superstar}\\left(c\\right) + c \\cdot b = 0",
   "score": 0,
-  "bits": 58.01,
+  "bits": 58.03,
   "disciplineCount": 0,
   "disciplines": [],
   "quantities": null,
@@ -36751,7 +36889,7 @@
      ],
      "url": "https://en.wikipedia.org/wiki/Electron_magnetic_moment"
     },
-    "coverage": 10,
+    "coverage": 9,
     "via": null
    },
    {
@@ -36839,7 +36977,7 @@
   "skeleton": "(Multiply ?0 ?1 ?2 (Divide 1 ?3))",
   "latex": "a \\cdot b \\cdot c \\cdot \\frac{1}{d}",
   "score": 0,
-  "bits": 17.93,
+  "bits": 17.94,
   "disciplineCount": 1,
   "disciplines": [
    "Biology"
@@ -37136,7 +37274,7 @@
   "skeleton": "(Multiply ?0 ?1 (Apply ?2 ?1) (ConjugateTranspose ?2))",
   "latex": "a \\cdot b \\cdot c\\left(b\\right) \\cdot \\operatorname{ConjugateTranspose}\\left(c\\right)",
   "score": 0,
-  "bits": 24.2,
+  "bits": 24.21,
   "disciplineCount": 0,
   "disciplines": [],
   "quantities": null,
@@ -37757,7 +37895,7 @@
   "skeleton": "(Multiply ?0 (Divide (Multiply ?1 ?2) (Add ?1 ?2)))",
   "latex": "a \\cdot \\frac{b \\cdot c}{b + c}",
   "score": 0,
-  "bits": 25.08,
+  "bits": 25.1,
   "disciplineCount": 0,
   "disciplines": [],
   "quantities": null,
@@ -38584,7 +38722,7 @@
   "skeleton": "(Equal ?0 (Divide (Multiply 2 Pi) ?1))",
   "latex": "a = \\frac{2 \\cdot \\pi}{b}",
   "score": 0,
-  "bits": 28.29,
+  "bits": 28.3,
   "disciplineCount": 0,
   "disciplines": [],
   "quantities": null,

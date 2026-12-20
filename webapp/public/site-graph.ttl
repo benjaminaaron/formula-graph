@@ -15673,66 +15673,70 @@ fgd:mathmoddb-Q6674143 a fg:Formula, mathmoddb:MathematicalFormulation;
   fg:mathjson "[\"Equal\",[\"InvisibleOperator\",[\"Divide\",[\"InvisibleOperator\",\"d\",[\"OverTilde\",\"x\"]],[\"InvisibleOperator\",\"d\",\"t\"]],[\"Delimiter\",\"t\"]],[\"Add\",[\"InvisibleOperator\",[\"Delimiter\",[\"Add\",[\"OverTilde\",\"A\"],[\"InvisibleOperator\",\"u\",[\"Delimiter\",\"t\"],[\"OverTilde\",\"N\"]]]],[\"OverTilde\",\"x\"],[\"Delimiter\",\"t\"]],[\"InvisibleOperator\",[\"OverTilde\",\"B\"],\"u\",[\"Delimiter\",\"t\"]]]]";
   fg:problem "balanced truncation (bi-linear)";
   fg:root fgd:mathmoddb-Q6674143-n0;
-  fg:skeleton "(Equal (Add (Multiply (Apply ?0 ?1) (OverTilde ?2)) (Multiply ?1 (Add (Multiply (Apply ?0 ?1) (OverTilde ?3)) (OverTilde ?4)) (OverTilde ?5))) (Derivative (OverTilde ?5) ?1))";
+  fg:skeleton "(Equal (Add (Multiply (Add (Multiply (Apply ?0 ?1) (OverTilde ?2)) (OverTilde ?3)) (Apply (OverTilde ?4) ?1)) (Multiply (Apply ?0 ?1) (OverTilde ?5))) (Derivative (OverTilde ?4) ?1))";
   fg:source "mathmoddb";
   fg:status "ok";
-  fg:structuralHash "81cf985c0c2d42b6";
+  fg:structuralHash "36a1006b554e7d71";
   fg:varCount 6;
   mathmoddb:definingFormulation "{\\frac{d {\\tilde{x}}}{d t}} \\left(t\\right) = \\left(\\tilde{A} + u \\left(t\\right) \\tilde{N}\\right) \\tilde{x} \\left(t\\right) + \\tilde{B} u \\left(t\\right)".
 
 fgd:mathmoddb-Q6674143-n0 a fg:Operation;
   fg:arg
     fgd:mathmoddb-Q6674143-n1,
-    fgd:mathmoddb-Q6674143-n21;
-  fg:hash "81cf985c0c2d42b6";
+    fgd:mathmoddb-Q6674143-n22;
+  fg:hash "36a1006b554e7d71";
   fg:inFormula fgd:mathmoddb-Q6674143;
   fg:op "Equal".
 
 fgd:mathmoddb-Q6674143-n1 a fg:Operation;
   fg:arg
-    fgd:mathmoddb-Q6674143-n2,
-    fgd:mathmoddb-Q6674143-n8;
-  fg:hash "491bb2d4aa8cad51";
+    fgd:mathmoddb-Q6674143-n16,
+    fgd:mathmoddb-Q6674143-n2;
+  fg:hash "4bdccb3451728d9c";
   fg:inFormula fgd:mathmoddb-Q6674143;
   fg:op "Add";
   fg:pos 0.
 
 fgd:mathmoddb-Q6674143-n10 a fg:Operation;
-  fg:arg
-    fgd:mathmoddb-Q6674143-n11,
-    fgd:mathmoddb-Q6674143-n17;
-  fg:hash "666e2cb6ba898b06";
+  fg:arg fgd:mathmoddb-Q6674143-n11;
+  fg:hash "1b4bc238cf157149";
   fg:inFormula fgd:mathmoddb-Q6674143;
-  fg:op "Add";
+  fg:op "OverTilde";
   fg:pos 1.
 
-fgd:mathmoddb-Q6674143-n11 a fg:Operation;
-  fg:arg
-    fgd:mathmoddb-Q6674143-n12,
-    fgd:mathmoddb-Q6674143-n15;
-  fg:hash "f870f7090a2512c6";
+fgd:mathmoddb-Q6674143-n11 a fg:Variable;
+  fg:hash "309ad80dda6c9232";
   fg:inFormula fgd:mathmoddb-Q6674143;
-  fg:op "Multiply";
-  fg:pos 0.
+  fg:name "A";
+  fg:pos 0;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673775>;
+  fg:slot 3.
 
 fgd:mathmoddb-Q6674143-n12 a fg:Operation;
   fg:arg
     fgd:mathmoddb-Q6674143-n13,
-    fgd:mathmoddb-Q6674143-n14;
-  fg:hash "4f96d397443d4ecf";
+    fgd:mathmoddb-Q6674143-n15;
+  fg:hash "dcd47dbea3fdad22";
   fg:inFormula fgd:mathmoddb-Q6674143;
   fg:op "Apply";
+  fg:pos 1.
+
+fgd:mathmoddb-Q6674143-n13 a fg:Operation;
+  fg:arg fgd:mathmoddb-Q6674143-n14;
+  fg:hash "c26d60e5095d63d8";
+  fg:inFormula fgd:mathmoddb-Q6674143;
+  fg:op "OverTilde";
   fg:pos 0.
 
-fgd:mathmoddb-Q6674143-n13 a fg:Variable;
-  fg:hash "36100dcc5adbcee0";
-  fg:inFormula fgd:mathmoddb-Q6674143;
-  fg:name "u";
-  fg:pos 0;
-  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673868>;
-  fg:slot 0.
-
 fgd:mathmoddb-Q6674143-n14 a fg:Variable;
+  fg:hash "dca72b3f690ab370";
+  fg:inFormula fgd:mathmoddb-Q6674143;
+  fg:name "x";
+  fg:pos 0;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673899>;
+  fg:slot 4.
+
+fgd:mathmoddb-Q6674143-n15 a fg:Variable;
   fg:hash "b71a80db33fdfadb";
   fg:inFormula fgd:mathmoddb-Q6674143;
   fg:name "t";
@@ -15740,85 +15744,89 @@ fgd:mathmoddb-Q6674143-n14 a fg:Variable;
   fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6534304>;
   fg:slot 1.
 
-fgd:mathmoddb-Q6674143-n15 a fg:Operation;
-  fg:arg fgd:mathmoddb-Q6674143-n16;
-  fg:hash "1b4bc238cf157149";
+fgd:mathmoddb-Q6674143-n16 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674143-n17,
+    fgd:mathmoddb-Q6674143-n20;
+  fg:hash "f05c3c63478d0be7";
   fg:inFormula fgd:mathmoddb-Q6674143;
-  fg:op "OverTilde";
+  fg:op "Multiply";
   fg:pos 1.
-
-fgd:mathmoddb-Q6674143-n16 a fg:Variable;
-  fg:hash "309ad80dda6c9232";
-  fg:inFormula fgd:mathmoddb-Q6674143;
-  fg:name "N";
-  fg:pos 0;
-  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673778>;
-  fg:slot 3.
 
 fgd:mathmoddb-Q6674143-n17 a fg:Operation;
-  fg:arg fgd:mathmoddb-Q6674143-n18;
-  fg:hash "c26d60e5095d63d8";
+  fg:arg
+    fgd:mathmoddb-Q6674143-n18,
+    fgd:mathmoddb-Q6674143-n19;
+  fg:hash "4f96d397443d4ecf";
   fg:inFormula fgd:mathmoddb-Q6674143;
-  fg:op "OverTilde";
-  fg:pos 1.
+  fg:op "Apply";
+  fg:pos 0.
 
 fgd:mathmoddb-Q6674143-n18 a fg:Variable;
-  fg:hash "dca72b3f690ab370";
+  fg:hash "36100dcc5adbcee0";
   fg:inFormula fgd:mathmoddb-Q6674143;
-  fg:name "A";
+  fg:name "u";
   fg:pos 0;
-  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673775>;
-  fg:slot 4.
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673868>;
+  fg:slot 0.
 
-fgd:mathmoddb-Q6674143-n19 a fg:Operation;
-  fg:arg fgd:mathmoddb-Q6674143-n20;
-  fg:hash "dc3417ab19fbdb51";
+fgd:mathmoddb-Q6674143-n19 a fg:Variable;
+  fg:hash "b71a80db33fdfadb";
   fg:inFormula fgd:mathmoddb-Q6674143;
-  fg:op "OverTilde";
-  fg:pos 2.
+  fg:name "t";
+  fg:pos 1;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6534304>;
+  fg:slot 1.
 
 fgd:mathmoddb-Q6674143-n2 a fg:Operation;
   fg:arg
-    fgd:mathmoddb-Q6674143-n3,
-    fgd:mathmoddb-Q6674143-n6;
-  fg:hash "2529ed17b8c2fb3f";
+    fgd:mathmoddb-Q6674143-n12,
+    fgd:mathmoddb-Q6674143-n3;
+  fg:hash "500811d0ad548319";
   fg:inFormula fgd:mathmoddb-Q6674143;
   fg:op "Multiply";
   fg:pos 0.
 
-fgd:mathmoddb-Q6674143-n20 a fg:Variable;
+fgd:mathmoddb-Q6674143-n20 a fg:Operation;
+  fg:arg fgd:mathmoddb-Q6674143-n21;
+  fg:hash "dc3417ab19fbdb51";
+  fg:inFormula fgd:mathmoddb-Q6674143;
+  fg:op "OverTilde";
+  fg:pos 1.
+
+fgd:mathmoddb-Q6674143-n21 a fg:Variable;
   fg:hash "490a9df9b25bf1bf";
   fg:inFormula fgd:mathmoddb-Q6674143;
-  fg:name "x";
+  fg:name "B";
   fg:pos 0;
-  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673899>;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673776>;
   fg:slot 5.
 
-fgd:mathmoddb-Q6674143-n21 a fg:Operation;
+fgd:mathmoddb-Q6674143-n22 a fg:Operation;
   fg:arg
-    fgd:mathmoddb-Q6674143-n22,
-    fgd:mathmoddb-Q6674143-n24;
-  fg:hash "5bf68d8e55f154d2";
+    fgd:mathmoddb-Q6674143-n23,
+    fgd:mathmoddb-Q6674143-n25;
+  fg:hash "31d8b7931b5408f1";
   fg:inFormula fgd:mathmoddb-Q6674143;
   fg:op "Derivative";
   fg:pos 1.
 
-fgd:mathmoddb-Q6674143-n22 a fg:Operation;
-  fg:arg fgd:mathmoddb-Q6674143-n23;
-  fg:hash "dc3417ab19fbdb51";
+fgd:mathmoddb-Q6674143-n23 a fg:Operation;
+  fg:arg fgd:mathmoddb-Q6674143-n24;
+  fg:hash "c26d60e5095d63d8";
   fg:inFormula fgd:mathmoddb-Q6674143;
   fg:op "OverTilde";
   fg:pos 0.
 
-fgd:mathmoddb-Q6674143-n23 a fg:Variable;
-  fg:hash "490a9df9b25bf1bf";
+fgd:mathmoddb-Q6674143-n24 a fg:Variable;
+  fg:hash "dca72b3f690ab370";
   fg:inFormula fgd:mathmoddb-Q6674143;
   fg:name "x";
   fg:pos 0;
   fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673899>;
-  fg:slot 5.
+  fg:slot 4.
 
-fgd:mathmoddb-Q6674143-n24 a fg:Variable;
+fgd:mathmoddb-Q6674143-n25 a fg:Variable;
   fg:hash "b71a80db33fdfadb";
   fg:inFormula fgd:mathmoddb-Q6674143;
   fg:name "t";
@@ -15828,14 +15836,32 @@ fgd:mathmoddb-Q6674143-n24 a fg:Variable;
 
 fgd:mathmoddb-Q6674143-n3 a fg:Operation;
   fg:arg
-    fgd:mathmoddb-Q6674143-n4,
-    fgd:mathmoddb-Q6674143-n5;
+    fgd:mathmoddb-Q6674143-n10,
+    fgd:mathmoddb-Q6674143-n4;
+  fg:hash "7d7e25d6fd20fbaf";
+  fg:inFormula fgd:mathmoddb-Q6674143;
+  fg:op "Add";
+  fg:pos 0.
+
+fgd:mathmoddb-Q6674143-n4 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674143-n5,
+    fgd:mathmoddb-Q6674143-n8;
+  fg:hash "2529ed17b8c2fb3f";
+  fg:inFormula fgd:mathmoddb-Q6674143;
+  fg:op "Multiply";
+  fg:pos 0.
+
+fgd:mathmoddb-Q6674143-n5 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674143-n6,
+    fgd:mathmoddb-Q6674143-n7;
   fg:hash "4f96d397443d4ecf";
   fg:inFormula fgd:mathmoddb-Q6674143;
   fg:op "Apply";
   fg:pos 0.
 
-fgd:mathmoddb-Q6674143-n4 a fg:Variable;
+fgd:mathmoddb-Q6674143-n6 a fg:Variable;
   fg:hash "36100dcc5adbcee0";
   fg:inFormula fgd:mathmoddb-Q6674143;
   fg:name "u";
@@ -15843,7 +15869,7 @@ fgd:mathmoddb-Q6674143-n4 a fg:Variable;
   fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673868>;
   fg:slot 0.
 
-fgd:mathmoddb-Q6674143-n5 a fg:Variable;
+fgd:mathmoddb-Q6674143-n7 a fg:Variable;
   fg:hash "b71a80db33fdfadb";
   fg:inFormula fgd:mathmoddb-Q6674143;
   fg:name "t";
@@ -15851,38 +15877,20 @@ fgd:mathmoddb-Q6674143-n5 a fg:Variable;
   fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6534304>;
   fg:slot 1.
 
-fgd:mathmoddb-Q6674143-n6 a fg:Operation;
-  fg:arg fgd:mathmoddb-Q6674143-n7;
+fgd:mathmoddb-Q6674143-n8 a fg:Operation;
+  fg:arg fgd:mathmoddb-Q6674143-n9;
   fg:hash "ea88a698f4505aaa";
   fg:inFormula fgd:mathmoddb-Q6674143;
   fg:op "OverTilde";
   fg:pos 1.
 
-fgd:mathmoddb-Q6674143-n7 a fg:Variable;
+fgd:mathmoddb-Q6674143-n9 a fg:Variable;
   fg:hash "ecfe1e19e4ddd549";
   fg:inFormula fgd:mathmoddb-Q6674143;
-  fg:name "B";
+  fg:name "N";
   fg:pos 0;
-  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673776>;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673778>;
   fg:slot 2.
-
-fgd:mathmoddb-Q6674143-n8 a fg:Operation;
-  fg:arg
-    fgd:mathmoddb-Q6674143-n10,
-    fgd:mathmoddb-Q6674143-n19,
-    fgd:mathmoddb-Q6674143-n9;
-  fg:hash "cfa3cfd9579e109f";
-  fg:inFormula fgd:mathmoddb-Q6674143;
-  fg:op "Multiply";
-  fg:pos 1.
-
-fgd:mathmoddb-Q6674143-n9 a fg:Variable;
-  fg:hash "b71a80db33fdfadb";
-  fg:inFormula fgd:mathmoddb-Q6674143;
-  fg:name "t";
-  fg:pos 0;
-  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6534304>;
-  fg:slot 1.
 
 fgd:mathmoddb-Q6674144 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "control system output linear (reduced)";
@@ -15893,10 +15901,10 @@ fgd:mathmoddb-Q6674144 a fg:Formula, mathmoddb:MathematicalFormulation;
   fg:mathjson "[\"Equal\",[\"InvisibleOperator\",\"y\",[\"Delimiter\",\"t\"]],[\"InvisibleOperator\",[\"OverTilde\",\"C\"],[\"OverTilde\",\"x\"],[\"Delimiter\",\"t\"]]]";
   fg:problem "balanced truncation (linear)";
   fg:root fgd:mathmoddb-Q6674144-n0;
-  fg:skeleton "(Equal (Apply ?0 ?1) (Multiply ?1 (OverTilde ?2) (OverTilde ?3)))";
+  fg:skeleton "(Equal (Apply ?0 ?1) (Multiply (Apply (OverTilde ?2) ?1) (OverTilde ?3)))";
   fg:source "mathmoddb";
   fg:status "ok";
-  fg:structuralHash "a0cc46ce8a5c3b45";
+  fg:structuralHash "3443070cc0986adf";
   fg:varCount 4;
   mathmoddb:definingFormulation "y \\left(t\\right) = \\tilde{C} \\tilde{x} \\left(t\\right)".
 
@@ -15904,7 +15912,7 @@ fgd:mathmoddb-Q6674144-n0 a fg:Operation;
   fg:arg
     fgd:mathmoddb-Q6674144-n1,
     fgd:mathmoddb-Q6674144-n4;
-  fg:hash "a0cc46ce8a5c3b45";
+  fg:hash "3443070cc0986adf";
   fg:inFormula fgd:mathmoddb-Q6674144;
   fg:op "Equal".
 
@@ -15916,6 +15924,14 @@ fgd:mathmoddb-Q6674144-n1 a fg:Operation;
   fg:inFormula fgd:mathmoddb-Q6674144;
   fg:op "Apply";
   fg:pos 0.
+
+fgd:mathmoddb-Q6674144-n10 a fg:Variable;
+  fg:hash "309ad80dda6c9232";
+  fg:inFormula fgd:mathmoddb-Q6674144;
+  fg:name "C";
+  fg:pos 0;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673777>;
+  fg:slot 3.
 
 fgd:mathmoddb-Q6674144-n2 a fg:Variable;
   fg:hash "36100dcc5adbcee0";
@@ -15936,50 +15952,50 @@ fgd:mathmoddb-Q6674144-n3 a fg:Variable;
 fgd:mathmoddb-Q6674144-n4 a fg:Operation;
   fg:arg
     fgd:mathmoddb-Q6674144-n5,
-    fgd:mathmoddb-Q6674144-n6,
-    fgd:mathmoddb-Q6674144-n8;
-  fg:hash "9032ce89693b0297";
+    fgd:mathmoddb-Q6674144-n9;
+  fg:hash "b2ad49767eeb8151";
   fg:inFormula fgd:mathmoddb-Q6674144;
   fg:op "Multiply";
   fg:pos 1.
 
-fgd:mathmoddb-Q6674144-n5 a fg:Variable;
-  fg:hash "b71a80db33fdfadb";
+fgd:mathmoddb-Q6674144-n5 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674144-n6,
+    fgd:mathmoddb-Q6674144-n8;
+  fg:hash "fcdc5adfb830263a";
   fg:inFormula fgd:mathmoddb-Q6674144;
-  fg:name "t";
-  fg:pos 0;
-  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6534304>;
-  fg:slot 1.
+  fg:op "Apply";
+  fg:pos 0.
 
 fgd:mathmoddb-Q6674144-n6 a fg:Operation;
   fg:arg fgd:mathmoddb-Q6674144-n7;
   fg:hash "ea88a698f4505aaa";
   fg:inFormula fgd:mathmoddb-Q6674144;
   fg:op "OverTilde";
-  fg:pos 1.
+  fg:pos 0.
 
 fgd:mathmoddb-Q6674144-n7 a fg:Variable;
   fg:hash "ecfe1e19e4ddd549";
   fg:inFormula fgd:mathmoddb-Q6674144;
-  fg:name "C";
-  fg:pos 0;
-  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673777>;
-  fg:slot 2.
-
-fgd:mathmoddb-Q6674144-n8 a fg:Operation;
-  fg:arg fgd:mathmoddb-Q6674144-n9;
-  fg:hash "1b4bc238cf157149";
-  fg:inFormula fgd:mathmoddb-Q6674144;
-  fg:op "OverTilde";
-  fg:pos 2.
-
-fgd:mathmoddb-Q6674144-n9 a fg:Variable;
-  fg:hash "309ad80dda6c9232";
-  fg:inFormula fgd:mathmoddb-Q6674144;
   fg:name "x";
   fg:pos 0;
   fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673899>;
-  fg:slot 3.
+  fg:slot 2.
+
+fgd:mathmoddb-Q6674144-n8 a fg:Variable;
+  fg:hash "b71a80db33fdfadb";
+  fg:inFormula fgd:mathmoddb-Q6674144;
+  fg:name "t";
+  fg:pos 1;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6534304>;
+  fg:slot 1.
+
+fgd:mathmoddb-Q6674144-n9 a fg:Operation;
+  fg:arg fgd:mathmoddb-Q6674144-n10;
+  fg:hash "1b4bc238cf157149";
+  fg:inFormula fgd:mathmoddb-Q6674144;
+  fg:op "OverTilde";
+  fg:pos 1.
 
 fgd:mathmoddb-Q6674145 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "Lyapunov generalized controllability";
@@ -16586,85 +16602,95 @@ fgd:mathmoddb-Q6674149 a fg:Formula, mathmoddb:MathematicalFormulation;
   fg:mathjson "[\"Equal\",[\"InvisibleOperator\",[\"Divide\",[\"InvisibleOperator\",\"d\",[\"OverTilde\",\"x\"]],[\"InvisibleOperator\",\"d\",\"t\"]],[\"Delimiter\",\"t\"]],[\"Add\",[\"InvisibleOperator\",[\"OverTilde\",\"A\"],[\"OverTilde\",\"x\"],[\"Delimiter\",\"t\"]],[\"InvisibleOperator\",[\"OverTilde\",\"B\"],\"u\",[\"Delimiter\",\"t\"]]]]";
   fg:problem "balanced truncation (linear)";
   fg:root fgd:mathmoddb-Q6674149-n0;
-  fg:skeleton "(Equal (Add (Multiply (Apply ?0 ?1) (OverTilde ?2)) (Multiply ?1 (OverTilde ?3) (OverTilde ?4))) (Derivative (OverTilde ?4) ?1))";
+  fg:skeleton "(Equal (Add (Multiply (Apply (OverTilde ?0) ?1) (OverTilde ?2)) (Multiply (Apply ?3 ?1) (OverTilde ?4))) (Derivative (OverTilde ?0) ?1))";
   fg:source "mathmoddb";
   fg:status "ok";
-  fg:structuralHash "f85ec79a13534c76";
+  fg:structuralHash "297bd77e4c729916";
   fg:varCount 5;
   mathmoddb:definingFormulation "{\\frac{d {\\tilde{x}}}{d t}} \\left(t\\right) = \\tilde{A} \\tilde{x} \\left(t\\right) + \\tilde{B} u \\left(t\\right)".
 
 fgd:mathmoddb-Q6674149-n0 a fg:Operation;
   fg:arg
     fgd:mathmoddb-Q6674149-n1,
-    fgd:mathmoddb-Q6674149-n14;
-  fg:hash "f85ec79a13534c76";
+    fgd:mathmoddb-Q6674149-n15;
+  fg:hash "297bd77e4c729916";
   fg:inFormula fgd:mathmoddb-Q6674149;
   fg:op "Equal".
 
 fgd:mathmoddb-Q6674149-n1 a fg:Operation;
   fg:arg
     fgd:mathmoddb-Q6674149-n2,
-    fgd:mathmoddb-Q6674149-n8;
-  fg:hash "8ca989a44554c223";
+    fgd:mathmoddb-Q6674149-n9;
+  fg:hash "66e83032bbd6c9c5";
   fg:inFormula fgd:mathmoddb-Q6674149;
   fg:op "Add";
   fg:pos 0.
 
 fgd:mathmoddb-Q6674149-n10 a fg:Operation;
-  fg:arg fgd:mathmoddb-Q6674149-n11;
-  fg:hash "1b4bc238cf157149";
+  fg:arg
+    fgd:mathmoddb-Q6674149-n11,
+    fgd:mathmoddb-Q6674149-n12;
+  fg:hash "1f017e1ae06227a5";
   fg:inFormula fgd:mathmoddb-Q6674149;
-  fg:op "OverTilde";
-  fg:pos 1.
+  fg:op "Apply";
+  fg:pos 0.
 
 fgd:mathmoddb-Q6674149-n11 a fg:Variable;
   fg:hash "309ad80dda6c9232";
   fg:inFormula fgd:mathmoddb-Q6674149;
-  fg:name "A";
+  fg:name "u";
   fg:pos 0;
-  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673775>;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673868>;
   fg:slot 3.
 
-fgd:mathmoddb-Q6674149-n12 a fg:Operation;
-  fg:arg fgd:mathmoddb-Q6674149-n13;
+fgd:mathmoddb-Q6674149-n12 a fg:Variable;
+  fg:hash "b71a80db33fdfadb";
+  fg:inFormula fgd:mathmoddb-Q6674149;
+  fg:name "t";
+  fg:pos 1;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6534304>;
+  fg:slot 1.
+
+fgd:mathmoddb-Q6674149-n13 a fg:Operation;
+  fg:arg fgd:mathmoddb-Q6674149-n14;
   fg:hash "c26d60e5095d63d8";
   fg:inFormula fgd:mathmoddb-Q6674149;
   fg:op "OverTilde";
-  fg:pos 2.
+  fg:pos 1.
 
-fgd:mathmoddb-Q6674149-n13 a fg:Variable;
+fgd:mathmoddb-Q6674149-n14 a fg:Variable;
   fg:hash "dca72b3f690ab370";
   fg:inFormula fgd:mathmoddb-Q6674149;
-  fg:name "x";
+  fg:name "B";
   fg:pos 0;
-  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673899>;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673776>;
   fg:slot 4.
 
-fgd:mathmoddb-Q6674149-n14 a fg:Operation;
+fgd:mathmoddb-Q6674149-n15 a fg:Operation;
   fg:arg
-    fgd:mathmoddb-Q6674149-n15,
-    fgd:mathmoddb-Q6674149-n17;
-  fg:hash "31d8b7931b5408f1";
+    fgd:mathmoddb-Q6674149-n16,
+    fgd:mathmoddb-Q6674149-n18;
+  fg:hash "37bb249ca3a05a13";
   fg:inFormula fgd:mathmoddb-Q6674149;
   fg:op "Derivative";
   fg:pos 1.
 
-fgd:mathmoddb-Q6674149-n15 a fg:Operation;
-  fg:arg fgd:mathmoddb-Q6674149-n16;
-  fg:hash "c26d60e5095d63d8";
+fgd:mathmoddb-Q6674149-n16 a fg:Operation;
+  fg:arg fgd:mathmoddb-Q6674149-n17;
+  fg:hash "fa677f9af8df9eac";
   fg:inFormula fgd:mathmoddb-Q6674149;
   fg:op "OverTilde";
   fg:pos 0.
 
-fgd:mathmoddb-Q6674149-n16 a fg:Variable;
-  fg:hash "dca72b3f690ab370";
+fgd:mathmoddb-Q6674149-n17 a fg:Variable;
+  fg:hash "36100dcc5adbcee0";
   fg:inFormula fgd:mathmoddb-Q6674149;
   fg:name "x";
   fg:pos 0;
   fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673899>;
-  fg:slot 4.
+  fg:slot 0.
 
-fgd:mathmoddb-Q6674149-n17 a fg:Variable;
+fgd:mathmoddb-Q6674149-n18 a fg:Variable;
   fg:hash "b71a80db33fdfadb";
   fg:inFormula fgd:mathmoddb-Q6674149;
   fg:name "t";
@@ -16675,8 +16701,8 @@ fgd:mathmoddb-Q6674149-n17 a fg:Variable;
 fgd:mathmoddb-Q6674149-n2 a fg:Operation;
   fg:arg
     fgd:mathmoddb-Q6674149-n3,
-    fgd:mathmoddb-Q6674149-n6;
-  fg:hash "2529ed17b8c2fb3f";
+    fgd:mathmoddb-Q6674149-n7;
+  fg:hash "11d89aa4416768e3";
   fg:inFormula fgd:mathmoddb-Q6674149;
   fg:op "Multiply";
   fg:pos 0.
@@ -16684,21 +16710,28 @@ fgd:mathmoddb-Q6674149-n2 a fg:Operation;
 fgd:mathmoddb-Q6674149-n3 a fg:Operation;
   fg:arg
     fgd:mathmoddb-Q6674149-n4,
-    fgd:mathmoddb-Q6674149-n5;
-  fg:hash "4f96d397443d4ecf";
+    fgd:mathmoddb-Q6674149-n6;
+  fg:hash "781190fc3ce514bb";
   fg:inFormula fgd:mathmoddb-Q6674149;
   fg:op "Apply";
   fg:pos 0.
 
-fgd:mathmoddb-Q6674149-n4 a fg:Variable;
-  fg:hash "36100dcc5adbcee0";
+fgd:mathmoddb-Q6674149-n4 a fg:Operation;
+  fg:arg fgd:mathmoddb-Q6674149-n5;
+  fg:hash "fa677f9af8df9eac";
   fg:inFormula fgd:mathmoddb-Q6674149;
-  fg:name "u";
-  fg:pos 0;
-  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673868>;
-  fg:slot 0.
+  fg:op "OverTilde";
+  fg:pos 0.
 
 fgd:mathmoddb-Q6674149-n5 a fg:Variable;
+  fg:hash "36100dcc5adbcee0";
+  fg:inFormula fgd:mathmoddb-Q6674149;
+  fg:name "x";
+  fg:pos 0;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673899>;
+  fg:slot 0.
+
+fgd:mathmoddb-Q6674149-n6 a fg:Variable;
   fg:hash "b71a80db33fdfadb";
   fg:inFormula fgd:mathmoddb-Q6674149;
   fg:name "t";
@@ -16706,38 +16739,29 @@ fgd:mathmoddb-Q6674149-n5 a fg:Variable;
   fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6534304>;
   fg:slot 1.
 
-fgd:mathmoddb-Q6674149-n6 a fg:Operation;
-  fg:arg fgd:mathmoddb-Q6674149-n7;
+fgd:mathmoddb-Q6674149-n7 a fg:Operation;
+  fg:arg fgd:mathmoddb-Q6674149-n8;
   fg:hash "ea88a698f4505aaa";
   fg:inFormula fgd:mathmoddb-Q6674149;
   fg:op "OverTilde";
   fg:pos 1.
 
-fgd:mathmoddb-Q6674149-n7 a fg:Variable;
+fgd:mathmoddb-Q6674149-n8 a fg:Variable;
   fg:hash "ecfe1e19e4ddd549";
   fg:inFormula fgd:mathmoddb-Q6674149;
-  fg:name "B";
+  fg:name "A";
   fg:pos 0;
-  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673776>;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673775>;
   fg:slot 2.
 
-fgd:mathmoddb-Q6674149-n8 a fg:Operation;
+fgd:mathmoddb-Q6674149-n9 a fg:Operation;
   fg:arg
     fgd:mathmoddb-Q6674149-n10,
-    fgd:mathmoddb-Q6674149-n12,
-    fgd:mathmoddb-Q6674149-n9;
-  fg:hash "c716e2ae89ee0528";
+    fgd:mathmoddb-Q6674149-n13;
+  fg:hash "67c0fba91060da6a";
   fg:inFormula fgd:mathmoddb-Q6674149;
   fg:op "Multiply";
   fg:pos 1.
-
-fgd:mathmoddb-Q6674149-n9 a fg:Variable;
-  fg:hash "b71a80db33fdfadb";
-  fg:inFormula fgd:mathmoddb-Q6674149;
-  fg:name "t";
-  fg:pos 0;
-  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6534304>;
-  fg:slot 1.
 
 fgd:mathmoddb-Q6674150 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "control system output linear";
@@ -40617,10 +40641,10 @@ fgd:mathmoddb-Q6674300 a fg:Formula, mathmoddb:MathematicalFormulation;
   fg:latex "y \\left(t\\right) = \\left(\\tilde{x}\\right)^{\\dagger} \\left(t\\right) \\tilde{D} \\tilde{x} \\left(t\\right)";
   fg:mathjson "[\"Equal\",[\"InvisibleOperator\",\"y\",[\"Delimiter\",\"t\"]],[\"InvisibleOperator\",[\"ConjugateTranspose\",[\"Delimiter\",[\"OverTilde\",\"x\"]]],[\"Delimiter\",\"t\"],[\"OverTilde\",\"D\"],[\"OverTilde\",\"x\"],[\"Delimiter\",\"t\"]]]";
   fg:root fgd:mathmoddb-Q6674300-n0;
-  fg:skeleton "(Equal (Apply ?0 ?1) (Multiply ?1 ?1 (ConjugateTranspose (OverTilde ?2)) (OverTilde ?3) (OverTilde ?2)))";
+  fg:skeleton "(Equal (Apply ?0 ?1) (Multiply ?1 (Apply (OverTilde ?2) ?1) (ConjugateTranspose (OverTilde ?2)) (OverTilde ?3)))";
   fg:source "mathmoddb";
   fg:status "ok";
-  fg:structuralHash "3036c3c0dceee98f";
+  fg:structuralHash "0782c351536be452";
   fg:varCount 4;
   mathmoddb:definingFormulation "y \\left(t\\right) = \\left(\\tilde{x}\\right)^{\\dagger} \\left(t\\right) \\tilde{D} \\tilde{x} \\left(t\\right)".
 
@@ -40628,7 +40652,7 @@ fgd:mathmoddb-Q6674300-n0 a fg:Operation;
   fg:arg
     fgd:mathmoddb-Q6674300-n1,
     fgd:mathmoddb-Q6674300-n4;
-  fg:hash "3036c3c0dceee98f";
+  fg:hash "0782c351536be452";
   fg:inFormula fgd:mathmoddb-Q6674300;
   fg:op "Equal".
 
@@ -40643,33 +40667,40 @@ fgd:mathmoddb-Q6674300-n1 a fg:Operation;
 
 fgd:mathmoddb-Q6674300-n10 a fg:Operation;
   fg:arg fgd:mathmoddb-Q6674300-n11;
-  fg:hash "1b4bc238cf157149";
+  fg:hash "df760bc169e58a44";
   fg:inFormula fgd:mathmoddb-Q6674300;
-  fg:op "OverTilde";
-  fg:pos 3.
+  fg:op "ConjugateTranspose";
+  fg:pos 2.
 
-fgd:mathmoddb-Q6674300-n11 a fg:Variable;
-  fg:hash "309ad80dda6c9232";
-  fg:inFormula fgd:mathmoddb-Q6674300;
-  fg:name "D";
-  fg:pos 0;
-  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673902>;
-  fg:slot 3.
-
-fgd:mathmoddb-Q6674300-n12 a fg:Operation;
-  fg:arg fgd:mathmoddb-Q6674300-n13;
+fgd:mathmoddb-Q6674300-n11 a fg:Operation;
+  fg:arg fgd:mathmoddb-Q6674300-n12;
   fg:hash "ea88a698f4505aaa";
   fg:inFormula fgd:mathmoddb-Q6674300;
   fg:op "OverTilde";
-  fg:pos 4.
+  fg:pos 0.
 
-fgd:mathmoddb-Q6674300-n13 a fg:Variable;
+fgd:mathmoddb-Q6674300-n12 a fg:Variable;
   fg:hash "ecfe1e19e4ddd549";
   fg:inFormula fgd:mathmoddb-Q6674300;
   fg:name "x";
   fg:pos 0;
   fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673899>;
   fg:slot 2.
+
+fgd:mathmoddb-Q6674300-n13 a fg:Operation;
+  fg:arg fgd:mathmoddb-Q6674300-n14;
+  fg:hash "1b4bc238cf157149";
+  fg:inFormula fgd:mathmoddb-Q6674300;
+  fg:op "OverTilde";
+  fg:pos 3.
+
+fgd:mathmoddb-Q6674300-n14 a fg:Variable;
+  fg:hash "309ad80dda6c9232";
+  fg:inFormula fgd:mathmoddb-Q6674300;
+  fg:name "D";
+  fg:pos 0;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673902>;
+  fg:slot 3.
 
 fgd:mathmoddb-Q6674300-n2 a fg:Variable;
   fg:hash "36100dcc5adbcee0";
@@ -40690,11 +40721,10 @@ fgd:mathmoddb-Q6674300-n3 a fg:Variable;
 fgd:mathmoddb-Q6674300-n4 a fg:Operation;
   fg:arg
     fgd:mathmoddb-Q6674300-n10,
-    fgd:mathmoddb-Q6674300-n12,
+    fgd:mathmoddb-Q6674300-n13,
     fgd:mathmoddb-Q6674300-n5,
-    fgd:mathmoddb-Q6674300-n6,
-    fgd:mathmoddb-Q6674300-n7;
-  fg:hash "e150dbac8bf6fcc7";
+    fgd:mathmoddb-Q6674300-n6;
+  fg:hash "54cf9222f3975681";
   fg:inFormula fgd:mathmoddb-Q6674300;
   fg:op "Multiply";
   fg:pos 1.
@@ -40707,35 +40737,37 @@ fgd:mathmoddb-Q6674300-n5 a fg:Variable;
   fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6534304>;
   fg:slot 1.
 
-fgd:mathmoddb-Q6674300-n6 a fg:Variable;
-  fg:hash "b71a80db33fdfadb";
+fgd:mathmoddb-Q6674300-n6 a fg:Operation;
+  fg:arg
+    fgd:mathmoddb-Q6674300-n7,
+    fgd:mathmoddb-Q6674300-n9;
+  fg:hash "fcdc5adfb830263a";
   fg:inFormula fgd:mathmoddb-Q6674300;
-  fg:name "t";
-  fg:pos 1;
-  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6534304>;
-  fg:slot 1.
+  fg:op "Apply";
+  fg:pos 1.
 
 fgd:mathmoddb-Q6674300-n7 a fg:Operation;
   fg:arg fgd:mathmoddb-Q6674300-n8;
-  fg:hash "df760bc169e58a44";
-  fg:inFormula fgd:mathmoddb-Q6674300;
-  fg:op "ConjugateTranspose";
-  fg:pos 2.
-
-fgd:mathmoddb-Q6674300-n8 a fg:Operation;
-  fg:arg fgd:mathmoddb-Q6674300-n9;
   fg:hash "ea88a698f4505aaa";
   fg:inFormula fgd:mathmoddb-Q6674300;
   fg:op "OverTilde";
   fg:pos 0.
 
-fgd:mathmoddb-Q6674300-n9 a fg:Variable;
+fgd:mathmoddb-Q6674300-n8 a fg:Variable;
   fg:hash "ecfe1e19e4ddd549";
   fg:inFormula fgd:mathmoddb-Q6674300;
   fg:name "x";
   fg:pos 0;
   fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6673899>;
   fg:slot 2.
+
+fgd:mathmoddb-Q6674300-n9 a fg:Variable;
+  fg:hash "b71a80db33fdfadb";
+  fg:inFormula fgd:mathmoddb-Q6674300;
+  fg:name "t";
+  fg:pos 1;
+  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6534304>;
+  fg:slot 1.
 
 fgd:mathmoddb-Q6674301 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "control system output quadratic";
@@ -104762,10 +104794,10 @@ fgd:mathmoddb-Q6775838 a fg:Formula, mathmoddb:MathematicalFormulation;
   fg:mathjson "[\"Equal\",\"E\",[\"Divide\",[\"InvisibleOperator\",\"'E_m<space>a<space>x'\",[\"Power\",\"c_D\",\"n_H\"]],[\"Add\",[\"InvisibleOperator\",\"E\",[\"Power\",\"C_50\",\"n_H\"]],[\"Power\",\"c_D\",\"n_H\"]]]]";
   fg:problem "dose-response analysis";
   fg:root fgd:mathmoddb-Q6775838-n0;
-  fg:skeleton "(Equal ?0 (Divide (Multiply ?1 (Power ?2 ?3)) (Add (Multiply ?0 (Power ?4 ?3)) (Power ?2 ?3))))";
+  fg:skeleton "(Equal ?0 (Divide (Multiply ?1 (Power ?2 ?3)) (Add (Power ?4 ?3) (Power ?2 ?3))))";
   fg:source "mathmoddb";
   fg:status "ok";
-  fg:structuralHash "f9ae61a9f4805d89";
+  fg:structuralHash "87227af9ba95e614";
   fg:varCount 5;
   mathmoddb:definingFormulation "E = \\frac{E_{m a x} c_{D}^{n_{H}}}{E C_{50}^{n_{H}} + c_{D}^{n_{H}}}".
 
@@ -104773,7 +104805,7 @@ fgd:mathmoddb-Q6775838-n0 a fg:Operation;
   fg:arg
     fgd:mathmoddb-Q6775838-n1,
     fgd:mathmoddb-Q6775838-n2;
-  fg:hash "f9ae61a9f4805d89";
+  fg:hash "87227af9ba95e614";
   fg:inFormula fgd:mathmoddb-Q6775838;
   fg:op "Equal".
 
@@ -104786,30 +104818,13 @@ fgd:mathmoddb-Q6775838-n1 a fg:Variable;
   fg:slot 0.
 
 fgd:mathmoddb-Q6775838-n10 a fg:Variable;
-  fg:hash "36100dcc5adbcee0";
-  fg:inFormula fgd:mathmoddb-Q6775838;
-  fg:name "E";
-  fg:pos 0;
-  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6775851>;
-  fg:slot 0.
-
-fgd:mathmoddb-Q6775838-n11 a fg:Operation;
-  fg:arg
-    fgd:mathmoddb-Q6775838-n12,
-    fgd:mathmoddb-Q6775838-n13;
-  fg:hash "04d5a19503466935";
-  fg:inFormula fgd:mathmoddb-Q6775838;
-  fg:op "Power";
-  fg:pos 1.
-
-fgd:mathmoddb-Q6775838-n12 a fg:Variable;
   fg:hash "dca72b3f690ab370";
   fg:inFormula fgd:mathmoddb-Q6775838;
-  fg:name "C_50";
+  fg:name "EC_50";
   fg:pos 0;
   fg:slot 4.
 
-fgd:mathmoddb-Q6775838-n13 a fg:Variable;
+fgd:mathmoddb-Q6775838-n11 a fg:Variable;
   fg:hash "309ad80dda6c9232";
   fg:inFormula fgd:mathmoddb-Q6775838;
   fg:name "n_H";
@@ -104817,16 +104832,16 @@ fgd:mathmoddb-Q6775838-n13 a fg:Variable;
   fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6775846>;
   fg:slot 3.
 
-fgd:mathmoddb-Q6775838-n14 a fg:Operation;
+fgd:mathmoddb-Q6775838-n12 a fg:Operation;
   fg:arg
-    fgd:mathmoddb-Q6775838-n15,
-    fgd:mathmoddb-Q6775838-n16;
+    fgd:mathmoddb-Q6775838-n13,
+    fgd:mathmoddb-Q6775838-n14;
   fg:hash "cb18883dca98c9e8";
   fg:inFormula fgd:mathmoddb-Q6775838;
   fg:op "Power";
   fg:pos 1.
 
-fgd:mathmoddb-Q6775838-n15 a fg:Variable;
+fgd:mathmoddb-Q6775838-n13 a fg:Variable;
   fg:hash "ecfe1e19e4ddd549";
   fg:inFormula fgd:mathmoddb-Q6775838;
   fg:name "c_D";
@@ -104834,7 +104849,7 @@ fgd:mathmoddb-Q6775838-n15 a fg:Variable;
   fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6775853>;
   fg:slot 2.
 
-fgd:mathmoddb-Q6775838-n16 a fg:Variable;
+fgd:mathmoddb-Q6775838-n14 a fg:Variable;
   fg:hash "309ad80dda6c9232";
   fg:inFormula fgd:mathmoddb-Q6775838;
   fg:name "n_H";
@@ -104846,7 +104861,7 @@ fgd:mathmoddb-Q6775838-n2 a fg:Operation;
   fg:arg
     fgd:mathmoddb-Q6775838-n3,
     fgd:mathmoddb-Q6775838-n8;
-  fg:hash "f6a517e3debfc49f";
+  fg:hash "188b1648d30250c1";
   fg:inFormula fgd:mathmoddb-Q6775838;
   fg:op "Divide";
   fg:pos 1.
@@ -104895,9 +104910,9 @@ fgd:mathmoddb-Q6775838-n7 a fg:Variable;
 
 fgd:mathmoddb-Q6775838-n8 a fg:Operation;
   fg:arg
-    fgd:mathmoddb-Q6775838-n14,
+    fgd:mathmoddb-Q6775838-n12,
     fgd:mathmoddb-Q6775838-n9;
-  fg:hash "1f388d0c604e183c";
+  fg:hash "dbfafda51a920cfc";
   fg:inFormula fgd:mathmoddb-Q6775838;
   fg:op "Add";
   fg:pos 1.
@@ -104906,9 +104921,9 @@ fgd:mathmoddb-Q6775838-n9 a fg:Operation;
   fg:arg
     fgd:mathmoddb-Q6775838-n10,
     fgd:mathmoddb-Q6775838-n11;
-  fg:hash "1e6c5f5db265d847";
+  fg:hash "04d5a19503466935";
   fg:inFormula fgd:mathmoddb-Q6775838;
-  fg:op "Multiply";
+  fg:op "Power";
   fg:pos 0.
 
 fgd:mathmoddb-Q6775841 a fg:Formula, mathmoddb:MathematicalFormulation;
@@ -104921,10 +104936,10 @@ fgd:mathmoddb-Q6775841 a fg:Formula, mathmoddb:MathematicalFormulation;
   fg:mathjson "[\"Equal\",\"E\",[\"Divide\",[\"InvisibleOperator\",\"'E_m<space>a<space>x'\",\"c_D\"],[\"Add\",[\"InvisibleOperator\",\"E\",\"C_50\"],\"c_D\"]]]";
   fg:problem "dose-response analysis";
   fg:root fgd:mathmoddb-Q6775841-n0;
-  fg:skeleton "(Equal ?0 (Divide (Multiply ?1 ?2) (Add ?1 (Multiply ?0 ?3))))";
+  fg:skeleton "(Equal ?0 (Divide (Multiply ?1 ?2) (Add ?3 ?1)))";
   fg:source "mathmoddb";
   fg:status "ok";
-  fg:structuralHash "2e8f84a809fb3a58";
+  fg:structuralHash "c5c48b55d14aa80b";
   fg:varCount 4;
   mathmoddb:definingFormulation "E = \\frac{E_{m a x} c_{D}}{E C_{50} + c_{D}}".
 
@@ -104932,7 +104947,7 @@ fgd:mathmoddb-Q6775841-n0 a fg:Operation;
   fg:arg
     fgd:mathmoddb-Q6775841-n1,
     fgd:mathmoddb-Q6775841-n2;
-  fg:hash "2e8f84a809fb3a58";
+  fg:hash "c5c48b55d14aa80b";
   fg:inFormula fgd:mathmoddb-Q6775841;
   fg:op "Equal".
 
@@ -104944,18 +104959,11 @@ fgd:mathmoddb-Q6775841-n1 a fg:Variable;
   fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6775851>;
   fg:slot 0.
 
-fgd:mathmoddb-Q6775841-n10 a fg:Variable;
-  fg:hash "309ad80dda6c9232";
-  fg:inFormula fgd:mathmoddb-Q6775841;
-  fg:name "C_50";
-  fg:pos 1;
-  fg:slot 3.
-
 fgd:mathmoddb-Q6775841-n2 a fg:Operation;
   fg:arg
     fgd:mathmoddb-Q6775841-n3,
     fgd:mathmoddb-Q6775841-n6;
-  fg:hash "de978896505d98cf";
+  fg:hash "8b5577307b9259b6";
   fg:inFormula fgd:mathmoddb-Q6775841;
   fg:op "Divide";
   fg:pos 1.
@@ -104989,35 +104997,25 @@ fgd:mathmoddb-Q6775841-n6 a fg:Operation;
   fg:arg
     fgd:mathmoddb-Q6775841-n7,
     fgd:mathmoddb-Q6775841-n8;
-  fg:hash "993645c380537266";
+  fg:hash "1e25d6abc5ca093b";
   fg:inFormula fgd:mathmoddb-Q6775841;
   fg:op "Add";
   fg:pos 1.
 
 fgd:mathmoddb-Q6775841-n7 a fg:Variable;
+  fg:hash "309ad80dda6c9232";
+  fg:inFormula fgd:mathmoddb-Q6775841;
+  fg:name "EC_50";
+  fg:pos 0;
+  fg:slot 3.
+
+fgd:mathmoddb-Q6775841-n8 a fg:Variable;
   fg:hash "b71a80db33fdfadb";
   fg:inFormula fgd:mathmoddb-Q6775841;
   fg:name "c_D";
-  fg:pos 0;
+  fg:pos 1;
   fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6775853>;
   fg:slot 1.
-
-fgd:mathmoddb-Q6775841-n8 a fg:Operation;
-  fg:arg
-    fgd:mathmoddb-Q6775841-n10,
-    fgd:mathmoddb-Q6775841-n9;
-  fg:hash "3304489a878267b9";
-  fg:inFormula fgd:mathmoddb-Q6775841;
-  fg:op "Multiply";
-  fg:pos 1.
-
-fgd:mathmoddb-Q6775841-n9 a fg:Variable;
-  fg:hash "36100dcc5adbcee0";
-  fg:inFormula fgd:mathmoddb-Q6775841;
-  fg:name "E";
-  fg:pos 0;
-  fg:quantityKind <https://portal.mardi4nfdi.de/entity/Q6775851>;
-  fg:slot 0.
 
 fgd:mathmoddb-Q6775844 a fg:Formula, mathmoddb:MathematicalFormulation;
   rdfs:label "Hill equation";
@@ -153000,10 +152998,10 @@ fgd:wikidata-Q1368870 a fg:Formula, mathmoddb:MathematicalFormulation;
   fg:latex "\\hat{H} \\left(x\\right) \\operatorname{Ket}(\\psi) = \\vec{P} \\left(x\\right)\\operatorname{Ket}(\\psi) = 0";
   fg:mathjson "[\"Equal\",[\"InvisibleOperator\",[\"OverHat\",\"H\"],[\"Delimiter\",\"x\"],\"Ket\",[\"Delimiter\",\"psi\"]],[\"Equal\",[\"InvisibleOperator\",[\"OverVector\",\"P\"],[\"Delimiter\",\"x\"],\"Ket\",[\"Delimiter\",\"psi\"]],0]]";
   fg:root fgd:wikidata-Q1368870-n0;
-  fg:skeleton "(Equal (Equal (Multiply ?0 (Ket ?1) (OverVector ?2)) 0) (Multiply ?0 (Ket ?1) (OverHat ?3)))";
+  fg:skeleton "(Equal (Equal (Multiply ?0 (Ket ?1) (OverVector ?2)) 0) (Multiply (Apply (OverHat ?3) ?0) (Ket ?1)))";
   fg:source "wikidata";
   fg:status "ok";
-  fg:structuralHash "aee25b5ff1857a6a";
+  fg:structuralHash "b41f1b4999f49ba6";
   fg:topic "Quantum gravity";
   fg:varCount 4;
   mathmoddb:definingFormulation "\\hat{H} \\left(x\\right) \\operatorname{Ket}(\\psi) = \\vec{P} \\left(x\\right)\\operatorname{Ket}(\\psi) = 0".
@@ -153012,7 +153010,7 @@ fgd:wikidata-Q1368870-n0 a fg:Operation;
   fg:arg
     fgd:wikidata-Q1368870-n1,
     fgd:wikidata-Q1368870-n9;
-  fg:hash "aee25b5ff1857a6a";
+  fg:hash "b41f1b4999f49ba6";
   fg:inFormula fgd:wikidata-Q1368870;
   fg:op "Equal".
 
@@ -153025,40 +153023,49 @@ fgd:wikidata-Q1368870-n1 a fg:Operation;
   fg:op "Equal";
   fg:pos 0.
 
-fgd:wikidata-Q1368870-n10 a fg:Variable;
-  fg:hash "36100dcc5adbcee0";
+fgd:wikidata-Q1368870-n10 a fg:Operation;
+  fg:arg
+    fgd:wikidata-Q1368870-n11,
+    fgd:wikidata-Q1368870-n13;
+  fg:hash "7a1d693fc7906e43";
   fg:inFormula fgd:wikidata-Q1368870;
-  fg:name "x";
-  fg:pos 0;
-  fg:slot 0.
+  fg:op "Apply";
+  fg:pos 0.
 
 fgd:wikidata-Q1368870-n11 a fg:Operation;
   fg:arg fgd:wikidata-Q1368870-n12;
-  fg:hash "05a181efdba474cb";
-  fg:inFormula fgd:wikidata-Q1368870;
-  fg:op "Ket";
-  fg:pos 1.
-
-fgd:wikidata-Q1368870-n12 a fg:Variable;
-  fg:hash "b71a80db33fdfadb";
-  fg:inFormula fgd:wikidata-Q1368870;
-  fg:name "psi";
-  fg:pos 0;
-  fg:slot 1.
-
-fgd:wikidata-Q1368870-n13 a fg:Operation;
-  fg:arg fgd:wikidata-Q1368870-n14;
   fg:hash "1f235c9c2fafe5af";
   fg:inFormula fgd:wikidata-Q1368870;
   fg:op "OverHat";
-  fg:pos 2.
+  fg:pos 0.
 
-fgd:wikidata-Q1368870-n14 a fg:Variable;
+fgd:wikidata-Q1368870-n12 a fg:Variable;
   fg:hash "309ad80dda6c9232";
   fg:inFormula fgd:wikidata-Q1368870;
   fg:name "H";
   fg:pos 0;
   fg:slot 3.
+
+fgd:wikidata-Q1368870-n13 a fg:Variable;
+  fg:hash "36100dcc5adbcee0";
+  fg:inFormula fgd:wikidata-Q1368870;
+  fg:name "x";
+  fg:pos 1;
+  fg:slot 0.
+
+fgd:wikidata-Q1368870-n14 a fg:Operation;
+  fg:arg fgd:wikidata-Q1368870-n15;
+  fg:hash "05a181efdba474cb";
+  fg:inFormula fgd:wikidata-Q1368870;
+  fg:op "Ket";
+  fg:pos 1.
+
+fgd:wikidata-Q1368870-n15 a fg:Variable;
+  fg:hash "b71a80db33fdfadb";
+  fg:inFormula fgd:wikidata-Q1368870;
+  fg:name "psi";
+  fg:pos 0;
+  fg:slot 1.
 
 fgd:wikidata-Q1368870-n2 a fg:Operation;
   fg:arg
@@ -153114,9 +153121,8 @@ fgd:wikidata-Q1368870-n8 a fg:Number;
 fgd:wikidata-Q1368870-n9 a fg:Operation;
   fg:arg
     fgd:wikidata-Q1368870-n10,
-    fgd:wikidata-Q1368870-n11,
-    fgd:wikidata-Q1368870-n13;
-  fg:hash "8895f18c77ceb9c4";
+    fgd:wikidata-Q1368870-n14;
+  fg:hash "29ac6acfb12211b7";
   fg:inFormula fgd:wikidata-Q1368870;
   fg:op "Multiply";
   fg:pos 1.
@@ -242365,10 +242371,11 @@ fgd:motif-3a99724e08c6 a fg:Motif;
 
 fgd:motif-3ab0e6908ec9 a fg:Motif;
   rdfs:label "a^b + c^b";
-  fg:lawCount 4;
+  fg:lawCount 5;
   fg:occursIn
     fgd:mathmoddb-Q6775831,
     fgd:mathmoddb-Q6775835,
+    fgd:mathmoddb-Q6775838,
     fgd:mathmoddb-Q6775844,
     fgd:wikidata-Q132469;
   fg:opCount 3;
@@ -243760,10 +243767,11 @@ fgd:motif-86ef654ad879 a fg:Motif;
 
 fgd:motif-87227af9ba95 a fg:Motif;
   rdfs:label "a = b · c^d / (e^d + c^d)";
-  fg:lawCount 2;
+  fg:lawCount 3;
   fg:occursIn
     fgd:mathmoddb-Q6775831,
-    fgd:mathmoddb-Q6775835;
+    fgd:mathmoddb-Q6775835,
+    fgd:mathmoddb-Q6775838;
   fg:opCount 7;
   fg:skeleton "(Equal ?0 (Divide (Multiply ?1 (Power ?2 ?3)) (Add (Power ?4 ?3) (Power ?2 ?3))))".
 
@@ -245073,13 +245081,14 @@ fgd:motif-c3d451a99b2b a fg:Motif;
 
 fgd:motif-c41d801f8375 a fg:Motif;
   rdfs:label "a · b / (c + a)";
-  fg:lawCount 3;
+  fg:lawCount 4;
   fg:occursIn
     fgd:mathmoddb-Q6674332,
     fgd:mathmoddb-Q6674334,
     fgd:mathmoddb-Q6674336,
     fgd:mathmoddb-Q6775674,
-    fgd:mathmoddb-Q6775681_0;
+    fgd:mathmoddb-Q6775681_0,
+    fgd:mathmoddb-Q6775841;
   fg:opCount 3;
   fg:skeleton "(Divide (Multiply ?0 ?1) (Add ?2 ?0))".
 
@@ -245118,6 +245127,17 @@ fgd:motif-c5a0f60339bc a fg:Motif;
     fgd:mathmoddb-Q6775605_2;
   fg:opCount 3;
   fg:skeleton "(Equal ?0 (Multiply ?1 (Cos ?2)))".
+
+fgd:motif-c5c48b55d14a a fg:Motif;
+  rdfs:label "a = b · c / (d + b)";
+  fg:lawCount 2;
+  fg:occursIn
+    fgd:mathmoddb-Q6674332,
+    fgd:mathmoddb-Q6674334,
+    fgd:mathmoddb-Q6674336,
+    fgd:mathmoddb-Q6775841;
+  fg:opCount 4;
+  fg:skeleton "(Equal ?0 (Divide (Multiply ?1 ?2) (Add ?3 ?1)))".
 
 fgd:motif-c5f7c8420011 a fg:Motif;
   rdfs:label "(a^4 · 3 / b^4 + 1) · Cos(c · 2) · −(d / 2)";
@@ -246003,10 +246023,11 @@ fgd:motif-f2a9062c5755 a fg:Motif;
 
 fgd:motif-f2d72357b1d9 a fg:Motif;
   rdfs:label "a · b^c / (d^c + b^c)";
-  fg:lawCount 2;
+  fg:lawCount 3;
   fg:occursIn
     fgd:mathmoddb-Q6775831,
-    fgd:mathmoddb-Q6775835;
+    fgd:mathmoddb-Q6775835,
+    fgd:mathmoddb-Q6775838;
   fg:opCount 6;
   fg:skeleton "(Divide (Multiply ?0 (Power ?1 ?2)) (Add (Power ?3 ?2) (Power ?1 ?2)))".
 

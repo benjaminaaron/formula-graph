@@ -24,13 +24,13 @@
    "num:2": 5.5,
    "num:0": 7,
    "op:Tuple": 7.1,
-   "op:Apply": 7.6,
+   "op:Apply": 7.5,
    "op:Derivative": 7.7,
    "op:Sum": 7.9,
-   "op:Sequence": 8
+   "num:3": 8
   },
-  "candidates": 186,
-  "spreadCandidates": 442
+  "candidates": 184,
+  "spreadCandidates": 436
  },
  "disciplines": {
   "11": {
@@ -130,19 +130,19 @@
   {
    "id": "87227af9ba95",
    "rank": 1,
-   "spreadRank": 11,
+   "spreadRank": 4,
    "shape": "a = b · c^d / (e^d + c^d)",
    "latex": "a = \\frac{b \\cdot c^{d}}{e^{d} + c^{d}}",
    "skeleton": "(Equal ?0 (Divide (Multiply ?1 (Power ?2 ?3)) (Add (Power ?4 ?3) (Power ?2 ?3))))",
-   "score": 74.57,
-   "spread": 14,
-   "bits": 47.05,
+   "score": 117.66,
+   "spread": 16.25,
+   "bits": 47.06,
    "opCount": 7,
-   "fieldCount": 3,
-   "disciplineCount": 2,
-   "lawCount": 14,
+   "fieldCount": 4,
+   "disciplineCount": 3,
+   "lawCount": 15,
    "coverage": 1,
-   "quantities": null,
+   "quantities": "different",
    "sources": [
     "biomodels",
     "mathmoddb"
@@ -175,6 +175,18 @@
        "laws": 1
       }
      ]
+    },
+    {
+     "name": "Health",
+     "divisions": [
+      "61"
+     ],
+     "fields": [
+      {
+       "name": "Pharmacodynamics",
+       "laws": 1
+      }
+     ]
     }
    ],
    "mathematics": [],
@@ -191,13 +203,47 @@
     {
      "name": "Enzyme kinetics",
      "laws": 1
+    },
+    {
+     "name": "Pharmacodynamics",
+     "laws": 1
     }
    ],
    "pair": [
     "mathmoddb:Q6775831",
-    "biomodels:BIOMD0000000063#8"
+    "mathmoddb:Q6775838"
    ],
-   "roles": null,
+   "roles": {
+    "a": "mathmoddb:Q6775831",
+    "b": "mathmoddb:Q6775838",
+    "slots": [
+     {
+      "a": "adsorbed solute (equilibrium)",
+      "b": "observed response",
+      "same": false
+     },
+     {
+      "a": "Hill theoretical isotherm saturation capacity",
+      "b": "maximal response",
+      "same": false
+     },
+     {
+      "a": "solute concentration (equilibrium)",
+      "b": "drug concentration",
+      "same": false
+     },
+     {
+      "a": "Hill coefficient",
+      "b": "Hill coefficient",
+      "same": true
+     },
+     {
+      "a": "Hill constant",
+      "b": null,
+      "same": null
+     }
+    ]
+   },
    "occurrences": [
     {
      "formula": "Hill isotherm equation",
@@ -227,6 +273,36 @@
       {
        "sym": "K_D",
        "label": "Hill constant"
+      }
+     ],
+     "domain": null,
+     "coverage": 100,
+     "via": null
+    },
+    {
+     "formula": "Hill dose-response equation",
+     "source": "mathmoddb",
+     "id": "Q6775838",
+     "field": "pharmacodynamics",
+     "url": "https://portal.mardi4nfdi.de/wiki/Hill_dose-response_equation",
+     "latex": "E = \\frac{E_{m a x} c_{D}^{n_{H}}}{E C_{50}^{n_{H}} + c_{D}^{n_{H}}}",
+     "signature": null,
+     "variables": [
+      {
+       "sym": "E",
+       "label": "observed response"
+      },
+      {
+       "sym": "'E_m<space>a<space>x'",
+       "label": "maximal response"
+      },
+      {
+       "sym": "c_D",
+       "label": "drug concentration"
+      },
+      {
+       "sym": "n_H",
+       "label": "Hill coefficient"
       }
      ],
      "domain": null,
@@ -409,37 +485,479 @@
      "domain": null,
      "coverage": 100,
      "via": null
+    }
+   ]
+  },
+  {
+   "id": "f2d72357b1d9",
+   "rank": 2,
+   "spreadRank": 8,
+   "shape": "a · b^c / (d^c + b^c)",
+   "latex": "\\frac{a \\cdot b^{c}}{d^{c} + b^{c}}",
+   "skeleton": "(Divide (Multiply ?0 (Power ?1 ?2)) (Add (Power ?3 ?2) (Power ?1 ?2)))",
+   "score": 99.78,
+   "spread": 15.51,
+   "bits": 41.34,
+   "opCount": 6,
+   "fieldCount": 5,
+   "disciplineCount": 3,
+   "lawCount": 84,
+   "coverage": 0.93,
+   "quantities": "different",
+   "sources": [
+    "arxiv",
+    "biomodels",
+    "mathmoddb"
+   ],
+   "disciplines": [
+    {
+     "name": "Biology",
+     "divisions": [
+      "57"
+     ],
+     "fields": [
+      {
+       "name": "Systems biology",
+       "laws": 80
+      },
+      {
+       "name": "Enzyme kinetics",
+       "laws": 1
+      },
+      {
+       "name": "Molecular Networks",
+       "laws": 1
+      }
+     ]
     },
     {
-     "formula": "Fribourg2014 - Model of influenza A virus infection dynamics of viral antagonism and innate immune response.: NS",
-     "source": "biomodels",
-     "id": "BIOMD0000000889#41",
-     "field": "Systems biology",
-     "url": "https://www.biomodels.org/BIOMD0000000889",
-     "latex": "\\mathrm{NS} = \\frac{r_{5} \\cdot t^{n_{3}}}{b_{m}^{n_{3}} + t^{n_{3}}}",
-     "signature": null,
+     "name": "Engineering",
+     "divisions": [
+      "62"
+     ],
+     "fields": [
+      {
+       "name": "Environmental engineering",
+       "laws": 1
+      }
+     ]
+    },
+    {
+     "name": "Health",
+     "divisions": [
+      "61"
+     ],
+     "fields": [
+      {
+       "name": "Pharmacodynamics",
+       "laws": 1
+      }
+     ]
+    }
+   ],
+   "mathematics": [],
+   "unplaced": [],
+   "fields": [
+    {
+     "name": "Systems biology",
+     "laws": 80
+    },
+    {
+     "name": "Environmental engineering",
+     "laws": 1
+    },
+    {
+     "name": "Enzyme kinetics",
+     "laws": 1
+    },
+    {
+     "name": "Molecular Networks",
+     "laws": 1
+    },
+    {
+     "name": "Pharmacodynamics",
+     "laws": 1
+    }
+   ],
+   "pair": [
+    "mathmoddb:Q6775831",
+    "mathmoddb:Q6775838"
+   ],
+   "roles": {
+    "a": "mathmoddb:Q6775831",
+    "b": "mathmoddb:Q6775838",
+    "slots": [
+     {
+      "a": "Hill theoretical isotherm saturation capacity",
+      "b": "maximal response",
+      "same": false
+     },
+     {
+      "a": "solute concentration (equilibrium)",
+      "b": "drug concentration",
+      "same": false
+     },
+     {
+      "a": "Hill coefficient",
+      "b": "Hill coefficient",
+      "same": true
+     },
+     {
+      "a": "Hill constant",
+      "b": null,
+      "same": null
+     }
+    ]
+   },
+   "occurrences": [
+    {
+     "formula": "Hill isotherm equation",
+     "source": "mathmoddb",
+     "id": "Q6775831",
+     "field": "environmental engineering",
+     "url": "https://portal.mardi4nfdi.de/wiki/Hill_isotherm_equation",
+     "latex": "q_{e} = \\frac{q_{S H} C_{e}^{n_{H}}}{K_{D}^{n_{H}} + C_{e}^{n_{H}}}",
+     "signature": "Hill theoretical isotherm saturation capacity · solute concentration (equilibrium)^Hill coefficient / (Hill constant^Hill coefficient + solute concentration (equilibrium)^Hill coefficient)",
      "variables": [
       {
-       "sym": "t",
-       "label": "time"
+       "sym": "q_e",
+       "label": "adsorbed solute (equilibrium)"
+      },
+      {
+       "sym": "'q_S<space>H'",
+       "label": "Hill theoretical isotherm saturation capacity"
+      },
+      {
+       "sym": "C_e",
+       "label": "solute concentration (equilibrium)"
+      },
+      {
+       "sym": "n_H",
+       "label": "Hill coefficient"
+      },
+      {
+       "sym": "K_D",
+       "label": "Hill constant"
       }
      ],
      "domain": null,
+     "coverage": 87,
+     "via": null
+    },
+    {
+     "formula": "Hill dose-response equation",
+     "source": "mathmoddb",
+     "id": "Q6775838",
+     "field": "pharmacodynamics",
+     "url": "https://portal.mardi4nfdi.de/wiki/Hill_dose-response_equation",
+     "latex": "E = \\frac{E_{m a x} c_{D}^{n_{H}}}{E C_{50}^{n_{H}} + c_{D}^{n_{H}}}",
+     "signature": null,
+     "variables": [
+      {
+       "sym": "E",
+       "label": "observed response"
+      },
+      {
+       "sym": "'E_m<space>a<space>x'",
+       "label": "maximal response"
+      },
+      {
+       "sym": "c_D",
+       "label": "drug concentration"
+      },
+      {
+       "sym": "n_H",
+       "label": "Hill coefficient"
+      }
+     ],
+     "domain": null,
+     "coverage": 87,
+     "via": null
+    },
+    {
+     "formula": "arXiv 2505.13703 — A novel model class for bowtie biological networks with universal classification: equation 7",
+     "source": "arxiv",
+     "id": "2505.13703~7",
+     "field": "Molecular Networks",
+     "url": "https://arxiv.org/html/2505.13703v1#S4.E7",
+     "latex": "H i l l_{a c t} \\left(x\\right) = \\frac{\\beta x^{\\mathbf{n}}}{K^{\\mathbf{n}} + x^{\\mathbf{n}}}",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 62,
+     "via": null
+    },
+    {
+     "formula": "Elowitz2000 - Repressilator: rate of transcription of LacI",
+     "source": "biomodels",
+     "id": "BIOMD0000000012#9",
+     "field": "Systems biology",
+     "url": "https://www.biomodels.org/BIOMD0000000012",
+     "latex": "v_{\\mathrm{Reaction10}} = \\mathrm{a0\\_tr} + \\frac{a_{\\mathrm{tr}} \\cdot \\mathrm{KM}^{n}}{\\mathrm{KM}^{n} + \\mathrm{PZ}^{n}}",
+     "signature": "maximal velocity · IC50^Hill coefficient / (amount of an entity pool^Hill coefficient + IC50^Hill coefficient)",
+     "variables": [
+      {
+       "sym": "v_Reaction10",
+       "label": "rate of reaction"
+      },
+      {
+       "sym": "a0_tr",
+       "label": "basal rate constant"
+      },
+      {
+       "sym": "a_tr",
+       "label": "maximal velocity"
+      },
+      {
+       "sym": "KM",
+       "label": "IC50"
+      },
+      {
+       "sym": "n",
+       "label": "Hill coefficient"
+      },
+      {
+       "sym": "PZ",
+       "label": "amount of an entity pool (cI protein)"
+      }
+     ],
+     "domain": null,
+     "coverage": 76,
+     "via": null
+    },
+    {
+     "formula": "Locke2005 - Circadian Clock: rate of Light independent LHY transcription",
+     "source": "biomodels",
+     "id": "BIOMD0000000055#1",
+     "field": "Systems biology",
+     "url": "https://www.biomodels.org/BIOMD0000000055",
+     "latex": "v_{\\mathrm{two11}} = \\mathrm{compartment} \\cdot \\frac{\\mathrm{n1} \\cdot \\mathrm{cXn}^{a}}{\\mathrm{g1}^{a} + \\mathrm{cXn}^{a}}",
+     "signature": "maximal velocity · concentration of an entity pool^Hill coefficient / (activation constant^Hill coefficient + concentration of an entity pool^Hill coefficient)",
+     "variables": [
+      {
+       "sym": "v_two11",
+       "label": "rate of reaction"
+      },
+      {
+       "sym": "compartment",
+       "label": "volume (compartment)"
+      },
+      {
+       "sym": "n1",
+       "label": "maximal velocity"
+      },
+      {
+       "sym": "cXn",
+       "label": "concentration of an entity pool (X protein in nucleus)"
+      },
+      {
+       "sym": "a",
+       "label": "Hill coefficient"
+      },
+      {
+       "sym": "g1",
+       "label": "activation constant"
+      }
+     ],
+     "domain": null,
+     "coverage": 76,
+     "via": null
+    },
+    {
+     "formula": "Galazzo1990_FermentationPathwayKinetics: VappGly",
+     "source": "biomodels",
+     "id": "BIOMD0000000063#8",
+     "field": "Systems biology",
+     "url": "https://www.biomodels.org/BIOMD0000000063",
+     "latex": "\\mathrm{VappGly} = \\frac{\\mathrm{parameter}_{4} \\cdot \\mathrm{G6P}^{\\mathrm{parameter}_{5}}}{\\mathrm{parameter}_{6}^{\\mathrm{parameter}_{5}} + \\mathrm{G6P}^{\\mathrm{parameter}_{5}}}",
+     "signature": null,
+     "variables": [
+      {
+       "sym": "G6P",
+       "label": "concentration of an entity pool (Glucose 6-phosphate)"
+      }
+     ],
+     "domain": null,
+     "coverage": 87,
+     "via": null
+    },
+    {
+     "formula": "Leloup2003_CircClock_DD: rate law Inhibition of gene",
+     "source": "biomodels",
+     "id": "BIOMD0000000073#0",
+     "field": "Systems biology",
+     "url": "https://www.biomodels.org/BIOMD0000000073",
+     "latex": "\\frac{\\mathrm{vsb} \\cdot K^{m}}{K^{m} + \\mathrm{Bn}^{m}}",
+     "signature": null,
+     "variables": [],
+     "domain": null,
      "coverage": 100,
+     "via": null
+    },
+    {
+     "formula": "Leloup2003_CircClock_DD_REV-ERBalpha: rate law Inhibition of gene",
+     "source": "biomodels",
+     "id": "BIOMD0000000074#0",
+     "field": "Systems biology",
+     "url": "https://www.biomodels.org/BIOMD0000000074",
+     "latex": "\\frac{\\mathrm{vsb} \\cdot K^{m}}{K^{m} + \\mathrm{Bn}^{m}}",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 100,
+     "via": null
+    },
+    {
+     "formula": "Leloup2003_CircClock_LD: rate law Inhibition of gene",
+     "source": "biomodels",
+     "id": "BIOMD0000000078#1",
+     "field": "Systems biology",
+     "url": "https://www.biomodels.org/BIOMD0000000078",
+     "latex": "\\frac{\\mathrm{vsb} \\cdot K^{m}}{K^{m} + \\mathrm{Bn}^{m}}",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 100,
+     "via": null
+    },
+    {
+     "formula": "Leloup2003_CircClock_LD_REV-ERBalpha: rate of Mb synthesized",
+     "source": "biomodels",
+     "id": "BIOMD0000000083#0",
+     "field": "Systems biology",
+     "url": "https://www.biomodels.org/BIOMD0000000083",
+     "latex": "v_{\\mathrm{reaction\\_0}} = \\mathrm{cell} \\cdot \\frac{\\mathrm{vsB} \\cdot K^{m}}{K^{m} + \\mathrm{Rn}^{m}}",
+     "signature": null,
+     "variables": [
+      {
+       "sym": "v_reaction_0",
+       "label": "rate of reaction"
+      },
+      {
+       "sym": "cell",
+       "label": "volume (cell)"
+      },
+      {
+       "sym": "Rn",
+       "label": "concentration of an entity pool (Rn)"
+      }
+     ],
+     "domain": null,
+     "coverage": 76,
+     "via": null
+    },
+    {
+     "formula": "Locke2006_CircClock_LL: rate of cLm transcription",
+     "source": "biomodels",
+     "id": "BIOMD0000000089#1",
+     "field": "Systems biology",
+     "url": "https://www.biomodels.org/BIOMD0000000089",
+     "latex": "v_{\\mathrm{reaction\\_1}} = \\frac{\\mathrm{compartment} \\cdot \\mathrm{g0}^{\\alpha}}{\\mathrm{g0}^{\\alpha} + \\mathrm{cAn}^{\\alpha}} \\cdot \\left(\\mathrm{light} \\cdot \\left(\\mathrm{q1} \\cdot \\mathrm{cPn} + \\mathrm{n0}\\right) + \\frac{\\mathrm{n1} \\cdot \\mathrm{cXn}^{a}}{\\mathrm{g1}^{a} + \\mathrm{cXn}^{a}}\\right)",
+     "signature": "maximal velocity · concentration of an entity pool^Hill coefficient / (activation constant^Hill coefficient + concentration of an entity pool^Hill coefficient)",
+     "variables": [
+      {
+       "sym": "v_reaction_1",
+       "label": "rate of reaction"
+      },
+      {
+       "sym": "n1",
+       "label": "maximal velocity"
+      },
+      {
+       "sym": "cXn",
+       "label": "concentration of an entity pool (X protein in nucleus)"
+      },
+      {
+       "sym": "a",
+       "label": "Hill coefficient"
+      },
+      {
+       "sym": "g1",
+       "label": "activation constant"
+      },
+      {
+       "sym": "light",
+       "label": "amplitude"
+      },
+      {
+       "sym": "n0",
+       "label": "maximal velocity"
+      },
+      {
+       "sym": "q1",
+       "label": "association constant"
+      },
+      {
+       "sym": "cPn",
+       "label": "concentration of an entity pool (light sensitive protein P)"
+      },
+      {
+       "sym": "compartment",
+       "label": "volume (cell)"
+      },
+      {
+       "sym": "g0",
+       "label": "maximal velocity"
+      },
+      {
+       "sym": "alpha",
+       "label": "inhibitory constant"
+      },
+      {
+       "sym": "cAn",
+       "label": "concentration of an entity pool (PPR7/9 protein in nucleus)"
+      }
+     ],
+     "domain": null,
+     "coverage": 35,
+     "via": null
+    },
+    {
+     "formula": "Zeilinger2006_PRR7-PRR9-Y: rate of Light independent cLm transcription",
+     "source": "biomodels",
+     "id": "BIOMD0000000095#1",
+     "field": "Systems biology",
+     "url": "https://www.biomodels.org/BIOMD0000000095",
+     "latex": "v_{\\mathrm{R2}} = \\mathrm{nucleus} \\cdot \\frac{\\mathrm{n1} \\cdot \\mathrm{cXn}^{a}}{\\mathrm{g1}^{a} + \\mathrm{cXn}^{a}} \\cdot \\frac{\\mathrm{g7}^{h}}{\\mathrm{g7}^{h} + \\mathrm{cP7n}^{h}} \\cdot \\frac{\\mathrm{g8}^{i}}{\\mathrm{g8}^{i} + \\mathrm{cP9n}^{i}}",
+     "signature": null,
+     "variables": [
+      {
+       "sym": "v_R2",
+       "label": "rate of reaction"
+      },
+      {
+       "sym": "nucleus",
+       "label": "volume (nucleus)"
+      },
+      {
+       "sym": "cXn",
+       "label": "concentration of an entity pool (cXn)"
+      },
+      {
+       "sym": "cP7n",
+       "label": "concentration of an entity pool (cP7n)"
+      },
+      {
+       "sym": "cP9n",
+       "label": "concentration of an entity pool (cP9n)"
+      }
+     ],
+     "domain": null,
+     "coverage": 33,
      "via": null
     }
    ]
   },
   {
    "id": "18ba7383ebc6",
-   "rank": 2,
-   "spreadRank": 7,
+   "rank": 3,
+   "spreadRank": 9,
    "shape": "a = b · (−c + 1) + c · d",
    "latex": "a = b \\cdot \\left(1 - c\\right) + c \\cdot d",
    "skeleton": "(Equal ?0 (Add (Multiply ?1 (Add (Negate ?2) 1)) (Multiply ?2 ?3)))",
-   "score": 73.54,
+   "score": 73.55,
    "spread": 15.51,
-   "bits": 36.77,
+   "bits": 36.78,
    "opCount": 6,
    "fieldCount": 5,
    "disciplineCount": 3,
@@ -679,14 +1197,14 @@
   },
   {
    "id": "238211708ed6",
-   "rank": 3,
+   "rank": 4,
    "spreadRank": 25,
    "shape": "(a + −b) · c^−1 · Transpose(a + −b)",
    "latex": "\\left(a - b\\right) \\cdot c^{-1} \\cdot \\left(a - b\\right)^{\\top}",
    "skeleton": "(Multiply (Add ?0 (Negate ?1)) (Power ?2 (Negate 1)) (Transpose (Add ?0 (Negate ?1))))",
-   "score": 70.74,
+   "score": 70.75,
    "spread": 12.68,
-   "bits": 55.46,
+   "bits": 55.47,
    "opCount": 8,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -797,12 +1315,12 @@
   },
   {
    "id": "0997b6a0aa99",
-   "rank": 4,
-   "spreadRank": 46,
+   "rank": 5,
+   "spreadRank": 45,
    "shape": "(−a^b + 1) / (−a^c + 1)",
    "latex": "\\frac{1 - a^{b}}{1 - a^{c}}",
    "skeleton": "(Divide (Add (Negate (Power ?0 ?1)) 1) (Add (Negate (Power ?0 ?2)) 1))",
-   "score": 70.01,
+   "score": 70.02,
    "spread": 11.09,
    "bits": 47.73,
    "opCount": 7,
@@ -894,12 +1412,12 @@
   },
   {
    "id": "a509734582d1",
-   "rank": 5,
+   "rank": 6,
    "spreadRank": 32,
    "shape": "a^2 + b^2 = c^2",
    "latex": "a^{2} + b^{2} = c^{2}",
    "skeleton": "(Equal (Add (Power ?0 2) (Power ?1 2)) (Power ?2 2))",
-   "score": 69.59,
+   "score": 69.58,
    "spread": 11.61,
    "bits": 43.9,
    "opCount": 5,
@@ -1168,122 +1686,13 @@
    ]
   },
   {
-   "id": "65ab5fda8565",
-   "rank": 6,
-   "spreadRank": 43,
-   "shape": "a · b^c / (d · e^c + b^c)",
-   "latex": "\\frac{a \\cdot b^{c}}{d \\cdot e^{c} + b^{c}}",
-   "skeleton": "(Divide (Multiply ?0 (Power ?1 ?2)) (Add (Multiply ?3 (Power ?4 ?2)) (Power ?1 ?2)))",
-   "score": 68.65,
-   "spread": 11.09,
-   "bits": 46.02,
-   "opCount": 7,
-   "fieldCount": 2,
-   "disciplineCount": 2,
-   "lawCount": 2,
-   "coverage": 0.88,
-   "quantities": null,
-   "sources": [
-    "biomodels",
-    "mathmoddb"
-   ],
-   "disciplines": [
-    {
-     "name": "Biology",
-     "divisions": [
-      "57"
-     ],
-     "fields": [
-      {
-       "name": "Systems biology",
-       "laws": 1
-      }
-     ]
-    },
-    {
-     "name": "Health",
-     "divisions": [
-      "61"
-     ],
-     "fields": [
-      {
-       "name": "Pharmacodynamics",
-       "laws": 1
-      }
-     ]
-    }
-   ],
-   "mathematics": [],
-   "unplaced": [],
-   "fields": [
-    {
-     "name": "Pharmacodynamics",
-     "laws": 1
-    },
-    {
-     "name": "Systems biology",
-     "laws": 1
-    }
-   ],
-   "pair": [
-    "mathmoddb:Q6775838",
-    "biomodels:BIOMD0000000613#137"
-   ],
-   "roles": null,
-   "occurrences": [
-    {
-     "formula": "Hill dose-response equation",
-     "source": "mathmoddb",
-     "id": "Q6775838",
-     "field": "pharmacodynamics",
-     "url": "https://portal.mardi4nfdi.de/wiki/Hill_dose-response_equation",
-     "latex": "E = \\frac{E_{m a x} c_{D}^{n_{H}}}{E C_{50}^{n_{H}} + c_{D}^{n_{H}}}",
-     "signature": null,
-     "variables": [
-      {
-       "sym": "E",
-       "label": "observed response"
-      },
-      {
-       "sym": "'E_m<space>a<space>x'",
-       "label": "maximal response"
-      },
-      {
-       "sym": "c_D",
-       "label": "drug concentration"
-      },
-      {
-       "sym": "n_H",
-       "label": "Hill coefficient"
-      }
-     ],
-     "domain": null,
-     "coverage": 88,
-     "via": null
-    },
-    {
-     "formula": "Peterson2010 - Integrated calcium homeostasis and bone remodelling: T68",
-     "source": "biomodels",
-     "id": "BIOMD0000000613#137",
-     "field": "Systems biology",
-     "url": "https://www.biomodels.org/BIOMD0000000613",
-     "latex": "\\mathrm{T68} = \\frac{\\mathrm{T66} \\cdot \\mathrm{C4}^{\\mathrm{AlphOHgam}}}{\\mathrm{T67}^{\\mathrm{AlphOHgam}} \\cdot \\mathrm{PO4inhPTH} + \\mathrm{C4}^{\\mathrm{AlphOHgam}}}",
-     "signature": null,
-     "variables": [],
-     "domain": null,
-     "coverage": 88,
-     "via": null
-    }
-   ]
-  },
-  {
    "id": "15e302cea811",
    "rank": 7,
-   "spreadRank": 44,
+   "spreadRank": 43,
    "shape": "a = b · (−Exp(c · −d) + 1)",
    "latex": "a = b \\cdot \\left(1 - e^{-c \\cdot d}\\right)",
    "skeleton": "(Equal ?0 (Multiply ?1 (Add (Negate (Exp (Multiply ?2 (Negate ?3)))) 1)))",
-   "score": 67.64,
+   "score": 67.65,
    "spread": 11.09,
    "bits": 42.68,
    "opCount": 7,
@@ -1395,432 +1804,9 @@
    ]
   },
   {
-   "id": "f2d72357b1d9",
-   "rank": 8,
-   "spreadRank": 15,
-   "shape": "a · b^c / (d^c + b^c)",
-   "latex": "\\frac{a \\cdot b^{c}}{d^{c} + b^{c}}",
-   "skeleton": "(Divide (Multiply ?0 (Power ?1 ?2)) (Add (Power ?3 ?2) (Power ?1 ?2)))",
-   "score": 63.24,
-   "spread": 13.93,
-   "bits": 41.32,
-   "opCount": 6,
-   "fieldCount": 4,
-   "disciplineCount": 2,
-   "lawCount": 83,
-   "coverage": 0.93,
-   "quantities": null,
-   "sources": [
-    "arxiv",
-    "biomodels",
-    "mathmoddb"
-   ],
-   "disciplines": [
-    {
-     "name": "Biology",
-     "divisions": [
-      "57"
-     ],
-     "fields": [
-      {
-       "name": "Systems biology",
-       "laws": 80
-      },
-      {
-       "name": "Enzyme kinetics",
-       "laws": 1
-      },
-      {
-       "name": "Molecular Networks",
-       "laws": 1
-      }
-     ]
-    },
-    {
-     "name": "Engineering",
-     "divisions": [
-      "62"
-     ],
-     "fields": [
-      {
-       "name": "Environmental engineering",
-       "laws": 1
-      }
-     ]
-    }
-   ],
-   "mathematics": [],
-   "unplaced": [],
-   "fields": [
-    {
-     "name": "Systems biology",
-     "laws": 80
-    },
-    {
-     "name": "Environmental engineering",
-     "laws": 1
-    },
-    {
-     "name": "Enzyme kinetics",
-     "laws": 1
-    },
-    {
-     "name": "Molecular Networks",
-     "laws": 1
-    }
-   ],
-   "pair": [
-    "biomodels:BIOMD0000000073#0",
-    "mathmoddb:Q6775831"
-   ],
-   "roles": null,
-   "occurrences": [
-    {
-     "formula": "Leloup2003_CircClock_DD: rate law Inhibition of gene",
-     "source": "biomodels",
-     "id": "BIOMD0000000073#0",
-     "field": "Systems biology",
-     "url": "https://www.biomodels.org/BIOMD0000000073",
-     "latex": "\\frac{\\mathrm{vsb} \\cdot K^{m}}{K^{m} + \\mathrm{Bn}^{m}}",
-     "signature": null,
-     "variables": [],
-     "domain": null,
-     "coverage": 100,
-     "via": null
-    },
-    {
-     "formula": "Hill isotherm equation",
-     "source": "mathmoddb",
-     "id": "Q6775831",
-     "field": "environmental engineering",
-     "url": "https://portal.mardi4nfdi.de/wiki/Hill_isotherm_equation",
-     "latex": "q_{e} = \\frac{q_{S H} C_{e}^{n_{H}}}{K_{D}^{n_{H}} + C_{e}^{n_{H}}}",
-     "signature": "Hill theoretical isotherm saturation capacity · solute concentration (equilibrium)^Hill coefficient / (Hill constant^Hill coefficient + solute concentration (equilibrium)^Hill coefficient)",
-     "variables": [
-      {
-       "sym": "q_e",
-       "label": "adsorbed solute (equilibrium)"
-      },
-      {
-       "sym": "'q_S<space>H'",
-       "label": "Hill theoretical isotherm saturation capacity"
-      },
-      {
-       "sym": "C_e",
-       "label": "solute concentration (equilibrium)"
-      },
-      {
-       "sym": "n_H",
-       "label": "Hill coefficient"
-      },
-      {
-       "sym": "K_D",
-       "label": "Hill constant"
-      }
-     ],
-     "domain": null,
-     "coverage": 87,
-     "via": null
-    },
-    {
-     "formula": "arXiv 2505.13703 — A novel model class for bowtie biological networks with universal classification: equation 7",
-     "source": "arxiv",
-     "id": "2505.13703~7",
-     "field": "Molecular Networks",
-     "url": "https://arxiv.org/html/2505.13703v1#S4.E7",
-     "latex": "H i l l_{a c t} \\left(x\\right) = \\frac{\\beta x^{\\mathbf{n}}}{K^{\\mathbf{n}} + x^{\\mathbf{n}}}",
-     "signature": null,
-     "variables": [],
-     "domain": null,
-     "coverage": 62,
-     "via": null
-    },
-    {
-     "formula": "Elowitz2000 - Repressilator: rate of transcription of LacI",
-     "source": "biomodels",
-     "id": "BIOMD0000000012#9",
-     "field": "Systems biology",
-     "url": "https://www.biomodels.org/BIOMD0000000012",
-     "latex": "v_{\\mathrm{Reaction10}} = \\mathrm{a0\\_tr} + \\frac{a_{\\mathrm{tr}} \\cdot \\mathrm{KM}^{n}}{\\mathrm{KM}^{n} + \\mathrm{PZ}^{n}}",
-     "signature": "maximal velocity · IC50^Hill coefficient / (amount of an entity pool^Hill coefficient + IC50^Hill coefficient)",
-     "variables": [
-      {
-       "sym": "v_Reaction10",
-       "label": "rate of reaction"
-      },
-      {
-       "sym": "a0_tr",
-       "label": "basal rate constant"
-      },
-      {
-       "sym": "a_tr",
-       "label": "maximal velocity"
-      },
-      {
-       "sym": "KM",
-       "label": "IC50"
-      },
-      {
-       "sym": "n",
-       "label": "Hill coefficient"
-      },
-      {
-       "sym": "PZ",
-       "label": "amount of an entity pool (cI protein)"
-      }
-     ],
-     "domain": null,
-     "coverage": 76,
-     "via": null
-    },
-    {
-     "formula": "Locke2005 - Circadian Clock: rate of Light independent LHY transcription",
-     "source": "biomodels",
-     "id": "BIOMD0000000055#1",
-     "field": "Systems biology",
-     "url": "https://www.biomodels.org/BIOMD0000000055",
-     "latex": "v_{\\mathrm{two11}} = \\mathrm{compartment} \\cdot \\frac{\\mathrm{n1} \\cdot \\mathrm{cXn}^{a}}{\\mathrm{g1}^{a} + \\mathrm{cXn}^{a}}",
-     "signature": "maximal velocity · concentration of an entity pool^Hill coefficient / (activation constant^Hill coefficient + concentration of an entity pool^Hill coefficient)",
-     "variables": [
-      {
-       "sym": "v_two11",
-       "label": "rate of reaction"
-      },
-      {
-       "sym": "compartment",
-       "label": "volume (compartment)"
-      },
-      {
-       "sym": "n1",
-       "label": "maximal velocity"
-      },
-      {
-       "sym": "cXn",
-       "label": "concentration of an entity pool (X protein in nucleus)"
-      },
-      {
-       "sym": "a",
-       "label": "Hill coefficient"
-      },
-      {
-       "sym": "g1",
-       "label": "activation constant"
-      }
-     ],
-     "domain": null,
-     "coverage": 76,
-     "via": null
-    },
-    {
-     "formula": "Galazzo1990_FermentationPathwayKinetics: VappGly",
-     "source": "biomodels",
-     "id": "BIOMD0000000063#8",
-     "field": "Systems biology",
-     "url": "https://www.biomodels.org/BIOMD0000000063",
-     "latex": "\\mathrm{VappGly} = \\frac{\\mathrm{parameter}_{4} \\cdot \\mathrm{G6P}^{\\mathrm{parameter}_{5}}}{\\mathrm{parameter}_{6}^{\\mathrm{parameter}_{5}} + \\mathrm{G6P}^{\\mathrm{parameter}_{5}}}",
-     "signature": null,
-     "variables": [
-      {
-       "sym": "G6P",
-       "label": "concentration of an entity pool (Glucose 6-phosphate)"
-      }
-     ],
-     "domain": null,
-     "coverage": 87,
-     "via": null
-    },
-    {
-     "formula": "Leloup2003_CircClock_DD_REV-ERBalpha: rate law Inhibition of gene",
-     "source": "biomodels",
-     "id": "BIOMD0000000074#0",
-     "field": "Systems biology",
-     "url": "https://www.biomodels.org/BIOMD0000000074",
-     "latex": "\\frac{\\mathrm{vsb} \\cdot K^{m}}{K^{m} + \\mathrm{Bn}^{m}}",
-     "signature": null,
-     "variables": [],
-     "domain": null,
-     "coverage": 100,
-     "via": null
-    },
-    {
-     "formula": "Leloup2003_CircClock_LD: rate law Inhibition of gene",
-     "source": "biomodels",
-     "id": "BIOMD0000000078#1",
-     "field": "Systems biology",
-     "url": "https://www.biomodels.org/BIOMD0000000078",
-     "latex": "\\frac{\\mathrm{vsb} \\cdot K^{m}}{K^{m} + \\mathrm{Bn}^{m}}",
-     "signature": null,
-     "variables": [],
-     "domain": null,
-     "coverage": 100,
-     "via": null
-    },
-    {
-     "formula": "Leloup2003_CircClock_LD_REV-ERBalpha: rate of Mb synthesized",
-     "source": "biomodels",
-     "id": "BIOMD0000000083#0",
-     "field": "Systems biology",
-     "url": "https://www.biomodels.org/BIOMD0000000083",
-     "latex": "v_{\\mathrm{reaction\\_0}} = \\mathrm{cell} \\cdot \\frac{\\mathrm{vsB} \\cdot K^{m}}{K^{m} + \\mathrm{Rn}^{m}}",
-     "signature": null,
-     "variables": [
-      {
-       "sym": "v_reaction_0",
-       "label": "rate of reaction"
-      },
-      {
-       "sym": "cell",
-       "label": "volume (cell)"
-      },
-      {
-       "sym": "Rn",
-       "label": "concentration of an entity pool (Rn)"
-      }
-     ],
-     "domain": null,
-     "coverage": 76,
-     "via": null
-    },
-    {
-     "formula": "Locke2006_CircClock_LL: rate of cLm transcription",
-     "source": "biomodels",
-     "id": "BIOMD0000000089#1",
-     "field": "Systems biology",
-     "url": "https://www.biomodels.org/BIOMD0000000089",
-     "latex": "v_{\\mathrm{reaction\\_1}} = \\frac{\\mathrm{compartment} \\cdot \\mathrm{g0}^{\\alpha}}{\\mathrm{g0}^{\\alpha} + \\mathrm{cAn}^{\\alpha}} \\cdot \\left(\\mathrm{light} \\cdot \\left(\\mathrm{q1} \\cdot \\mathrm{cPn} + \\mathrm{n0}\\right) + \\frac{\\mathrm{n1} \\cdot \\mathrm{cXn}^{a}}{\\mathrm{g1}^{a} + \\mathrm{cXn}^{a}}\\right)",
-     "signature": "maximal velocity · concentration of an entity pool^Hill coefficient / (activation constant^Hill coefficient + concentration of an entity pool^Hill coefficient)",
-     "variables": [
-      {
-       "sym": "v_reaction_1",
-       "label": "rate of reaction"
-      },
-      {
-       "sym": "n1",
-       "label": "maximal velocity"
-      },
-      {
-       "sym": "cXn",
-       "label": "concentration of an entity pool (X protein in nucleus)"
-      },
-      {
-       "sym": "a",
-       "label": "Hill coefficient"
-      },
-      {
-       "sym": "g1",
-       "label": "activation constant"
-      },
-      {
-       "sym": "light",
-       "label": "amplitude"
-      },
-      {
-       "sym": "n0",
-       "label": "maximal velocity"
-      },
-      {
-       "sym": "q1",
-       "label": "association constant"
-      },
-      {
-       "sym": "cPn",
-       "label": "concentration of an entity pool (light sensitive protein P)"
-      },
-      {
-       "sym": "compartment",
-       "label": "volume (cell)"
-      },
-      {
-       "sym": "g0",
-       "label": "maximal velocity"
-      },
-      {
-       "sym": "alpha",
-       "label": "inhibitory constant"
-      },
-      {
-       "sym": "cAn",
-       "label": "concentration of an entity pool (PPR7/9 protein in nucleus)"
-      }
-     ],
-     "domain": null,
-     "coverage": 35,
-     "via": null
-    },
-    {
-     "formula": "Zeilinger2006_PRR7-PRR9-Y: rate of Light independent cLm transcription",
-     "source": "biomodels",
-     "id": "BIOMD0000000095#1",
-     "field": "Systems biology",
-     "url": "https://www.biomodels.org/BIOMD0000000095",
-     "latex": "v_{\\mathrm{R2}} = \\mathrm{nucleus} \\cdot \\frac{\\mathrm{n1} \\cdot \\mathrm{cXn}^{a}}{\\mathrm{g1}^{a} + \\mathrm{cXn}^{a}} \\cdot \\frac{\\mathrm{g7}^{h}}{\\mathrm{g7}^{h} + \\mathrm{cP7n}^{h}} \\cdot \\frac{\\mathrm{g8}^{i}}{\\mathrm{g8}^{i} + \\mathrm{cP9n}^{i}}",
-     "signature": null,
-     "variables": [
-      {
-       "sym": "v_R2",
-       "label": "rate of reaction"
-      },
-      {
-       "sym": "nucleus",
-       "label": "volume (nucleus)"
-      },
-      {
-       "sym": "cXn",
-       "label": "concentration of an entity pool (cXn)"
-      },
-      {
-       "sym": "cP7n",
-       "label": "concentration of an entity pool (cP7n)"
-      },
-      {
-       "sym": "cP9n",
-       "label": "concentration of an entity pool (cP9n)"
-      }
-     ],
-     "domain": null,
-     "coverage": 33,
-     "via": null
-    },
-    {
-     "formula": "Zeilinger2006_PRR7-PRR9light-Y: rate of Light independent cLm synthesis",
-     "source": "biomodels",
-     "id": "BIOMD0000000096#1",
-     "field": "Systems biology",
-     "url": "https://www.biomodels.org/BIOMD0000000096",
-     "latex": "v_{\\mathrm{R2}} = \\mathrm{nucleus} \\cdot \\frac{\\mathrm{n1} \\cdot \\mathrm{cXn}^{a}}{\\mathrm{g1}^{a} + \\mathrm{cXn}^{a}} \\cdot \\frac{\\mathrm{g7}^{h}}{\\mathrm{g7}^{h} + \\mathrm{cP7n}^{h}} \\cdot \\frac{\\mathrm{g8}^{i}}{\\mathrm{g8}^{i} + \\mathrm{cP9n}^{i}}",
-     "signature": null,
-     "variables": [
-      {
-       "sym": "v_R2",
-       "label": "rate of reaction"
-      },
-      {
-       "sym": "nucleus",
-       "label": "volume (nucleus)"
-      },
-      {
-       "sym": "cXn",
-       "label": "concentration of an entity pool (cXn)"
-      },
-      {
-       "sym": "cP7n",
-       "label": "concentration of an entity pool (cP7n)"
-      },
-      {
-       "sym": "cP9n",
-       "label": "concentration of an entity pool (cP9n)"
-      }
-     ],
-     "domain": null,
-     "coverage": 33,
-     "via": null
-    }
-   ]
-  },
-  {
    "id": "e2f3da242d41",
-   "rank": 9,
-   "spreadRank": 110,
+   "rank": 8,
+   "spreadRank": 108,
    "shape": "a + Sum(b · c, Tuple(d, 1, e))",
    "latex": "a + \\sum_{d = 1}^{e} b \\cdot c",
    "skeleton": "(Add ?0 (Sum (Multiply ?1 ?2) (Tuple ?3 1 ?4)))",
@@ -1969,14 +1955,14 @@
   },
   {
    "id": "042a18cdb39d",
-   "rank": 10,
-   "spreadRank": 79,
+   "rank": 9,
+   "spreadRank": 77,
    "shape": "a = b · c^d / (e + c^d)",
    "latex": "a = \\frac{b \\cdot c^{d}}{e + c^{d}}",
    "skeleton": "(Equal ?0 (Divide (Multiply ?1 (Power ?2 ?3)) (Add ?4 (Power ?2 ?3))))",
-   "score": 61.95,
+   "score": 61.96,
    "spread": 9.51,
-   "bits": 39.08,
+   "bits": 39.09,
    "opCount": 6,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -2127,14 +2113,14 @@
   },
   {
    "id": "71bdddcd9e98",
-   "rank": 11,
+   "rank": 10,
    "spreadRank": 30,
    "shape": "a · (−Exp(b · −c) + 1)",
    "latex": "a \\cdot \\left(1 - e^{-b \\cdot c}\\right)",
    "skeleton": "(Multiply ?0 (Add (Negate (Exp (Multiply ?1 (Negate ?2)))) 1))",
-   "score": 60.8,
+   "score": 60.81,
    "spread": 12,
-   "bits": 36.95,
+   "bits": 36.96,
    "opCount": 6,
    "fieldCount": 3,
    "disciplineCount": 3,
@@ -2311,12 +2297,12 @@
   },
   {
    "id": "fb4c678b4b62",
-   "rank": 12,
-   "spreadRank": 105,
+   "rank": 11,
+   "spreadRank": 103,
    "shape": "1 / a · Sum(b, Tuple(c, 1, a))",
    "latex": "\\frac{1}{a} \\cdot \\sum_{c = 1}^{a} b",
    "skeleton": "(Multiply (Divide 1 ?0) (Sum ?1 (Tuple ?2 1 ?0)))",
-   "score": 59.22,
+   "score": 59.23,
    "spread": 9.29,
    "bits": 38.86,
    "opCount": 4,
@@ -2522,14 +2508,14 @@
   },
   {
    "id": "0b5d6d4d220f",
-   "rank": 13,
-   "spreadRank": 96,
+   "rank": 12,
+   "spreadRank": 93,
    "shape": "Sum(a · b(c + −d), Tuple(e, 1, f))",
    "latex": "\\sum_{e = 1}^{f} a \\cdot b\\left(c - d\\right)",
    "skeleton": "(Sum (Multiply ?0 (Apply ?1 (Add ?2 (Negate ?3)))) (Tuple ?4 1 ?5))",
-   "score": 58.66,
+   "score": 58.64,
    "spread": 9.51,
-   "bits": 48.36,
+   "bits": 48.34,
    "opCount": 6,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -2613,12 +2599,12 @@
   },
   {
    "id": "bca7c6b2cc6b",
-   "rank": 14,
+   "rank": 13,
    "spreadRank": 22,
    "shape": "a · (−Exp((b + −c) · −d) + 1)",
    "latex": "a \\cdot \\left(1 - e^{-\\left(b - c\\right) \\cdot d}\\right)",
    "skeleton": "(Multiply ?0 (Add (Negate (Exp (Multiply (Add ?1 (Negate ?2)) (Negate ?3)))) 1))",
-   "score": 57.26,
+   "score": 57.27,
    "spread": 12.68,
    "bits": 47.18,
    "opCount": 8,
@@ -2754,14 +2740,14 @@
   },
   {
    "id": "6b3e39b2e1ed",
-   "rank": 15,
+   "rank": 14,
    "spreadRank": 33,
    "shape": "a = b · c + d · e + f · g",
    "latex": "a = b \\cdot c + d \\cdot e + f \\cdot g",
    "skeleton": "(Equal ?0 (Add (Multiply ?1 ?2) (Multiply ?3 ?4) (Multiply ?5 ?6)))",
-   "score": 57.11,
+   "score": 57.13,
    "spread": 11.61,
-   "bits": 28.56,
+   "bits": 28.57,
    "opCount": 5,
    "fieldCount": 4,
    "disciplineCount": 3,
@@ -2989,14 +2975,14 @@
   },
   {
    "id": "219dc23f399a",
-   "rank": 16,
-   "spreadRank": 88,
+   "rank": 15,
+   "spreadRank": 86,
    "shape": "a · b + c · d = e · (c + a)",
    "latex": "a \\cdot b + c \\cdot d = e \\cdot \\left(c + a\\right)",
    "skeleton": "(Equal (Add (Multiply ?0 ?1) (Multiply ?2 ?3)) (Multiply ?4 (Add ?2 ?0)))",
-   "score": 56.16,
+   "score": 56.19,
    "spread": 9.51,
-   "bits": 35.43,
+   "bits": 35.45,
    "opCount": 6,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -3092,8 +3078,8 @@
   },
   {
    "id": "42471675d4e9",
-   "rank": 17,
-   "spreadRank": 108,
+   "rank": 16,
+   "spreadRank": 106,
    "shape": "a · −(1 / 2) · b^2",
    "latex": "-a \\cdot \\frac{1}{2} \\cdot b^{2}",
    "skeleton": "(Multiply ?0 (Negate (Divide 1 2)) (Power ?1 2))",
@@ -3293,12 +3279,12 @@
   },
   {
    "id": "c328e9652583",
-   "rank": 18,
-   "spreadRank": 213,
+   "rank": 17,
+   "spreadRank": 210,
    "shape": "da/db = c · a · −(d / e)",
    "latex": "\\frac{da}{db} = -c \\cdot a \\cdot \\frac{d}{e}",
    "skeleton": "(Equal (Derivative ?0 ?1) (Multiply ?2 ?0 (Negate (Divide ?3 ?4))))",
-   "score": 55.09,
+   "score": 55.1,
    "spread": 7.92,
    "bits": 34.76,
    "opCount": 5,
@@ -3420,7 +3406,7 @@
   },
   {
    "id": "30d71403c9ab",
-   "rank": 19,
+   "rank": 18,
    "spreadRank": 18,
    "shape": "−Exp(a · −b) + 1",
    "latex": "1 - e^{-a \\cdot b}",
@@ -3779,7 +3765,7 @@
   },
   {
    "id": "bd6dae9c9a23",
-   "rank": 20,
+   "rank": 19,
    "spreadRank": 17,
    "shape": "−a^2 + b^2",
    "latex": "b^{2} - a^{2}",
@@ -4131,14 +4117,14 @@
   },
   {
    "id": "c8eefad4810c",
-   "rank": 21,
+   "rank": 20,
    "spreadRank": 42,
    "shape": "a · (Exp(b · −c) + −1) / c",
    "latex": "\\frac{a \\cdot \\left(e^{-b \\cdot c} - 1\\right)}{c}",
    "skeleton": "(Divide (Multiply ?0 (Add (Exp (Multiply ?1 (Negate ?2))) (Negate 1))) ?2)",
-   "score": 53.25,
+   "score": 53.26,
    "spread": 11.09,
-   "bits": 44.03,
+   "bits": 44.04,
    "opCount": 7,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -4232,8 +4218,8 @@
   },
   {
    "id": "104f6ca0487e",
-   "rank": 22,
-   "spreadRank": 106,
+   "rank": 21,
+   "spreadRank": 104,
    "shape": "a^2 / b^2 · 2",
    "latex": "\\frac{a^{2}}{b^{2} \\cdot 2}",
    "skeleton": "(Divide (Power ?0 2) (Multiply (Power ?1 2) 2))",
@@ -4469,8 +4455,8 @@
   },
   {
    "id": "5f515c58a426",
-   "rank": 23,
-   "spreadRank": 66,
+   "rank": 22,
+   "spreadRank": 64,
    "shape": "−(a^2 / b^2 · 2)",
    "latex": "-\\frac{a^{2}}{b^{2} \\cdot 2}",
    "skeleton": "(Negate (Divide (Power ?0 2) (Multiply (Power ?1 2) 2)))",
@@ -4641,12 +4627,12 @@
   },
   {
    "id": "35774f667e3b",
-   "rank": 24,
-   "spreadRank": 216,
+   "rank": 23,
+   "spreadRank": 213,
    "shape": "a = b · c · d / (e · f + 1)",
    "latex": "a = \\frac{b \\cdot c \\cdot d}{e \\cdot f + 1}",
    "skeleton": "(Equal ?0 (Divide (Multiply ?1 ?2 ?3) (Add (Multiply ?4 ?5) 1)))",
-   "score": 51.14,
+   "score": 51.15,
    "spread": 7.92,
    "bits": 32.27,
    "opCount": 5,
@@ -4759,7 +4745,7 @@
   },
   {
    "id": "71c0664dcbb3",
-   "rank": 25,
+   "rank": 24,
    "spreadRank": 35,
    "shape": "a · √(−b^2 + 1)",
    "latex": "a \\cdot \\sqrt{1 - b^{2}}",
@@ -4912,14 +4898,14 @@
   },
   {
    "id": "fb5aab17987e",
-   "rank": 26,
-   "spreadRank": 161,
+   "rank": 25,
+   "spreadRank": 157,
    "shape": "a · b^c / (d + b^c)",
    "latex": "\\frac{a \\cdot b^{c}}{d + b^{c}}",
    "skeleton": "(Divide (Multiply ?0 (Power ?1 ?2)) (Add ?3 (Power ?1 ?2)))",
-   "score": 50.75,
+   "score": 50.77,
    "spread": 7.92,
-   "bits": 33.36,
+   "bits": 33.37,
    "opCount": 5,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -5252,13 +5238,371 @@
    ]
   },
   {
+   "id": "4c89ef8d0f98",
+   "rank": 26,
+   "spreadRank": 12,
+   "shape": "a · Cos(b) + c · Sin(b)",
+   "latex": "a \\cdot \\cos\\left(b\\right) + c \\cdot \\sin\\left(b\\right)",
+   "skeleton": "(Add (Multiply ?0 (Cos ?1)) (Multiply ?2 (Sin ?1)))",
+   "score": 50.38,
+   "spread": 14.04,
+   "bits": 36.96,
+   "opCount": 5,
+   "fieldCount": 6,
+   "disciplineCount": 2,
+   "lawCount": 15,
+   "coverage": 0.72,
+   "quantities": null,
+   "sources": [
+    "arqmath",
+    "arxiv",
+    "wikipedia"
+   ],
+   "disciplines": [
+    {
+     "name": "Physics",
+     "divisions": [
+      "53"
+     ],
+     "fields": [
+      {
+       "name": "Quantum mechanics",
+       "laws": 2
+      },
+      {
+       "name": "Classical mechanics",
+       "laws": 1
+      },
+      {
+       "name": "Continuum mechanics",
+       "laws": 1
+      }
+     ]
+    },
+    {
+     "name": "Biology",
+     "divisions": [
+      "57"
+     ],
+     "fields": [
+      {
+       "name": "Populations and Evolution",
+       "laws": 1
+      }
+     ]
+    }
+   ],
+   "mathematics": [
+    {
+     "name": "Calculus",
+     "laws": 1
+    },
+    {
+     "name": "Numerical analysis",
+     "laws": 2
+    }
+   ],
+   "unplaced": [],
+   "fields": [
+    {
+     "name": "Numerical analysis",
+     "laws": 2
+    },
+    {
+     "name": "Quantum mechanics",
+     "laws": 2
+    },
+    {
+     "name": "Calculus",
+     "laws": 1
+    },
+    {
+     "name": "Classical mechanics",
+     "laws": 1
+    },
+    {
+     "name": "Continuum mechanics",
+     "laws": 1
+    },
+    {
+     "name": "Populations and Evolution",
+     "laws": 1
+    }
+   ],
+   "pair": [
+    "wikipedia:Mohr–Coulomb_theory~4",
+    "arxiv:2409.10147~6"
+   ],
+   "roles": null,
+   "occurrences": [
+    {
+     "formula": "Mohr–Coulomb theory: formula 4 (Mohr–Coulomb failure criterion)",
+     "source": "wikipedia",
+     "id": "Mohr–Coulomb_theory~4",
+     "field": "Continuum mechanics",
+     "url": "https://en.wikipedia.org/w/index.php?title=Mohr%E2%80%93Coulomb_theory&oldid=1380008967",
+     "latex": "\\tau_{m} = \\sigma_{m} \\sin  \\phi + c \\cos  \\phi",
+     "signature": null,
+     "variables": [],
+     "domain": {
+      "primary": "Continuum mechanics",
+      "tags": [
+       "Applied mathematics",
+       "Materials science",
+       "Plasticity (physics)",
+       "Shear strength",
+       "Soil mechanics",
+       "Solid mechanics",
+       "Yield criteria"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Mohr%E2%80%93Coulomb_theory"
+     },
+     "coverage": 82,
+     "via": null
+    },
+    {
+     "formula": "arXiv 2409.10147 — Aggregation-diffusion in heterogeneous environments: equation 6",
+     "source": "arxiv",
+     "id": "2409.10147~6",
+     "field": "Populations and Evolution",
+     "url": "https://arxiv.org/html/2409.10147v2#S2.EGx6",
+     "latex": "A \\left(x\\right) = a_{0} + \\sum_{n = 1}^{\\infty} \\left[a_{n} \\cos  \\left(\\frac{n \\pi x}{L}\\right) + b_{n} \\sin  \\left(\\frac{n \\pi x}{L}\\right)\\right]",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 63,
+     "via": {
+      "slot": "b",
+      "latex": "\\frac{n \\cdot x \\cdot \\pi}{L}"
+     }
+    },
+    {
+     "formula": "Newton's second law: formula 17 (Harmonic motion)",
+     "source": "wikipedia",
+     "id": "Newton's_second_law~17",
+     "field": "Classical mechanics",
+     "url": "https://en.wikipedia.org/w/index.php?title=Newton's_second_law&oldid=1392215980",
+     "latex": "x \\left(t\\right) = A \\cos  \\omega t + B \\sin  \\omega t",
+     "signature": null,
+     "variables": [],
+     "domain": {
+      "primary": "Classical mechanics",
+      "tags": [
+       "1680s introductions",
+       "Classical mechanics",
+       "Copernican Revolution",
+       "Equations of physics",
+       "Experimental physics",
+       "Isaac Newton",
+       "Latin-language texts",
+       "Scientific laws",
+       "Scientific observation"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Newton's_second_law"
+     },
+     "coverage": 76,
+     "via": {
+      "slot": "b",
+      "latex": "\\omega \\cdot t"
+     }
+    },
+    {
+     "formula": "Divergence theorem: formula 34 (Example 1)",
+     "source": "wikipedia",
+     "id": "Divergence_theorem~34",
+     "field": "Calculus",
+     "url": "https://en.wikipedia.org/w/index.php?title=Divergence_theorem&oldid=1370381473",
+     "latex": "C \\left(s\\right) = \\cos  \\left(s\\right) \\mathbf{i} + \\sin  \\left(s\\right) \\mathbf{j}",
+     "signature": null,
+     "variables": [],
+     "domain": {
+      "primary": "Calculus",
+      "tags": [
+       "Theorems in calculus"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Divergence_theorem"
+     },
+     "coverage": 69,
+     "via": null
+    },
+    {
+     "formula": "Cayley–Hamilton theorem: formula 41 (Matrix functions)",
+     "source": "wikipedia",
+     "id": "Cayley–Hamilton_theorem~41",
+     "field": null,
+     "url": "https://en.wikipedia.org/w/index.php?title=Cayley%E2%80%93Hamilton_theorem&oldid=1387500836",
+     "latex": "e^{A t} = \\left(\\cos  t\\right) I_{2} + \\left(\\sin  t\\right) A = \\begin{pmatrix} \\cos  t & \\sin  t \\\\ - \\sin  t & \\cos  t \\end{pmatrix}",
+     "signature": null,
+     "variables": [],
+     "domain": {
+      "primary": null,
+      "tags": [
+       "Matrix theory",
+       "Theorems in linear algebra",
+       "William Rowan Hamilton"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Cayley%E2%80%93Hamilton_theorem"
+     },
+     "coverage": 32,
+     "via": null
+    },
+    {
+     "formula": "CHSH inequality: formula 17 (Optimal measurement bases)",
+     "source": "wikipedia",
+     "id": "CHSH_inequality~17#0",
+     "field": "Quantum mechanics",
+     "url": "https://en.wikipedia.org/w/index.php?title=CHSH_inequality&oldid=1390353096",
+     "latex": "\\mathbf{\\mathit{c}}   = \\mathbf{\\mathit{e}}_{1} \\cos  \\varphi + \\mathbf{\\mathit{e}}_{2} \\sin  \\varphi",
+     "signature": null,
+     "variables": [],
+     "domain": {
+      "primary": "Quantum mechanics",
+      "tags": [
+       "Inequalities (mathematics)",
+       "Quantum game theory",
+       "Quantum measurement"
+      ],
+      "url": "https://en.wikipedia.org/wiki/CHSH_inequality"
+     },
+     "coverage": 82,
+     "via": null
+    },
+    {
+     "formula": "Least-squares spectral analysis: formula 6 (The Lomb method)",
+     "source": "wikipedia",
+     "id": "Least-squares_spectral_analysis~6",
+     "field": "Numerical analysis",
+     "url": "https://en.wikipedia.org/w/index.php?title=Least-squares_spectral_analysis&oldid=1390651285",
+     "latex": "\\phi \\left(t\\right) = A \\sin  \\omega t + B \\cos  \\omega t",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 76,
+     "via": {
+      "slot": "b",
+      "latex": "\\omega \\cdot t"
+     }
+    },
+    {
+     "formula": "Gibbs constant: formula 5 (Formal mathematical description of the Gibbs phenomenon)",
+     "source": "wikipedia",
+     "id": "Gibbs_constant~5",
+     "field": null,
+     "url": "https://en.wikipedia.org/w/index.php?title=Gibbs_constant&oldid=1378651518",
+     "latex": "S_{N} f \\left(x\\right) = \\sum_{- N \\leq n \\leq N} \\hat{f} \\left(n\\right) e^{\\frac{i 2 \\pi n x}{L}} = \\frac{1}{2} a_{0} + \\sum_{n = 1}^{N} \\left(a_{n} \\cos  \\left(\\frac{2 \\pi n x}{L}\\right) + b_{n} \\sin  \\left(\\frac{2 \\pi n x}{L}\\right)\\right)",
+     "signature": null,
+     "variables": [],
+     "domain": {
+      "primary": null,
+      "tags": [
+       "Fourier series",
+       "Numerical artifacts",
+       "Real analysis"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Gibbs_constant"
+     },
+     "coverage": 39,
+     "via": {
+      "slot": "b",
+      "latex": "\\frac{n \\cdot x \\cdot 2 \\cdot \\pi}{L}"
+     }
+    },
+    {
+     "formula": "Schrödinger equation: formula 30 (Particle in a box)",
+     "source": "wikipedia",
+     "id": "Schrödinger_equation~30",
+     "field": "Quantum mechanics",
+     "url": "https://en.wikipedia.org/w/index.php?title=Schr%C3%B6dinger_equation&oldid=1392087316",
+     "latex": "\\psi \\left(x\\right) = C \\sin  \\left(k x\\right) + D \\cos  \\left(k x\\right)",
+     "signature": null,
+     "variables": [],
+     "domain": {
+      "primary": "Quantum mechanics",
+      "tags": [
+       "Functions of space and time",
+       "Partial differential equations",
+       "Schrödinger equation",
+       "Wave mechanics"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Schr%C3%B6dinger_equation"
+     },
+     "coverage": 76,
+     "via": {
+      "slot": "b",
+      "latex": "k \\cdot x"
+     }
+    },
+    {
+     "formula": "Sigma approximation: formula 1",
+     "source": "wikipedia",
+     "id": "Sigma_approximation~1",
+     "field": "Numerical analysis",
+     "url": "https://en.wikipedia.org/w/index.php?title=Sigma_approximation&oldid=1320720670",
+     "latex": "s \\left(\\theta\\right) = \\frac{1}{2} a_{0} + \\sum_{k = 1}^{m - 1} \\left(\\mathrm{sinc} \\frac{k}{m}\\right)^{p} \\cdot \\left[a_{k} \\cos  \\left(\\frac{2 \\pi k}{T} \\theta\\right) + b_{k} \\sin  \\left(\\frac{2 \\pi k}{T} \\theta\\right)\\right]",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 47,
+     "via": {
+      "slot": "b",
+      "latex": "\\theta \\cdot \\frac{k \\cdot 2 \\cdot \\pi}{T}"
+     }
+    },
+    {
+     "formula": "Hermite polynomials: formula 52 (Other properties)",
+     "source": "wikipedia",
+     "id": "Hermite_polynomials~52",
+     "field": null,
+     "url": "https://en.wikipedia.org/w/index.php?title=Hermite_polynomials&oldid=1391693633",
+     "latex": "\\frac{1}{\\sqrt{\\pi}} \\int_{- \\infty}^{+ \\infty} e^{- t^{2}} H_{m} \\left(t \\sin  \\theta + v \\cos  \\theta\\right) H_{n} \\left(t \\cos  \\theta - v \\sin  \\theta\\right) d t = \\left( - 1 \\right)^{n} \\cos ^{m} \\theta \\sin ^{n} \\theta H_{m + n} \\left(v\\right)",
+     "signature": null,
+     "variables": [],
+     "domain": {
+      "primary": null,
+      "tags": [
+       "Orthogonal polynomials",
+       "Polynomials",
+       "Special hypergeometric functions"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Hermite_polynomials"
+     },
+     "coverage": 16,
+     "via": null
+    },
+    {
+     "formula": "Kosambi–Karhunen–Loève theorem: formula 84 (The Wiener process)",
+     "source": "wikipedia",
+     "id": "Kosambi–Karhunen–Loève_theorem~84",
+     "field": null,
+     "url": "https://en.wikipedia.org/w/index.php?title=Kosambi%E2%80%93Karhunen%E2%80%93Lo%C3%A8ve_theorem&oldid=1389420258",
+     "latex": "e \\left(t\\right) = A \\sin  \\left(\\frac{t}{\\sqrt{\\lambda}}\\right) + B \\cos  \\left(\\frac{t}{\\sqrt{\\lambda}}\\right)",
+     "signature": null,
+     "variables": [],
+     "domain": {
+      "primary": null,
+      "tags": [
+       "Signal estimation",
+       "Theorems in probability theory",
+       "Theorems in statistics"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Kosambi%E2%80%93Karhunen%E2%80%93Lo%C3%A8ve_theorem"
+     },
+     "coverage": 79,
+     "via": {
+      "slot": "b",
+      "latex": "\\frac{t}{\\sqrt{\\lambda}}"
+     }
+    }
+   ]
+  },
+  {
    "id": "1706df8713f7",
    "rank": 27,
-   "spreadRank": 103,
+   "spreadRank": 101,
    "shape": "(−a + 1) / (a + 1)",
    "latex": "\\frac{1 - a}{a + 1}",
    "skeleton": "(Divide (Add (Negate ?0) 1) (Add ?0 1))",
-   "score": 50.37,
+   "score": 50.38,
    "spread": 9.29,
    "bits": 30.06,
    "opCount": 4,
@@ -5572,367 +5916,9 @@
    ]
   },
   {
-   "id": "4c89ef8d0f98",
-   "rank": 28,
-   "spreadRank": 10,
-   "shape": "a · Cos(b) + c · Sin(b)",
-   "latex": "a \\cdot \\cos\\left(b\\right) + c \\cdot \\sin\\left(b\\right)",
-   "skeleton": "(Add (Multiply ?0 (Cos ?1)) (Multiply ?2 (Sin ?1)))",
-   "score": 50.37,
-   "spread": 14.04,
-   "bits": 36.95,
-   "opCount": 5,
-   "fieldCount": 6,
-   "disciplineCount": 2,
-   "lawCount": 15,
-   "coverage": 0.72,
-   "quantities": null,
-   "sources": [
-    "arqmath",
-    "arxiv",
-    "wikipedia"
-   ],
-   "disciplines": [
-    {
-     "name": "Physics",
-     "divisions": [
-      "53"
-     ],
-     "fields": [
-      {
-       "name": "Quantum mechanics",
-       "laws": 2
-      },
-      {
-       "name": "Classical mechanics",
-       "laws": 1
-      },
-      {
-       "name": "Continuum mechanics",
-       "laws": 1
-      }
-     ]
-    },
-    {
-     "name": "Biology",
-     "divisions": [
-      "57"
-     ],
-     "fields": [
-      {
-       "name": "Populations and Evolution",
-       "laws": 1
-      }
-     ]
-    }
-   ],
-   "mathematics": [
-    {
-     "name": "Calculus",
-     "laws": 1
-    },
-    {
-     "name": "Numerical analysis",
-     "laws": 2
-    }
-   ],
-   "unplaced": [],
-   "fields": [
-    {
-     "name": "Numerical analysis",
-     "laws": 2
-    },
-    {
-     "name": "Quantum mechanics",
-     "laws": 2
-    },
-    {
-     "name": "Calculus",
-     "laws": 1
-    },
-    {
-     "name": "Classical mechanics",
-     "laws": 1
-    },
-    {
-     "name": "Continuum mechanics",
-     "laws": 1
-    },
-    {
-     "name": "Populations and Evolution",
-     "laws": 1
-    }
-   ],
-   "pair": [
-    "wikipedia:Mohr–Coulomb_theory~4",
-    "arxiv:2409.10147~6"
-   ],
-   "roles": null,
-   "occurrences": [
-    {
-     "formula": "Mohr–Coulomb theory: formula 4 (Mohr–Coulomb failure criterion)",
-     "source": "wikipedia",
-     "id": "Mohr–Coulomb_theory~4",
-     "field": "Continuum mechanics",
-     "url": "https://en.wikipedia.org/w/index.php?title=Mohr%E2%80%93Coulomb_theory&oldid=1380008967",
-     "latex": "\\tau_{m} = \\sigma_{m} \\sin  \\phi + c \\cos  \\phi",
-     "signature": null,
-     "variables": [],
-     "domain": {
-      "primary": "Continuum mechanics",
-      "tags": [
-       "Applied mathematics",
-       "Materials science",
-       "Plasticity (physics)",
-       "Shear strength",
-       "Soil mechanics",
-       "Solid mechanics",
-       "Yield criteria"
-      ],
-      "url": "https://en.wikipedia.org/wiki/Mohr%E2%80%93Coulomb_theory"
-     },
-     "coverage": 82,
-     "via": null
-    },
-    {
-     "formula": "arXiv 2409.10147 — Aggregation-diffusion in heterogeneous environments: equation 6",
-     "source": "arxiv",
-     "id": "2409.10147~6",
-     "field": "Populations and Evolution",
-     "url": "https://arxiv.org/html/2409.10147v2#S2.EGx6",
-     "latex": "A \\left(x\\right) = a_{0} + \\sum_{n = 1}^{\\infty} \\left[a_{n} \\cos  \\left(\\frac{n \\pi x}{L}\\right) + b_{n} \\sin  \\left(\\frac{n \\pi x}{L}\\right)\\right]",
-     "signature": null,
-     "variables": [],
-     "domain": null,
-     "coverage": 63,
-     "via": {
-      "slot": "b",
-      "latex": "\\frac{n \\cdot x \\cdot \\pi}{L}"
-     }
-    },
-    {
-     "formula": "Newton's second law: formula 17 (Harmonic motion)",
-     "source": "wikipedia",
-     "id": "Newton's_second_law~17",
-     "field": "Classical mechanics",
-     "url": "https://en.wikipedia.org/w/index.php?title=Newton's_second_law&oldid=1392215980",
-     "latex": "x \\left(t\\right) = A \\cos  \\omega t + B \\sin  \\omega t",
-     "signature": null,
-     "variables": [],
-     "domain": {
-      "primary": "Classical mechanics",
-      "tags": [
-       "1680s introductions",
-       "Classical mechanics",
-       "Copernican Revolution",
-       "Equations of physics",
-       "Experimental physics",
-       "Isaac Newton",
-       "Latin-language texts",
-       "Scientific laws",
-       "Scientific observation"
-      ],
-      "url": "https://en.wikipedia.org/wiki/Newton's_second_law"
-     },
-     "coverage": 76,
-     "via": {
-      "slot": "b",
-      "latex": "\\omega \\cdot t"
-     }
-    },
-    {
-     "formula": "Divergence theorem: formula 34 (Example 1)",
-     "source": "wikipedia",
-     "id": "Divergence_theorem~34",
-     "field": "Calculus",
-     "url": "https://en.wikipedia.org/w/index.php?title=Divergence_theorem&oldid=1370381473",
-     "latex": "C \\left(s\\right) = \\cos  \\left(s\\right) \\mathbf{i} + \\sin  \\left(s\\right) \\mathbf{j}",
-     "signature": null,
-     "variables": [],
-     "domain": {
-      "primary": "Calculus",
-      "tags": [
-       "Theorems in calculus"
-      ],
-      "url": "https://en.wikipedia.org/wiki/Divergence_theorem"
-     },
-     "coverage": 69,
-     "via": null
-    },
-    {
-     "formula": "Cayley–Hamilton theorem: formula 41 (Matrix functions)",
-     "source": "wikipedia",
-     "id": "Cayley–Hamilton_theorem~41",
-     "field": null,
-     "url": "https://en.wikipedia.org/w/index.php?title=Cayley%E2%80%93Hamilton_theorem&oldid=1387500836",
-     "latex": "e^{A t} = \\left(\\cos  t\\right) I_{2} + \\left(\\sin  t\\right) A = \\begin{pmatrix} \\cos  t & \\sin  t \\\\ - \\sin  t & \\cos  t \\end{pmatrix}",
-     "signature": null,
-     "variables": [],
-     "domain": {
-      "primary": null,
-      "tags": [
-       "Matrix theory",
-       "Theorems in linear algebra",
-       "William Rowan Hamilton"
-      ],
-      "url": "https://en.wikipedia.org/wiki/Cayley%E2%80%93Hamilton_theorem"
-     },
-     "coverage": 32,
-     "via": null
-    },
-    {
-     "formula": "CHSH inequality: formula 17 (Optimal measurement bases)",
-     "source": "wikipedia",
-     "id": "CHSH_inequality~17#0",
-     "field": "Quantum mechanics",
-     "url": "https://en.wikipedia.org/w/index.php?title=CHSH_inequality&oldid=1390353096",
-     "latex": "\\mathbf{\\mathit{c}}   = \\mathbf{\\mathit{e}}_{1} \\cos  \\varphi + \\mathbf{\\mathit{e}}_{2} \\sin  \\varphi",
-     "signature": null,
-     "variables": [],
-     "domain": {
-      "primary": "Quantum mechanics",
-      "tags": [
-       "Inequalities (mathematics)",
-       "Quantum game theory",
-       "Quantum measurement"
-      ],
-      "url": "https://en.wikipedia.org/wiki/CHSH_inequality"
-     },
-     "coverage": 82,
-     "via": null
-    },
-    {
-     "formula": "Least-squares spectral analysis: formula 6 (The Lomb method)",
-     "source": "wikipedia",
-     "id": "Least-squares_spectral_analysis~6",
-     "field": "Numerical analysis",
-     "url": "https://en.wikipedia.org/w/index.php?title=Least-squares_spectral_analysis&oldid=1390651285",
-     "latex": "\\phi \\left(t\\right) = A \\sin  \\omega t + B \\cos  \\omega t",
-     "signature": null,
-     "variables": [],
-     "domain": null,
-     "coverage": 76,
-     "via": {
-      "slot": "b",
-      "latex": "\\omega \\cdot t"
-     }
-    },
-    {
-     "formula": "Gibbs constant: formula 5 (Formal mathematical description of the Gibbs phenomenon)",
-     "source": "wikipedia",
-     "id": "Gibbs_constant~5",
-     "field": null,
-     "url": "https://en.wikipedia.org/w/index.php?title=Gibbs_constant&oldid=1378651518",
-     "latex": "S_{N} f \\left(x\\right) = \\sum_{- N \\leq n \\leq N} \\hat{f} \\left(n\\right) e^{\\frac{i 2 \\pi n x}{L}} = \\frac{1}{2} a_{0} + \\sum_{n = 1}^{N} \\left(a_{n} \\cos  \\left(\\frac{2 \\pi n x}{L}\\right) + b_{n} \\sin  \\left(\\frac{2 \\pi n x}{L}\\right)\\right)",
-     "signature": null,
-     "variables": [],
-     "domain": {
-      "primary": null,
-      "tags": [
-       "Fourier series",
-       "Numerical artifacts",
-       "Real analysis"
-      ],
-      "url": "https://en.wikipedia.org/wiki/Gibbs_constant"
-     },
-     "coverage": 40,
-     "via": {
-      "slot": "b",
-      "latex": "\\frac{n \\cdot x \\cdot 2 \\cdot \\pi}{L}"
-     }
-    },
-    {
-     "formula": "Schrödinger equation: formula 30 (Particle in a box)",
-     "source": "wikipedia",
-     "id": "Schrödinger_equation~30",
-     "field": "Quantum mechanics",
-     "url": "https://en.wikipedia.org/w/index.php?title=Schr%C3%B6dinger_equation&oldid=1392087316",
-     "latex": "\\psi \\left(x\\right) = C \\sin  \\left(k x\\right) + D \\cos  \\left(k x\\right)",
-     "signature": null,
-     "variables": [],
-     "domain": {
-      "primary": "Quantum mechanics",
-      "tags": [
-       "Functions of space and time",
-       "Partial differential equations",
-       "Schrödinger equation",
-       "Wave mechanics"
-      ],
-      "url": "https://en.wikipedia.org/wiki/Schr%C3%B6dinger_equation"
-     },
-     "coverage": 76,
-     "via": {
-      "slot": "b",
-      "latex": "k \\cdot x"
-     }
-    },
-    {
-     "formula": "Sigma approximation: formula 1",
-     "source": "wikipedia",
-     "id": "Sigma_approximation~1",
-     "field": "Numerical analysis",
-     "url": "https://en.wikipedia.org/w/index.php?title=Sigma_approximation&oldid=1320720670",
-     "latex": "s \\left(\\theta\\right) = \\frac{1}{2} a_{0} + \\sum_{k = 1}^{m - 1} \\left(\\mathrm{sinc} \\frac{k}{m}\\right)^{p} \\cdot \\left[a_{k} \\cos  \\left(\\frac{2 \\pi k}{T} \\theta\\right) + b_{k} \\sin  \\left(\\frac{2 \\pi k}{T} \\theta\\right)\\right]",
-     "signature": null,
-     "variables": [],
-     "domain": null,
-     "coverage": 47,
-     "via": {
-      "slot": "b",
-      "latex": "\\theta \\cdot \\frac{k \\cdot 2 \\cdot \\pi}{T}"
-     }
-    },
-    {
-     "formula": "Hermite polynomials: formula 52 (Other properties)",
-     "source": "wikipedia",
-     "id": "Hermite_polynomials~52",
-     "field": null,
-     "url": "https://en.wikipedia.org/w/index.php?title=Hermite_polynomials&oldid=1391693633",
-     "latex": "\\frac{1}{\\sqrt{\\pi}} \\int_{- \\infty}^{+ \\infty} e^{- t^{2}} H_{m} \\left(t \\sin  \\theta + v \\cos  \\theta\\right) H_{n} \\left(t \\cos  \\theta - v \\sin  \\theta\\right) d t = \\left( - 1 \\right)^{n} \\cos ^{m} \\theta \\sin ^{n} \\theta H_{m + n} \\left(v\\right)",
-     "signature": null,
-     "variables": [],
-     "domain": {
-      "primary": null,
-      "tags": [
-       "Orthogonal polynomials",
-       "Polynomials",
-       "Special hypergeometric functions"
-      ],
-      "url": "https://en.wikipedia.org/wiki/Hermite_polynomials"
-     },
-     "coverage": 16,
-     "via": null
-    },
-    {
-     "formula": "Kosambi–Karhunen–Loève theorem: formula 84 (The Wiener process)",
-     "source": "wikipedia",
-     "id": "Kosambi–Karhunen–Loève_theorem~84",
-     "field": null,
-     "url": "https://en.wikipedia.org/w/index.php?title=Kosambi%E2%80%93Karhunen%E2%80%93Lo%C3%A8ve_theorem&oldid=1389420258",
-     "latex": "e \\left(t\\right) = A \\sin  \\left(\\frac{t}{\\sqrt{\\lambda}}\\right) + B \\cos  \\left(\\frac{t}{\\sqrt{\\lambda}}\\right)",
-     "signature": null,
-     "variables": [],
-     "domain": {
-      "primary": null,
-      "tags": [
-       "Signal estimation",
-       "Theorems in probability theory",
-       "Theorems in statistics"
-      ],
-      "url": "https://en.wikipedia.org/wiki/Kosambi%E2%80%93Karhunen%E2%80%93Lo%C3%A8ve_theorem"
-     },
-     "coverage": 79,
-     "via": {
-      "slot": "b",
-      "latex": "\\frac{t}{\\sqrt{\\lambda}}"
-     }
-    }
-   ]
-  },
-  {
    "id": "b6215ab286b7",
-   "rank": 29,
-   "spreadRank": 175,
+   "rank": 28,
+   "spreadRank": 172,
    "shape": "a · b^2 / c · d^2",
    "latex": "\\frac{a \\cdot b^{2}}{c \\cdot d^{2}}",
    "skeleton": "(Divide (Multiply ?0 (Power ?1 2)) (Multiply ?2 (Power ?3 2)))",
@@ -6077,14 +6063,14 @@
   },
   {
    "id": "4c34c0ea1197",
-   "rank": 30,
-   "spreadRank": 418,
+   "rank": 29,
+   "spreadRank": 412,
    "shape": "a = b + c · d · Transpose(d)",
    "latex": "a = b + c \\cdot d \\cdot d^{\\top}",
    "skeleton": "(Equal ?0 (Add ?1 (Multiply ?2 ?3 (Transpose ?3))))",
-   "score": 48.8,
+   "score": 48.81,
    "spread": 6.34,
-   "bits": 30.79,
+   "bits": 30.8,
    "opCount": 4,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -6168,14 +6154,14 @@
   },
   {
    "id": "9596cc9168ae",
-   "rank": 31,
-   "spreadRank": 279,
+   "rank": 30,
+   "spreadRank": 274,
    "shape": "da/db = −dc/dd",
    "latex": "\\frac{da}{db} = -\\frac{dc}{dd}",
    "skeleton": "(Equal (Derivative ?0 ?1) (Negate (Derivative ?2 ?3)))",
    "score": 48.68,
    "spread": 6.34,
-   "bits": 30.72,
+   "bits": 30.71,
    "opCount": 4,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -6347,12 +6333,12 @@
   },
   {
    "id": "f4c7898e2c8d",
-   "rank": 32,
-   "spreadRank": 217,
+   "rank": 31,
+   "spreadRank": 214,
    "shape": "a = b · c / (d · e + 1)",
    "latex": "a = \\frac{b \\cdot c}{d \\cdot e + 1}",
    "skeleton": "(Equal ?0 (Divide (Multiply ?1 ?2) (Add (Multiply ?3 ?4) 1)))",
-   "score": 48.59,
+   "score": 48.6,
    "spread": 7.92,
    "bits": 30.66,
    "opCount": 5,
@@ -6457,14 +6443,14 @@
   },
   {
    "id": "84b8d95bf8d4",
-   "rank": 33,
-   "spreadRank": 190,
+   "rank": 32,
+   "spreadRank": 187,
    "shape": "1 / a · Sum(b^c, Tuple(d, 1, a))",
    "latex": "\\frac{1}{a} \\cdot \\sum_{d = 1}^{a} b^{c}",
    "skeleton": "(Multiply (Divide 1 ?0) (Sum (Power ?1 ?2) (Tuple ?3 1 ?0)))",
-   "score": 48.4,
+   "score": 48.41,
    "spread": 7.92,
-   "bits": 45.34,
+   "bits": 45.35,
    "opCount": 5,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -6563,21 +6549,21 @@
       ],
       "url": "https://en.wikipedia.org/wiki/Central_limit_theorem_for_directional_statistics"
      },
-     "coverage": 44,
+     "coverage": 38,
      "via": null
     }
    ]
   },
   {
    "id": "f341e70c8fb1",
-   "rank": 34,
-   "spreadRank": 181,
+   "rank": 33,
+   "spreadRank": 178,
    "shape": "a · db/dc + b · da/dc",
    "latex": "a \\cdot \\frac{db}{dc} + b \\cdot \\frac{da}{dc}",
    "skeleton": "(Add (Multiply ?0 (Derivative ?1 ?2)) (Multiply ?1 (Derivative ?0 ?2)))",
-   "score": 47.9,
+   "score": 47.92,
    "spread": 7.92,
-   "bits": 39.65,
+   "bits": 39.67,
    "opCount": 5,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -6699,14 +6685,14 @@
   },
   {
    "id": "3dc67bcf1712",
-   "rank": 35,
-   "spreadRank": 95,
+   "rank": 34,
+   "spreadRank": 92,
    "shape": "a · (b + −c) · Transpose(b + −c)",
    "latex": "a \\cdot \\left(b - c\\right) \\cdot \\left(b - c\\right)^{\\top}",
    "skeleton": "(Multiply ?0 (Add ?1 (Negate ?2)) (Transpose (Add ?1 (Negate ?2))))",
-   "score": 47.87,
+   "score": 47.89,
    "spread": 9.51,
-   "bits": 41.47,
+   "bits": 41.48,
    "opCount": 6,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -6790,8 +6776,8 @@
   },
   {
    "id": "aa8fd1ae3799",
-   "rank": 36,
-   "spreadRank": 162,
+   "rank": 35,
+   "spreadRank": 158,
    "shape": "a = b + −c + −d + −e",
    "latex": "a = b - c - d - e",
    "skeleton": "(Equal ?0 (Add ?1 (Negate ?2) (Negate ?3) (Negate ?4)))",
@@ -7023,8 +7009,8 @@
   },
   {
    "id": "2c6bc30e01c2",
-   "rank": 37,
-   "spreadRank": 168,
+   "rank": 36,
+   "spreadRank": 165,
    "shape": "Tanh((a + −b) / c) + 1",
    "latex": "\\tanh\\left(\\frac{a - b}{c}\\right) + 1",
    "skeleton": "(Add (Tanh (Divide (Add ?0 (Negate ?1)) ?2)) 1)",
@@ -7176,14 +7162,14 @@
   },
   {
    "id": "d6433146bdb4",
-   "rank": 38,
+   "rank": 37,
    "spreadRank": 36,
    "shape": "√(−a^2 + 1)",
    "latex": "\\sqrt{1 - a^{2}}",
    "skeleton": "(Sqrt (Add (Negate (Power ?0 2)) 1))",
    "score": 47.19,
    "spread": 11.23,
-   "bits": 33.74,
+   "bits": 33.73,
    "opCount": 4,
    "fieldCount": 6,
    "disciplineCount": 3,
@@ -7481,14 +7467,14 @@
   },
   {
    "id": "0fc039b3eaaa",
-   "rank": 39,
-   "spreadRank": 331,
+   "rank": 38,
+   "spreadRank": 326,
    "shape": "da/db = c · a · −d",
    "latex": "\\frac{da}{db} = -c \\cdot a \\cdot d",
    "skeleton": "(Equal (Derivative ?0 ?1) (Multiply ?2 ?0 (Negate ?3)))",
-   "score": 46.22,
+   "score": 46.23,
    "spread": 6.34,
-   "bits": 29.16,
+   "bits": 29.17,
    "opCount": 4,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -7630,8 +7616,8 @@
   },
   {
    "id": "6c2df20f6741",
-   "rank": 40,
-   "spreadRank": 441,
+   "rank": 39,
+   "spreadRank": 435,
    "shape": "Sum(a · b^c, Tuple(d, 1, e))",
    "latex": "\\sum_{d = 1}^{e} a \\cdot b^{c}",
    "skeleton": "(Sum (Multiply ?0 (Power ?1 ?2)) (Tuple ?3 1 ?4))",
@@ -7721,8 +7707,8 @@
   },
   {
    "id": "5c4bbafdb87d",
-   "rank": 41,
-   "spreadRank": 236,
+   "rank": 40,
+   "spreadRank": 232,
    "shape": "Abs(∇a) · Abs(∇b)",
    "latex": "\\left|\\nabla a\\right| \\cdot \\left|\\nabla b\\right|",
    "skeleton": "(Multiply (Abs (Grad ?0)) (Abs (Grad ?1)))",
@@ -7812,14 +7798,14 @@
   },
   {
    "id": "8809d491f7c1",
-   "rank": 42,
-   "spreadRank": 135,
+   "rank": 41,
+   "spreadRank": 131,
    "shape": "(a + −b) · 1 / c",
    "latex": "\\left(a - b\\right) \\cdot \\frac{1}{c}",
    "skeleton": "(Multiply (Add ?0 (Negate ?1)) (Divide 1 ?2))",
-   "score": 45.29,
+   "score": 45.3,
    "spread": 8,
-   "bits": 24.93,
+   "bits": 24.94,
    "opCount": 4,
    "fieldCount": 3,
    "disciplineCount": 3,
@@ -8000,8 +7986,8 @@
   },
   {
    "id": "13d9a141b3d3",
-   "rank": 43,
-   "spreadRank": 85,
+   "rank": 42,
+   "spreadRank": 83,
    "shape": "a + b · c · −(2 / (d + −2))",
    "latex": "a - b \\cdot c \\cdot \\frac{2}{d - 2}",
    "skeleton": "(Add ?0 (Multiply ?1 ?2 (Negate (Divide 2 (Add ?3 (Negate 2))))))",
@@ -8101,14 +8087,14 @@
   },
   {
    "id": "c7d84b2c7a9b",
-   "rank": 44,
-   "spreadRank": 419,
+   "rank": 43,
+   "spreadRank": 413,
    "shape": "a = b(Prime(c), Prime(d))",
    "latex": "a = b\\left(c', d'\\right)",
    "skeleton": "(Equal ?0 (Apply ?1 (Prime ?2) (Prime ?3)))",
-   "score": 44.88,
+   "score": 44.84,
    "spread": 6.34,
-   "bits": 36.67,
+   "bits": 36.64,
    "opCount": 4,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -8192,14 +8178,14 @@
   },
   {
    "id": "c2c803ed4a93",
-   "rank": 45,
-   "spreadRank": 67,
+   "rank": 44,
+   "spreadRank": 65,
    "shape": "(−a + 1) / (−b + 1)",
    "latex": "\\frac{1 - a}{1 - b}",
    "skeleton": "(Divide (Add (Negate ?0) 1) (Add (Negate ?1) 1))",
    "score": 44.58,
    "spread": 10,
-   "bits": 33.28,
+   "bits": 33.27,
    "opCount": 5,
    "fieldCount": 3,
    "disciplineCount": 3,
@@ -8326,8 +8312,8 @@
   },
   {
    "id": "e731db6dd6bf",
-   "rank": 46,
-   "spreadRank": 64,
+   "rank": 45,
+   "spreadRank": 63,
    "shape": "a^2 · b^2 / c^2",
    "latex": "\\frac{a^{2} \\cdot b^{2}}{c^{2}}",
    "skeleton": "(Divide (Multiply (Power ?0 2) (Power ?1 2)) (Power ?2 2))",
@@ -8498,8 +8484,8 @@
   },
   {
    "id": "abefa7e6fa59",
-   "rank": 47,
-   "spreadRank": 417,
+   "rank": 46,
+   "spreadRank": 411,
    "shape": "a + −b + −c = 0",
    "latex": "a - b - c = 0",
    "skeleton": "(Equal (Add ?0 (Negate ?1) (Negate ?2)) 0)",
@@ -8589,8 +8575,8 @@
   },
   {
    "id": "ced2622860a5",
-   "rank": 48,
-   "spreadRank": 48,
+   "rank": 47,
+   "spreadRank": 47,
    "shape": "a · b^(c + −1)",
    "latex": "a \\cdot b^{c - 1}",
    "skeleton": "(Multiply ?0 (Power ?1 (Add ?2 (Negate 1))))",
@@ -8889,8 +8875,8 @@
   },
   {
    "id": "d32db3769037",
-   "rank": 49,
-   "spreadRank": 141,
+   "rank": 48,
+   "spreadRank": 137,
    "shape": "a = ∇b · −c",
    "latex": "a = -\\nabla b \\cdot c",
    "skeleton": "(Equal ?0 (Multiply (Grad ?1) (Negate ?2)))",
@@ -9068,14 +9054,14 @@
   },
   {
    "id": "b6220452069c",
-   "rank": 50,
-   "spreadRank": 296,
+   "rank": 49,
+   "spreadRank": 291,
    "shape": "a = b · c / (c + 1)",
    "latex": "a = b \\cdot \\frac{c}{c + 1}",
    "skeleton": "(Equal ?0 (Multiply ?1 (Divide ?2 (Add ?2 1))))",
-   "score": 43.5,
+   "score": 43.51,
    "spread": 6.34,
-   "bits": 27.44,
+   "bits": 27.45,
    "opCount": 4,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -9250,156 +9236,15 @@
    ]
   },
   {
-   "id": "3ab18393db61",
-   "rank": 51,
-   "spreadRank": 65,
-   "shape": "a = b · −c + d · e",
-   "latex": "a = d \\cdot e - b \\cdot c",
-   "skeleton": "(Equal ?0 (Add (Multiply ?1 (Negate ?2)) (Multiply ?3 ?4)))",
-   "score": 42.71,
-   "spread": 10,
-   "bits": 26.95,
-   "opCount": 5,
-   "fieldCount": 3,
-   "disciplineCount": 2,
-   "lawCount": 5,
-   "coverage": 1,
-   "quantities": null,
-   "sources": [
-    "arqmath",
-    "arxiv",
-    "wikipedia"
-   ],
-   "disciplines": [
-    {
-     "name": "Economics",
-     "divisions": [
-      "33"
-     ],
-     "fields": [
-      {
-       "name": "Mathematical Finance",
-       "laws": 1
-      }
-     ]
-    },
-    {
-     "name": "Physics",
-     "divisions": [
-      "53"
-     ],
-     "fields": [
-      {
-       "name": "Statistical Mechanics",
-       "laws": 1
-      }
-     ]
-    }
-   ],
-   "mathematics": [
-    {
-     "name": "Numerical analysis",
-     "laws": 2
-    }
-   ],
-   "unplaced": [],
-   "fields": [
-    {
-     "name": "Numerical analysis",
-     "laws": 2
-    },
-    {
-     "name": "Mathematical Finance",
-     "laws": 1
-    },
-    {
-     "name": "Statistical Mechanics",
-     "laws": 1
-    }
-   ],
-   "pair": [
-    "arxiv:2205.15232~27#0",
-    "arxiv:2311.17011~63"
-   ],
-   "roles": null,
-   "occurrences": [
-    {
-     "formula": "arXiv 2205.15232 — Biased random walk on random networks in presence of stochastic resetting Exact : equation 27",
-     "source": "arxiv",
-     "id": "2205.15232~27#0",
-     "field": "Statistical Mechanics",
-     "url": "https://arxiv.org/html/2205.15232v3#S3.EGx27",
-     "latex": "\\overline{J_{\\left(n , m - 1\\right) \\rightarrow \\left(n , m\\right)}^{\\mathrm{st} ,   \\mathrm{RW}}} \\equiv \\alpha \\overline{P_{n , m - 1}^{\\mathrm{st}}} - \\beta \\overline{P_{n , m}^{\\mathrm{st}}}",
-     "signature": null,
-     "variables": [],
-     "domain": null,
-     "coverage": 100,
-     "via": null
-    },
-    {
-     "formula": "arXiv 2311.17011 — Pricing and hedging for a sticky diffusion: equation 63",
-     "source": "arxiv",
-     "id": "2311.17011~63",
-     "field": "Mathematical Finance",
-     "url": "https://arxiv.org/html/2311.17011v4#S6.E63",
-     "latex": "\\epsilon_{\\mathrm{MP}} = \\left( \\text{Premium in Model}  i \\right) - (\\text{APP} )  \\text{price}",
-     "signature": null,
-     "variables": [],
-     "domain": null,
-     "coverage": 100,
-     "via": null
-    },
-    {
-     "formula": "Explicit algebraic stress model: formula 3 (An example)",
-     "source": "wikipedia",
-     "id": "Explicit_algebraic_stress_model~3",
-     "field": "Numerical analysis",
-     "url": "https://en.wikipedia.org/w/index.php?title=Explicit_algebraic_stress_model&oldid=1392254733",
-     "latex": "T_{i j}^{\\left(2\\right)} = s_{i k} w_{k j} - w_{i k} s_{k j}",
-     "signature": null,
-     "variables": [],
-     "domain": null,
-     "coverage": 100,
-     "via": null
-    },
-    {
-     "formula": "Math.SE thread 1654800: question 1654800",
-     "source": "arqmath",
-     "id": "15305745",
-     "field": null,
-     "url": "https://math.stackexchange.com/q/1654800",
-     "latex": "A = u g - v h",
-     "signature": null,
-     "variables": [],
-     "domain": null,
-     "coverage": 100,
-     "via": null
-    },
-    {
-     "formula": "Mesh generation: formula 8 (Hyperbolic schemes)",
-     "source": "wikipedia",
-     "id": "Mesh_generation~8",
-     "field": "Numerical analysis",
-     "url": "https://en.wikipedia.org/w/index.php?title=Mesh_generation&oldid=1388826430",
-     "latex": "x_{\\xi} y_{\\eta} - x_{\\eta} y_{\\xi} = I",
-     "signature": null,
-     "variables": [],
-     "domain": null,
-     "coverage": 100,
-     "via": null
-    }
-   ]
-  },
-  {
    "id": "441a65e8082c",
-   "rank": 52,
-   "spreadRank": 202,
+   "rank": 50,
+   "spreadRank": 199,
    "shape": "(a · b + 1) / (c · b + 1)",
    "latex": "\\frac{a \\cdot b + 1}{c \\cdot b + 1}",
    "skeleton": "(Divide (Add (Multiply ?0 ?1) 1) (Add (Multiply ?2 ?1) 1))",
-   "score": 42.2,
+   "score": 42.21,
    "spread": 7.92,
-   "bits": 34.75,
+   "bits": 34.76,
    "opCount": 5,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -9492,8 +9337,8 @@
   },
   {
    "id": "343df0f99659",
-   "rank": 53,
-   "spreadRank": 99,
+   "rank": 51,
+   "spreadRank": 97,
    "shape": "a^2 + b^2 + c^2",
    "latex": "a^{2} + b^{2} + c^{2}",
    "skeleton": "(Add (Power ?0 2) (Power ?1 2) (Power ?2 2))",
@@ -9826,8 +9671,8 @@
   },
   {
    "id": "fa73a0653da9",
-   "rank": 54,
-   "spreadRank": 158,
+   "rank": 52,
+   "spreadRank": 154,
    "shape": "a · Sum(b(c), Tuple(d, 1, e))",
    "latex": "a \\cdot \\sum_{d = 1}^{e} b\\left(c\\right)",
    "skeleton": "(Multiply ?0 (Sum (Apply ?1 ?2) (Tuple ?3 1 ?4)))",
@@ -9946,8 +9791,8 @@
   },
   {
    "id": "8d731faef372",
-   "rank": 55,
-   "spreadRank": 52,
+   "rank": 53,
+   "spreadRank": 51,
    "shape": "a · Abs(b + −c)",
    "latex": "a \\cdot \\left|b - c\\right|",
    "skeleton": "(Multiply ?0 (Abs (Add ?1 (Negate ?2))))",
@@ -10228,14 +10073,14 @@
   },
   {
    "id": "7de5e51341a5",
-   "rank": 56,
+   "rank": 54,
    "spreadRank": 16,
    "shape": "(a(b + c) + −a(b)) / c",
    "latex": "\\frac{a\\left(b + c\\right) - a\\left(b\\right)}{c}",
    "skeleton": "(Divide (Add (Apply ?0 (Add ?1 ?2)) (Negate (Apply ?0 ?1))) ?2)",
-   "score": 41.42,
+   "score": 41.4,
    "spread": 13.93,
-   "bits": 35.08,
+   "bits": 35.07,
    "opCount": 6,
    "fieldCount": 4,
    "disciplineCount": 2,
@@ -10500,8 +10345,8 @@
   },
   {
    "id": "35a8c0e6c33d",
-   "rank": 57,
-   "spreadRank": 373,
+   "rank": 55,
+   "spreadRank": 368,
    "shape": "da/db = c · −d",
    "latex": "\\frac{da}{db} = -c \\cdot d",
    "skeleton": "(Equal (Derivative ?0 ?1) (Multiply ?2 (Negate ?3)))",
@@ -10616,12 +10461,12 @@
   },
   {
    "id": "38ab2a910a7e",
-   "rank": 58,
-   "spreadRank": 154,
+   "rank": 56,
+   "spreadRank": 150,
    "shape": "a = b / (−c + 1)",
    "latex": "a = \\frac{b}{1 - c}",
    "skeleton": "(Equal ?0 (Divide ?1 (Add (Negate ?2) 1)))",
-   "score": 41.16,
+   "score": 41.15,
    "spread": 8,
    "bits": 25.97,
    "opCount": 4,
@@ -10741,14 +10586,14 @@
   },
   {
    "id": "5c14e76b503b",
-   "rank": 59,
-   "spreadRank": 54,
+   "rank": 57,
+   "spreadRank": 53,
    "shape": "a^b / (c^b + a^b)",
    "latex": "\\frac{a^{b}}{c^{b} + a^{b}}",
    "skeleton": "(Divide (Power ?0 ?1) (Add (Power ?2 ?1) (Power ?0 ?1)))",
-   "score": 40.85,
+   "score": 40.87,
    "spread": 10,
-   "bits": 36.63,
+   "bits": 36.64,
    "opCount": 5,
    "fieldCount": 3,
    "disciplineCount": 2,
@@ -11174,14 +11019,14 @@
   },
   {
    "id": "b7c9138d23a1",
-   "rank": 60,
-   "spreadRank": 344,
+   "rank": 58,
+   "spreadRank": 339,
    "shape": "a · Integrate(b^2, Tuple(c, 0, d))",
    "latex": "a \\cdot \\int_{0}^{d} b^{2} \\, dc",
    "skeleton": "(Multiply ?0 (Integrate (Power ?1 2) (Tuple ?2 0 ?3)))",
-   "score": 40.79,
+   "score": 40.8,
    "spread": 6.34,
-   "bits": 41.99,
+   "bits": 42,
    "opCount": 4,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -11284,175 +11129,15 @@
    ]
   },
   {
-   "id": "54e975f3ce30",
-   "rank": 61,
-   "spreadRank": 147,
-   "shape": "a · b^c + d^c",
-   "latex": "a \\cdot b^{c} + d^{c}",
-   "skeleton": "(Add (Multiply ?0 (Power ?1 ?2)) (Power ?3 ?2))",
-   "score": 40.54,
-   "spread": 8,
-   "bits": 26.28,
-   "opCount": 4,
-   "fieldCount": 3,
-   "disciplineCount": 3,
-   "lawCount": 4,
-   "coverage": 0.54,
-   "quantities": null,
-   "sources": [
-    "arxiv",
-    "biomodels",
-    "mathmoddb"
-   ],
-   "disciplines": [
-    {
-     "name": "Biology",
-     "divisions": [
-      "57"
-     ],
-     "fields": [
-      {
-       "name": "Systems biology",
-       "laws": 2
-      }
-     ]
-    },
-    {
-     "name": "Economics",
-     "divisions": [
-      "33"
-     ],
-     "fields": [
-      {
-       "name": "Theoretical Economics",
-       "laws": 1
-      }
-     ]
-    },
-    {
-     "name": "Health",
-     "divisions": [
-      "61"
-     ],
-     "fields": [
-      {
-       "name": "Pharmacodynamics",
-       "laws": 1
-      }
-     ]
-    }
-   ],
-   "mathematics": [],
-   "unplaced": [],
-   "fields": [
-    {
-     "name": "Systems biology",
-     "laws": 2
-    },
-    {
-     "name": "Pharmacodynamics",
-     "laws": 1
-    },
-    {
-     "name": "Theoretical Economics",
-     "laws": 1
-    }
-   ],
-   "pair": [
-    "arxiv:2308.10359~62",
-    "mathmoddb:Q6775838"
-   ],
-   "roles": null,
-   "occurrences": [
-    {
-     "formula": "arXiv 2308.10359 — Central Bank Digital Currency with Collateral-constrained Banks: equation 62",
-     "source": "arxiv",
-     "id": "2308.10359~62",
-     "field": "Theoretical Economics",
-     "url": "https://arxiv.org/html/2308.10359v7#A2.EGx59",
-     "latex": "z_{t + 1} \\left(m_{t + 1} , n_{t + 1}\\right) = \\left(\\lambda m_{t + 1}^{1 - \\epsilon} + n_{t + 1}^{1 - \\epsilon}\\right)^{\\frac{1}{1 - \\epsilon}}",
-     "signature": null,
-     "variables": [],
-     "domain": null,
-     "coverage": 56,
-     "via": {
-      "slot": "c",
-      "latex": "1 - \\epsilon"
-     }
-    },
-    {
-     "formula": "Hill dose-response equation",
-     "source": "mathmoddb",
-     "id": "Q6775838",
-     "field": "pharmacodynamics",
-     "url": "https://portal.mardi4nfdi.de/wiki/Hill_dose-response_equation",
-     "latex": "E = \\frac{E_{m a x} c_{D}^{n_{H}}}{E C_{50}^{n_{H}} + c_{D}^{n_{H}}}",
-     "signature": null,
-     "variables": [
-      {
-       "sym": "E",
-       "label": "observed response"
-      },
-      {
-       "sym": "'E_m<space>a<space>x'",
-       "label": "maximal response"
-      },
-      {
-       "sym": "c_D",
-       "label": "drug concentration"
-      },
-      {
-       "sym": "n_H",
-       "label": "Hill coefficient"
-      }
-     ],
-     "domain": null,
-     "coverage": 53,
-     "via": null
-    },
-    {
-     "formula": "Peterson2010 - Integrated calcium homeostasis and bone remodelling: T68",
-     "source": "biomodels",
-     "id": "BIOMD0000000613#137",
-     "field": "Systems biology",
-     "url": "https://www.biomodels.org/BIOMD0000000613",
-     "latex": "\\mathrm{T68} = \\frac{\\mathrm{T66} \\cdot \\mathrm{C4}^{\\mathrm{AlphOHgam}}}{\\mathrm{T67}^{\\mathrm{AlphOHgam}} \\cdot \\mathrm{PO4inhPTH} + \\mathrm{C4}^{\\mathrm{AlphOHgam}}}",
-     "signature": null,
-     "variables": [],
-     "domain": null,
-     "coverage": 53,
-     "via": null
-    },
-    {
-     "formula": "Smith2011 - Three Stage Innate Immune Response to a Pneumococcal Lung Infection: f_P_M_A",
-     "source": "biomodels",
-     "id": "BIOMD0000000924#22",
-     "field": "Systems biology",
-     "url": "https://www.biomodels.org/BIOMD0000000924",
-     "latex": "f_{\\mathrm{P\\_M\\_A}} = \\frac{n^{x} \\cdot M_{\\mathrm{Astar}}}{\\mathrm{Pneumococci}_{\\mathrm{\\_\\_P}}^{x} + n^{x} \\cdot M_{\\mathrm{Astar}}}",
-     "signature": null,
-     "variables": [
-      {
-       "sym": "Pneumococci___P",
-       "label": "concentration of an entity pool (Pneumococci  (P))"
-      }
-     ],
-     "domain": null,
-     "coverage": 53,
-     "via": null
-    }
-   ]
-  },
-  {
    "id": "645df335fde1",
-   "rank": 62,
-   "spreadRank": 264,
+   "rank": 59,
+   "spreadRank": 259,
    "shape": "a · b · c / (d · e + 1)",
    "latex": "\\frac{a \\cdot b \\cdot c}{d \\cdot e + 1}",
    "skeleton": "(Divide (Multiply ?0 ?1 ?2) (Add (Multiply ?3 ?4) 1))",
    "score": 40.24,
    "spread": 6.34,
-   "bits": 26.54,
+   "bits": 26.55,
    "opCount": 4,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -11712,8 +11397,8 @@
   },
   {
    "id": "b3015f842d19",
-   "rank": 63,
-   "spreadRank": 109,
+   "rank": 60,
+   "spreadRank": 107,
    "shape": "Sum(a, Tuple(b, 1, c + −1))",
    "latex": "\\sum_{b = 1}^{c - 1} a",
    "skeleton": "(Sum ?0 (Tuple ?1 1 (Add ?2 (Negate 1))))",
@@ -11858,14 +11543,14 @@
   },
   {
    "id": "d6ca4434dca5",
-   "rank": 64,
-   "spreadRank": 334,
+   "rank": 61,
+   "spreadRank": 329,
    "shape": "a = b · (c · d + 1)",
    "latex": "a = b \\cdot \\left(c \\cdot d + 1\\right)",
    "skeleton": "(Equal ?0 (Multiply ?1 (Add (Multiply ?2 ?3) 1)))",
-   "score": 39.72,
+   "score": 39.73,
    "spread": 6.34,
-   "bits": 25.06,
+   "bits": 25.07,
    "opCount": 4,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -11972,8 +11657,8 @@
   },
   {
    "id": "1f7af469a4bd",
-   "rank": 65,
-   "spreadRank": 138,
+   "rank": 62,
+   "spreadRank": 134,
    "shape": "Sum(a · b(c, d), Tuple(e, 1, f))",
    "latex": "\\sum_{e = 1}^{f} a \\cdot b\\left(c, d\\right)",
    "skeleton": "(Sum (Multiply ?0 (Apply ?1 ?2 ?3)) (Tuple ?4 1 ?5))",
@@ -12132,15 +11817,344 @@
    ]
   },
   {
+   "id": "c5c48b55d14a",
+   "rank": 63,
+   "spreadRank": 94,
+   "shape": "a = b · c / (d + b)",
+   "latex": "a = \\frac{b \\cdot c}{d + b}",
+   "skeleton": "(Equal ?0 (Divide (Multiply ?1 ?2) (Add ?3 ?1)))",
+   "score": 39.05,
+   "spread": 9.29,
+   "bits": 24.64,
+   "opCount": 4,
+   "fieldCount": 4,
+   "disciplineCount": 2,
+   "lawCount": 67,
+   "coverage": 1,
+   "quantities": null,
+   "sources": [
+    "arxiv",
+    "biomodels",
+    "mathmoddb"
+   ],
+   "disciplines": [
+    {
+     "name": "Biology",
+     "divisions": [
+      "57"
+     ],
+     "fields": [
+      {
+       "name": "Systems biology",
+       "laws": 64
+      },
+      {
+       "name": "Enzyme kinetics",
+       "laws": 1
+      },
+      {
+       "name": "Molecular Networks",
+       "laws": 1
+      }
+     ]
+    },
+    {
+     "name": "Health",
+     "divisions": [
+      "61"
+     ],
+     "fields": [
+      {
+       "name": "Pharmacodynamics",
+       "laws": 1
+      }
+     ]
+    }
+   ],
+   "mathematics": [],
+   "unplaced": [],
+   "fields": [
+    {
+     "name": "Systems biology",
+     "laws": 64
+    },
+    {
+     "name": "Enzyme kinetics",
+     "laws": 1
+    },
+    {
+     "name": "Molecular Networks",
+     "laws": 1
+    },
+    {
+     "name": "Pharmacodynamics",
+     "laws": 1
+    }
+   ],
+   "pair": [
+    "mathmoddb:Q6775841",
+    "arxiv:2504.03684~5"
+   ],
+   "roles": null,
+   "occurrences": [
+    {
+     "formula": "Emax equation",
+     "source": "mathmoddb",
+     "id": "Q6775841",
+     "field": "pharmacodynamics",
+     "url": "https://portal.mardi4nfdi.de/wiki/Emax_equation",
+     "latex": "E = \\frac{E_{m a x} c_{D}}{E C_{50} + c_{D}}",
+     "signature": null,
+     "variables": [
+      {
+       "sym": "E",
+       "label": "observed response"
+      },
+      {
+       "sym": "c_D",
+       "label": "drug concentration"
+      },
+      {
+       "sym": "'E_m<space>a<space>x'",
+       "label": "maximal response"
+      }
+     ],
+     "domain": null,
+     "coverage": 100,
+     "via": null
+    },
+    {
+     "formula": "arXiv 2504.03684 — Deterministic and Stochastic Models in Enzyme Kinetics: equation 5",
+     "source": "arxiv",
+     "id": "2504.03684~5",
+     "field": "Molecular Networks",
+     "url": "https://arxiv.org/html/2504.03684v1#S3.Ex2",
+     "latex": "v = \\frac{V_{max} \\left[S\\right]}{K_{M} + \\left[S\\right]}",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 100,
+     "via": null
+    },
+    {
+     "formula": "Schoeberl2002 - EGF MAPK: rate of v36",
+     "source": "biomodels",
+     "id": "BIOMD0000000019#35",
+     "field": "Systems biology",
+     "url": "https://www.biomodels.org/BIOMD0000000019",
+     "latex": "v_{\\mathrm{v36}} = \\frac{\\mathrm{Vm36} \\cdot \\mathrm{x40}}{\\mathrm{Km36} + \\mathrm{x40}}",
+     "signature": null,
+     "variables": [
+      {
+       "sym": "v_v36",
+       "label": "rate of reaction"
+      },
+      {
+       "sym": "x40",
+       "label": "amount of an entity pool (Shc*)"
+      }
+     ],
+     "domain": null,
+     "coverage": 100,
+     "via": null
+    },
+    {
+     "formula": "Oxhamre2005_Ca_oscillation: rate of Jpump",
+     "source": "biomodels",
+     "id": "BIOMD0000000047#2",
+     "field": "Systems biology",
+     "url": "https://www.biomodels.org/BIOMD0000000047",
+     "latex": "v_{\\mathrm{Jpump}} = \\frac{\\mathrm{Fpump}_{0} \\cdot \\mathrm{Ca}_{\\mathrm{Cyt}}}{\\mathrm{Kpump} + \\mathrm{Ca}_{\\mathrm{Cyt}}}",
+     "signature": null,
+     "variables": [
+      {
+       "sym": "v_Jpump",
+       "label": "rate of reaction"
+      },
+      {
+       "sym": "Ca_Cyt",
+       "label": "concentration of an entity pool (Ca_Cyt)"
+      }
+     ],
+     "domain": null,
+     "coverage": 100,
+     "via": null
+    },
+    {
+     "formula": "Chen2004 - Cell Cycle Regulation: rate of Spindle formation",
+     "source": "biomodels",
+     "id": "BIOMD0000000056#97",
+     "field": "Systems biology",
+     "url": "https://www.biomodels.org/BIOMD0000000056",
+     "latex": "v_{\\mathrm{Spindle\\_formation}} = \\frac{\\mathrm{ksspn} \\cdot \\mathrm{CLB2}}{\\mathrm{Jspn} + \\mathrm{CLB2}}",
+     "signature": null,
+     "variables": [
+      {
+       "sym": "v_Spindle_formation",
+       "label": "rate of reaction"
+      },
+      {
+       "sym": "CLB2",
+       "label": "amount of an entity pool (CLB2)"
+      }
+     ],
+     "domain": null,
+     "coverage": 100,
+     "via": null
+    },
+    {
+     "formula": "Sneyd2002_IP3_Receptor: Phi3",
+     "source": "biomodels",
+     "id": "BIOMD0000000057#9",
+     "field": "Systems biology",
+     "url": "https://www.biomodels.org/BIOMD0000000057",
+     "latex": "\\mathrm{Phi3} = \\frac{\\mathrm{k3} \\cdot \\mathrm{L5}}{\\mathrm{L5} + c}",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 100,
+     "via": null
+    },
+    {
+     "formula": "Bindschadler2001_coupled_Ca_oscillators: Phi1_c1",
+     "source": "biomodels",
+     "id": "BIOMD0000000058#11",
+     "field": "Systems biology",
+     "url": "https://www.biomodels.org/BIOMD0000000058",
+     "latex": "\\mathrm{Phi1\\_c1} = \\frac{\\mathrm{r2} \\cdot \\mathrm{c1}}{\\mathrm{R1} + \\mathrm{c1}}",
+     "signature": null,
+     "variables": [
+      {
+       "sym": "c1",
+       "label": "concentration of an entity pool (Calcium ion Cell1)"
+      }
+     ],
+     "domain": null,
+     "coverage": 100,
+     "via": null
+    },
+    {
+     "formula": "Goldbeter2006_weightCycling: rate of Decrease of P",
+     "source": "biomodels",
+     "id": "BIOMD0000000079#6",
+     "field": "Systems biology",
+     "url": "https://www.biomodels.org/BIOMD0000000079",
+     "latex": "v_{\\mathrm{reaction\\_1}} = \\frac{V \\cdot P}{\\mathrm{Km} + P}",
+     "signature": null,
+     "variables": [
+      {
+       "sym": "v_reaction_1",
+       "label": "rate of reaction"
+      },
+      {
+       "sym": "P",
+       "label": "amount of an entity pool (P)"
+      }
+     ],
+     "domain": null,
+     "coverage": 100,
+     "via": null
+    },
+    {
+     "formula": "Hornberg2005_ERKcascade: rate of Receptor inactivation",
+     "source": "biomodels",
+     "id": "BIOMD0000000084#0",
+     "field": "Systems biology",
+     "url": "https://www.biomodels.org/BIOMD0000000084",
+     "latex": "v_{\\mathrm{v1}} = \\frac{\\mathrm{Vm1} \\cdot R}{\\mathrm{Km1} + R}",
+     "signature": null,
+     "variables": [
+      {
+       "sym": "v_v1",
+       "label": "rate of reaction"
+      },
+      {
+       "sym": "R",
+       "label": "amount of an entity pool (R)"
+      }
+     ],
+     "domain": null,
+     "coverage": 100,
+     "via": null
+    },
+    {
+     "formula": "Novak1993 - Cell cycle M-phase control: rate of cdc25 deactivation",
+     "source": "biomodels",
+     "id": "BIOMD0000000107#16",
+     "field": "Systems biology",
+     "url": "https://www.biomodels.org/BIOMD0000000107",
+     "latex": "v_{\\mathrm{R18}} = \\frac{\\mathrm{kbPPase} \\cdot \\mathrm{cdc25\\_p}}{K_{b} + \\mathrm{cdc25\\_p}}",
+     "signature": null,
+     "variables": [
+      {
+       "sym": "v_R18",
+       "label": "rate of reaction"
+      },
+      {
+       "sym": "cdc25_p",
+       "label": "concentration of an entity pool (phosphorylated cdc25)"
+      }
+     ],
+     "domain": null,
+     "coverage": 100,
+     "via": null
+    },
+    {
+     "formula": "Novak2001_FissionYeast_CellCycle: rate of slp1 inactivation",
+     "source": "biomodels",
+     "id": "BIOMD0000000111#10",
+     "field": "Systems biology",
+     "url": "https://www.biomodels.org/BIOMD0000000111",
+     "latex": "v_{\\mathrm{R11}} = \\frac{\\mathrm{k8} \\cdot \\mathrm{slp1}}{\\mathrm{J8} + \\mathrm{slp1}}",
+     "signature": null,
+     "variables": [
+      {
+       "sym": "v_R11",
+       "label": "rate of reaction"
+      },
+      {
+       "sym": "slp1",
+       "label": "amount of an entity pool (slp1)"
+      }
+     ],
+     "domain": null,
+     "coverage": 100,
+     "via": null
+    },
+    {
+     "formula": "Clarke2006_Smad_signalling: rate of Dephosphorylation",
+     "source": "biomodels",
+     "id": "BIOMD0000000112#6",
+     "field": "Systems biology",
+     "url": "https://www.biomodels.org/BIOMD0000000112",
+     "latex": "v_{\\mathrm{reaction\\_7}} = \\frac{\\mathrm{Vmax7} \\cdot R_{\\mathrm{smad\\_P\\_nuc}}}{\\mathrm{K7} + R_{\\mathrm{smad\\_P\\_nuc}}}",
+     "signature": null,
+     "variables": [
+      {
+       "sym": "v_reaction_7",
+       "label": "rate of reaction"
+      },
+      {
+       "sym": "R_smad_P_nuc",
+       "label": "amount of an entity pool (R-Smad-P_nuc)"
+      }
+     ],
+     "domain": null,
+     "coverage": 100,
+     "via": null
+    }
+   ]
+  },
+  {
    "id": "6233a50384a2",
-   "rank": 66,
-   "spreadRank": 248,
+   "rank": 64,
+   "spreadRank": 243,
    "shape": "a = b · c / (d + c)",
    "latex": "a = b \\cdot \\frac{c}{d + c}",
    "skeleton": "(Equal ?0 (Multiply ?1 (Divide ?2 (Add ?3 ?2))))",
-   "score": 39.04,
+   "score": 39.05,
    "spread": 6.34,
-   "bits": 24.63,
+   "bits": 24.64,
    "opCount": 4,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -12423,8 +12437,8 @@
   },
   {
    "id": "5f8379594093",
-   "rank": 67,
-   "spreadRank": 260,
+   "rank": 65,
+   "spreadRank": 255,
    "shape": "a = −(b / c) + 1",
    "latex": "a = 1 - \\frac{b}{c}",
    "skeleton": "(Equal ?0 (Add (Negate (Divide ?1 ?2)) 1))",
@@ -12643,8 +12657,8 @@
   },
   {
    "id": "1022e11c4cae",
-   "rank": 68,
-   "spreadRank": 131,
+   "rank": 66,
+   "spreadRank": 128,
    "shape": "−a^2 / b^2",
    "latex": "\\frac{-a^{2}}{b^{2}}",
    "skeleton": "(Divide (Negate (Power ?0 2)) (Power ?1 2))",
@@ -12857,14 +12871,14 @@
   },
   {
    "id": "140fd4f9f7cc",
-   "rank": 69,
-   "spreadRank": 434,
+   "rank": 67,
+   "spreadRank": 428,
    "shape": "a · Integrate(b · c, Tuple(d, 0, e))",
    "latex": "a \\cdot \\int_{0}^{e} b \\cdot c \\, dd",
    "skeleton": "(Multiply ?0 (Integrate (Multiply ?1 ?2) (Tuple ?3 0 ?4)))",
    "score": 38.18,
    "spread": 6.34,
-   "bits": 36.34,
+   "bits": 36.35,
    "opCount": 4,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -12948,8 +12962,8 @@
   },
   {
    "id": "e44a6fe93235",
-   "rank": 70,
-   "spreadRank": 244,
+   "rank": 68,
+   "spreadRank": 239,
    "shape": "a = b + −c + −d",
    "latex": "a = b - c - d",
    "skeleton": "(Equal ?0 (Add ?1 (Negate ?2) (Negate ?3)))",
@@ -13293,14 +13307,14 @@
   },
   {
    "id": "e964846a80d4",
-   "rank": 71,
-   "spreadRank": 115,
+   "rank": 69,
+   "spreadRank": 112,
    "shape": "a = b · c · (d + e · f)",
    "latex": "a = b \\cdot c \\cdot \\left(d + e \\cdot f\\right)",
    "skeleton": "(Equal ?0 (Multiply ?1 ?2 (Add ?3 (Multiply ?4 ?5))))",
-   "score": 37.82,
+   "score": 37.83,
    "spread": 8,
-   "bits": 23.86,
+   "bits": 23.87,
    "opCount": 4,
    "fieldCount": 3,
    "disciplineCount": 2,
@@ -13719,14 +13733,14 @@
   },
   {
    "id": "fe2765b5d5f2",
-   "rank": 72,
-   "spreadRank": 127,
+   "rank": 70,
+   "spreadRank": 124,
    "shape": "a = b + c · d + e · f",
    "latex": "a = b + c \\cdot d + e \\cdot f",
    "skeleton": "(Equal ?0 (Add ?1 (Multiply ?2 ?3) (Multiply ?4 ?5)))",
-   "score": 37.82,
+   "score": 37.83,
    "spread": 8,
-   "bits": 23.86,
+   "bits": 23.87,
    "opCount": 4,
    "fieldCount": 3,
    "disciplineCount": 2,
@@ -13950,12 +13964,12 @@
   },
   {
    "id": "3ee57b4ac383",
-   "rank": 73,
-   "spreadRank": 117,
+   "rank": 71,
+   "spreadRank": 114,
    "shape": "a + b · c^2 + d · c",
    "latex": "a + b \\cdot c^{2} + d \\cdot c",
    "skeleton": "(Add ?0 (Multiply ?1 (Power ?2 2)) (Multiply ?3 ?2))",
-   "score": 37.81,
+   "score": 37.83,
    "spread": 8,
    "bits": 29.97,
    "opCount": 4,
@@ -14182,8 +14196,8 @@
   },
   {
    "id": "6ee804241b1b",
-   "rank": 74,
-   "spreadRank": 159,
+   "rank": 72,
+   "spreadRank": 155,
    "shape": "−Sum(a · b, Tuple(c, 1, d))",
    "latex": "-\\sum_{c = 1}^{d} a \\cdot b",
    "skeleton": "(Negate (Sum (Multiply ?0 ?1) (Tuple ?2 1 ?3)))",
@@ -14295,14 +14309,14 @@
   },
   {
    "id": "e811a4a93dea",
-   "rank": 75,
-   "spreadRank": 293,
+   "rank": 73,
+   "spreadRank": 289,
    "shape": "a · b / (c · d + 1)",
    "latex": "\\frac{a \\cdot b}{c \\cdot d + 1}",
    "skeleton": "(Divide (Multiply ?0 ?1) (Add (Multiply ?2 ?3) 1))",
-   "score": 37.63,
+   "score": 37.64,
    "spread": 6.34,
-   "bits": 24.93,
+   "bits": 24.94,
    "opCount": 4,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -14456,14 +14470,14 @@
   },
   {
    "id": "324b2e345659",
-   "rank": 76,
-   "spreadRank": 285,
+   "rank": 74,
+   "spreadRank": 280,
    "shape": "a = b · c + b · d",
    "latex": "a = b \\cdot c + b \\cdot d",
    "skeleton": "(Equal ?0 (Add (Multiply ?1 ?2) (Multiply ?1 ?3)))",
-   "score": 37.62,
+   "score": 37.63,
    "spread": 6.34,
-   "bits": 23.73,
+   "bits": 23.74,
    "opCount": 4,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -14606,8 +14620,8 @@
   },
   {
    "id": "49863d05a5b7",
-   "rank": 77,
-   "spreadRank": 324,
+   "rank": 75,
+   "spreadRank": 319,
    "shape": "a^2 · b^2 / 2",
    "latex": "\\frac{a^{2} \\cdot b^{2}}{2}",
    "skeleton": "(Divide (Multiply (Power ?0 2) (Power ?1 2)) 2)",
@@ -14732,8 +14746,8 @@
   },
   {
    "id": "4f9c557120d3",
-   "rank": 78,
-   "spreadRank": 273,
+   "rank": 76,
+   "spreadRank": 268,
    "shape": "a = b + −(c / d)",
    "latex": "a = b - \\frac{c}{d}",
    "skeleton": "(Equal ?0 (Add ?1 (Negate (Divide ?2 ?3))))",
@@ -14904,8 +14918,8 @@
   },
   {
    "id": "7664e3f838a1",
-   "rank": 79,
-   "spreadRank": 148,
+   "rank": 77,
+   "spreadRank": 144,
    "shape": "a = (b + −c) / 2",
    "latex": "a = \\frac{b - c}{2}",
    "skeleton": "(Equal ?0 (Divide (Add ?1 (Negate ?2)) 2))",
@@ -15056,12 +15070,12 @@
   },
   {
    "id": "66b2231ddead",
-   "rank": 80,
-   "spreadRank": 129,
+   "rank": 78,
+   "spreadRank": 126,
    "shape": "Exp(a · b) + −1",
    "latex": "e^{a \\cdot b} - 1",
    "skeleton": "(Add (Exp (Multiply ?0 ?1)) (Negate 1))",
-   "score": 36.15,
+   "score": 36.16,
    "spread": 8,
    "bits": 27.56,
    "opCount": 4,
@@ -15272,14 +15286,14 @@
   },
   {
    "id": "f5419fdf0987",
-   "rank": 81,
-   "spreadRank": 76,
+   "rank": 79,
+   "spreadRank": 74,
    "shape": "−Exp((a + −b) · −c)",
    "latex": "-e^{-\\left(a - b\\right) \\cdot c}",
    "skeleton": "(Negate (Exp (Multiply (Add ?0 (Negate ?1)) (Negate ?2))))",
-   "score": 36.08,
+   "score": 36.09,
    "spread": 9.51,
-   "bits": 34.14,
+   "bits": 34.15,
    "opCount": 6,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -15449,12 +15463,12 @@
   },
   {
    "id": "36a2da61778a",
-   "rank": 82,
-   "spreadRank": 428,
+   "rank": 80,
+   "spreadRank": 422,
    "shape": "(a + −1) · b^2",
    "latex": "\\left(a - 1\\right) \\cdot b^{2}",
    "skeleton": "(Multiply (Add ?0 (Negate 1)) (Power ?1 2))",
-   "score": 36.07,
+   "score": 36.08,
    "spread": 6.34,
    "bits": 29.69,
    "opCount": 4,
@@ -15540,14 +15554,14 @@
   },
   {
    "id": "75bb44c8aec6",
-   "rank": 83,
-   "spreadRank": 301,
+   "rank": 81,
+   "spreadRank": 296,
    "shape": "a · b · c / d^2",
    "latex": "a \\cdot \\frac{b \\cdot c}{d^{2}}",
    "skeleton": "(Multiply ?0 (Divide (Multiply ?1 ?2) (Power ?3 2)))",
-   "score": 35.83,
+   "score": 35.84,
    "spread": 6.34,
-   "bits": 26.94,
+   "bits": 26.95,
    "opCount": 4,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -15707,8 +15721,8 @@
   },
   {
    "id": "266e08f2ac7a",
-   "rank": 84,
-   "spreadRank": 274,
+   "rank": 82,
+   "spreadRank": 269,
    "shape": "Exp(−a · b^2)",
    "latex": "e^{-a \\cdot b^{2}}",
    "skeleton": "(Exp (Multiply (Negate ?0) (Power ?1 2)))",
@@ -15873,14 +15887,14 @@
   },
   {
    "id": "9973878bfa64",
-   "rank": 85,
-   "spreadRank": 53,
+   "rank": 83,
+   "spreadRank": 52,
    "shape": "a · (b + −c) / d",
    "latex": "a \\cdot \\frac{b - c}{d}",
    "skeleton": "(Multiply ?0 (Divide (Add ?1 (Negate ?2)) ?3))",
    "score": 35.7,
    "spread": 10.34,
-   "bits": 22.12,
+   "bits": 22.13,
    "opCount": 4,
    "fieldCount": 5,
    "disciplineCount": 3,
@@ -16051,12 +16065,12 @@
   },
   {
    "id": "76f9366912b5",
-   "rank": 86,
-   "spreadRank": 345,
+   "rank": 84,
+   "spreadRank": 340,
    "shape": "a · (−b + 1)^c",
    "latex": "a \\cdot \\left(1 - b\\right)^{c}",
    "skeleton": "(Multiply ?0 (Power (Add (Negate ?1) 1) ?2))",
-   "score": 35.41,
+   "score": 35.42,
    "spread": 6.34,
    "bits": 25.83,
    "opCount": 4,
@@ -16195,7 +16209,7 @@
   },
   {
    "id": "80cb359ca87b",
-   "rank": 87,
+   "rank": 85,
    "spreadRank": 37,
    "shape": "−Exp(a · −b)",
    "latex": "-e^{-a \\cdot b}",
@@ -16476,7 +16490,7 @@
      "signature": null,
      "variables": [],
      "domain": null,
-     "coverage": 12,
+     "coverage": 11,
      "via": null
     },
     {
@@ -16557,14 +16571,14 @@
   },
   {
    "id": "e0e95b7f0c02",
-   "rank": 88,
-   "spreadRank": 118,
+   "rank": 86,
+   "spreadRank": 115,
    "shape": "a = b + c · −d",
    "latex": "a = b - c \\cdot d",
    "skeleton": "(Equal ?0 (Add ?1 (Multiply ?2 (Negate ?3))))",
-   "score": 35.27,
+   "score": 35.28,
    "spread": 8,
-   "bits": 22.25,
+   "bits": 22.26,
    "opCount": 4,
    "fieldCount": 3,
    "disciplineCount": 2,
@@ -16825,14 +16839,14 @@
   },
   {
    "id": "d4151cd85cb5",
-   "rank": 89,
-   "spreadRank": 295,
+   "rank": 87,
+   "spreadRank": 290,
    "shape": "a = b · c + −d",
    "latex": "a = b \\cdot c - d",
    "skeleton": "(Equal ?0 (Add (Multiply ?1 ?2) (Negate ?3)))",
-   "score": 35.27,
+   "score": 35.28,
    "spread": 6.34,
-   "bits": 22.25,
+   "bits": 22.26,
    "opCount": 4,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -16973,14 +16987,14 @@
   },
   {
    "id": "a89f20a15e3e",
-   "rank": 90,
-   "spreadRank": 208,
+   "rank": 88,
+   "spreadRank": 205,
    "shape": "a + b · −c = d(b)",
    "latex": "a - b \\cdot c = d\\left(b\\right)",
    "skeleton": "(Equal (Add ?0 (Multiply ?1 (Negate ?2))) (Apply ?3 ?1))",
-   "score": 35.27,
+   "score": 35.28,
    "spread": 7.92,
-   "bits": 22.25,
+   "bits": 22.26,
    "opCount": 5,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -17082,14 +17096,14 @@
   },
   {
    "id": "e82d778be68d",
-   "rank": 91,
-   "spreadRank": 97,
+   "rank": 89,
+   "spreadRank": 95,
    "shape": "a = b · (c + d · e)",
    "latex": "a = b \\cdot \\left(c + d \\cdot e\\right)",
    "skeleton": "(Equal ?0 (Multiply ?1 (Add ?2 (Multiply ?3 ?4))))",
-   "score": 35.27,
+   "score": 35.28,
    "spread": 9.29,
-   "bits": 22.25,
+   "bits": 22.26,
    "opCount": 4,
    "fieldCount": 4,
    "disciplineCount": 2,
@@ -17410,14 +17424,14 @@
   },
   {
    "id": "e32734b866f4",
-   "rank": 92,
-   "spreadRank": 112,
+   "rank": 90,
+   "spreadRank": 109,
    "shape": "a = b · c + d · e",
    "latex": "a = b \\cdot c + d \\cdot e",
    "skeleton": "(Equal ?0 (Add (Multiply ?1 ?2) (Multiply ?3 ?4)))",
-   "score": 35.27,
+   "score": 35.28,
    "spread": 8,
-   "bits": 22.25,
+   "bits": 22.26,
    "opCount": 4,
    "fieldCount": 3,
    "disciplineCount": 2,
@@ -17736,8 +17750,8 @@
   },
   {
    "id": "83d8e1b0b7a7",
-   "rank": 93,
-   "spreadRank": 142,
+   "rank": 91,
+   "spreadRank": 138,
    "shape": "−∇·(a · ∇b)",
    "latex": "-\\nabla \\cdot \\left(a \\cdot \\nabla b\\right)",
    "skeleton": "(Negate (Div (Multiply ?0 (Grad ?1))))",
@@ -17951,14 +17965,14 @@
   },
   {
    "id": "b76aa7ebfecb",
-   "rank": 94,
-   "spreadRank": 433,
+   "rank": 92,
+   "spreadRank": 427,
    "shape": "a · b^c / d^c",
    "latex": "a \\cdot \\frac{b^{c}}{d^{c}}",
    "skeleton": "(Multiply ?0 (Divide (Power ?1 ?2) (Power ?3 ?2)))",
-   "score": 34.81,
+   "score": 34.82,
    "spread": 6.34,
-   "bits": 26.35,
+   "bits": 26.36,
    "opCount": 4,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -18042,14 +18056,14 @@
   },
   {
    "id": "b605ec1906ef",
-   "rank": 95,
-   "spreadRank": 346,
+   "rank": 93,
+   "spreadRank": 341,
    "shape": "a · b · Exp(c · d · −b)",
    "latex": "a \\cdot b \\cdot e^{-c \\cdot d \\cdot b}",
    "skeleton": "(Multiply ?0 ?1 (Exp (Multiply ?2 ?3 (Negate ?1))))",
-   "score": 34.77,
+   "score": 34.79,
    "spread": 6.34,
-   "bits": 28.62,
+   "bits": 28.63,
    "opCount": 4,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -18152,8 +18166,8 @@
   },
   {
    "id": "e639d66a912b",
-   "rank": 96,
-   "spreadRank": 60,
+   "rank": 94,
+   "spreadRank": 59,
    "shape": "Exp((a + −b) · −c)",
    "latex": "e^{-\\left(a - b\\right) \\cdot c}",
    "skeleton": "(Exp (Multiply (Add ?0 (Negate ?1)) (Negate ?2)))",
@@ -18438,14 +18452,14 @@
   },
   {
    "id": "41fca7c379f7",
-   "rank": 97,
-   "spreadRank": 90,
+   "rank": 95,
+   "spreadRank": 88,
    "shape": "a · Exp((b + −c) · −d)",
    "latex": "a \\cdot e^{-\\left(b - c\\right) \\cdot d}",
    "skeleton": "(Multiply ?0 (Exp (Multiply (Add ?1 (Negate ?2)) (Negate ?3))))",
-   "score": 34.56,
+   "score": 34.57,
    "spread": 9.51,
-   "bits": 34.14,
+   "bits": 34.15,
    "opCount": 6,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -18535,8 +18549,8 @@
   },
   {
    "id": "f77bbb444523",
-   "rank": 98,
-   "spreadRank": 98,
+   "rank": 96,
+   "spreadRank": 96,
    "shape": "Sum(a · b(c), Tuple(d, 1, e))",
    "latex": "\\sum_{d = 1}^{e} a \\cdot b\\left(c\\right)",
    "skeleton": "(Sum (Multiply ?0 (Apply ?1 ?2)) (Tuple ?3 1 ?4))",
@@ -18721,7 +18735,7 @@
      "signature": null,
      "variables": [],
      "domain": null,
-     "coverage": 22,
+     "coverage": 20,
      "via": null
     },
     {
@@ -18828,12 +18842,12 @@
   },
   {
    "id": "26a48fa601de",
-   "rank": 99,
-   "spreadRank": 250,
+   "rank": 97,
+   "spreadRank": 245,
    "shape": "a · b · (−(c / d) + 1)",
    "latex": "a \\cdot b \\cdot \\left(1 - \\frac{c}{d}\\right)",
    "skeleton": "(Multiply ?0 ?1 (Add (Negate (Divide ?2 ?3)) 1))",
-   "score": 34.49,
+   "score": 34.5,
    "spread": 6.34,
    "bits": 26.55,
    "opCount": 4,
@@ -19122,14 +19136,14 @@
   },
   {
    "id": "606fea8c3155",
-   "rank": 100,
-   "spreadRank": 130,
+   "rank": 98,
+   "spreadRank": 127,
    "shape": "a · b / (a · b + 1)",
    "latex": "\\frac{a \\cdot b}{a \\cdot b + 1}",
    "skeleton": "(Divide (Multiply ?0 ?1) (Add (Multiply ?0 ?1) 1))",
-   "score": 34.15,
+   "score": 34.16,
    "spread": 8,
-   "bits": 27.89,
+   "bits": 27.91,
    "opCount": 4,
    "fieldCount": 3,
    "disciplineCount": 2,
@@ -19339,9 +19353,293 @@
    ]
   },
   {
+   "id": "e0794fc5a378",
+   "rank": 99,
+   "spreadRank": 139,
+   "shape": "Abs(a + −b)^3",
+   "latex": "\\left|a - b\\right|^{3}",
+   "skeleton": "(Power (Abs (Add ?0 (Negate ?1))) 3)",
+   "score": 34.12,
+   "spread": 8,
+   "bits": 33.34,
+   "opCount": 4,
+   "fieldCount": 3,
+   "disciplineCount": 2,
+   "lawCount": 5,
+   "coverage": 0.29,
+   "quantities": null,
+   "sources": [
+    "arqmath",
+    "mathmoddb",
+    "wikipedia"
+   ],
+   "disciplines": [
+    {
+     "name": "Astronomy",
+     "divisions": [
+      "52"
+     ],
+     "fields": [
+      {
+       "name": "Celestial mechanics",
+       "laws": 1
+      }
+     ]
+    },
+    {
+     "name": "Physics",
+     "divisions": [
+      "53"
+     ],
+     "fields": [
+      {
+       "name": "Electromagnetism",
+       "laws": 1
+      }
+     ]
+    }
+   ],
+   "mathematics": [
+    {
+     "name": "Calculus",
+     "laws": 1
+    }
+   ],
+   "unplaced": [],
+   "fields": [
+    {
+     "name": "Calculus",
+     "laws": 1
+    },
+    {
+     "name": "Celestial mechanics",
+     "laws": 1
+    },
+    {
+     "name": "Electromagnetism",
+     "laws": 1
+    }
+   ],
+   "pair": [
+    "mathmoddb:Q6674575",
+    "wikipedia:Coulomb_constant~14"
+   ],
+   "roles": null,
+   "occurrences": [
+    {
+     "formula": "solar system equations of motion",
+     "source": "mathmoddb",
+     "id": "Q6674575",
+     "field": "celestial mechanics",
+     "url": "https://portal.mardi4nfdi.de/wiki/Solar_system_equations_of_motion",
+     "latex": "\\left(\\vec{a}\\right)_{j} = \\sum_{i \\ne j}^{n} G \\frac{M_{i}}{\\lvert \\left(\\vec{r}\\right)_{i} - \\left(\\vec{r}\\right)_{j}\\rvert ^{3}} \\left(\\left(\\vec{r}\\right)_{i} - \\left(\\vec{r}\\right)_{j}\\right)",
+     "signature": null,
+     "variables": [
+      {
+       "sym": "G",
+       "label": "gravitational constant"
+      }
+     ],
+     "domain": null,
+     "coverage": 39,
+     "via": null
+    },
+    {
+     "formula": "Coulomb constant: formula 14 (Deriving Gauss's law from Coulomb's law)",
+     "source": "wikipedia",
+     "id": "Coulomb_constant~14",
+     "field": "Electromagnetism",
+     "url": "https://en.wikipedia.org/w/index.php?title=Coulomb_constant&oldid=1382803616",
+     "latex": "\\mathbf{E} \\left(\\mathbf{r}\\right) = \\frac{1}{4 \\pi \\epsilon_{0}} \\int \\frac{\\rho \\left(\\mathbf{s}\\right) \\left(\\mathbf{r} - \\mathbf{s}\\right)}{\\lvert \\mathbf{r} - \\mathbf{s}\\rvert ^{3}} d^{3} \\mathbf{s}",
+     "signature": null,
+     "variables": [],
+     "domain": {
+      "primary": "Electromagnetism",
+      "tags": [
+       "Electromagnetism",
+       "Electrostatics",
+       "Force",
+       "Scientific laws"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Coulomb_constant"
+     },
+     "coverage": 22,
+     "via": null
+    },
+    {
+     "formula": "Gradient theorem: formula 7 (Example 3)",
+     "source": "wikipedia",
+     "id": "Gradient_theorem~7",
+     "field": "Calculus",
+     "url": "https://en.wikipedia.org/w/index.php?title=Gradient_theorem&oldid=1369459224",
+     "latex": "\\mathbf{F} \\left(\\mathbf{r}\\right) = k q \\sum_{i = 1}^{n} \\frac{Q_{i} \\left(\\mathbf{r} - \\mathbf{p}_{i}\\right)}{\\lvert \\mathbf{r} - \\mathbf{p}_{i}\\rvert ^{3}}",
+     "signature": null,
+     "variables": [],
+     "domain": {
+      "primary": "Calculus",
+      "tags": [
+       "Theorems in calculus"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Gradient_theorem"
+     },
+     "coverage": 27,
+     "via": null
+    },
+    {
+     "formula": "Gauss's law: formula 17 (Deriving Gauss's law from Coulomb's law)",
+     "source": "wikipedia",
+     "id": "Gauss's_law~17",
+     "field": null,
+     "url": "https://en.wikipedia.org/w/index.php?title=Gauss's_law&oldid=1391589816",
+     "latex": "\\mathbf{E} \\left(\\mathbf{r}\\right) = \\frac{1}{4 \\pi \\epsilon_{0}} \\int \\frac{\\rho \\left(\\mathbf{s}\\right) \\left(\\mathbf{r} - \\mathbf{s}\\right)}{\\lvert \\mathbf{r} - \\mathbf{s}\\rvert ^{3}} d^{3} \\mathbf{s}",
+     "signature": null,
+     "variables": [],
+     "domain": {
+      "primary": null,
+      "tags": [
+       "Carl Friedrich Gauss",
+       "Electromagnetism",
+       "Electrostatics",
+       "Maxwell's equations",
+       "Vector calculus"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Gauss's_law"
+     },
+     "coverage": 22,
+     "via": null
+    },
+    {
+     "formula": "Math.SE thread 1655828: question 1655828",
+     "source": "arqmath",
+     "id": "15306200",
+     "field": null,
+     "url": "https://math.stackexchange.com/q/1655828",
+     "latex": "\\mathbf{J} \\left(\\mathbf{l}\\right) \\times \\frac{\\mathbf{r} - \\mathbf{l}}{\\lvert \\mathbf{r} - \\mathbf{l}\\rvert ^{3}} = \\operatorname{Curl} \\left(\\frac{\\mathbf{J} \\left(\\mathbf{l}\\right)}{\\lvert \\mathbf{r} - \\mathbf{l}\\rvert }\\right)",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 26,
+     "via": null
+    }
+   ]
+  },
+  {
+   "id": "1da970a35439",
+   "rank": 100,
+   "spreadRank": 321,
+   "shape": "Abs(a)^2 / b · 2",
+   "latex": "\\frac{\\left|a\\right|^{2}}{b \\cdot 2}",
+   "skeleton": "(Divide (Power (Abs ?0) 2) (Multiply ?1 2))",
+   "score": 34.04,
+   "spread": 6.34,
+   "bits": 34.75,
+   "opCount": 4,
+   "fieldCount": 2,
+   "disciplineCount": 2,
+   "lawCount": 3,
+   "coverage": 0.24,
+   "quantities": null,
+   "sources": [
+    "arxiv",
+    "wikipedia"
+   ],
+   "disciplines": [
+    {
+     "name": "Biology",
+     "divisions": [
+      "57"
+     ],
+     "fields": [
+      {
+       "name": "Populations and Evolution",
+       "laws": 1
+      }
+     ]
+    },
+    {
+     "name": "Chemistry",
+     "divisions": [
+      "54"
+     ],
+     "fields": [
+      {
+       "name": "Chemical Physics",
+       "laws": 1
+      }
+     ]
+    }
+   ],
+   "mathematics": [],
+   "unplaced": [],
+   "fields": [
+    {
+     "name": "Chemical Physics",
+     "laws": 1
+    },
+    {
+     "name": "Populations and Evolution",
+     "laws": 1
+    }
+   ],
+   "pair": [
+    "arxiv:2404.08493~17",
+    "arxiv:2404.17506~70"
+   ],
+   "roles": null,
+   "occurrences": [
+    {
+     "formula": "arXiv 2404.08493 — Projected Augmented Waves PAW) motivated mixed basis sets for small molecules: equation 17",
+     "source": "arxiv",
+     "id": "2404.08493~17",
+     "field": "Chemical Physics",
+     "url": "https://arxiv.org/html/2404.08493v5#S3.E17",
+     "latex": "G_{l , m , \\sigma}^{\\mu} = \\frac{1}{\\mathcal{N}_{l}} \\exp  \\left(- \\frac{\\lvert \\left(\\mathbf{r} - \\mathbf{r}\\right)_{\\mu}\\rvert ^{2}}{2 \\sigma}\\right) \\lvert \\left(\\mathbf{r} - \\mathbf{r}\\right)_{\\mu}\\rvert ^{l} Y_{l m} \\left(\\hat{\\mathbf{r} - \\mathbf{r}_{\\mu}}\\right)",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 29,
+     "via": null
+    },
+    {
+     "formula": "arXiv 2404.17506 — Chemotaxis-inspired PDE model for airborne infectious disease transmission analy: equation 70",
+     "source": "arxiv",
+     "id": "2404.17506~70",
+     "field": "Populations and Evolution",
+     "url": "https://arxiv.org/html/2404.17506v2#S3.Ex18",
+     "latex": "\\chi_{M} \\int_{0}^{t} \\left\\Vert \\operatorname{Grad} s \\left(\\tau\\right)\\right\\Vert _{H} \\left\\Vert \\operatorname{Grad} i \\left(\\tau\\right)\\right\\Vert _{H} d \\tau \\leq \\frac{\\nu_{m}}{2} \\int_{0}^{t} \\left\\Vert \\operatorname{Grad} i \\left(\\tau\\right)\\right\\Vert _{H}^{2} d \\tau + \\frac{\\lvert \\chi_{M}\\rvert ^{2}}{2 \\nu_{m}} \\int_{0}^{t} \\left\\Vert \\operatorname{Grad} s \\left(\\tau\\right)\\right\\Vert _{H}^{2} d \\tau",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 20,
+     "via": null
+    },
+    {
+     "formula": "Equipartition theorem: formula 24 (Diatomic gases)",
+     "source": "wikipedia",
+     "id": "Equipartition_theorem~24",
+     "field": null,
+     "url": "https://en.wikipedia.org/w/index.php?title=Equipartition_theorem&oldid=1385822293",
+     "latex": "H = \\frac{\\lvert \\mathbf{p}_{1}\\rvert ^{2}}{2 m_{1}} + \\frac{\\lvert \\mathbf{p}_{2}\\rvert ^{2}}{2 m_{2}} + \\frac{1}{2} a q^{2}",
+     "signature": null,
+     "variables": [],
+     "domain": {
+      "primary": null,
+      "tags": [
+       "Laws of thermodynamics",
+       "Physics theorems",
+       "Statistical mechanics theorems"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Equipartition_theorem"
+     },
+     "coverage": 30,
+     "via": null
+    }
+   ]
+  },
+  {
    "id": "fe5bb5942acb",
-   "rank": 122,
-   "spreadRank": 69,
+   "rank": 120,
+   "spreadRank": 67,
    "shape": "Exp(a · −b) + −1",
    "latex": "e^{-a \\cdot b} - 1",
    "skeleton": "(Add (Exp (Multiply ?0 (Negate ?1))) (Negate 1))",
@@ -19462,12 +19760,12 @@
   },
   {
    "id": "c4c172939b42",
-   "rank": 145,
-   "spreadRank": 50,
+   "rank": 143,
+   "spreadRank": 49,
    "shape": "a · Exp(b · −c)",
    "latex": "a \\cdot e^{-b \\cdot c}",
    "skeleton": "(Multiply ?0 (Exp (Multiply ?1 (Negate ?2))))",
-   "score": 27.98,
+   "score": 27.99,
    "spread": 10.34,
    "bits": 23.92,
    "opCount": 4,
@@ -19757,15 +20055,292 @@
      "signature": null,
      "variables": [],
      "domain": null,
+     "coverage": 19,
+     "via": null
+    }
+   ]
+  },
+  {
+   "id": "447af17ee910",
+   "rank": 144,
+   "spreadRank": 100,
+   "shape": "Exp(a · (b + −c))",
+   "latex": "e^{a \\cdot \\left(b - c\\right)}",
+   "skeleton": "(Exp (Multiply ?0 (Add ?1 (Negate ?2))))",
+   "score": 27.93,
+   "spread": 9.29,
+   "bits": 24.75,
+   "opCount": 4,
+   "fieldCount": 4,
+   "disciplineCount": 2,
+   "lawCount": 12,
+   "coverage": 0.42,
+   "quantities": null,
+   "sources": [
+    "arxiv",
+    "biomodels",
+    "wikipedia"
+   ],
+   "disciplines": [
+    {
+     "name": "Economics",
+     "divisions": [
+      "33"
+     ],
+     "fields": [
+      {
+       "name": "Mathematical Finance",
+       "laws": 4
+      }
+     ]
+    },
+    {
+     "name": "Biology",
+     "divisions": [
+      "57"
+     ],
+     "fields": [
+      {
+       "name": "Systems biology",
+       "laws": 3
+      }
+     ]
+    }
+   ],
+   "mathematics": [
+    {
+     "name": "Numerical analysis",
+     "laws": 2
+    }
+   ],
+   "unplaced": [
+    {
+     "name": "Mathematical constant e",
+     "laws": 1
+    }
+   ],
+   "fields": [
+    {
+     "name": "Mathematical Finance",
+     "laws": 4
+    },
+    {
+     "name": "Systems biology",
+     "laws": 3
+    },
+    {
+     "name": "Numerical analysis",
+     "laws": 2
+    },
+    {
+     "name": "Mathematical constant e",
+     "laws": 1
+    }
+   ],
+   "pair": [
+    "biomodels:BIOMD0000000174#3",
+    "arxiv:2412.11264~12#4"
+   ],
+   "roles": null,
+   "occurrences": [
+    {
+     "formula": "Del_Conte_Zerial2008_Rab5_Rab7_cut_out_switch: rate law Sigmoid Activation",
+     "source": "biomodels",
+     "id": "BIOMD0000000174#3",
+     "field": "Systems biology",
+     "url": "https://www.biomodels.org/BIOMD0000000174",
+     "latex": "\\frac{\\mathrm{ke} \\cdot r}{1 + e^{\\left(\\mathrm{kg} - R\\right) \\cdot \\mathrm{kf}}}",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 54,
+     "via": null
+    },
+    {
+     "formula": "arXiv 2412.11264 — Simulation of square-root processes made simple applications to the Heston model: equation 12",
+     "source": "arxiv",
+     "id": "2412.11264~12#4",
+     "field": "Mathematical Finance",
+     "url": "https://arxiv.org/html/2412.11264v2#S1.EGx9",
+     "latex": "\\int_{s}^{t} \\int_{s}^{r} e^{b \\left(r - u\\right)} d Z_{s , u} d r = \\int_{s}^{t} Z_{s , u} e^{b \\left(t - u\\right)} d u",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 33,
+     "via": null
+    },
+    {
+     "formula": "Nazaret2009_TCA_RC_ATP: Jresp",
+     "source": "biomodels",
+     "id": "BIOMD0000000232#14",
+     "field": "Systems biology",
+     "url": "https://www.biomodels.org/BIOMD0000000232",
+     "latex": "\\mathrm{Jresp} = \\frac{\\mathrm{kresp} \\cdot \\frac{\\mathrm{Nt} - \\mathrm{NAD}}{K + \\mathrm{Nt} - \\mathrm{NAD}}}{1 + e^{a \\cdot \\left(\\mathrm{DeltaPsi} - \\mathrm{DeltaPsim}\\right)}}",
+     "signature": null,
+     "variables": [
+      {
+       "sym": "NAD",
+       "label": "concentration of an entity pool (NAD(+))"
+      }
+     ],
+     "domain": null,
+     "coverage": 29,
+     "via": null
+    },
+    {
+     "formula": "arXiv 2307.02178 — Non-Concave Utility Maximization with Transaction Costs: equation 104",
+     "source": "arxiv",
+     "id": "2307.02178~104#0",
+     "field": "Mathematical Finance",
+     "url": "https://arxiv.org/html/2307.02178v2#Sx1.EGx97",
+     "latex": "\\lim_{\\left(s , x , y , \\nu\\right) \\to  \\left(t , x_{0} , y_{0} , \\nu_{0}\\right)} F \\left(s , x , y , \\nu\\right) = e^{\\beta \\left(t - T\\right)} U \\left(K\\right)",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 23,
+     "via": null
+    },
+    {
+     "formula": "Discretization: formula 13 (Derivation)",
+     "source": "wikipedia",
+     "id": "Discretization~13#1",
+     "field": "Numerical analysis",
+     "url": "https://en.wikipedia.org/w/index.php?title=Discretization&oldid=1380663025",
+     "latex": "\\mathbf{x} \\left(t\\right)   = e^{\\mathbf{A} t} \\mathbf{x} \\left(0\\right) + \\int_{0}^{t} e^{\\mathbf{A} \\left(t - \\tau\\right)} \\mathbf{Bu} \\left(\\tau\\right) d \\tau",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 24,
+     "via": null
+    },
+    {
+     "formula": "Azuma's inequality: formula 10 (Proof)",
+     "source": "wikipedia",
+     "id": "Azuma's_inequality~10",
+     "field": null,
+     "url": "https://en.wikipedia.org/w/index.php?title=Azuma's_inequality&oldid=1351524315",
+     "latex": "\\mathbb{E} \\left[\\exp  \\left(s \\left(Y_{t} - Y_{t - 1}\\right)\\right) \\mid \\mathcal{F}_{t - 1}\\right] \\leq \\exp  \\left(\\frac{s^{2} \\left( B_{t} - A_{t} \\right)^{2}}{8}\\right) \\leq \\exp  \\left(\\frac{s^{2} c_{t}^{2}}{8}\\right)",
+     "signature": null,
+     "variables": [],
+     "domain": {
+      "primary": null,
+      "tags": [
+       "Martingale theory",
+       "Probabilistic inequalities"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Azuma's_inequality"
+     },
      "coverage": 20,
+     "via": null
+    },
+    {
+     "formula": "Sun2018 - Instantaneous mutation rate in cancer initiation and progression: DT1",
+     "source": "biomodels",
+     "id": "BIOMD0000000915#12",
+     "field": "Systems biology",
+     "url": "https://www.biomodels.org/BIOMD0000000915",
+     "latex": "\\mathrm{DT1} = \\frac{\\mathrm{Mo}_{1}}{\\mathrm{M0\\_AVG}} \\cdot e^{\\left(\\mathrm{b1} - b_{\\mathrm{AVG}}\\right) \\cdot t} \\cdot \\frac{a \\cdot t}{K + t}",
+     "signature": null,
+     "variables": [
+      {
+       "sym": "t",
+       "label": "time"
+      }
+     ],
+     "domain": null,
+     "coverage": 35,
+     "via": null
+    },
+    {
+     "formula": "arXiv 2307.14129 — Macroscopic Market Making: equation 44",
+     "source": "arxiv",
+     "id": "2307.14129~44#0",
+     "field": "Mathematical Finance",
+     "url": "https://arxiv.org/html/2307.14129v3#S2.E14",
+     "latex": "\\int_{t}^{T} \\lvert v \\left(s , L_{s}\\right) - w \\left(s , L_{s}\\right)\\rvert  d s = \\int_{t}^{T} \\lvert v \\left(s , L_{s}\\right) - w \\left(s , L_{s}\\right)\\rvert  e^{- \\zeta_{1} \\left(T - s\\right)} e^{\\zeta_{1} \\left(T - s\\right)} d s",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 14,
+     "via": null
+    },
+    {
+     "formula": "Exponential integrator: formula 4 (Introduction)",
+     "source": "wikipedia",
+     "id": "Exponential_integrator~4",
+     "field": "Numerical analysis",
+     "url": "https://en.wikipedia.org/w/index.php?title=Exponential_integrator&oldid=1388280118",
+     "latex": "u \\left(t\\right) = e^{L t} u_{0} + \\int_{0}^{t} e^{L \\left(t - \\tau\\right)} N \\left(u \\left(\\tau\\right)\\right) d \\tau",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 24,
+     "via": null
+    },
+    {
+     "formula": "Grönwall's inequality: formula 20 (Special cases)",
+     "source": "wikipedia",
+     "id": "Grönwall's_inequality~20",
+     "field": null,
+     "url": "https://en.wikipedia.org/w/index.php?title=Gr%C3%B6nwall's_inequality&oldid=1387356062",
+     "latex": "u \\left(t\\right) \\leq \\alpha \\left(t\\right) + c \\int_{a}^{t} \\alpha \\left(s\\right) \\exp  \\left( c \\left(t - s\\right) \\right) d s , t \\in I",
+     "signature": null,
+     "variables": [],
+     "domain": {
+      "primary": null,
+      "tags": [
+       "Lemmas in mathematical analysis",
+       "Ordinary differential equations",
+       "Probabilistic inequalities",
+       "Stochastic differential equations"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Gr%C3%B6nwall's_inequality"
+     },
+     "coverage": 23,
+     "via": null
+    },
+    {
+     "formula": "arXiv 2412.17712 — Broker-Trader Partial Information Nash-Equilibria: equation 7",
+     "source": "arxiv",
+     "id": "2412.17712~7",
+     "field": "Mathematical Finance",
+     "url": "https://arxiv.org/html/2412.17712v2#S2.E3",
+     "latex": "Y_{t}^{\\nu} = e^{- t p} y + \\int_{0}^{t} e^{\\left(s - t\\right) p} h \\nu_{s} d s",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 26,
+     "via": null
+    },
+    {
+     "formula": "Euler's formula: formula 29 (Relationship to trigonometry)",
+     "source": "wikipedia",
+     "id": "Euler's_formula~29#1",
+     "field": "mathematical constant e",
+     "url": "https://en.wikipedia.org/w/index.php?title=Euler's_formula&oldid=1391114952",
+     "latex": "\\cos  x \\cos  y = \\frac{1}{2} \\cdot \\frac{e^{i \\left(x + y\\right)} + e^{i \\left(x - y\\right)} + e^{i \\left(- x + y\\right)} + e^{i \\left(- x - y\\right)}}{2}",
+     "signature": null,
+     "variables": [],
+     "domain": {
+      "primary": "mathematical constant e",
+      "tags": [
+       "E (mathematical constant)",
+       "Leonhard Euler",
+       "Mathematical analysis",
+       "Sine and cosine",
+       "Theorems in complex analysis"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Euler's_formula"
+     },
+     "coverage": 17,
      "via": null
     }
    ]
   },
   {
    "id": "0bddc4f221ae",
-   "rank": 155,
-   "spreadRank": 55,
+   "rank": 153,
+   "spreadRank": 54,
    "shape": "Abs(a(b) + −c(b))",
    "latex": "\\left|a\\left(b\\right) - c\\left(b\\right)\\right|",
    "skeleton": "(Abs (Add (Apply ?0 ?1) (Negate (Apply ?2 ?1))))",
@@ -20023,9 +20598,277 @@
    ]
   },
   {
+   "id": "470095d21548",
+   "rank": 159,
+   "spreadRank": 99,
+   "shape": "−a^b + c^b",
+   "latex": "c^{b} - a^{b}",
+   "skeleton": "(Add (Negate (Power ?0 ?1)) (Power ?2 ?1))",
+   "score": 26.11,
+   "spread": 9.29,
+   "bits": 26.29,
+   "opCount": 4,
+   "fieldCount": 4,
+   "disciplineCount": 2,
+   "lawCount": 12,
+   "coverage": 0.25,
+   "quantities": null,
+   "sources": [
+    "arqmath",
+    "arxiv",
+    "wikipedia"
+   ],
+   "disciplines": [
+    {
+     "name": "Economics",
+     "divisions": [
+      "33"
+     ],
+     "fields": [
+      {
+       "name": "Mathematical Finance",
+       "laws": 2
+      },
+      {
+       "name": "Theoretical Economics",
+       "laws": 1
+      }
+     ]
+    },
+    {
+     "name": "Biology",
+     "divisions": [
+      "57"
+     ],
+     "fields": [
+      {
+       "name": "Populations and Evolution",
+       "laws": 1
+      }
+     ]
+    }
+   ],
+   "mathematics": [
+    {
+     "name": "Numerical analysis",
+     "laws": 3
+    }
+   ],
+   "unplaced": [],
+   "fields": [
+    {
+     "name": "Numerical analysis",
+     "laws": 3
+    },
+    {
+     "name": "Mathematical Finance",
+     "laws": 2
+    },
+    {
+     "name": "Populations and Evolution",
+     "laws": 1
+    },
+    {
+     "name": "Theoretical Economics",
+     "laws": 1
+    }
+   ],
+   "pair": [
+    "arxiv:2412.17712~112",
+    "arxiv:2306.06407~23#0"
+   ],
+   "roles": null,
+   "occurrences": [
+    {
+     "formula": "arXiv 2412.17712 — Broker-Trader Partial Information Nash-Equilibria: equation 112",
+     "source": "arxiv",
+     "id": "2412.17712~112",
+     "field": "Mathematical Finance",
+     "url": "https://arxiv.org/html/2412.17712v2#S4.EGx97",
+     "latex": "Z_{t} = - \\int_{t}^{T} p \\left(Z_{u} - \\hat{Q}_{u}^{B}\\right) d u - \\left(N_{T}^{B} - N_{t}^{B}\\right)",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 30,
+     "via": null
+    },
+    {
+     "formula": "arXiv 2306.06407 — Effect of the degree of an initial mutant in Moran processes in structured popul: equation 23",
+     "source": "arxiv",
+     "id": "2306.06407~23#0",
+     "field": "Populations and Evolution",
+     "url": "https://arxiv.org/html/2306.06407v2#S4.E24",
+     "latex": "T_{j}^{f} = t_{1}^{f} - t_{j}^{f} = \\sum_{l = 1}^{N - 1} t_{1 , l}^{f} - \\sum_{l = 1}^{N - 1} t_{j , l}^{f}",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 22,
+     "via": null
+    },
+    {
+     "formula": "arXiv 2308.10359 — Central Bank Digital Currency with Collateral-constrained Banks: equation 39",
+     "source": "arxiv",
+     "id": "2308.10359~39",
+     "field": "Theoretical Economics",
+     "url": "https://arxiv.org/html/2308.10359v7#S4.EGx36",
+     "latex": "\\Delta \\theta_{t}^{m} = \\rho_{1}^{\\theta} \\Delta \\theta_{t - 1}^{m} - \\rho_{2}^{\\theta} \\left(\\theta_{t - 1}^{m} - \\theta^{m}\\right) + e_{t}",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 28,
+     "via": null
+    },
+    {
+     "formula": "MPDATA: formula 5 (Description of the basic scheme in 1D)",
+     "source": "wikipedia",
+     "id": "MPDATA~5",
+     "field": "Numerical analysis",
+     "url": "https://en.wikipedia.org/w/index.php?title=MPDATA&oldid=1392256010",
+     "latex": "\\psi_{i}^{n + 1} = \\psi_{i}^{n} - \\left[\\frac{C + \\lvert C\\rvert }{2} \\left(\\psi_{i}^{n} - \\psi_{i - 1}^{n}\\right) + \\frac{C - \\lvert C\\rvert }{2} \\left(\\psi_{i + 1}^{n} - \\psi_{i}^{n}\\right)\\right]",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 19,
+     "via": null
+    },
+    {
+     "formula": "Binet's formula: formula 4 (Closed-form expression)",
+     "source": "wikipedia",
+     "id": "Binet's_formula~4",
+     "field": null,
+     "url": "https://en.wikipedia.org/w/index.php?title=Binet's_formula&oldid=1390516288",
+     "latex": "F_{n} = \\frac{\\varphi^{n} - \\psi^{n}}{\\varphi - \\psi} = \\frac{\\varphi^{n} - \\psi^{n}}{\\sqrt{5}}",
+     "signature": null,
+     "variables": [],
+     "domain": {
+      "primary": null,
+      "tags": [
+       "Fibonacci numbers",
+       "Integer sequences"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Binet's_formula"
+     },
+     "coverage": 30,
+     "via": null
+    },
+    {
+     "formula": "arXiv 2307.02178 — Non-Concave Utility Maximization with Transaction Costs: equation 143",
+     "source": "arxiv",
+     "id": "2307.02178~143",
+     "field": "Mathematical Finance",
+     "url": "https://arxiv.org/html/2307.02178v2#Sx1.EGx131",
+     "latex": "\\nu_{s} - \\nu \\leq \\kappa \\left(\\lvert \\bar{\\nu}\\rvert  + \\lvert \\nu\\rvert  + N\\right) \\left(s - t\\right) + \\zeta \\left(\\mathcal{B}_{s}^{x} - \\mathcal{B}_{t}^{x}\\right) \\leq \\kappa \\left(\\lvert \\bar{\\nu}\\rvert  + \\lvert \\nu\\rvert  + N\\right) \\left(T - t\\right) + \\zeta \\left(\\mathcal{B}_{s}^{x} - \\mathcal{B}_{t}^{x}\\right)",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 15,
+     "via": null
+    },
+    {
+     "formula": "Meshfree methods: formula 5 (Example)",
+     "source": "wikipedia",
+     "id": "Meshfree_methods~5",
+     "field": "Numerical analysis",
+     "url": "https://en.wikipedia.org/w/index.php?title=Meshfree_methods&oldid=1392390454",
+     "latex": "\\frac{\\partial u}{\\partial x} = \\frac{u_{i + 1}^{n} - u_{i - 1}^{n}}{2 h}",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 50,
+     "via": null
+    },
+    {
+     "formula": "Fermat's theorem on sums of two squares: formula 20 (Euler's proof by infinite descent)",
+     "source": "wikipedia",
+     "id": "Fermat's_theorem_on_sums_of_two_squares~20",
+     "field": null,
+     "url": "https://en.wikipedia.org/w/index.php?title=Fermat's_theorem_on_sums_of_two_squares&oldid=1379511825",
+     "latex": "a^{4 n} - b^{4 n} = \\left(a^{2 n} + b^{2 n}\\right) \\left(a^{2 n} - b^{2 n}\\right)",
+     "signature": null,
+     "variables": [],
+     "domain": {
+      "primary": null,
+      "tags": [
+       "Additive number theory",
+       "Pierre de Fermat",
+       "Squares in number theory",
+       "Theorems in number theory"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Fermat's_theorem_on_sums_of_two_squares"
+     },
+     "coverage": 32,
+     "via": {
+      "slot": "b",
+      "latex": "n \\cdot 4"
+     }
+    },
+    {
+     "formula": "Von Neumann stability analysis: formula 5 (Illustration of the method)",
+     "source": "wikipedia",
+     "id": "Von_Neumann_stability_analysis~5",
+     "field": "Numerical analysis",
+     "url": "https://en.wikipedia.org/w/index.php?title=Von_Neumann_stability_analysis&oldid=1345503727",
+     "latex": "\\epsilon_{j}^{n} = N_{j}^{n} - u_{j}^{n}",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 67,
+     "via": null
+    },
+    {
+     "formula": "Power-law fluid: formula 6 (Velocity profile in a circular pipe)",
+     "source": "wikipedia",
+     "id": "Power-law_fluid~6",
+     "field": null,
+     "url": "https://en.wikipedia.org/w/index.php?title=Power-law_fluid&oldid=1315880044",
+     "latex": "u \\left(r\\right) = \\frac{n}{n + 1} \\left(\\frac{d p}{d z} \\frac{1}{2 K}\\right)^{\\frac{1}{n}} \\left(R^{\\frac{n + 1}{n}} - r^{\\frac{n + 1}{n}}\\right)",
+     "signature": null,
+     "variables": [],
+     "domain": {
+      "primary": null,
+      "tags": [
+       "Non-Newtonian fluids"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Power-law_fluid"
+     },
+     "coverage": 41,
+     "via": {
+      "slot": "b",
+      "latex": "\\frac{n + 1}{n}"
+     }
+    },
+    {
+     "formula": "Math.SE thread 1656218: answer 1656914",
+     "source": "arqmath",
+     "id": "15309624",
+     "field": null,
+     "url": "https://math.stackexchange.com/a/1656914",
+     "latex": "U_{n} \\left(P , Q\\right) \\equiv \\frac{a^{n} - b^{n}}{a - b}",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 44,
+     "via": null
+    },
+    {
+     "formula": "Math.SE thread 1656337: answer 1656453",
+     "source": "arqmath",
+     "id": "15310646",
+     "field": null,
+     "url": "https://math.stackexchange.com/a/1656453",
+     "latex": "u_{n} = u_{1} \\left(\\frac{\\alpha^{n} - \\beta^{n}}{\\alpha - \\beta}\\right) - u_{0} \\alpha \\beta \\left(\\frac{\\alpha^{n - 1} - \\beta^{n - 1}}{\\alpha - \\beta}\\right)",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 19,
+     "via": null
+    }
+   ]
+  },
+  {
    "id": "37ccf981f32e",
-   "rank": 165,
-   "spreadRank": 8,
+   "rank": 162,
+   "spreadRank": 10,
    "shape": "a(b) + c(b) = d(b)",
    "latex": "a\\left(b\\right) + c\\left(b\\right) = d\\left(b\\right)",
    "skeleton": "(Equal (Add (Apply ?0 ?1) (Apply ?2 ?1)) (Apply ?3 ?1))",
@@ -20298,7 +21141,7 @@
   },
   {
    "id": "e104e995974e",
-   "rank": 177,
+   "rank": 175,
    "spreadRank": 31,
    "shape": "a(b) + −c(b) = d(b)",
    "latex": "a\\left(b\\right) - c\\left(b\\right) = d\\left(b\\right)",
@@ -20459,8 +21302,8 @@
   },
   {
    "id": "c2fd03112cd9",
-   "rank": 183,
-   "spreadRank": 51,
+   "rank": 181,
+   "spreadRank": 50,
    "shape": "a(b) = c · d(b)",
    "latex": "a\\left(b\\right) = c \\cdot d\\left(b\\right)",
    "skeleton": "(Equal (Apply ?0 ?1) (Multiply ?2 (Apply ?3 ?1)))",
@@ -20765,8 +21608,8 @@
   },
   {
    "id": "7d15bc76639c",
-   "rank": 184,
-   "spreadRank": 63,
+   "rank": 182,
+   "spreadRank": 62,
    "shape": "a(b) = c(b) · d(b)",
    "latex": "a\\left(b\\right) = c\\left(b\\right) \\cdot d\\left(b\\right)",
    "skeleton": "(Equal (Apply ?0 ?1) (Multiply (Apply ?2 ?1) (Apply ?3 ?1)))",
@@ -20949,7 +21792,7 @@
    "skeleton": "(Equal (Derivative ?0 ?1) (Limit (Function (Divide (Add (Apply ?0 (Add ?1 ?2)) (Negate (Apply ?0 ?1))) ?2) ?2) 0))",
    "score": 0,
    "spread": 20,
-   "bits": 84.3,
+   "bits": 84.29,
    "opCount": 10,
    "fieldCount": 3,
    "disciplineCount": 1,
@@ -21101,7 +21944,7 @@
    "skeleton": "(Equal (Add (Multiply ?0 (Cos (Multiply ?1 ?2))) (Multiply ?3 (Sin (Multiply ?1 ?2)))) (Apply ?4 ?2))",
    "score": 0,
    "spread": 18,
-   "bits": 53.55,
+   "bits": 53.57,
    "opCount": 9,
    "fieldCount": 3,
    "disciplineCount": 1,
@@ -21246,7 +22089,7 @@
    "skeleton": "(Divide (Add (Derivative (Apply ?0 (Add ?1 ?2)) ?1) (Negate (Derivative (Apply ?0 (Add ?1 (Negate ?2))) ?1))) (Multiply ?2 2))",
    "score": 0,
    "spread": 17.43,
-   "bits": 87.64,
+   "bits": 87.61,
    "opCount": 11,
    "fieldCount": 2,
    "disciplineCount": 0,
@@ -21320,13 +22163,13 @@
   {
    "id": "5ed786ca15e9",
    "rank": null,
-   "spreadRank": 4,
+   "spreadRank": 5,
    "shape": "Limit(Function((a(b + c) + −a(c)) / b, b), 0)",
    "latex": "\\operatorname{Limit}\\left(\\operatorname{Function}\\left(\\frac{a\\left(b + c\\right) - a\\left(c\\right)}{b}, b\\right), 0\\right)",
    "skeleton": "(Limit (Function (Divide (Add (Apply ?0 (Add ?1 ?2)) (Negate (Apply ?0 ?2))) ?1) ?1) 0)",
    "score": 0,
    "spread": 16,
-   "bits": 66.27,
+   "bits": 66.26,
    "opCount": 8,
    "fieldCount": 3,
    "disciplineCount": 1,
@@ -21507,13 +22350,13 @@
   {
    "id": "bd7e1210872a",
    "rank": null,
-   "spreadRank": 5,
+   "spreadRank": 6,
    "shape": "(Exp(a) + −Exp(−a)) / (Exp(−a) + Exp(a))",
    "latex": "\\frac{e^{a} - e^{-a}}{e^{-a} + e^{a}}",
    "skeleton": "(Divide (Add (Exp ?0) (Negate (Exp (Negate ?0)))) (Add (Exp (Negate ?0)) (Exp ?0)))",
    "score": 0,
    "spread": 15.85,
-   "bits": 69.67,
+   "bits": 69.69,
    "opCount": 10,
    "fieldCount": 2,
    "disciplineCount": 1,
@@ -21597,13 +22440,13 @@
   {
    "id": "34cd6f704f84",
    "rank": null,
-   "spreadRank": 6,
+   "spreadRank": 7,
    "shape": "Convolve(a, b)(c) = Integrate(a(c + −d) · b(d), Tuple(d, e, f))",
    "latex": "\\operatorname{Convolve}\\left(a, b\\right)\\left(c\\right) = \\int_{e}^{f} a\\left(c - d\\right) \\cdot b\\left(d\\right) \\, dd",
    "skeleton": "(Equal (Apply (Convolve ?0 ?1) ?2) (Integrate (Multiply (Apply ?0 (Add ?2 (Negate ?3))) (Apply ?1 ?3)) (Tuple ?3 ?4 ?5)))",
    "score": 0,
    "spread": 15.85,
-   "bits": 74.55,
+   "bits": 74.54,
    "opCount": 10,
    "fieldCount": 2,
    "disciplineCount": 1,
@@ -21678,13 +22521,13 @@
   {
    "id": "f07e2600ba53",
    "rank": null,
-   "spreadRank": 9,
+   "spreadRank": 11,
    "shape": "a = √(b · (b + −c) · (b + −d) · (b + −e))",
    "latex": "a = \\sqrt{b \\cdot \\left(b - c\\right) \\cdot \\left(b - d\\right) \\cdot \\left(b - e\\right)}",
    "skeleton": "(Equal ?0 (Sqrt (Multiply ?1 (Add ?1 (Negate ?2)) (Add ?1 (Negate ?3)) (Add ?1 (Negate ?4)))))",
    "score": 0,
    "spread": 14.26,
-   "bits": 59.11,
+   "bits": 59.13,
    "opCount": 9,
    "fieldCount": 2,
    "disciplineCount": 0,
@@ -21819,7 +22662,7 @@
   {
    "id": "e01a7ab15aef",
    "rank": null,
-   "spreadRank": 12,
+   "spreadRank": 13,
    "shape": "(a(b) + −a(c)) / (b + −c)",
    "latex": "\\frac{a\\left(b\\right) - a\\left(c\\right)}{b - c}",
    "skeleton": "(Divide (Add (Apply ?0 ?1) (Negate (Apply ?0 ?2))) (Add ?1 (Negate ?2)))",
@@ -22093,13 +22936,13 @@
   {
    "id": "79c18a0575b8",
    "rank": null,
-   "spreadRank": 13,
+   "spreadRank": 14,
    "shape": "1 / (a + −b) · Integrate(c(d), Tuple(d, b, a))",
    "latex": "\\frac{1}{a - b} \\cdot \\int_{b}^{a} c\\left(d\\right) \\, dd",
    "skeleton": "(Multiply (Divide 1 (Add ?0 (Negate ?1))) (Integrate (Apply ?2 ?3) (Tuple ?3 ?1 ?0)))",
    "score": 0,
    "spread": 14,
-   "bits": 47.82,
+   "bits": 47.83,
    "opCount": 7,
    "fieldCount": 3,
    "disciplineCount": 1,
@@ -22234,7 +23077,7 @@
      "signature": null,
      "variables": [],
      "domain": null,
-     "coverage": 79,
+     "coverage": 75,
      "via": null
     }
    ]
@@ -22242,13 +23085,13 @@
   {
    "id": "f46007d8f0a8",
    "rank": null,
-   "spreadRank": 14,
+   "spreadRank": 15,
    "shape": "a · Cos(b) + c · Sin(b) = d(e)",
    "latex": "a \\cdot \\cos\\left(b\\right) + c \\cdot \\sin\\left(b\\right) = d\\left(e\\right)",
    "skeleton": "(Equal (Add (Multiply ?0 (Cos ?1)) (Multiply ?2 (Sin ?1))) (Apply ?3 ?4))",
    "score": 0,
    "spread": 14,
-   "bits": 42.68,
+   "bits": 42.69,
    "opCount": 7,
    "fieldCount": 3,
    "disciplineCount": 1,
@@ -22429,7 +23272,7 @@
    "skeleton": "(Multiply (Binomial ?0 ?1) (Power (Add (Negate ?2) 1) (Add ?0 (Negate ?1))) (Power ?2 ?1))",
    "score": 0,
    "spread": 12.68,
-   "bits": 62.49,
+   "bits": 62.5,
    "opCount": 8,
    "fieldCount": 2,
    "disciplineCount": 0,
@@ -22694,7 +23537,7 @@
    "skeleton": "(Add (Multiply (Apply ?0 ?1) (Derivative ?2 ?1)) (Multiply (Apply ?2 ?1) (Negate (Derivative ?0 ?1))))",
    "score": 0,
    "spread": 12.68,
-   "bits": 44.35,
+   "bits": 44.37,
    "opCount": 8,
    "fieldCount": 2,
    "disciplineCount": 1,
@@ -22826,7 +23669,7 @@
    "skeleton": "(Add (Multiply (Cos ?0) (Cos ?1)) (Multiply (Negate (Sin ?1)) (Sin ?0)))",
    "score": 0,
    "spread": 12.68,
-   "bits": 62.08,
+   "bits": 62.09,
    "opCount": 8,
    "fieldCount": 2,
    "disciplineCount": 0,
@@ -22925,7 +23768,7 @@
    "skeleton": "(Equal (Add (Multiply ?0 (Negate (Add ?1 ?2))) (Multiply ?3 ?4 ?5) (Multiply ?6 ?7)) (Derivative ?0 ?8))",
    "score": 0,
    "spread": 12.68,
-   "bits": 51.21,
+   "bits": 51.23,
    "opCount": 8,
    "fieldCount": 2,
    "disciplineCount": 1,
@@ -23053,7 +23896,7 @@
    "skeleton": "(Add (Multiply ?0 ?1 (Cos (Add ?2 (Negate ?3))) (Negate 2)) (Power ?0 2) (Power ?1 2))",
    "score": 0,
    "spread": 12.68,
-   "bits": 68.61,
+   "bits": 68.62,
    "opCount": 8,
    "fieldCount": 2,
    "disciplineCount": 1,
@@ -23151,7 +23994,7 @@
    "skeleton": "(Function (Divide (Add (Apply ?0 (Add ?1 (Multiply ?2 ?3))) (Negate (Apply ?0 ?1))) ?2) ?2)",
    "score": 0,
    "spread": 12.68,
-   "bits": 53.37,
+   "bits": 53.36,
    "opCount": 8,
    "fieldCount": 2,
    "disciplineCount": 1,
@@ -23239,7 +24082,7 @@
    "skeleton": "(Equal (Apply ?0 ?1) (Sum (Multiply (Apply ?0 (Given ?1 ?2)) (Apply ?0 ?2)) (Tuple ?3)))",
    "score": 0,
    "spread": 12.68,
-   "bits": 52.42,
+   "bits": 52.4,
    "opCount": 8,
    "fieldCount": 2,
    "disciplineCount": 1,
@@ -23415,7 +24258,7 @@
    "skeleton": "(Add (Exp ?0) (Negate (Exp (Negate ?0))))",
    "score": 0,
    "spread": 11.61,
-   "bits": 34.45,
+   "bits": 34.46,
    "opCount": 5,
    "fieldCount": 4,
    "disciplineCount": 1,
@@ -23580,7 +24423,7 @@
    "skeleton": "(Equal ?0 (Add ?1 (Multiply ?2 (Power ?3 2)) (Multiply ?4 (Power ?3 3)) (Multiply ?5 ?3)))",
    "score": 0,
    "spread": 11.09,
-   "bits": 56.34,
+   "bits": 56.36,
    "opCount": 7,
    "fieldCount": 2,
    "disciplineCount": 1,
@@ -23728,7 +24571,7 @@
    "skeleton": "(Divide (Add (Apply ?0 (Add ?1 (Multiply ?2 ?3))) (Negate (Apply ?0 ?1))) ?3)",
    "score": 0,
    "spread": 11.09,
-   "bits": 39.78,
+   "bits": 39.76,
    "opCount": 7,
    "fieldCount": 2,
    "disciplineCount": 1,
@@ -23862,7 +24705,7 @@
    "skeleton": "(Divide (Multiply ?0 ?1 ?2) (Add (Multiply ?3 ?4) (Multiply ?5 ?0) (Multiply ?4 ?1) (Multiply ?0 ?1)))",
    "score": 0,
    "spread": 11.09,
-   "bits": 48.44,
+   "bits": 48.48,
    "opCount": 7,
    "fieldCount": 2,
    "disciplineCount": 1,
@@ -24147,13 +24990,13 @@
   {
    "id": "c8ba8e19e7e1",
    "rank": null,
-   "spreadRank": 45,
+   "spreadRank": 44,
    "shape": "Sum(a · (−b + OverHat(b))^2, Tuple(c, 1, d))",
    "latex": "\\sum_{c = 1}^{d} a \\cdot \\left(\\operatorname{OverHat}\\left(b\\right) - b\\right)^{2}",
    "skeleton": "(Sum (Multiply ?0 (Power (Add (Negate ?1) (OverHat ?1)) 2)) (Tuple ?2 1 ?3))",
    "score": 0,
    "spread": 11.09,
-   "bits": 60.37,
+   "bits": 60.38,
    "opCount": 7,
    "fieldCount": 2,
    "disciplineCount": 1,
@@ -24229,13 +25072,13 @@
   {
    "id": "bf8dcc1d0396",
    "rank": null,
-   "spreadRank": 47,
+   "spreadRank": 46,
    "shape": "a · b + c · d = a · e + f · d",
    "latex": "a \\cdot b + c \\cdot d = a \\cdot e + f \\cdot d",
    "skeleton": "(Equal (Add (Multiply ?0 ?1) (Multiply ?2 ?3)) (Add (Multiply ?0 ?4) (Multiply ?5 ?3)))",
    "score": 0,
    "spread": 11.09,
-   "bits": 40.13,
+   "bits": 40.15,
    "opCount": 7,
    "fieldCount": 2,
    "disciplineCount": 1,
@@ -24324,7 +25167,7 @@
   {
    "id": "18b8233c4eeb",
    "rank": null,
-   "spreadRank": 49,
+   "spreadRank": 48,
    "shape": "√(a^2 + b^2)",
    "latex": "\\sqrt{a^{2} + b^{2}}",
    "skeleton": "(Sqrt (Add (Power ?0 2) (Power ?1 2)))",
@@ -24637,7 +25480,7 @@
   {
    "id": "c9066b6933d2",
    "rank": null,
-   "spreadRank": 56,
+   "spreadRank": 55,
    "shape": "Integrate(a(b) · c(b), Tuple(b, d, e))",
    "latex": "\\int_{d}^{e} a\\left(b\\right) \\cdot c\\left(b\\right) \\, db",
    "skeleton": "(Integrate (Multiply (Apply ?0 ?1) (Apply ?2 ?1)) (Tuple ?1 ?3 ?4))",
@@ -24647,7 +25490,7 @@
    "opCount": 5,
    "fieldCount": 3,
    "disciplineCount": 1,
-   "lawCount": 17,
+   "lawCount": 16,
    "coverage": 0,
    "quantities": null,
    "sources": [
@@ -24677,17 +25520,17 @@
     },
     {
      "name": "Numerical analysis",
-     "laws": 3
+     "laws": 2
     }
    ],
    "unplaced": [],
    "fields": [
     {
-     "name": "Numerical analysis",
-     "laws": 3
+     "name": "Calculus",
+     "laws": 2
     },
     {
-     "name": "Calculus",
+     "name": "Numerical analysis",
      "laws": 2
     },
     {
@@ -24708,7 +25551,7 @@
      "signature": null,
      "variables": [],
      "domain": null,
-     "coverage": 20,
+     "coverage": 19,
      "via": null
     },
     {
@@ -24849,16 +25692,16 @@
      "via": null
     },
     {
-     "formula": "arXiv 2203.09973 — On regularized Shannon sampling formulas with localized sampling: equation 12",
+     "formula": "arXiv 2206.08652 — An efficient spectral method for the fractional Schrödinger equation on the real: equation 18",
      "source": "arxiv",
-     "id": "2203.09973~12",
+     "id": "2206.08652~18",
      "field": "Numerical Analysis",
-     "url": "https://arxiv.org/html/2203.09973v2#S2.EGx2",
-     "latex": "\\operatorname{Braket}(f , g)_{L^{2} \\left(\\mathbb{R}\\right)} = \\int_{\\mathbb{R}} f \\left(t\\right) \\overline{g \\left(t\\right)} d t , \\left\\Vert f\\right\\Vert _{L^{2} \\left(\\mathbb{R}\\right)} = \\left(\\operatorname{Braket}(f , f)_{L^{2} \\left(\\mathbb{R}\\right)}\\right)^{1 / 2}",
+     "url": "https://arxiv.org/html/2206.08652v1#S2.E12",
+     "latex": "S_{N}^{\\mathrm{MC}} \\left(x\\right) = \\sum_{k = 0}^{2 N - 1} a_{k}^{\\mathrm{MC}} \\mathbb{T}_{k} \\left(x\\right) , a_{k}^{\\mathrm{MC}} = \\int_{\\mathbb{R}} f \\left(x\\right) \\mathbb{T}_{k} \\left(x\\right) d x",
      "signature": null,
      "variables": [],
      "domain": null,
-     "coverage": 50,
+     "coverage": 35,
      "via": null
     },
     {
@@ -24889,19 +25732,6 @@
       "url": "https://en.wikipedia.org/wiki/Second_mean_value_theorem_for_definite_integrals"
      },
      "coverage": 27,
-     "via": null
-    },
-    {
-     "formula": "arXiv 2206.08652 — An efficient spectral method for the fractional Schrödinger equation on the real: equation 18",
-     "source": "arxiv",
-     "id": "2206.08652~18",
-     "field": "Numerical Analysis",
-     "url": "https://arxiv.org/html/2206.08652v1#S2.E12",
-     "latex": "S_{N}^{\\mathrm{MC}} \\left(x\\right) = \\sum_{k = 0}^{2 N - 1} a_{k}^{\\mathrm{MC}} \\mathbb{T}_{k} \\left(x\\right) , a_{k}^{\\mathrm{MC}} = \\int_{\\mathbb{R}} f \\left(x\\right) \\mathbb{T}_{k} \\left(x\\right) d x",
-     "signature": null,
-     "variables": [],
-     "domain": null,
-     "coverage": 35,
      "via": null
     },
     {
@@ -24945,13 +25775,33 @@
      },
      "coverage": 60,
      "via": null
+    },
+    {
+     "formula": "Hardy's inequality: formula 6 (Weighted one-dimensional integral Hardy inequality)",
+     "source": "wikipedia",
+     "id": "Hardy's_inequality~6",
+     "field": null,
+     "url": "https://en.wikipedia.org/w/index.php?title=Hardy's_inequality&oldid=1355237782",
+     "latex": "\\left(\\int_{a}^{b} \\left(\\int_{a}^{x} f \\left(t\\right) d t\\right)^{q} u \\left(x\\right) d x\\right)^{1 / q} \\leq C \\left(\\int_{a}^{b} f^{p} \\left(x\\right) v \\left(x\\right) d x\\right)^{1 / p}",
+     "signature": null,
+     "variables": [],
+     "domain": {
+      "primary": null,
+      "tags": [
+       "Inequalities (mathematics)",
+       "Theorems in real analysis"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Hardy's_inequality"
+     },
+     "coverage": 29,
+     "via": null
     }
    ]
   },
   {
    "id": "c6ac153f5612",
    "rank": null,
-   "spreadRank": 57,
+   "spreadRank": 56,
    "shape": "Abs(a(b) + −a(c))",
    "latex": "\\left|a\\left(b\\right) - a\\left(c\\right)\\right|",
    "skeleton": "(Abs (Add (Apply ?0 ?1) (Negate (Apply ?0 ?2))))",
@@ -25237,7 +26087,7 @@
   {
    "id": "79771ef778bf",
    "rank": null,
-   "spreadRank": 58,
+   "spreadRank": 57,
    "shape": "(a + −b) / (c + −b)",
    "latex": "\\frac{a - b}{c - b}",
    "skeleton": "(Divide (Add ?0 (Negate ?1)) (Add ?2 (Negate ?1)))",
@@ -25486,7 +26336,7 @@
   {
    "id": "f1c27f388ca0",
    "rank": null,
-   "spreadRank": 59,
+   "spreadRank": 58,
    "shape": "−(a^2 / b^2) + 1",
    "latex": "1 - \\frac{a^{2}}{b^{2}}",
    "skeleton": "(Add (Negate (Divide (Power ?0 2) (Power ?1 2))) 1)",
@@ -25824,7 +26674,7 @@
   {
    "id": "db14b70be6dc",
    "rank": null,
-   "spreadRank": 61,
+   "spreadRank": 60,
    "shape": "−a^2 + b^2 + c^2",
    "latex": "b^{2} - a^{2} + c^{2}",
    "skeleton": "(Add (Negate (Power ?0 2)) (Power ?1 2) (Power ?2 2))",
@@ -26085,7 +26935,7 @@
   {
    "id": "b9bab3c1847d",
    "rank": null,
-   "spreadRank": 62,
+   "spreadRank": 61,
    "shape": "a(b) = Limit(Function(c(b), d), ∞)",
    "latex": "a\\left(b\\right) = \\operatorname{Limit}\\left(\\operatorname{Function}\\left(c\\left(b\\right), d\\right), \\mathrm{Infinity}\\right)",
    "skeleton": "(Equal (Apply ?0 ?1) (Limit (Function (Apply ?2 ?1) ?3) Infinity))",
@@ -26280,7 +27130,7 @@
   {
    "id": "956834439c1e",
    "rank": null,
-   "spreadRank": 68,
+   "spreadRank": 66,
    "shape": "(a + −b) / (a + −c)",
    "latex": "\\frac{a - b}{a - c}",
    "skeleton": "(Divide (Add ?0 (Negate ?1)) (Add ?0 (Negate ?2)))",
@@ -26384,7 +27234,7 @@
   {
    "id": "b535e24b3cc8",
    "rank": null,
-   "spreadRank": 70,
+   "spreadRank": 68,
    "shape": "a(b) = −∇c(b)",
    "latex": "a\\left(b\\right) = -\\nabla c\\left(b\\right)",
    "skeleton": "(Equal (Apply ?0 ?1) (Negate (Grad (Apply ?2 ?1))))",
@@ -26509,13 +27359,13 @@
   {
    "id": "d7d97fb0b9d2",
    "rank": null,
-   "spreadRank": 71,
+   "spreadRank": 69,
    "shape": "a · b · −c + d · e = db/df",
    "latex": "d \\cdot e - a \\cdot b \\cdot c = \\frac{db}{df}",
    "skeleton": "(Equal (Add (Multiply ?0 ?1 (Negate ?2)) (Multiply ?3 ?4)) (Derivative ?1 ?5))",
    "score": 0,
    "spread": 9.51,
-   "bits": 39.38,
+   "bits": 39.39,
    "opCount": 6,
    "fieldCount": 2,
    "disciplineCount": 1,
@@ -27012,13 +27862,13 @@
   {
    "id": "94a3306594e9",
    "rank": null,
-   "spreadRank": 72,
+   "spreadRank": 70,
    "shape": "a · b · Cos(c) · −2 + a^2 + b^2",
    "latex": "a^{2} - a \\cdot b \\cdot \\cos\\left(c\\right) \\cdot 2 + b^{2}",
    "skeleton": "(Add (Multiply ?0 ?1 (Cos ?2) (Negate 2)) (Power ?0 2) (Power ?1 2))",
    "score": 0,
    "spread": 9.51,
-   "bits": 58.39,
+   "bits": 58.4,
    "opCount": 6,
    "fieldCount": 2,
    "disciplineCount": 1,
@@ -27274,13 +28124,13 @@
   {
    "id": "93257671d442",
    "rank": null,
-   "spreadRank": 73,
+   "spreadRank": 71,
    "shape": "a · b · (c · d + −(e · f / g))",
    "latex": "a \\cdot b \\cdot \\left(c \\cdot d - \\frac{e \\cdot f}{g}\\right)",
    "skeleton": "(Multiply ?0 ?1 (Add (Multiply ?2 ?3) (Negate (Divide (Multiply ?4 ?5) ?6))))",
    "score": 0,
    "spread": 9.51,
-   "bits": 33.12,
+   "bits": 33.13,
    "opCount": 6,
    "fieldCount": 2,
    "disciplineCount": 1,
@@ -27831,13 +28681,13 @@
   {
    "id": "56408b033ad8",
    "rank": null,
-   "spreadRank": 74,
+   "spreadRank": 72,
    "shape": "a = b^c / (d^c + b^c)",
    "latex": "a = \\frac{b^{c}}{d^{c} + b^{c}}",
    "skeleton": "(Equal ?0 (Divide (Power ?1 ?2) (Add (Power ?3 ?2) (Power ?1 ?2))))",
    "score": 0,
    "spread": 9.51,
-   "bits": 42.36,
+   "bits": 42.37,
    "opCount": 6,
    "fieldCount": 2,
    "disciplineCount": 1,
@@ -28044,13 +28894,13 @@
   {
    "id": "a8b4f95e3299",
    "rank": null,
-   "spreadRank": 75,
+   "spreadRank": 73,
    "shape": "√(−(a^2 / b^2) + 1)",
    "latex": "\\sqrt{1 - \\frac{a^{2}}{b^{2}}}",
    "skeleton": "(Sqrt (Add (Negate (Divide (Power ?0 2) (Power ?1 2))) 1))",
    "score": 0,
    "spread": 9.51,
-   "bits": 49.68,
+   "bits": 49.67,
    "opCount": 6,
    "fieldCount": 2,
    "disciplineCount": 1,
@@ -28255,13 +29105,13 @@
   {
    "id": "5e54af3205fd",
    "rank": null,
-   "spreadRank": 77,
+   "spreadRank": 75,
    "shape": "Exp(a · −b) + Exp(a · b)",
    "latex": "e^{-a \\cdot b} + e^{a \\cdot b}",
    "skeleton": "(Add (Exp (Multiply ?0 (Negate ?1))) (Exp (Multiply ?0 ?1)))",
    "score": 0,
    "spread": 9.51,
-   "bits": 40.63,
+   "bits": 40.64,
    "opCount": 6,
    "fieldCount": 2,
    "disciplineCount": 0,
@@ -28375,13 +29225,13 @@
   {
    "id": "f00921a97c1a",
    "rank": null,
-   "spreadRank": 78,
+   "spreadRank": 76,
    "shape": "a · −b + c · d = da/de",
    "latex": "c \\cdot d - a \\cdot b = \\frac{da}{de}",
    "skeleton": "(Equal (Add (Multiply ?0 (Negate ?1)) (Multiply ?2 ?3)) (Derivative ?0 ?4))",
    "score": 0,
    "spread": 9.51,
-   "bits": 37.77,
+   "bits": 37.78,
    "opCount": 6,
    "fieldCount": 2,
    "disciplineCount": 1,
@@ -28512,7 +29362,7 @@
   {
    "id": "421952de353f",
    "rank": null,
-   "spreadRank": 80,
+   "spreadRank": 78,
    "shape": "Braket(a^2) + −Braket(a)^2",
    "latex": "\\operatorname{Braket}\\left(a^{2}\\right) - \\operatorname{Braket}\\left(a\\right)^{2}",
    "skeleton": "(Add (Braket (Power ?0 2)) (Negate (Power (Braket ?0) 2)))",
@@ -28599,7 +29449,7 @@
      "signature": null,
      "variables": [],
      "domain": null,
-     "coverage": 36,
+     "coverage": 34,
      "via": null
     }
    ]
@@ -28607,13 +29457,13 @@
   {
    "id": "8d303691cc95",
    "rank": null,
-   "spreadRank": 81,
+   "spreadRank": 79,
    "shape": "(a(b, c + d) + −a(b, d)) / c",
    "latex": "\\frac{a\\left(b, c + d\\right) - a\\left(b, d\\right)}{c}",
    "skeleton": "(Divide (Add (Apply ?0 ?1 (Add ?2 ?3)) (Negate (Apply ?0 ?1 ?3))) ?2)",
    "score": 0,
    "spread": 9.51,
-   "bits": 36.7,
+   "bits": 36.68,
    "opCount": 6,
    "fieldCount": 2,
    "disciplineCount": 1,
@@ -28721,7 +29571,7 @@
   {
    "id": "f97a7f243bb1",
    "rank": null,
-   "spreadRank": 82,
+   "spreadRank": 80,
    "shape": "a(b) = Sum(c · d(b), Tuple(e))",
    "latex": "a\\left(b\\right) = \\sum_{e} c \\cdot d\\left(b\\right)",
    "skeleton": "(Equal (Apply ?0 ?1) (Sum (Multiply ?2 (Apply ?3 ?1)) (Tuple ?4)))",
@@ -28816,13 +29666,13 @@
   {
    "id": "f286794b412a",
    "rank": null,
-   "spreadRank": 83,
+   "spreadRank": 81,
    "shape": "a = b · Cos(c) + d · Sin(c)",
    "latex": "a = b \\cdot \\cos\\left(c\\right) + d \\cdot \\sin\\left(c\\right)",
    "skeleton": "(Equal ?0 (Add (Multiply ?1 (Cos ?2)) (Multiply ?3 (Sin ?2))))",
    "score": 0,
    "spread": 9.51,
-   "bits": 42.68,
+   "bits": 42.69,
    "opCount": 6,
    "fieldCount": 2,
    "disciplineCount": 1,
@@ -28930,7 +29780,7 @@
   {
    "id": "7e9f73b6ddab",
    "rank": null,
-   "spreadRank": 84,
+   "spreadRank": 82,
    "shape": "(∇a + Transpose(∇a)) · 1 / 2",
    "latex": "\\left(\\nabla a + \\nabla a^{\\top}\\right) \\cdot \\frac{1}{2}",
    "skeleton": "(Multiply (Add (Grad ?0) (Transpose (Grad ?0))) (Divide 1 2))",
@@ -29039,13 +29889,13 @@
   {
    "id": "37a2115942ac",
    "rank": null,
-   "spreadRank": 86,
+   "spreadRank": 84,
    "shape": "(Exp(a) + −b) / (b + Exp(a))",
    "latex": "\\frac{e^{a} - b}{b + e^{a}}",
    "skeleton": "(Divide (Add (Exp ?0) (Negate ?1)) (Add ?1 (Exp ?0)))",
    "score": 0,
    "spread": 9.51,
-   "bits": 42.36,
+   "bits": 42.37,
    "opCount": 6,
    "fieldCount": 2,
    "disciplineCount": 1,
@@ -29135,7 +29985,7 @@
   {
    "id": "1d54b1182ad7",
    "rank": null,
-   "spreadRank": 87,
+   "spreadRank": 85,
    "shape": "a(b) + c(b) + d(b) = e(b)",
    "latex": "a\\left(b\\right) + c\\left(b\\right) + d\\left(b\\right) = e\\left(b\\right)",
    "skeleton": "(Equal (Add (Apply ?0 ?1) (Apply ?2 ?1) (Apply ?3 ?1)) (Apply ?4 ?1))",
@@ -29217,7 +30067,7 @@
   {
    "id": "6da1e56acce9",
    "rank": null,
-   "spreadRank": 89,
+   "spreadRank": 87,
    "shape": "a = (b + −c) / (d + −c)",
    "latex": "a = \\frac{b - c}{d - c}",
    "skeleton": "(Equal ?0 (Divide (Add ?1 (Negate ?2)) (Add ?3 (Negate ?2))))",
@@ -29304,7 +30154,7 @@
   {
    "id": "67e24565b912",
    "rank": null,
-   "spreadRank": 91,
+   "spreadRank": 89,
    "shape": "√((a + −b)^2 + c^2)",
    "latex": "\\sqrt{\\left(a - b\\right)^{2} + c^{2}}",
    "skeleton": "(Sqrt (Add (Power (Add ?0 (Negate ?1)) 2) (Power ?2 2)))",
@@ -29390,95 +30240,9 @@
    ]
   },
   {
-   "id": "9fe33192a5ae",
-   "rank": null,
-   "spreadRank": 92,
-   "shape": "−Sum(a, Tuple(b, 1, c)) + Sum(a, Tuple(b, 1, c))",
-   "latex": "\\sum_{b = 1}^{c} a - \\sum_{b = 1}^{c} a",
-   "skeleton": "(Add (Negate (Sum ?0 (Tuple ?1 1 ?2))) (Sum ?0 (Tuple ?1 1 ?2)))",
-   "score": 0,
-   "spread": 9.51,
-   "bits": 61.61,
-   "opCount": 6,
-   "fieldCount": 2,
-   "disciplineCount": 1,
-   "lawCount": 2,
-   "coverage": 0,
-   "quantities": null,
-   "sources": [
-    "arxiv"
-   ],
-   "disciplines": [
-    {
-     "name": "Economics",
-     "divisions": [
-      "33"
-     ],
-     "fields": [
-      {
-       "name": "Mathematical Finance",
-       "laws": 1
-      },
-      {
-       "name": "Theoretical Economics",
-       "laws": 1
-      }
-     ]
-    }
-   ],
-   "mathematics": [],
-   "unplaced": [],
-   "fields": [
-    {
-     "name": "Mathematical Finance",
-     "laws": 1
-    },
-    {
-     "name": "Theoretical Economics",
-     "laws": 1
-    }
-   ],
-   "pair": [],
-   "roles": null,
-   "occurrences": [
-    {
-     "formula": "arXiv 2412.17712 — Broker-Trader Partial Information Nash-Equilibria: equation 110",
-     "source": "arxiv",
-     "id": "2412.17712~110#0",
-     "field": "Mathematical Finance",
-     "url": "https://arxiv.org/html/2412.17712v2#S4.EGx96",
-     "latex": "Z_{t}^{\\left(i\\right)} = Z_{T}^{\\left(i\\right)} - \\sum_{j = 1}^{K} \\int_{t}^{T} \\left(\\sum_{k = 1}^{K} p_{i , k} \\left[e^{u p}\\right]^{k , j} \\left(\\tilde{N}_{u -}^{\\left(j\\right)} - \\int_{0}^{u} \\left[e^{- s p} p \\hat{Q}_{s}^{B}\\right]^{j} d s\\right) - \\left[e^{u p}\\right]^{i , j} \\left[e^{- u p} p \\hat{Q}_{u}^{B}\\right]^{j}\\right) d u - \\sum_{j = 1}^{K} \\int_{t}^{T} \\left[e^{u p}\\right]^{i , j} d \\tilde{N}_{u}^{\\left(j\\right)} - \\sum_{t < u \\leq T} \\left(\\sum_{j = 1}^{K} \\left[e^{u p}\\right]^{i , j} \\left(\\tilde{N}_{u}^{\\left(j\\right)} - \\tilde{N}_{u -}^{\\left(j\\right)}\\right) - \\sum_{j = 1}^{K} \\left[e^{u p}\\right]^{i , j} \\left(\\tilde{N}_{u}^{\\left(j\\right)} - \\tilde{N}_{u -}^{\\left(j\\right)}\\right)\\right)",
-     "signature": null,
-     "variables": [],
-     "domain": null,
-     "coverage": 28,
-     "via": {
-      "slot": "a",
-      "latex": "\\left(N_{\\mathrm{u\\wedge\\ (j)}} - N_{\\mathrm{u'expected-closing-delimiter''\\{u\\ -\\}'\\wedge\\ (j)}}\\right) \\cdot \\operatorname{Superscript}\\left(e^{p \\cdot u}, \\operatorname{Sequence}\\left(i, j\\right)\\right)"
-     }
-    },
-    {
-     "formula": "arXiv 2408.09473 — Undominated monopoly regulation: equation 100",
-     "source": "arxiv",
-     "id": "2408.09473~100#1",
-     "field": "Theoretical Economics",
-     "url": "https://arxiv.org/html/2408.09473v3#A3.EGx88",
-     "latex": "\\text{RS}_{\\alpha} \\left(\\theta , M^{T}\\right) = \\overline{V} \\left(\\tilde{q} \\left(\\theta\\right)\\right) - \\theta \\tilde{q} \\left(\\theta\\right) - \\left(1 - \\alpha\\right) \\left( \\sum_{i = 1}^{N} \\gamma_{i} u_{i} \\left(\\theta\\right) - \\sum_{i = 1}^{N} \\gamma_{i} u_{i} \\left(\\overline{\\theta}\\right) \\right)",
-     "signature": null,
-     "variables": [],
-     "domain": null,
-     "coverage": 48,
-     "via": {
-      "slot": "a",
-      "latex": "\\mathrm{EulerGamma}_{i} \\cdot u_{i}\\left(\\theta\\right)"
-     }
-    }
-   ]
-  },
-  {
    "id": "f7771861052a",
    "rank": null,
-   "spreadRank": 93,
+   "spreadRank": 90,
    "shape": "−a + √(b^2 + c^2)",
    "latex": "\\sqrt{b^{2} + c^{2}} - a",
    "skeleton": "(Add (Negate ?0) (Sqrt (Add (Power ?1 2) (Power ?2 2))))",
@@ -29558,13 +30322,13 @@
   {
    "id": "e0bb39955dbc",
    "rank": null,
-   "spreadRank": 94,
+   "spreadRank": 91,
    "shape": "a(b) · −Exp(c · −d)",
    "latex": "-a\\left(b\\right) \\cdot e^{-c \\cdot d}",
    "skeleton": "(Multiply (Apply ?0 ?1) (Negate (Exp (Multiply ?2 (Negate ?3)))))",
    "score": 0,
    "spread": 9.51,
-   "bits": 28.61,
+   "bits": 28.62,
    "opCount": 6,
    "fieldCount": 2,
    "disciplineCount": 1,
@@ -29638,7 +30402,7 @@
   {
    "id": "3081295b5cfd",
    "rank": null,
-   "spreadRank": 100,
+   "spreadRank": 98,
    "shape": "−(a^2 / b^2)",
    "latex": "-\\frac{a^{2}}{b^{2}}",
    "skeleton": "(Negate (Divide (Power ?0 2) (Power ?1 2)))",

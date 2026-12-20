@@ -26,6 +26,8 @@ const CONST_ALIAS = { PositiveInfinity: "Infinity", ContinuationPlaceholder: "El
 const CONST_TO_GLYPH = { CatalanConstant: "G", GoldenRatio: "φ", EulerGamma: "γ" }
 
 const STYLE_WRAPPERS = new Set(["Hat", "Vec", "OverBar", "Overline", "Bar", "Tilde", "OverArrow", "OverRightArrow", "Underline", "Underbar"])
+// Accents Compute Engine keeps as operators (x̂, x̃, x̄ as the mean): a quantity of their own.
+const ACCENTED = /^(OverHat|OverTilde|Mean)$/
 const DIFF_SYMS = new Set(["d", "partial", "PartialDifferentialD", "differentialD", "∂"])
 // Prefix operator symbols injected by the driver's LaTeX preprocessing
 // (vector calculus + Dirac bra-ket): a leading InvisibleOperator factor.
@@ -217,6 +219,9 @@ export function toCanonical(node) {
         if (h === "Delimiter" && args.length === 1) return toCanonical(args[0]) // strip grouping parens
         // [a + b] is grouping too: Compute Engine reads square brackets as a list.
         if (h === "List" && args.length === 1 && !isNode(args[0], "List") && !isNode(args[0], "Sequence")) return toCanonical(args[0])
+        // ŷᵢ is the accent on yᵢ, as ŷ is on y: the estimate is not the quantity (ŷᵢ − yᵢ)
+        if (h === "Subscript" && Array.isArray(args[0]) && ACCENTED.test(args[0][0]) && args[0].length === 2 && isSym(args[0][1]))
+            return toCanonical([args[0][0], ["Subscript", args[0][1], args[1]]])
         if (h === "Subscript") return classifySymbol(symName(args[0]) + "_" + flattenSub(args[1]))
         // CE reads the prime of a primed integration variable (∫ f(x') dx') as the
         // derivative of the whole integral; there is no derivative there.
@@ -397,6 +402,9 @@ export function formulaType(node) {
 //   S_0^i + I_0^i = N^i     i or j over several symbols, in no sum, nowhere else, and none of
 //                           them raised to anything else (1/r^i over 1/r^N is a power): whose it is
 //   x_1^{eq}, m_a^{eq}      one run of letters over several symbols: a label they share
+//   R_t^b − R_t^l, s_k^i     one subscripted symbol with several single letters over it,
+//                           and nothing else: which one it is
+//   θ_i^{t+Δt} = θ̄_i^t      a time step over a symbol: t over any symbol of the formula is the time
 // It also reads LAI_i, RWT, MTTF — three or more capitals in a row, none of them used
 // on its own anywhere else in the formula — as one name, an acronym: (A + UCV)⁻¹,
 // with A, C and V also alone, stays a product of matrices.
@@ -404,7 +412,7 @@ const GREEK = new Set(("alpha beta gamma delta epsilon varepsilon zeta eta theta
     "omicron pi varpi rho varrho sigma varsigma tau upsilon phi varphi chi psi omega EulerGamma GoldenRatio").split(" "))
 const isBase = n => typeof n === "string" ? !REAL_CONSTANTS.has(n) && !(n in CONST_ALIAS) && n !== "ExponentialE" && n !== "e"
     : (isNode(n, "Subscript") && isBase(n[1])) || (Array.isArray(n) && STYLE_WRAPPERS.has(n[0]) && isBase(n[1])) || /^Over[A-Z]/.test(n?.[0]) && isBase(n[1])
-const baseName = n => typeof n === "string" ? n : isNode(n, "Subscript") ? symName(n[1]) + "_" + flattenSub(n[2]) : baseName(n[1])
+const baseName = n => typeof n === "string" ? n : isNode(n, "Subscript") ? symName(n[1]) + "_" + flattenSub(n[2]) : Array.isArray(n) && n.length > 1 ? baseName(n[1]) : String(n?.sym ?? n)
 const baseRoot = n => typeof n === "string" ? n.split("_")[0] : Array.isArray(n) && n.length > 1 ? baseRoot(n[1]) : String(n?.sym ?? n)
 const letters = n => typeof n === "string" ? [n] : isNode(n, "InvisibleOperator") && n.slice(1).every(a => typeof a === "string") ? n.slice(1) : null
 const supName = s => isNode(s, "Delimiter") ? `(${flattenSub(s[1])})` : isNode(s, "List") ? `[${s.slice(1).map(flattenSub).join(",")}]` : flattenSub(s)
@@ -438,7 +446,7 @@ function acronymOf(run) {
 }
 export function readNotation(mathjson) {
     // What the formula's subscripts carry, per symbol: R_{βγδ} → R: β, γ, δ
-    const down = new Map(), bound = new Set(), elsewhere = new Set(), runs = new Map(), basesOf = new Map(), supsOf = new Map()
+    const down = new Map(), bound = new Set(), elsewhere = new Set(), runs = new Map(), basesOf = new Map(), supsOf = new Map(), steps = new Set()
     const add = (map, k, v) => map.set(k, (map.get(k) || new Set()).add(v))
     const note = (root, n) => { for (const l of [n].flat(Infinity)) if (typeof l === "string") down.set(root, (down.get(root) || new Set()).add(l)) }
     const alone = new Set() // capitals used on their own
@@ -464,6 +472,7 @@ export function readNotation(mathjson) {
             const run = letters(a[1])
             if (run && run.length >= 2) add(runs, run.join(" "), baseName(a[0]))
             add(basesOf, JSON.stringify(a[1]), baseName(a[0])); add(supsOf, baseName(a[0]), JSON.stringify(a[1]))
+            if (isNode(a[1], "Add") && a[1].length === 3 && typeof a[1][1] === "string" && isIncrement(a[1][2], a[1][1])) steps.add(a[1][1])
             scan(a[0], place); return scan(a[1], "sup")
         }
         a.forEach(x => scan(x, place))
@@ -473,8 +482,14 @@ export function readNotation(mathjson) {
         if (isNode(sup, "Delimiter") || isNode(sup, "List")) return true
         if (isWord(sup) || (typeof sup === "string" && /_(upright|doublestruck|fraktur|calligraphic)$/.test(sup))) return true
         if (typeof base === "string" && base.endsWith("_doublestruck") || isNode(base, "Subscript") && String(base[1]).endsWith("_doublestruck")) return !isNum(sup)
+        if (isNode(sup, "Add") && sup.length === 3 && steps.has(sup[1]) && isIncrement(sup[2], sup[1])) return true // θ^{t+Δt}
         const run = letters(sup)
         if (!run) return false
+        if (run.length === 1 && steps.has(run[0])) return true // θ̄^t beside θ^{t+Δt}
+        // R_t^b − R_t^l: a subscripted symbol raised only to single letters, two or more of them
+        const sups = isBase(base) ? [...(supsOf.get(baseName(base)) || [])].map(x => letters(JSON.parse(x))) : []
+        if (run.length === 1 && (isNode(base, "Subscript") || (typeof base === "string" && base.includes("_"))) &&
+            sups.length >= 2 && sups.every(r => r?.length === 1)) return true
         // R^γ_{βγδ} (Compute Engine may have run the subscript into the name: R_betagammadelta)
         const subs = [...(down.get(baseRoot(base)) || [])], greek = l => l === "EulerGamma" ? "gamma" : l === "GoldenRatio" ? "phi" : l
         const indexed = l => subs.some(s => s === l || (GREEK.has(l) && s.includes(greek(l))))
@@ -526,7 +541,10 @@ function symbolUse(n) {
     if (typeof h === "string" && isVariableHead(h) && !KNOWN_HEADS.has(h)) applied.add(h)
     const product = h === "InvisibleOperator" || h === "Multiply"
     rest.forEach((a, i) => {
-        if (product && typeof a === "string" && (argumentsOf(rest[i + 1]) || bracketed(rest[i + 1])?.length > 1 || shiftOf(rest[i + 1]))) applied.add(a)
+        // −u(x) and u′(x) apply u as u(x) does; so does F ∗ G, a convolution of functions
+        const name = typeof a === "string" ? a : (isNode(a, "Negate") || isNode(a, "Prime")) && typeof a[1] === "string" ? a[1] : null
+        if (product && name && (rest[i - 1] === "Convolve" || rest[i + 1] === "Convolve")) applied.add(name)
+        else if (product && name && (argumentsOf(rest[i + 1]) || bracketed(rest[i + 1])?.length > 1 || shiftOf(rest[i + 1]))) applied.add(name)
         else if (!(product && typeof a === "string" && isNode(rest[i + 1], "Delimiter"))) symbolUse(a) // f(x + 1) on its own says neither
     })
 }

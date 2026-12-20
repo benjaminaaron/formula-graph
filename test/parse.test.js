@@ -99,11 +99,29 @@ test("a superscript that labels or indexes is part of the name, not a power", ()
     assert.equal(skeleton(String.raw`y^{(n)} + p y^{(n-1)} = 0`), "(Equal (Add ?0 (Multiply ?1 ?2)) 0)")
     assert.doesNotMatch(skeleton(String.raw`R^{\gamma}_{\beta\gamma\delta} + R^{\gamma}_{\beta\delta\gamma} = 0`), /Power/)
     assert.equal(skeleton(String.raw`C = A^{\mathsf{T}} B`), "(Equal ?0 (Multiply ?1 (Transpose ?2)))")
+    // a time step over one symbol makes t a time index; one subscripted symbol with letters over it: which one
+    assert.doesNotMatch(skeleton(String.raw`\theta_{i}^{t + \Delta t} = \bar{\theta}_{i}^{t} + \eta \xi_{i}^{t}`), /Power/)
+    assert.doesNotMatch(skeleton(String.raw`R_{t + 1}^{b} - R_{t + 1}^{l} > \frac{1}{\eta} R_{t + 1}^{l}`), /Power/)
+    assert.doesNotMatch(skeleton(String.raw`H = \sum_{i = 1}^{L} w \sigma_{i}^{x} + \sum_{i = 1}^{L} h \sigma_{i}^{z}`), /Power/)
     // powers stay powers: Fermat, Hill, a power sum, and 1/r^i beside 1/r^N
     assert.match(shape(String.raw`a^{n} + b^{n} = c^{n}`), /Power/)
     assert.equal(shape(String.raw`v = \frac{V c^{n}}{K^{n} + c^{n}}`), "(Equal ? (Divide (Multiply ? (Power ? ?)) (Add (Power ? ?) (Power ? ?))))")
     assert.match(skeleton(String.raw`p_{k} = \sum_{i=1}^{n} x_{i}^{k}`), /Power/)
     assert.equal(skeleton(String.raw`\rho = \frac{1 - r^{-i}}{1 - r^{-N}}`).match(/Power/g).length, 2)
+    assert.equal(skeleton(String.raw`a_{n} x_{k}^{n} + a_{n+1} x_{k}^{n+1}`).match(/Power/g).length, 2)
+    assert.equal(skeleton(String.raw`V = \beta^{t+1} u + \beta^{t} w`).match(/Power/g).length, 2)
+})
+
+test("a letter applied anywhere in a formula is a function there: f(x + h), −u(x), f ∗ g", () => {
+    assert.equal(skeleton(String.raw`u'(x) = \lim_{h \to 0} \frac{u(x+h) - u(x)}{h}`).match(/Apply/g).length, 2)
+    assert.doesNotMatch(skeleton(String.raw`(F \ast G)(x) = \int F(x-y) G(y) dy`), /Multiply \?\d+ \(Add/)
+    // and S stays a quantity where it also stands alone: r S (1 − S/K)
+    assert.doesNotMatch(skeleton(String.raw`r S (1 - S/K)`), /Apply/)
+})
+
+test("an accent on a subscripted symbol stays: ŷᵢ − yᵢ is an estimate against the value", () => {
+    assert.match(skeleton(String.raw`\sum_{i=1}^{n} w_{i} (\hat{y}_{i} - y_{i})^{2}`), /OverHat/)
+    assert.match(skeleton(String.raw`\sum_{i} (\bar{x}_{i} - x_{i})^{2}`), /Mean/)
 })
 
 test("a function of a call, of a shifted argument, or squared, is applied", () => {

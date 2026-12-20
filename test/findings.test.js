@@ -4,7 +4,7 @@
 // how much of both equations it is, and whether the quantities in its roles differ.
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { compareRoles, descriptionLength, fieldOf, isArtifact, pickOccurrences, rankFindings, score } from "../src/core/findings.js"
+import { compareRoles, descriptionLength, fieldOf, isArtifact, isCondition, pickOccurrences, rankFindings, score } from "../src/core/findings.js"
 
 // Fields → DDC divisions, as data/wikidata/disciplines.json has them.
 const disciplines = {
@@ -112,4 +112,10 @@ test("bits: common operators cost little, a repeated variable costs more than a 
     const { bits } = descriptionLength(records)
     assert.ok(bits("(Power ?0 ?1)") > bits("(Multiply ?0 ?1)"))
     assert.ok(bits("(Multiply ?0 ?0)") > bits("(Multiply ?0 ?1)"))
+})
+
+test("an initial condition is not scored as an analogy", () => {
+    assert.equal(isCondition("(Equal ?0 (Apply ?1 0))"), true)
+    assert.equal(isCondition("(Equal ?0 (Apply ?1 ?2))"), false)
+    assert.equal(isCondition("(Equal ?0 (Multiply ?1 (Apply ?2 0)))"), false)
 })

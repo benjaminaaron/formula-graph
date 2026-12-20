@@ -21,7 +21,8 @@
         <div class="wrap wide">
             <h1>Cross-field analogies</h1>
             <p class="lead">
-                Each row is a structural match found automatically across the corpus. Click a shape to see the tree it
+                Each row is a structural match found automatically across the corpus, by default with the shapes
+                that carry different dynamics in different disciplines first. Click a shape to see the tree it
                 parses into; expand the row for the real equations that share it — each formula rendered, its symbols
                 explained, and what percent of the equation the shape actually covers (a shape is often only <em>part</em>
                 of a bigger equation). The same algebra, different physics.
@@ -42,7 +43,9 @@
                        placeholder="Filter by shape, quantity, equation, or field — e.g. viscosity, √, momentum" />
                 <label class="sort">sort
                     <select id="sort">
-                        <option value="crossfield">most cross-field</option>
+                        <option value="dynamics">different dynamics, same form</option>
+                        <option value="disciplines">most disciplines</option>
+                        <option value="crossfield">most quantity kinds</option>
                         <option value="equations">most equations</option>
                         <option value="domains">most fields</option>
                         <option value="shape">biggest shape</option>
@@ -56,7 +59,9 @@
 
             <div id="sort-help-panel" class="sort-help" hidden>
                 <ul>
-                    <li><b>most cross-field</b> <span class="muted">(default)</span> — by how many <em>different quantity kinds</em> fill the shape across its equations. Highest means the same algebra stands in for the most genuinely different physics.</li>
+                    <li><b>different dynamics, same form</b> <span class="muted">(default)</span> — the analogy score of the <a href="findings.html">Findings</a> page: how much the shape says (bits: rare operators, constants and repeated variables count more than + and ×) × log2(1 + disciplines) × how much of the equations it covers, × ½ where the symbols say both equations model the same quantities in the same roles (one model carried over) and × 1¼ where they are different quantities. Disciplines are the Dewey Decimal divisions of the fields; mathematics and initial conditions such as x(0) = x₀ do not count.</li>
+                    <li><b>most disciplines</b> — by how many disciplines the shape's fields fall into.</li>
+                    <li><b>most quantity kinds</b> — by how many <em>different quantity kinds</em> fill the shape across its equations.</li>
                     <li><b>most equations</b> — by how many distinct equations are listed under the shape.</li>
                     <li><b>most fields</b> — by how many distinct fields those equations span: MathModDB research fields, arXiv categories, systems biology for BioModels.</li>
                     <li><b>biggest shape</b> — by the number of operators in the shape (structural size alone).</li>

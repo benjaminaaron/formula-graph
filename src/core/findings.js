@@ -57,6 +57,10 @@ const display = name => name[0].toUpperCase() + name.slice(1)
 export const isArtifact = key =>
     /\((Delimiter|Sequence|Error|List|Matrix) /.test(key) || /\((?:Partial)?Derivative (\?\d+) \1[ )]/.test(key)
 
+// An initial or boundary condition, x(0) = x₀: it fixes a value, it describes no
+// dynamic, so it is not scored as an analogy (its rare parts would rank it high).
+export const isCondition = key => /^\(Equal \?\d+ \(Apply \?\d+ -?[\d.]+\)\)$/.test(key)
+
 export const spread = (ops, fields) => ops * Math.log2(1 + fields)
 export const score = (bits, disciplines, coverage = 1, quantities = null) =>
     disciplines < MIN_DISCIPLINES ? 0
@@ -172,10 +176,15 @@ function disciplinesOf(fields, table) {
 // coverage, the quantity comparison, and both scores.
 // Without a corpus to measure bits against (bits: descriptionLength(…).bits),
 // a shape's length is its operator count.
-export function candidatesOf(motifs, { disciplines: table = {}, dimensions = {}, bits = null } = {}) {
-    const out = []
-    for (const d of motifs) {
-        if (d.ops < MIN_OPS || isArtifact(d.key)) continue
+export function candidatesOf(motifs, context = {}) {
+    return motifs.filter(d => d.ops >= MIN_OPS && !isArtifact(d.key)).map(d => assess(d, context)).filter(Boolean)
+}
+
+// One shape assessed as an analogy: its fields grouped into disciplines, the best
+// pair across disciplines and how much of each it covers, the roles compared,
+// and the score. Null for a shape in fewer than two fields.
+export function assess(d, { disciplines: table = {}, dimensions = {}, bits = null } = {}) {
+    {
         const fields = new Map()
         for (const o of d.occ) {
             const name = fieldOf(o.rec || o)
@@ -185,7 +194,7 @@ export function candidatesOf(motifs, { disciplines: table = {}, dimensions = {},
             fields.get(k).occ.push(o)
             fields.get(k).laws.add(o.family)
         }
-        if (fields.size < MIN_FIELDS) continue
+        if (fields.size < MIN_FIELDS) return null
         const { groups, math, unplaced } = disciplinesOf(fields, table)
         const shapeSize = keySize(parse(d.key))
         // The best-covered occurrence of each discipline; the two best make the pair.
@@ -204,13 +213,12 @@ export function candidatesOf(motifs, { disciplines: table = {}, dimensions = {},
                 }
         const pair = quantities?.verdict === "different" ? quantities.pair : best.length >= 2 ? [best[0][1], best[1][1]] : []
         const length = bits ? bits(d.key) : d.ops
-        out.push({
+        return {
             d, fields, laws: new Set(d.occ.map(o => o.family)), groups, math, unplaced, coverage, quantities, pair, bits: length,
             score: score(length, groups.length, coverage, quantities?.verdict),
             spread: spread(d.ops, fields.size),
-        })
+        }
     }
-    return out
 }
 
 // Keys of every subtree of a shape, to tell whether one shape contains another.

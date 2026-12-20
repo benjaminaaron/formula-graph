@@ -341,6 +341,10 @@ tbody tr:hover { background: var(--accent-soft); }
     padding-top: 0.15rem;
 }
 .mini:hover { text-decoration: underline; }
+.analogy .score {
+    flex: none; padding-top: 0.15rem; font-size: 0.85rem; color: var(--muted);
+    font-variant-numeric: tabular-nums; white-space: nowrap; border-bottom: none;
+}
 
 .pill {
     display: inline-block;

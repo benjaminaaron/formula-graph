@@ -14,7 +14,7 @@
 
 import { newStore, storeToTurtle, getRdf } from "@foerderfunke/sem-ops-utils"
 import { computeMotifs, persistable, render, renderWith, sanitize, parse, shapeLatex, stableId } from "./motifs-lib.js"
-import { MIN_DISCIPLINES, MIN_FIELDS, MIN_OPS, QUANTITY_FACTOR, SCORE, SPREAD, descriptionLength, fieldOf, pickOccurrences, rankFindings } from "./findings.js"
+import { MIN_DISCIPLINES, MIN_FIELDS, MIN_OPS, QUANTITY_FACTOR, SCORE, SPREAD, assess, descriptionLength, fieldOf, isArtifact, isCondition, pickOccurrences, rankFindings } from "./findings.js"
 import { FG, FGD } from "./ast-to-rdf.js"
 import { readFileSync, writeFileSync } from "fs"
 import { SITE_SOURCES, loadRecords, webUrl as recordUrl } from "./sources.js"
@@ -108,6 +108,14 @@ const enrich = (o, motifKey, motifNodes) => {
     }
 }
 
+// Each shape is also scored as an analogy, one form carrying different dynamics in
+// different disciplines (findings.js), for both the Analogies and Findings pages.
+const json = f => JSON.parse(readFileSync(resolve(DIR, "../../data", f), "utf8"))
+const disciplines = json("wikidata/disciplines.json"), dimensions = json("wikidata/dimensions.json")
+const length = descriptionLength(recs)
+const context = { disciplines, dimensions, bits: length.bits }
+const round = x => Math.round(x * 100) / 100
+
 const analogies = []
 for (const d of motifs) {
     // Fillings whose every slot has a known meaning (MathModDB or Wikidata),
@@ -161,9 +169,17 @@ for (const d of motifs) {
         d.occ.filter(o => o.sig.every(Boolean)).flatMap(o => o.sig)
     ).size
 
+    const assessed = isArtifact(d.key) || isCondition(d.key) ? null : assess(d, context)
     analogies.push({
         shape: render(d.key),
         skeleton: d.key,
+        latex: shapeLatex(d.key),
+        // As an analogy: different dynamics in different disciplines (findings.js).
+        score: assessed ? round(assessed.score) : 0,
+        bits: round(assessed?.bits ?? length.bits(d.key)),
+        disciplineCount: assessed?.groups.length ?? 0,
+        disciplines: assessed?.groups.map(g => g.name).sort((a, b) => a.localeCompare(b, "en")) ?? [],
+        quantities: assessed?.quantities?.verdict ?? null,
         opCount: d.ops,                                            // structural size
         entryCount: bySig.size,                                    // distinct physics fillings
         quantityDiversity,                                         // distinct quantities across fillings
@@ -174,9 +190,8 @@ for (const d of motifs) {
         occurrences,
     })
 }
-// Default order: "most interesting" = the shape standing in for the widest range
-// of different physics. Other orders are applied in the webapp.
-analogies.sort((a, b) => b.quantityDiversity - a.quantityDiversity || b.entryCount - a.entryCount)
+// Default order: the analogy score; other orders are applied in the webapp.
+analogies.sort((a, b) => b.score - a.score || b.quantityDiversity - a.quantityDiversity || b.entryCount - a.entryCount)
 writeFileSync(resolve(DIR, "../../data/analogies.json"), JSON.stringify(analogies, null, 1))
 console.log(`✓ ${analogies.length} cross-field analogies → data/analogies.json`)
 
@@ -186,15 +201,10 @@ console.log(`✓ ${analogies.length} cross-field analogies → data/analogies.js
 // way. Unlike an analogy card, a finding needs no symbol meanings, so the
 // sources that record none (Wikipedia, arXiv) count in full.
 const FINDINGS = 100
-const json = f => JSON.parse(readFileSync(resolve(DIR, "../../data", f), "utf8"))
-const disciplines = json("wikidata/disciplines.json"), dimensions = json("wikidata/dimensions.json")
-const length = descriptionLength(recs)
-const context = { disciplines, dimensions, bits: length.bits }
 const byScore = rankFindings(motifs, context, "score"), bySpread = rankFindings(motifs, context, "spread")
 const rankIn = list => new Map(list.map((c, i) => [c.d.key, i + 1]))
 const scoreRank = rankIn(byScore), spreadRank = rankIn(bySpread)
 const chosen = [...new Map([...byScore.slice(0, FINDINGS), ...bySpread.slice(0, FINDINGS)].map(c => [c.d.key, c])).values()]
-const round = x => Math.round(x * 100) / 100
 const occurrenceOf = (o, c) => ({ ...enrich(o, c.d.key, skelNodes(parse(c.d.key))), field: fieldOf(o.rec) })
 const findings = chosen.map(c => ({
     id: stableId(c.d.key),

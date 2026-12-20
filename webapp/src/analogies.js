@@ -10,6 +10,9 @@ const $ = id => document.getElementById(id)
 let analogies = []
 
 const SORTS = {
+    // Different dynamics in different disciplines, one equation form (the Findings score).
+    dynamics: (a, b) => b.score - a.score || b.quantityDiversity - a.quantityDiversity,
+    disciplines: (a, b) => b.disciplineCount - a.disciplineCount || b.score - a.score,
     crossfield: (a, b) => b.quantityDiversity - a.quantityDiversity || b.occurrences.length - a.occurrences.length,
     equations: (a, b) => b.occurrences.length - a.occurrences.length || b.quantityDiversity - a.quantityDiversity,
     domains: (a, b) => b.fieldCount - a.fieldCount || b.quantityDiversity - a.quantityDiversity,
@@ -24,6 +27,13 @@ function cardEl(a) {
     el.className = "analogy"
     const n = a.occurrences.length
     const fields = a.fieldCount ? ` · ${a.fieldCount} field${a.fieldCount === 1 ? "" : "s"}` : ""
+    const d = a.disciplines || []
+    const disciplines = !d.length ? ""
+        : d.length <= 3 ? `${escapeHtml(d.join(" · "))} · `
+        : `<span class="term" data-tip="${escapeHtml(`Disciplines: ${d.join(", ")}`)}">${d.length} disciplines</span> · `
+    const score = a.score > 0
+        ? `<span class="score term" data-tip="${escapeHtml(`Analogy score ${a.score}: ${a.bits} bits × log2(1 + ${a.disciplineCount} disciplines) × coverage${a.quantities ? ` × ${a.quantities} quantities` : ""}`)}">${a.score.toFixed(1)}</span>`
+        : ""
     // Headline count = what's actually listed. If the shape recurs in more equations
     // (near-identical restatements), a tooltip on the count says so — no silent mismatch.
     const more = a.totalEquations > n
@@ -39,10 +49,11 @@ function cardEl(a) {
                 <summary>
                     <span class="fx">${escapeHtml(a.shape)}</span>
                     <span class="caret" aria-hidden="true">▸</span>
-                    <span class="muted"><span class="count${more ? " term" : ""}"${more}>${n} equation${n === 1 ? "" : "s"}</span>${fields}</span>
+                    <span class="muted">${disciplines}<span class="count${more ? " term" : ""}"${more}>${n} equation${n === 1 ? "" : "s"}</span>${fields}</span>
                 </summary>
                 <div class="tree-wrap"></div>
             </details>
+            ${score}
             <a class="mini" href="${explore}">query →</a>
         </div>
         <details class="occ-list">
@@ -67,7 +78,7 @@ function render(items) {
 
 function current() {
     const q = $("filter").value.trim().toLowerCase()
-    const sorted = [...analogies].sort(SORTS[$("sort").value] || SORTS.crossfield)
+    const sorted = [...analogies].sort(SORTS[$("sort").value] || SORTS.dynamics)
     if (!q) return sorted
     const hit = o =>
         o.formula.toLowerCase().includes(q) ||
@@ -76,9 +87,10 @@ function current() {
         (o.domain?.tags || []).some(t => t.toLowerCase().includes(q)) ||
         (o.signature || "").toLowerCase().includes(q) ||
         o.variables.some(v => v.label.toLowerCase().includes(q))
+    const whole = a => a.shape.toLowerCase().includes(q) || (a.disciplines || []).some(d => d.toLowerCase().includes(q))
     return sorted
-        .map(a => a.shape.toLowerCase().includes(q) ? a : { ...a, occurrences: a.occurrences.filter(hit) })
-        .filter(a => a.shape.toLowerCase().includes(q) || a.occurrences.length)
+        .map(a => whole(a) ? a : { ...a, occurrences: a.occurrences.filter(hit) })
+        .filter(a => whole(a) || a.occurrences.length)
 }
 
 const refresh = () => render(current())

@@ -11,6 +11,7 @@ const FETCHERS = [
     "wikidata/fetch.js", "wikidata/fetch-tex.js", "wikidata/fetch-quantities.js", "wikidata/fetch-domains.js",
     "wikipedia/fetch.js", // reads the article list from domains.json
     "arqmath/fetch.js",
+    "arxiv/fetch.js",
     "biomodels/fetch.js", "biomodels/fetch-sbo.js",
 ]
 const args = process.argv.slice(2)

@@ -9,11 +9,11 @@
   "ranked": "8/23",
   "inTop": {
    "20": 3,
-   "50": 5,
+   "50": 6,
    "100": 7
   },
-  "medianRank": 37,
-  "findings": 204
+  "medianRank": 30,
+  "findings": 186
  },
  "results": [
   {
@@ -67,7 +67,7 @@
     "refs": 4
    },
    "rank": {
-    "rank": 60,
+    "rank": 49,
     "shape": "a = ∇b · −c",
     "ops": 4,
     "refs": 4,
@@ -114,7 +114,7 @@
     "refs": 2
    },
    "rank": {
-    "rank": 186,
+    "rank": 171,
     "shape": "a · b / (c + a + a^2 / d)",
     "ops": 5,
     "refs": 2,
@@ -202,7 +202,7 @@
     "refs": 2
    },
    "rank": {
-    "rank": 5,
+    "rank": 4,
     "shape": "(−a^b + 1) / (−a^c + 1)",
     "ops": 7,
     "refs": 2,
@@ -378,7 +378,7 @@
     "parsed": true,
     "same": true,
     "contrast": true,
-    "shape": "Exp(−Integrate(a · (b + −c) · b^2, Tuple(b, c, ∞)))"
+    "shape": "Exp(−Integrate((a + −b) · c(a)^2, Tuple(a, b, ∞)))"
    },
    "refs": {
     "total": 0,
@@ -429,7 +429,7 @@
     "refs": 2
    },
    "rank": {
-    "rank": 37,
+    "rank": 30,
     "shape": "a = b + c · d · Transpose(d)",
     "ops": 4,
     "refs": 2,
@@ -475,7 +475,7 @@
     "refs": 2
    },
    "rank": {
-    "rank": 24,
+    "rank": 21,
     "shape": "a · (Exp(b · −c) + −1) / c",
     "ops": 7,
     "refs": 2,
@@ -498,11 +498,11 @@
     "refs": 2
    },
    "rank": {
-    "rank": 73,
+    "rank": 59,
     "shape": "a^b / (c^b + a^b)",
     "ops": 5,
     "refs": 2,
-    "analogy": 18
+    "analogy": 15
    }
   }
  ]

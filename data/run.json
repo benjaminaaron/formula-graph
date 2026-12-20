@@ -1,6 +1,6 @@
 {
   "code": {
-    "commit": "efd3f2e00abb3ba06be7dfc6fce9786b750ac15d",
+    "commit": "3b465736b39ae6ad7ecd16529c908169e4fbc1d8",
     "uncommittedChanges": false,
     "canonicalKeys": 2
   },
@@ -25,7 +25,7 @@
     "data/wikidata/source.ttl": "a7d6befa30d7d06685a093d38a3120853c1ce362958f3b0db155ef074b8bfdce",
     "data/wikidata/tex.json": "6909b5f2e0c9a00351aa4efba1cf006a86084d02110056d7efc659450d000d5a",
     "data/wikifunctions/source.json": "280d80d72cedca136a134ec021c610865e051cb07c92b6b6c7cddfc45e78a00c",
-    "data/wikipedia/source.json": "6dbd273a28fdf087f0d3cec2fa67511d8d7ad700d1aad0f98cc7515038722e3e"
+    "data/wikipedia/source.json": "25c11bdd5b9734d47a3acd76f2f7c5c15936c1caabebb102b4352bbb6baa29e1"
   },
   "sources": {
     "mathmoddb": {
@@ -75,14 +75,14 @@
     "wikipedia": {
       "formulas": 14006,
       "status": {
-        "ok": 12768,
-        "partial": 1236,
+        "ok": 12778,
+        "partial": 1226,
         "failed": 2
       },
       "type": {
         "inequality": 1238,
-        "equation": 10313,
-        "expression": 1047,
+        "equation": 10314,
+        "expression": 1046,
         "system": 907,
         "set relation": 124,
         "approximation": 181,
@@ -91,19 +91,19 @@
       }
     },
     "arxiv": {
-      "formulas": 9376,
+      "formulas": 9375,
       "status": {
-        "partial": 2404,
-        "ok": 6972
+        "partial": 2398,
+        "ok": 6977
       },
       "type": {
         "inequality": 1601,
-        "equation": 5233,
-        "expression": 913,
-        "system": 1249,
+        "equation": 5237,
+        "expression": 908,
+        "system": 1250,
         "approximation": 58,
         "logical statement": 111,
-        "set relation": 200,
+        "set relation": 199,
         "proportionality": 11
       }
     },
@@ -134,81 +134,81 @@
       }
     }
   },
-  "motifs": 8205,
+  "motifs": 8161,
   "findings": 162,
-  "analogies": 134,
+  "analogies": 135,
   "outputs": {
     "data/mathmoddb/normalised.jsonl": {
-      "bytes": 4232202,
-      "sha256": "f408cae8cb0d550ec87b922acfce4b795ac89ed96bb57c81d8a4e05e53051b90"
+      "bytes": 4210584,
+      "sha256": "41bf18683d50d3d2339c32424afb40823d67386a3bdcacdba356d3032c1a1297"
     },
     "data/wikidata/normalised.jsonl": {
-      "bytes": 2470920,
-      "sha256": "7374db74d1e1aba8118c3b32307683a9a9c6b40cdd4d88c66a6c31e2a7a69a0c"
+      "bytes": 2468021,
+      "sha256": "10809dcc121dbfe9ed00cded499b0a16a341fa8c4fc6f09b763f0c0dbf3dd7df"
     },
     "data/biomodels/normalised.jsonl": {
       "bytes": 116171772,
       "sha256": "e37a69afc6d0ef49bcf21bfe51ae7bf3b8d28116fce6e147f83af9d038d10166"
     },
     "data/wikipedia/normalised.jsonl": {
-      "bytes": 41139777,
-      "sha256": "cdcf54b6625f4548c4744d47802778891f278483a03d582d2009661f5952139d"
+      "bytes": 41019793,
+      "sha256": "2cdd781e51c80bd270ca4d7fecaedbcb94fae44c53e597417005576440a809b6"
     },
     "data/arxiv/normalised.jsonl": {
-      "bytes": 34916939,
-      "sha256": "ba92a54991661d60bd167f7fd27253df86dba45b69b9d5998b2c978f956af353"
+      "bytes": 34605958,
+      "sha256": "36b759928ba87df782e6fd7cb172245193f5bc8621f7011bdcba34b9db4f0cf2"
     },
     "data/arqmath/normalised.jsonl": {
-      "bytes": 9293108,
-      "sha256": "3a4f7b5ee89ab27d25c4933aaaa7272833a20b16d8851ec407b031c1b609b673"
+      "bytes": 9306661,
+      "sha256": "9c95adc3ec7a064fa550e2ddf4ba1de3a7c8cf6be75cd385726c7c7430d10a5e"
     },
     "data/wikifunctions/normalised.jsonl": {
       "bytes": 386185,
       "sha256": "898c0b12fe7b81f97c6f0a32079a800da4c118be66eb7f67bb6aa232570806ba"
     },
     "data/motifs.ttl": {
-      "bytes": 6690535,
-      "sha256": "8fd4dd9c94bf5798065f948e8c56e0bd2c5c539bd6392bcb6fa033fd6b4eac8d"
+      "bytes": 6623318,
+      "sha256": "9e8fb7f4b94544bfd1f821728c1dfa634f2f1ac6996bf823a64f16e4638b4439"
     },
     "data/motifs-site.ttl": {
-      "bytes": 149962,
-      "sha256": "9fe215ab75cdf973cd8af1dcdf82de4621c5b2332a57fae2b01191a33a107345"
+      "bytes": 150548,
+      "sha256": "7da523b1227686da7a79cdbe8a7324296eb0533b37c00f841a3d9844e264c2d8"
     },
     "data/knowledge-graph.ttl": {
-      "bytes": 369339101,
-      "sha256": "d8e5808e04cc3519d3592596517b47483827fd1cc5708b638306cceed09f8a3b"
+      "bytes": 368292777,
+      "sha256": "71db985df8f0cda3c28ed7c8ee2d4af46b327eb2ac297d40d2c63757bea506f1"
     },
     "data/site-graph.ttl": {
-      "bytes": 7311514,
-      "sha256": "970da365b9a8c47a24b9c0610c534b6d63223cbe535ecb54caccb7ee6545e181"
+      "bytes": 7247611,
+      "sha256": "ca6352b5646e3e375de4f554637f64ff35b1e23227aec7e238a1a6dc6a4ba877"
     },
     "data/findings.json": {
-      "bytes": 836915,
-      "sha256": "277f8bec75255a5b01ace610f61cbf6441b6af48ccf0f782b5a44b33f9191560"
+      "bytes": 852153,
+      "sha256": "16102a508144c1db720461b5b03f9991699cdf931292ea3617f6c3e7de13114a"
     },
     "data/compare.json": {
-      "bytes": 511740,
-      "sha256": "ff5adae793b86a3e10f45ed66b3ad337550163c4f23894abdcd9ef628f6b8344"
+      "bytes": 517249,
+      "sha256": "51e675d87477696903c5b98b8e4b544ea790858e8f1f6917a471c181b3e492d7"
     },
     "data/analogies.json": {
-      "bytes": 1166444,
-      "sha256": "14f106423a5cf00473a7040742e24387fc8dfef37e45c47c6c31d18deb283dda"
+      "bytes": 1175188,
+      "sha256": "cb745c409d3a84751c36553c34bec5a5d86288739aa5ee920300cf7c2699711b"
     },
     "data/evaluation.json": {
-      "bytes": 10120,
-      "sha256": "8593b57de2fdb2c0b56a871e267f8ff4cdfd3aa9241f46df4ba5166ba49cae9b"
+      "bytes": 10118,
+      "sha256": "97275016953d89fb10497c931fef351e4f22da26069b15bbd5a1c233be8eaccb"
     },
     "data/review.jsonl": {
-      "bytes": 2606018,
-      "sha256": "2f7fc15d72e1ad270410bd42a3d29b4b3c40871291e14f0d1f8c03e26ca217b0"
+      "bytes": 2603257,
+      "sha256": "ab3b02fede7bfe0deb350f23435ec9f093c7a854e9102b686f711489dc9b60d1"
     },
     "data/index.sqlite": {
-      "bytes": 181764096,
-      "sha256": "92c17a12728bdcf9fa1847b196c051d3d9188562d9d6090da79f15917057baa1"
+      "bytes": 181870592,
+      "sha256": "595391ede67c7de9a2526fe61648d274843bfd735719a0ab8986ec6db73bff3a"
     },
     "data/browse/catalogue.json": {
-      "bytes": 11044278,
-      "sha256": "dcd028324a7ea95039642aa00e4b7d422cede3f40c81db89e3c96b795ba85b4d"
+      "bytes": 11040750,
+      "sha256": "6f7df789aecd5c65f6e83aae2471bee32d482180ec1290a518e928d7c048e967"
     }
   }
 }

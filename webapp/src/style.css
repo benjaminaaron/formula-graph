@@ -540,6 +540,7 @@ svg.tree { max-width: 100%; height: auto; }
 .top-findings li .n { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 1.2rem; }
 .top-findings ol { list-style: none; padding-left: 0; }
 .top-findings .more { margin: 0.3rem 0 0.2rem; font-size: 0.92rem; }
+.colophon { margin-top: 4rem; padding-top: 1.1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.92rem; }
 /* Findings: disciplines with their fields, and the evidence that the dynamics differ. */
 .disciplines { display: flex; flex-wrap: wrap; gap: 0.45rem 0.9rem; margin: 0.55rem 0 0.1rem 3.15rem; }
 .discipline { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; }

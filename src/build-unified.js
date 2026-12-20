@@ -1,61 +1,64 @@
-// Merge the source graphs + the vocabulary into one queryable store, and add
-// cross-source identity links: a MathModDB formula and a Wikidata formula that
+// Join the source graphs, the vocabulary and the motif layer into one graph, and
+// add cross-source identity links: a MathModDB formula and a Wikidata formula that
 // are the SAME law (MathModDB items carry the Wikidata QID via portal P12) are
 // linked with owl:sameAs. This is deduplication-by-identity — structural twins
-// (same hash, different concept) are deliberately NOT linked.
-//   node src/build-unified.js  →  data/knowledge-graph.ttl
+// (same hash, different concept) are deliberately NOT linked. (Wikipedia formulas
+// that are their Wikidata item's formula verbatim carry owl:sameAs in their own graph.)
+//
+// Two graphs come out, both streamed together from the parts (Turtle allows a
+// prefix header per part), so no graph ever has to sit in memory as one store:
+//   data/knowledge-graph.ttl  every source — for SPARQL endpoints and downloads
+//   data/site-graph.ttl       the curated sources the web app loads (SITE_SOURCES)
+//
+//   node src/build-unified.js
 
-import { storeFromTurtles, storeToTurtle, turtleToDataset, getRdf } from "@foerderfunke/sem-ops-utils"
-import { FG, FGD, MMODDB } from "./core/ast-to-rdf.js"
-import { existsSync, readFileSync, writeFileSync } from "fs"
-import { SOURCES } from "./core/sources.js"
-import { fileURLToPath } from "url"
-import { dirname, resolve } from "path"
+import { turtleToDataset } from "@foerderfunke/sem-ops-utils"
+import { closeSync, existsSync, openSync, readFileSync, writeSync } from "fs"
+import { FGD } from "./core/ast-to-rdf.js"
+import { sanitize } from "./core/motifs-lib.js"
+import { SITE_SOURCES, SOURCES, dataPath, loadRecords } from "./core/sources.js"
 
-const DIR = dirname(fileURLToPath(import.meta.url))
-const d = f => resolve(DIR, "../data", f)
-const rdf = getRdf()
-
-const PROV = "http://www.w3.org/ns/prov#wasDerivedFrom"
-const OWL_SAMEAS = "http://www.w3.org/2002/07/owl#sameAs"
 const P12 = "https://portal.mardi4nfdi.de/prop/direct/P12" // portal → Wikidata QID
 const WD_ENTITY = "http://www.wikidata.org/entity/"
-
-// Merge vocabulary + every built source graph + the cross-source motif layer.
-const graphs = SOURCES.map(s => d(`${s}/graph.ttl`)).filter(existsSync)
-const store = storeFromTurtles([
-    readFileSync(d("formula-graph-vocab.ttl"), "utf8"),
-    ...graphs.map(f => readFileSync(f, "utf8")),
-    readFileSync(d("motifs.ttl"), "utf8"),
-])
+const OWL_SAMEAS = "http://www.w3.org/2002/07/owl#sameAs"
+const uri = r => `${FGD}${r.source}-${sanitize(r.id)}`
 
 // portal item URI → Wikidata entity URI, from the MathModDB source (P12).
 const portalToWd = new Map()
-for (const q of turtleToDataset(readFileSync(d("mathmoddb/source.ttl"), "utf8"))) {
+for (const q of turtleToDataset(readFileSync(dataPath("mathmoddb/source.ttl"), "utf8"))) {
     if (q.predicate.value === P12) portalToWd.set(q.subject.value, WD_ENTITY + q.object.value)
 }
 
-// Wikidata entity URI → our formula resource (via prov:wasDerivedFrom).
-const wdEntityToFormula = new Map()
-for (const q of store.getQuads(null, rdf.namedNode(PROV), null)) {
-    if (q.object.value.startsWith(WD_ENTITY)) wdEntityToFormula.set(q.object.value, q.subject.value)
+// Wikidata entity → its formula records. An item with one formula is that law; an
+// item with several (Q…~1, Q…~2) is linked only to the one of the same structure.
+const wdByEntity = new Map()
+for (const r of loadRecords(["wikidata"])) {
+    if (!wdByEntity.has(r.sourceItem)) wdByEntity.set(r.sourceItem, [])
+    wdByEntity.get(r.sourceItem).push(r)
 }
+const links = []
+for (const r of loadRecords(["mathmoddb"])) {
+    const twins = wdByEntity.get(portalToWd.get(r.sourceItem)) || []
+    const twin = twins.length === 1 ? twins[0] : twins.find(w => w.structuralHash && w.structuralHash === r.structuralHash)
+    if (twin) links.push(`<${uri(r)}> <${OWL_SAMEAS}> <${uri(twin)}> .`)
+}
+const linksTtl = [...new Set(links)].sort().join("\n") + "\n"
 
-// Link each MathModDB formula to its Wikidata twin when both exist.
-let links = 0
-for (const q of store.getQuads(null, rdf.namedNode(PROV), null)) {
-    const wd = portalToWd.get(q.object.value)
-    const twin = wd && wdEntityToFormula.get(wd)
-    if (twin) {
-        store.addQuad(rdf.quad(rdf.namedNode(q.subject.value), rdf.namedNode(OWL_SAMEAS), rdf.namedNode(twin)))
-        links++
+function join(file, parts) {
+    const out = openSync(dataPath(file), "w")
+    for (const p of parts) {
+        writeSync(out, readFileSync(p))
+        writeSync(out, "\n")
     }
+    writeSync(out, linksTtl)
+    closeSync(out)
 }
+const graphs = sources => sources.map(s => dataPath(s, "graph.ttl")).filter(existsSync)
+const vocab = dataPath("formula-graph-vocab.ttl")
 
-const ttl = await storeToTurtle(store, {
-    fg: FG, fgd: FGD, mathmoddb: MMODDB,
-    prov: "http://www.w3.org/ns/prov#", owl: "http://www.w3.org/2002/07/owl#",
-})
-writeFileSync(d("knowledge-graph.ttl"), ttl)
-console.log(`✓ Unified store: ${store.size} triples → data/knowledge-graph.ttl`)
-console.log(`  ${links} cross-source owl:sameAs links (same law in both sources)`)
+join("knowledge-graph.ttl", [vocab, ...graphs(SOURCES), dataPath("motifs.ttl")])
+join("site-graph.ttl", [vocab, ...graphs(SITE_SOURCES), dataPath("motifs-site.ttl")])
+const mb = f => (readFileSync(dataPath(f)).length / 1e6).toFixed(1) + " MB"
+console.log(`✓ Full graph → data/knowledge-graph.ttl (${mb("knowledge-graph.ttl")}, ${graphs(SOURCES).length} sources)`)
+console.log(`✓ Site graph → data/site-graph.ttl (${mb("site-graph.ttl")}, ${SITE_SOURCES.join(" + ")})`)
+console.log(`  ${links.length} owl:sameAs links between MathModDB and Wikidata (same law in both)`)

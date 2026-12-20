@@ -6,6 +6,10 @@ import { dirname, resolve } from "path"
 import { fileURLToPath } from "url"
 
 export const SOURCES = ["mathmoddb", "wikidata", "biomodels", "wikipedia", "arxiv", "arqmath"]
+// The curated sources whose full graphs the web app loads for SPARQL (Explore).
+// The rest — tens of thousands of formulas — are in the full knowledge graph and
+// the SQLite index, and reach the web app through the precomputed analogies.
+export const SITE_SOURCES = ["mathmoddb", "wikidata"]
 export const DATA = resolve(dirname(fileURLToPath(import.meta.url)), "../../data")
 export const dataPath = (...p) => resolve(DATA, ...p)
 

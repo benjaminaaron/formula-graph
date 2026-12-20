@@ -9,7 +9,9 @@ _local
 data/*/normalised.jsonl
 data/*/graph.ttl
 data/motifs.ttl
+data/motifs-site.ttl
 data/knowledge-graph.ttl
+data/site-graph.ttl
 data/index.sqlite
 
 # web app (Vite)
@@ -20,3 +22,4 @@ webapp/dist/
 
 # personal briefing notes (kept local)
 what-is-this-about_formula-graph.md
+

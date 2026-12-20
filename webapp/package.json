@@ -6,7 +6,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "data": "cp ../data/knowledge-graph.ttl ../data/analogies.json public/"
+    "data": "cp ../data/site-graph.ttl ../data/analogies.json public/"
   },
   "dependencies": {
     "@foerderfunke/sem-ops-utils": "^0.5.1",

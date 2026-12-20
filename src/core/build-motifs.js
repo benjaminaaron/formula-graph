@@ -16,7 +16,7 @@ import { newStore, storeToTurtle, getRdf } from "@foerderfunke/sem-ops-utils"
 import { computeMotifs, persistable, render, renderWith, sanitize, parse } from "./motifs-lib.js"
 import { FG, FGD } from "./ast-to-rdf.js"
 import { writeFileSync } from "fs"
-import { loadRecords, webUrl as recordUrl } from "./sources.js"
+import { SITE_SOURCES, loadRecords, webUrl as recordUrl } from "./sources.js"
 import { fileURLToPath } from "url"
 import { dirname, resolve } from "path"
 
@@ -28,30 +28,37 @@ const XSD = "http://www.w3.org/2001/XMLSchema#"
 const recs = loadRecords()
 
 // Keep motifs that bridge ≥2 distinct laws and are real shapes (not glue/notation).
-const motifs = computeMotifs(recs).filter(d => d.families >= 2 && persistable(d))
+const persisted = records => computeMotifs(records).filter(d => d.families >= 2 && persistable(d))
     .sort((a, b) => b.families - a.families || b.ops - a.ops)
+const motifs = persisted(recs)
 
 const rdf = getRdf()
-const store = newStore()
 const nn = uri => rdf.namedNode(uri)
 const str = s => rdf.literal(String(s))
 const int = n => rdf.literal(String(n), nn(XSD + "integer"))
-const add = (s, p, o) => store.addQuad(rdf.quad(nn(s), nn(p), o))
 
-for (const d of motifs) {
-    const M = FGD + "motif-" + d.id
-    add(M, RDF + "type", nn(FG + "Motif"))
-    add(M, RDFS + "label", str(render(d.key)))
-    add(M, FG + "skeleton", str(d.key))
-    add(M, FG + "opCount", int(d.ops))
-    add(M, FG + "lawCount", int(d.families))
-    const forms = new Set(d.occ.map(o => FGD + o.source + "-" + sanitize(o.id)))
-    for (const f of forms) add(M, FG + "occursIn", nn(f))
+// The motif layer as Turtle. Written twice: over every source (motifs.ttl, for the
+// full graph) and over the curated sources the web app loads (motifs-site.ttl), so
+// each graph's lawCount and fg:occursIn agree with the formulas it contains.
+async function writeLayer(list, file) {
+    const store = newStore()
+    const add = (s, p, o) => store.addQuad(rdf.quad(nn(s), nn(p), o))
+    for (const d of list) {
+        const M = FGD + "motif-" + d.id
+        add(M, RDF + "type", nn(FG + "Motif"))
+        add(M, RDFS + "label", str(render(d.key)))
+        add(M, FG + "skeleton", str(d.key))
+        add(M, FG + "opCount", int(d.ops))
+        add(M, FG + "lawCount", int(d.families))
+        const forms = new Set(d.occ.map(o => FGD + o.source + "-" + sanitize(o.id)))
+        for (const f of forms) add(M, FG + "occursIn", nn(f))
+    }
+    writeFileSync(resolve(DIR, "../../data", file), await storeToTurtle(store, { fg: FG, fgd: FGD }))
+    return store.size
 }
-
-const ttl = await storeToTurtle(store, { fg: FG, fgd: FGD })
-writeFileSync(resolve(DIR, "../../data/motifs.ttl"), ttl)
-console.log(`✓ ${motifs.length} shared motifs → data/motifs.ttl (${store.size} triples)`)
+console.log(`✓ ${motifs.length} shared motifs → data/motifs.ttl (${await writeLayer(motifs, "motifs.ttl")} triples)`)
+const site = persisted(recs.filter(r => SITE_SOURCES.includes(r.source)))
+console.log(`  ${site.length} among the site's sources (${SITE_SOURCES.join(", ")}) → data/motifs-site.ttl (${await writeLayer(site, "motifs-site.ttl")} triples)`)
 console.log(`  top reach: ${motifs.slice(0, 3).map(d => `${render(d.key)} (${d.families})`).join(", ")}`)
 
 // Cross-field analogies for the webapp: a shape whose slots are filled by
@@ -78,7 +85,8 @@ const legendOf = rec => {
         if (n.kind !== "var" && n.kind !== "const") return
         if (seen.has(n.name)) return
         seen.add(n.name)
-        if (q[n.name]?.label) out.push({ sym: n.name, label: q[n.name].label })
+        // A kind that names its entity (BioModels: concentration of ATP) says which.
+        if (q[n.name]?.label) out.push({ sym: n.name, label: q[n.name].of ? `${q[n.name].label} (${q[n.name].of})` : q[n.name].label })
     }
     walk(rec.canonical)
     return out

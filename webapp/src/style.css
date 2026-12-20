@@ -352,6 +352,9 @@ tbody tr:hover { background: var(--accent-soft); }
 .pill-mathmoddb { background: var(--accent-soft); color: var(--accent); }
 .pill-wikidata { background: color-mix(in srgb, #1f9d78 16%, transparent); color: #178a66; }
 @media (prefers-color-scheme: dark) { .pill-wikidata { color: #4fd1a5; } }
+.pill-wikipedia { background: color-mix(in srgb, #6b7280 16%, transparent); color: #4b5563; }
+.pill-biomodels { background: color-mix(in srgb, #d97706 16%, transparent); color: #b45309; }
+@media (prefers-color-scheme: dark) { .pill-wikipedia { color: #c3c8d1; } .pill-biomodels { color: #f5b04c; } }
 .dom { color: var(--muted); font-size: 0.8rem; }
 .dom::before { content: "· "; }
 

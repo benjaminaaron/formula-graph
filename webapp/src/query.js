@@ -190,7 +190,7 @@ async function init() {
     $("run").onclick = runQuery
     setStatus("Loading the knowledge graph…")
     try {
-        const url = import.meta.env.BASE_URL + "knowledge-graph.ttl"
+        const url = import.meta.env.BASE_URL + "site-graph.ttl"
         const ttl = await (await fetch(url)).text()
         store = storeFromTurtles([ttl])
         await renderSummary()

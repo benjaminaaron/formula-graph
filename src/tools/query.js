@@ -1,5 +1,7 @@
 // Demonstrate the cross-domain structural queries the formula graph enables.
-//   node src/tools/query.js [graph.ttl ...]   (defaults to the unified store)
+//   node src/tools/query.js [graph.ttl ...]   (defaults to the site graph: MathModDB +
+//   Wikidata. The full graph is ~100 MB; for questions over every source at full
+//   scale, use the SQLite index — npm run index, then queries.sql.)
 
 import { storeFromTurtles, sparqlSelect } from "@foerderfunke/sem-ops-utils"
 import { readFileSync } from "fs"
@@ -8,7 +10,7 @@ import { dirname, resolve } from "path"
 
 const DIR = dirname(fileURLToPath(import.meta.url))
 const paths = process.argv.slice(2)
-if (!paths.length) paths.push(resolve(DIR, "../../data/knowledge-graph.ttl"))
+if (!paths.length) paths.push(resolve(DIR, "../../data/site-graph.ttl"))
 const store = storeFromTurtles(paths.map(p => readFileSync(p, "utf8")))
 
 const P = `PREFIX fg: <https://formula-graph.org/vocab#>

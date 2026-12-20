@@ -11,7 +11,6 @@
 // Usage: npm run fetch:fields
 
 import { QueryEngine } from "@comunica/query-sparql"
-import { writeFileSync } from "fs"
 import { fileURLToPath } from "url"
 import { dirname, resolve } from "path"
 import { canonicalJson, save } from "../core/provenance.js"

@@ -10,7 +10,7 @@
 //
 // Usage: npm run fetch:wikidata-tex
 
-import { readFileSync, writeFileSync } from "fs"
+import { readFileSync } from "fs"
 import { fileURLToPath } from "url"
 import { dirname, resolve } from "path"
 import { canonicalJson, save } from "../core/provenance.js"

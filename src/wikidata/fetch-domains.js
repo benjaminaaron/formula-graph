@@ -12,7 +12,7 @@
 // Usage: npm run fetch:domains
 
 import { turtleToDataset } from "@foerderfunke/sem-ops-utils"
-import { readFileSync, writeFileSync } from "fs"
+import { readFileSync } from "fs"
 import { fileURLToPath } from "url"
 import { dirname, resolve } from "path"
 import { canonicalJson, save } from "../core/provenance.js"

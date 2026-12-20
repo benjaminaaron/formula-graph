@@ -11,7 +11,6 @@
 
 import { QueryEngine } from "@comunica/query-sparql"
 import { createEngine, symbolName } from "../core/mathml-pipeline.js"
-import { writeFileSync } from "fs"
 import { fileURLToPath } from "url"
 import { dirname, resolve } from "path"
 import { canonicalJson, save } from "../core/provenance.js"

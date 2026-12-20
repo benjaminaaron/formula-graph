@@ -1,0 +1,509 @@
+{
+ "about": "npm run evaluate: test/fixtures/analogies.json against the current data",
+ "summary": {
+  "cases": 23,
+  "probesSame": "17/20",
+  "contrastsApart": "19/20",
+  "refsFound": "53/53",
+  "recalled": "9/23",
+  "ranked": "8/23",
+  "inTop": {
+   "20": 3,
+   "50": 5,
+   "100": 7
+  },
+  "medianRank": 37,
+  "findings": 188
+ },
+ "results": [
+  {
+   "id": "01",
+   "name": "Hill adsorption and enzyme velocity",
+   "probe": {
+    "parsed": true,
+    "same": true,
+    "contrast": true,
+    "shape": "a = b · c^d / (e^d + c^d)"
+   },
+   "refs": {
+    "total": 2,
+    "found": 2,
+    "missing": [],
+    "unparsed": []
+   },
+   "shared": {
+    "shape": "a = b · c^d / (e^d + c^d)",
+    "skeleton": "(Equal ?0 (Divide (Multiply ?1 (Power ?2 ?3)) (Add (Power ?4 ?3) (Power ?2 ?3))))",
+    "ops": 7,
+    "refs": 2
+   },
+   "rank": {
+    "rank": 1,
+    "shape": "a = b · c^d / (e^d + c^d)",
+    "ops": 7,
+    "refs": 2,
+    "analogy": 1
+   }
+  },
+  {
+   "id": "02",
+   "name": "Fick, Fourier and Darcy",
+   "probe": {
+    "parsed": true,
+    "same": true,
+    "contrast": true,
+    "shape": "a = ∇b · −c"
+   },
+   "refs": {
+    "total": 4,
+    "found": 4,
+    "missing": [],
+    "unparsed": []
+   },
+   "shared": {
+    "shape": "a = ∇b · −c",
+    "skeleton": "(Equal ?0 (Multiply (Grad ?1) (Negate ?2)))",
+    "ops": 4,
+    "refs": 4
+   },
+   "rank": {
+    "rank": 52,
+    "shape": "a = ∇b · −c",
+    "ops": 4,
+    "refs": 4,
+    "analogy": null
+   }
+  },
+  {
+   "id": "03",
+   "name": "Michaelis–Menten and Monod",
+   "probe": {
+    "parsed": true,
+    "same": true,
+    "contrast": true,
+    "shape": "a · b / (c + a)"
+   },
+   "refs": {
+    "total": 3,
+    "found": 3,
+    "missing": [],
+    "unparsed": []
+   },
+   "shared": null,
+   "rank": null
+  },
+  {
+   "id": "04",
+   "name": "Andrews and Haldane substrate inhibition",
+   "probe": {
+    "parsed": true,
+    "same": true,
+    "contrast": true,
+    "shape": "a · b / (c + a + a^2 / d)"
+   },
+   "refs": {
+    "total": 2,
+    "found": 2,
+    "missing": [],
+    "unparsed": []
+   },
+   "shared": {
+    "shape": "a · b / (c + a + a^2 / d)",
+    "skeleton": "(Divide (Multiply ?0 ?1) (Add ?2 ?0 (Divide (Power ?0 2) ?3)))",
+    "ops": 5,
+    "refs": 2
+   },
+   "rank": {
+    "rank": 169,
+    "shape": "a · b / (c + a + a^2 / d)",
+    "ops": 5,
+    "refs": 2,
+    "analogy": null
+   }
+  },
+  {
+   "id": "05",
+   "name": "Newton and Coulomb",
+   "probe": {
+    "parsed": true,
+    "same": true,
+    "contrast": true,
+    "shape": "a · b / c^2"
+   },
+   "refs": {
+    "total": 3,
+    "found": 3,
+    "missing": [],
+    "unparsed": []
+   },
+   "shared": {
+    "shape": "a = b · c / d^2 · 1 / e · 4 · π",
+    "skeleton": "(Equal ?0 (Multiply (Divide (Multiply ?1 ?2) (Power ?3 2)) (Divide 1 (Multiply ?4 4 Pi))))",
+    "ops": 7,
+    "refs": 2
+   },
+   "rank": null
+  },
+  {
+   "id": "06",
+   "name": "Competitive enzyme inhibition, site adsorption and discrete choice",
+   "probe": {
+    "parsed": true,
+    "same": true,
+    "contrast": true,
+    "shape": "a · b / (a + b + 1)^2"
+   },
+   "refs": {
+    "total": 5,
+    "found": 5,
+    "missing": [],
+    "unparsed": []
+   },
+   "shared": null,
+   "rank": null
+  },
+  {
+   "id": "07",
+   "name": "Fermi occupation and Hill binding",
+   "probe": {
+    "parsed": true,
+    "same": false,
+    "contrast": true,
+    "shape": "1 / (Exp((a + −b) / c · d) + 1)"
+   },
+   "refs": {
+    "total": 2,
+    "found": 2,
+    "missing": [],
+    "unparsed": []
+   },
+   "shared": null,
+   "rank": null
+  },
+  {
+   "id": "08",
+   "name": "Moran fixation, gambler’s ruin and molecular PathMap weights",
+   "probe": {
+    "parsed": true,
+    "same": true,
+    "contrast": true,
+    "shape": "(−(1 / a^b) + 1) / (−(1 / a^c) + 1)"
+   },
+   "refs": {
+    "total": 3,
+    "found": 3,
+    "missing": [],
+    "unparsed": []
+   },
+   "shared": {
+    "shape": "(−a^b + 1) / (−a^c + 1)",
+    "skeleton": "(Divide (Add (Negate (Power ?0 ?1)) 1) (Add (Negate (Power ?0 ?2)) 1))",
+    "ops": 7,
+    "refs": 2
+   },
+   "rank": {
+    "rank": 4,
+    "shape": "(−a^b + 1) / (−a^c + 1)",
+    "ops": 7,
+    "refs": 2,
+    "analogy": null
+   }
+  },
+  {
+   "id": "09",
+   "name": "Driven pendulum amplitude and series RLC charge amplitude",
+   "probe": {
+    "parsed": true,
+    "same": false,
+    "contrast": true,
+    "shape": "a / √(b^2 · c^2 · 4 + (−d / e + c^2)^2)"
+   },
+   "refs": {
+    "total": 1,
+    "found": 1,
+    "missing": [],
+    "unparsed": []
+   },
+   "shared": null,
+   "rank": null
+  },
+  {
+   "id": "10",
+   "name": "Josephson phase and driven pendulum",
+   "probe": {
+    "parsed": true,
+    "same": true,
+    "contrast": true,
+    "shape": "a = b · d(dc/dd)/dd + e · dc/dd + f · Sin(c)"
+   },
+   "refs": {
+    "total": 2,
+    "found": 2,
+    "missing": [],
+    "unparsed": []
+   },
+   "shared": null,
+   "rank": null
+  },
+  {
+   "id": "11",
+   "name": "Epidemic final size, giant component and branching",
+   "probe": {
+    "parsed": true,
+    "same": true,
+    "contrast": true,
+    "shape": "a = −Exp(a · −b) + 1"
+   },
+   "refs": {
+    "total": 4,
+    "found": 4,
+    "missing": [],
+    "unparsed": []
+   },
+   "shared": null,
+   "rank": null
+  },
+  {
+   "id": "12",
+   "name": "Goodwin employment cycle and predator–prey dynamics",
+   "probe": {
+    "parsed": true,
+    "same": true,
+    "contrast": true,
+    "shape": "da/db = a · (c + d · −e)"
+   },
+   "refs": {
+    "total": 5,
+    "found": 5,
+    "missing": [],
+    "unparsed": []
+   },
+   "shared": null,
+   "rank": null
+  },
+  {
+   "id": "13",
+   "name": "Gaussian posterior covariance and Kron reduction",
+   "probe": {
+    "parsed": true,
+    "same": true,
+    "contrast": false,
+    "shape": "a + b · −c · d^−1"
+   },
+   "refs": {
+    "total": 2,
+    "found": 2,
+    "missing": [],
+    "unparsed": []
+   },
+   "shared": null,
+   "rank": null
+  },
+  {
+   "id": "14",
+   "name": "Pumping a well and heating a line",
+   "probe": {
+    "parsed": true,
+    "same": true,
+    "contrast": true,
+    "shape": "a / b · 4 · π · Integrate(Exp(−c) / c, Tuple(c, d, ∞))"
+   },
+   "refs": {
+    "total": 1,
+    "found": 1,
+    "missing": [],
+    "unparsed": []
+   },
+   "shared": null,
+   "rank": null
+  },
+  {
+   "id": "15",
+   "name": "Baffled sound piston and optical Airy disk",
+   "probe": {
+    "parsed": true,
+    "same": true,
+    "contrast": true,
+    "shape": "(a(b) · 2 / b)^2"
+   },
+   "refs": {
+    "total": 2,
+    "found": 2,
+    "missing": [],
+    "unparsed": []
+   },
+   "shared": null,
+   "rank": null
+  },
+  {
+   "id": "16",
+   "name": "Crystal growth, DNA replication and cosmic bubbles",
+   "probe": {
+    "parsed": true,
+    "same": false,
+    "contrast": true,
+    "shape": "Exp(a · Integrate((b + −c) · d(c), Tuple(c, 0, b)) · −2)"
+   },
+   "refs": {
+    "total": 0,
+    "found": 0,
+    "missing": [],
+    "unparsed": []
+   },
+   "shared": null,
+   "rank": null
+  },
+  {
+   "id": "17",
+   "name": "Allele counts and permutation cycles",
+   "probe": {
+    "parsed": true,
+    "same": true,
+    "contrast": true,
+    "shape": "Product((a / b)^c / Factorial(c), Tuple(b, 1, d))"
+   },
+   "refs": {
+    "total": 0,
+    "found": 0,
+    "missing": [],
+    "unparsed": []
+   },
+   "shared": null,
+   "rank": null
+  },
+  {
+   "id": "18",
+   "name": "Increasing subsequences, random matrices and liquid crystals",
+   "probe": {
+    "parsed": true,
+    "same": true,
+    "contrast": true,
+    "shape": "Exp(−Integrate(a · (b + −c) · b^2, Tuple(b, c, ∞)))"
+   },
+   "refs": {
+    "total": 0,
+    "found": 0,
+    "missing": [],
+    "unparsed": []
+   },
+   "shared": null,
+   "rank": null
+  },
+  {
+   "id": "19",
+   "name": "Geodesic motion and a proposed catalytic model",
+   "probe": {
+    "parsed": true,
+    "same": true,
+    "contrast": true,
+    "shape": "d(d(a^b)/dc)/dc + d(a^d)/dc · d(a^e)/dc · f^b"
+   },
+   "refs": {
+    "total": 3,
+    "found": 3,
+    "missing": [],
+    "unparsed": []
+   },
+   "shared": null,
+   "rank": null
+  },
+  {
+   "id": "20",
+   "name": "Gaussian Markov covariance and telecom-fibre traffic tracking",
+   "probe": {
+    "parsed": true,
+    "same": true,
+    "contrast": true,
+    "shape": "a = b + c · d · Transpose(d)"
+   },
+   "refs": {
+    "total": 2,
+    "found": 2,
+    "missing": [],
+    "unparsed": []
+   },
+   "shared": {
+    "shape": "a = b + c · d · Transpose(d)",
+    "skeleton": "(Equal ?0 (Add ?1 (Multiply ?2 ?3 (Transpose ?3))))",
+    "ops": 4,
+    "refs": 2
+   },
+   "rank": {
+    "rank": 37,
+    "shape": "a = b + c · d · Transpose(d)",
+    "ops": 4,
+    "refs": 2,
+    "analogy": null
+   }
+  },
+  {
+   "id": "c1",
+   "name": "A weighted mix a·x + (1 − a)·y: Novak 1997 cell cycle, bounded arbitrage, solute transport",
+   "refs": {
+    "total": 3,
+    "found": 3,
+    "missing": [],
+    "unparsed": []
+   },
+   "shared": {
+    "shape": "a = b · (−c + 1) + c · d",
+    "skeleton": "(Equal ?0 (Add (Multiply ?1 (Add (Negate ?2) 1)) (Multiply ?2 ?3)))",
+    "ops": 6,
+    "refs": 3
+   },
+   "rank": {
+    "rank": 2,
+    "shape": "a = b · (−c + 1) + c · d",
+    "ops": 6,
+    "refs": 3,
+    "analogy": null
+   }
+  },
+  {
+   "id": "c2",
+   "name": "Clarke 2000 one-hit model of cell death and asset-liability management",
+   "refs": {
+    "total": 2,
+    "found": 2,
+    "missing": [],
+    "unparsed": []
+   },
+   "shared": {
+    "shape": "a · (Exp(b · −c) + −1) / c",
+    "skeleton": "(Divide (Multiply ?0 (Add (Exp (Multiply ?1 (Negate ?2))) (Negate 1))) ?2)",
+    "ops": 7,
+    "refs": 2
+   },
+   "rank": {
+    "rank": 23,
+    "shape": "a · (Exp(b · −c) + −1) / c",
+    "ops": 7,
+    "refs": 2,
+    "analogy": null
+   }
+  },
+  {
+   "id": "c3",
+   "name": "Hill equation and a technical-change share in environmental economics",
+   "refs": {
+    "total": 2,
+    "found": 2,
+    "missing": [],
+    "unparsed": []
+   },
+   "shared": {
+    "shape": "a^b / (c^b + a^b)",
+    "skeleton": "(Divide (Power ?0 ?1) (Add (Power ?2 ?1) (Power ?0 ?1)))",
+    "ops": 5,
+    "refs": 2
+   },
+   "rank": {
+    "rank": 66,
+    "shape": "a^b / (c^b + a^b)",
+    "ops": 5,
+    "refs": 2,
+    "analogy": 18
+   }
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 // MathJSON → LaTeX, for display only, covering the heads Content MathML produces
-// (content-mathml.js). Compute Engine can serialise MathJSON too, but at ~10 ms a
+// (content-mathml.js) and those of the canonical shapes (motifs-lib.js shapeLatex). Compute Engine can serialise MathJSON too, but at ~10 ms a
 // formula — and slower as its symbol table grows — which is hours for BioModels.
 // Symbols follow SBML naming: k_cat → k_{\mathrm{cat}}, Glc → \mathrm{Glc}.
 const GREEK = new Set(["alpha", "beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta", "iota", "kappa", "lambda",
@@ -9,7 +9,7 @@ const FUNCS = { Sin: "\\sin", Cos: "\\cos", Tan: "\\tan", Cot: "\\cot", Sec: "\\
     Sinh: "\\sinh", Cosh: "\\cosh", Tanh: "\\tanh", Coth: "\\coth", Ln: "\\ln", Max: "\\max", Min: "\\min",
     Arcsin: "\\arcsin", Arccos: "\\arccos", Arctan: "\\arctan" }
 const RELATIONS = { Equal: "=", NotEqual: "\\ne", Less: "<", Greater: ">", LessEqual: "\\le", GreaterEqual: "\\ge",
-    And: "\\land", Or: "\\lor", Xor: "\\veebar", Implies: "\\Rightarrow" }
+    Approx: "\\approx", Similar: "\\sim", Proportional: "\\propto", Given: "\\mid", And: "\\land", Or: "\\lor", Xor: "\\veebar", Implies: "\\Rightarrow" }
 const CONSTANTS = { Pi: "\\pi", ExponentialE: "e", PositiveInfinity: "\\infty", True: "\\text{true}", False: "\\text{false}", NaN: "\\text{NaN}" }
 
 const text = s => s.replace(/[_&%$#{}]/g, c => "\\" + c)
@@ -22,7 +22,7 @@ function symbol(name) {
     return `\\mathrm{${text(name)}}`
 }
 
-const PREC = { Equal: 1, NotEqual: 1, Less: 1, Greater: 1, LessEqual: 1, GreaterEqual: 1, And: 0, Or: 0, Xor: 0, Implies: 0,
+const PREC = { Equal: 1, NotEqual: 1, Less: 1, Greater: 1, LessEqual: 1, GreaterEqual: 1, Approx: 1, Similar: 1, Proportional: 1, Given: 1, And: 0, Or: 0, Xor: 0, Implies: 0,
     Add: 2, Negate: 3, Multiply: 3, Divide: 4, Power: 5 }
 const prec = n => Array.isArray(n) ? PREC[n[0]] ?? 6 : typeof n === "number" && n < 0 ? 3 : 6
 const wrap = (n, min) => prec(n) < min ? `\\left(${latex(n)}\\right)` : latex(n)
@@ -52,6 +52,24 @@ export function latex(n) {
         case "Factorial": return `${wrap(a[0], 6)}!`
         case "Not": return `\\lnot ${wrap(a[0], 6)}`
         case "Mod": return `${wrap(a[0], 4)} \\bmod ${wrap(a[1], 4)}`
+        case "PartialDerivative": return `\\frac{\\partial ${wrap(a[0], 6)}}{${a.slice(1).map(x => `\\partial ${latex(x)}`).join(" \\, ")}}`
+        case "Grad": return `\\nabla ${wrap(a[0], 6)}`
+        case "Div": return `\\nabla \\cdot ${wrap(a[0], 6)}`
+        case "Curl": return `\\nabla \\times ${wrap(a[0], 6)}`
+        case "Laplacian": return `\\nabla^2 ${wrap(a[0], 6)}`
+        case "Norm": return `\\left\\| ${latex(a[0])} \\right\\|`
+        case "Transpose": return `${wrap(a[0], 6)}^{\\top}`
+        case "Prime": return `${wrap(a[0], 6)}'`
+        case "Tuple": return `\\left(${args(a)}\\right)`
+        case "Sum": case "Product": case "Integrate": {
+            // Bounds as Compute Engine writes them: (Tuple index lower upper), or (Tuple index).
+            const [v, lo, hi] = Array.isArray(a[1]) && a[1][0] === "Tuple" ? a[1].slice(1) : [a[1]]
+            const big = { Sum: "\\sum", Product: "\\prod", Integrate: "\\int" }[h]
+            const limits = h === "Integrate"
+                ? `${lo != null ? `_{${latex(lo)}}` : ""}${hi != null ? `^{${latex(hi)}}` : ""}`
+                : `${v != null ? `_{${latex(v)}${lo != null ? ` = ${latex(lo)}` : ""}}` : ""}${hi != null ? `^{${latex(hi)}}` : ""}`
+            return `${big}${limits} ${wrap(a[0], 3)}${h === "Integrate" && v != null ? ` \\, d${latex(v)}` : ""}`
+        }
         case "Derivative": return `\\frac{d${latex(a[0]).length > 1 ? "\\," : ""}${latex(a[0])}}{d${latex(a[1] ?? "t")}}`
         case "Apply": return `${latex(a[0])}\\left(${args(a.slice(1))}\\right)`
         case "Which": {

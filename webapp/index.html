@@ -10,6 +10,7 @@
 <body>
     <nav>
         <a class="brand" href="index.html">Formula Graph</a>
+        <a href="findings.html">Findings</a>
         <a href="analogies.html">Analogies</a>
         <a href="formulas.html">Formulas</a>
         <a href="query.html">Explore</a>
@@ -38,8 +39,14 @@
                 licensed <a href="https://arxiv.org/">arXiv</a> papers and a sample of Math Stack Exchange posts
                 — some 75,000 formulae in all. Too many to query as one graph in a browser, they are listed on the
                 <a href="formulas.html">Formulas</a> page, where each can be traced through the pipeline, and feed the
-                <a href="analogies.html">Analogies</a>.
+                <a href="findings.html">Findings</a> and <a href="analogies.html">Analogies</a>.
             </p>
+
+            <div class="top-findings">
+                <p class="cap">Top findings · longest shapes across the most fields</p>
+                <ol id="top-findings"></ol>
+                <p class="more"><a href="findings.html">All findings, and how they are ranked →</a></p>
+            </div>
 
             <h2><span class="step">1</span>Source: formulae as MathML</h2>
             <p>
@@ -132,5 +139,6 @@ fgd:mathmoddb-Q6674255-n0 a fg:Operation ;
             </p>
         </div>
     </main>
+    <script type="module" src="/src/story.js"></script>
 </body>
 </html>

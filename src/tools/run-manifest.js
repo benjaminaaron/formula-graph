@@ -38,13 +38,14 @@ for (const src of SOURCES) {
 const OUTPUTS = [
     ...SOURCES.map(s => `data/${s}/normalised.jsonl`),
     "data/motifs.ttl", "data/motifs-site.ttl", "data/knowledge-graph.ttl", "data/site-graph.ttl",
-    "data/analogies.json", "data/review.jsonl", "data/index.sqlite", "data/browse/catalogue.json",
+    "data/findings.json", "data/analogies.json", "data/review.jsonl", "data/index.sqlite", "data/browse/catalogue.json",
 ]
 const outputs = Object.fromEntries(OUTPUTS.filter(f => existsSync(at(f))).map(f => [f, { bytes: statSync(at(f)).size, sha256: sha256(f) }]))
 
 const analogies = JSON.parse(readFileSync(at("data/analogies.json"), "utf8")).length
+const findings = existsSync(at("data/findings.json")) ? JSON.parse(readFileSync(at("data/findings.json"), "utf8")).findings.length : 0
 const motifs = (readFileSync(at("data/motifs.ttl"), "utf8").match(/ a fg:Motif/g) || []).length
 
-const run = { code, dependencies, inputs, sources, motifs, analogies, outputs }
+const run = { code, dependencies, inputs, sources, motifs, findings, analogies, outputs }
 writeFileSync(at("data/run.json"), JSON.stringify(run, null, 2) + "\n")
 console.log(`✓ Run manifest → data/run.json  (commit ${code.commit?.slice(0, 7)}${code.uncommittedChanges ? ", with uncommitted code changes" : ""})`)

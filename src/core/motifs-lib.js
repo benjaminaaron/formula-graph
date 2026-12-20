@@ -9,6 +9,7 @@
 // across MathModDB's ~hundreds of near-identical enzyme-kinetics restatements.
 
 import { createHash } from "crypto"
+import { latex } from "./mathjson-to-latex.js"
 
 const MIN_OPS = 2 // a motif needs at least two operators to be a shape worth naming
 
@@ -129,6 +130,11 @@ function pretty(n, parent, slot) {
 }
 const LETTER = i => LET[i] || `?${i}`
 export const render = key => pretty(parse(key), 0, LETTER)
+// The same shape as LaTeX, slots as letters, for typesetting (display only).
+const toMathJson = n => n.op != null ? [n.op, ...n.args.map(toMathJson)]
+    : /^\?\d+$/.test(n.atom) ? LETTER(+n.atom.slice(1))
+        : /^-?\d/.test(n.atom) ? Number(n.atom) : n.atom
+export const shapeLatex = key => latex(toMathJson(parse(key)))
 // Render a motif with each slot replaced by a label (falls back to letters).
 export const renderWith = (key, labels) =>
     pretty(parse(key), 0, i => (labels[i] != null ? labels[i] : LETTER(i)))

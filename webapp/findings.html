@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Formula Graph — Findings</title>
+    <meta name="description" content="The longest equation structures shared across the most scientific fields, ranked automatically." />
+    <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+    <nav>
+        <a class="brand" href="index.html">Formula Graph</a>
+        <a href="findings.html" class="active">Findings</a>
+        <a href="analogies.html">Analogies</a>
+        <a href="formulas.html">Formulas</a>
+        <a href="query.html">Explore</a>
+        <a class="code" href="https://github.com/benjaminaaron/formula-graph" target="_blank" rel="noopener">Code</a>
+    </nav>
+
+    <main>
+        <div class="wrap wide">
+            <h1>Findings</h1>
+            <p class="lead">
+                The longest structures that recur across the most fields, ranked automatically over all of the
+                corpus's formulae. Expand a finding for the real equations behind it, each linked to its source
+                and traceable through the pipeline.
+            </p>
+            <p class="muted" style="font-size:0.92rem">
+                Each shape is ranked by <b>score = operators × log<sub>2</sub>(1 + fields)</b>: long shapes come
+                first, and every further field they reach raises them, a little less each time. A field is what
+                the source itself says: MathModDB's research field, the English Wikipedia topic sidebar of a
+                Wikipedia or Wikidata formula, the arXiv category of a paper, systems biology for BioModels. Math
+                Stack Exchange posts and formulae without a stated field count as laws but add no field. Shapes
+                need at least <span id="min-ops">four</span> operators and two fields; artifacts of parsing are
+                left out, and a part that recurs in the same equations as a better-ranked shape is not listed
+                again. Unlike an <a href="analogies.html">analogy</a>, a finding needs no symbol meanings, so
+                Wikipedia and arXiv count in full.
+            </p>
+
+            <div class="controls">
+                <input id="filter" class="filter" type="search" spellcheck="false"
+                       placeholder="Filter by shape, field or equation — e.g. Hill, finance, cos" />
+                <label class="sort">sort
+                    <select id="sort">
+                        <option value="score">score</option>
+                        <option value="ops">longest</option>
+                        <option value="fields">most fields</option>
+                        <option value="laws">most laws</option>
+                    </select>
+                </label>
+                <label class="sort">show
+                    <select id="top">
+                        <option value="10">top 10</option>
+                        <option value="25" selected>top 25</option>
+                        <option value="50">top 50</option>
+                        <option value="100">top 100</option>
+                    </select>
+                </label>
+            </div>
+            <p id="summary" class="muted summary-line"></p>
+
+            <div id="list"></div>
+        </div>
+    </main>
+
+    <script type="module" src="/src/findings.js"></script>
+</body>
+</html>

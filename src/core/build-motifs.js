@@ -13,7 +13,8 @@
 //   node src/core/build-motifs.js  →  data/motifs.ttl
 
 import { newStore, storeToTurtle, getRdf } from "@foerderfunke/sem-ops-utils"
-import { computeMotifs, persistable, render, renderWith, sanitize, parse } from "./motifs-lib.js"
+import { computeMotifs, persistable, render, renderWith, sanitize, parse, shapeLatex } from "./motifs-lib.js"
+import { MIN_FIELDS, MIN_OPS, SCORE, fieldOf, pickOccurrences, rankFindings } from "./findings.js"
 import { FG, FGD } from "./ast-to-rdf.js"
 import { writeFileSync } from "fs"
 import { SITE_SOURCES, loadRecords, webUrl as recordUrl } from "./sources.js"
@@ -178,3 +179,34 @@ for (const d of motifs) {
 analogies.sort((a, b) => b.quantityDiversity - a.quantityDiversity || b.entryCount - a.entryCount)
 writeFileSync(resolve(DIR, "../../data/analogies.json"), JSON.stringify(analogies, null, 1))
 console.log(`✓ ${analogies.length} cross-field analogies → data/analogies.json`)
+
+// Findings for the webapp: the longest shapes shared across the most fields,
+// ranked (see findings.js). Unlike an analogy, a finding needs no symbol
+// meanings, so the sources that record none (Wikipedia, arXiv) count in full.
+const FINDINGS = 100
+const ranked = rankFindings(motifs)
+const findings = ranked.slice(0, FINDINGS).map((c, i) => ({
+    rank: i + 1,
+    shape: render(c.d.key),
+    latex: shapeLatex(c.d.key),
+    skeleton: c.d.key,
+    score: Math.round(c.score * 100) / 100,
+    opCount: c.d.ops,
+    fieldCount: c.fields.size,
+    lawCount: c.laws.size,
+    sources: [...c.d.sources].sort(),
+    fields: [...c.fields.values()]
+        .sort((a, b) => b.laws.size - a.laws.size || a.name.localeCompare(b.name, "en"))
+        .map(f => ({ name: f.name, laws: f.laws.size })),
+    occurrences: pickOccurrences(c).map(o => ({ ...enrich(o, c.d.key, skelNodes(parse(c.d.key))), field: fieldOf(o.rec) })),
+}))
+writeFileSync(resolve(DIR, "../../data/findings.json"), JSON.stringify({
+    score: SCORE,
+    rules: {
+        minOperators: MIN_OPS, minFields: MIN_FIELDS,
+        fields: "as each source states them: MathModDB research field, Wikipedia topic sidebar (Wikipedia and Wikidata formulas), arXiv category, BioModels; Math Stack Exchange is a venue, not a field",
+        candidates: ranked.length,
+    },
+    findings,
+}, null, 1))
+console.log(`✓ ${findings.length} findings of ${ranked.length} ranked → data/findings.json  (top: ${findings.slice(0, 3).map(f => f.shape).join(" · ")})`)

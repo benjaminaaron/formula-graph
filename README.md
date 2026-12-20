@@ -9,15 +9,16 @@ and from Math Stack Exchange posts (via [ARQMath](https://www.cs.rit.edu/~dprl/A
 into a typed abstract syntax tree, and assembles them into an RDF knowledge graph and a SQLite index, so
 you can find cross-domain structural analogies, independent of what the variables are named.
 
-A pipeline (`src/`) builds the graph; a small web app (`webapp/`) tells the story, browses the
-cross-field analogies, and lets you query the graph live in the browser.
+A pipeline (`src/`) builds the graph; a small web app (`webapp/`) tells the story, ranks the
+structures shared across fields, browses the cross-field analogies, and lets you query the graph live
+in the browser.
 
 ![Example Formula Graph](example.png)
 
 ## Run the web app
 
-Four pages — a walkthrough of the pipeline; a browsable list of the cross-field analogies, drawn from
-every source; every formula of every source, filterable, each traceable from its source through its
+Five pages — a walkthrough of the pipeline; the findings, the longest shapes shared across the most
+fields, ranked; a browsable list of the cross-field analogies, drawn from every source; every formula of every source, filterable, each traceable from its source through its
 LaTeX and parse to its canonical shape and the formulas that share it, with a JSON export of whatever
 the filters select; and a live SPARQL explorer that loads the graph of the curated sources, MathModDB
 and Wikidata, into your browser. No backend. It's a [Vite](https://vitejs.dev/) app:
@@ -32,8 +33,8 @@ npm run dev          # http://localhost:5173/formula-graph/
 
 `npm run build` in `webapp/` writes a static site to `webapp/dist`; pushing to `main` deploys it to
 GitHub Pages via `.github/workflows/deploy.yml`, which runs the pipeline from the committed inputs
-first. `webapp/public/site-graph.ttl` and `analogies.json` are committed, so the Story, Analogies and
-Explore pages also work without a pipeline run; the Formulas page's data (`data/browse/`) is generated.
+first. `webapp/public/site-graph.ttl`, `findings.json` and `analogies.json` are committed, so the Story,
+Findings, Analogies and Explore pages also work without a pipeline run; the Formulas page's data (`data/browse/`) is generated.
 
 ## Run the pipeline
 
@@ -51,6 +52,7 @@ npm test             # regression tests for the parsers and the normaliser
 | `data/knowledge-graph.ttl` | the full RDF graph, every source (~100 MB) |
 | `data/site-graph.ttl` | MathModDB + Wikidata only — what the web app loads |
 | `data/index.sqlite` | every formula and every subtree, for SQL at full scale (`queries.sql`) |
+| `data/findings.json` | the shapes shared across fields, ranked by length × spread, with their equations |
 | `data/analogies.json` | shapes shared by different physics, with their equations |
 | `data/review.jsonl` | formulas that did not parse cleanly, grouped by cause |
 | `data/browse/` | every formula as the web app's Formulas page reads it: a catalogue, and pages of full records |
@@ -125,6 +127,9 @@ npm run match       # whole-formula structural twins across the sources
    across different laws become `fg:Motif` nodes, and the same law in two sources is linked with
    `owl:sameAs`. The graph is written in batches, so a source of tens of thousands of formulas never sits
    in memory at once. The SQLite index holds every subtree of every formula for SQL at full scale.
+   **Findings** rank the shared shapes by `operators × log2(1 + fields)`, a field being what the source
+   states (MathModDB research field, Wikipedia topic sidebar, arXiv category, systems biology for
+   BioModels; Math Stack Exchange is a venue, not a field), from four operators and two fields up.
 6. **Review.** `data/review.jsonl` lists every formula that did not parse cleanly, with its source link
    and the reason, grouped by cause so the most common failures come first.
 

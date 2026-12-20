@@ -502,3 +502,37 @@ svg.tree { max-width: 100%; height: auto; }
 .stage .fx { white-space: normal; word-break: break-word; display: inline-block; }
 .dim { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
 .legend .dim { margin-left: 0.15rem; }
+
+/* Findings: rank, score and the fields a shape spans, at a glance. */
+.finding { scroll-margin-top: 4.5rem; } /* clear the sticky nav when opened from a link */
+.shape-tex .katex { font-size: 1.05em; }
+.finding .rank {
+    font-variant-numeric: tabular-nums; font-weight: 650; color: var(--accent);
+    text-decoration: none; min-width: 2.4rem; padding-top: 0.2rem;
+}
+.finding .rank:hover { text-decoration: underline; }
+.finding .score {
+    margin-left: auto; padding-top: 0.25rem; font-size: 0.85rem; color: var(--muted);
+    font-variant-numeric: tabular-nums; white-space: nowrap; border-bottom: none;
+}
+.field-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.55rem 0 0.1rem 3.15rem; }
+.field-chips.inline { display: inline-flex; margin: 0 0 0 0.5rem; vertical-align: middle; }
+.field-chip {
+    background: var(--accent-soft); color: var(--text); border-radius: 999px;
+    padding: 0.08rem 0.6rem; font-size: 0.82rem; white-space: nowrap;
+}
+.field-chip .n { color: var(--muted); margin-left: 0.35rem; font-size: 0.76rem; }
+.finding .occ-list { margin-left: 3.15rem; }
+.summary-line { font-size: 0.88rem; margin: -0.75rem 0 1.25rem; }
+.top-findings {
+    border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+    padding: 0.4rem 1.15rem 0.6rem; margin: 1.5rem 0 2rem;
+}
+.top-findings ol { margin: 0.4rem 0; }
+.top-findings li { margin: 0.45rem 0; }
+.top-findings li .fx { text-decoration: none; color: var(--text); display: inline-block; vertical-align: middle; line-height: 1.25; padding: 0.15rem 0.45rem; }
+.top-findings li { display: flex; align-items: center; gap: 0.5rem; }
+.top-findings li .n { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 1.2rem; }
+.top-findings ol { list-style: none; padding-left: 0; }
+.top-findings .more { margin: 0.3rem 0 0.2rem; font-size: 0.92rem; }
+@media (max-width: 640px) { .field-chips, .finding .occ-list { margin-left: 0; } }

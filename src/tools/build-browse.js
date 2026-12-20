@@ -22,6 +22,7 @@ const SOURCE_INFO = {
     biomodels: { name: "BioModels", url: "https://www.biomodels.org/", license: "CC0 1.0" },
     arxiv: { name: "arXiv", url: "https://arxiv.org/", license: "per paper (CC BY 4.0, CC BY-SA 4.0 or CC0 1.0)" },
     arqmath: { name: "Math Stack Exchange (ARQMath)", url: "https://www.cs.rit.edu/~dprl/ARQMath/", license: "CC BY-SA 2.5–4.0" },
+    wikifunctions: { name: "Wikifunctions", url: "https://www.wikifunctions.org/", license: "CC0 1.0 (functions), Apache 2.0 (implementations)" },
 }
 
 // A table of distinct values, so catalogue rows carry small integers instead of strings.
@@ -85,6 +86,7 @@ for (const [s, source] of SOURCES.entries()) {
                 skeleton: r.skeleton || null, shape: r.skeleton ? render(r.skeleton) : null,
                 field, domain: r.domain || null, problem: r.problem || null, model: r.model || null, role: r.role || null,
                 category: r.category || null, license: r.license || null, sameAs: r.sameAs || null,
+                implementation: r.implementation || null, inlined: r.inlined || null,
                 meanings, dimensions: dims, analogies: inAnalogy.get(`${source}/${r.id}`) || [],
             }
         })

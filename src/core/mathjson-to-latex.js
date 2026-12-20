@@ -12,7 +12,8 @@ const RELATIONS = { Equal: "=", NotEqual: "\\ne", Less: "<", Greater: ">", LessE
     Approx: "\\approx", Similar: "\\sim", Proportional: "\\propto", Given: "\\mid", And: "\\land", Or: "\\lor", Xor: "\\veebar", Implies: "\\Rightarrow" }
 const CONSTANTS = { Pi: "\\pi", ExponentialE: "e", PositiveInfinity: "\\infty", True: "\\text{true}", False: "\\text{false}", NaN: "\\text{NaN}" }
 
-const text = s => s.replace(/[_&%$#{}]/g, c => "\\" + c)
+// Inside \mathrm a space must be written to show (a symbol named by a label: "base length").
+const text = s => s.replace(/[_&%$#{}]/g, c => "\\" + c).replace(/~/g, "{\\sim}").replace(/\^/g, "\\wedge ").replace(/ /g, "\\ ")
 function symbol(name) {
     if (CONSTANTS[name]) return CONSTANTS[name]
     if (/^[A-Za-z]$/.test(name)) return name

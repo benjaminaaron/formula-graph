@@ -103,6 +103,14 @@
     "sha256": "6909b5f2e0c9a00351aa4efba1cf006a86084d02110056d7efc659450d000d5a",
     "source": "https://www.wikidata.org/w/api.php"
   },
+  "data/wikifunctions/source.json": {
+    "fetchedAt": "2026-12-20T12:18:52.300Z",
+    "source": "https://www.wikifunctions.org/w/api.php",
+    "query": "list=wikilambdasearch_labels (type Z8, return type Z20838/Z19677/Z13518/Z16683, empty search) → functions taking only numbers;\nwikilambda_fetch + prop=info (revision) for them, their implementations, and the functions their compositions call (4 levels)",
+    "count": "515 number functions; 1156 functions and 1992 implementations (1005 compositions, 958 code, 29 built-in)",
+    "bytes": 3283763,
+    "sha256": "280d80d72cedca136a134ec021c610865e051cb07c92b6b6c7cddfc45e78a00c"
+  },
   "data/wikipedia/source.json": {
     "bytes": 1917571,
     "count": "11449 displayed formulas from 593 articles",

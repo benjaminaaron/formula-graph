@@ -22,6 +22,9 @@ const INPUT = {
     "tex-mathjax": "TeX, converted to MathML with MathJax (as Wikimedia renders formulas), then to LaTeX.",
     "tex": "TeX, parsed directly — MathJax's route left an error, this one did not.",
     "content-mathml": "Content MathML from the SBML model: already an operator tree, read straight into MathJSON (the LaTeX below is printed from it).",
+    "composition": "A Wikifunctions composition: a tree of function calls, already an operator tree. Calls of arithmetic and elementary functions are those operations; calls of other functions are inlined from their own implementations. The function's value is f.",
+    "javascript": "A Wikifunctions implementation in JavaScript whose body is one arithmetic expression (after any assignments), read into MathJSON. The function's value is f.",
+    "python": "A Wikifunctions implementation in Python whose body is one arithmetic expression (after any assignments), read into MathJSON. The function's value is f.",
 }
 const STATUS = {
     ok: "Parsed cleanly.",
@@ -217,7 +220,10 @@ function traceHTML(r, rec) {
         <p class="muted mono small">id ${escapeHtml(rec.id)}${rec.sourceItem && rec.sourceItem !== rec.url ? ` · ${link(rec.sourceItem, "source item")}` : ""}</p>`
 
     // 2. What came in, 3. the LaTeX, 4. the parse
-    const input = `<p class="muted">${escapeHtml(INPUT[rec.input] || "")}</p>${rec.original ? pre(rec.original, rec.original.length > 500 ? "the input" : null) : `<p class="muted">Not recorded.</p>`}`
+    const impl = rec.implementation
+        ? `<p class="muted small">implementation ${link(rec.implementation.url, rec.implementation.id)}${rec.inlined?.length ? ` · inlines ${rec.inlined.map(c => link(`https://www.wikifunctions.org/view/en/${c.id}`, c.label)).join(", ")}` : ""}</p>`
+        : ""
+    const input = `<p class="muted">${escapeHtml(INPUT[rec.input] || "")}</p>${impl}${rec.original ? pre(rec.original, rec.original.length > 500 ? "the input" : null) : `<p class="muted">Not recorded.</p>`}`
     const latex = rec.latex ? `<div class="math" data-display="1"></div>${pre(rec.latex, "LaTeX source")}` : `<p class="muted">None — the input could not be turned into LaTeX.</p>`
     const parse = `<p>${escapeHtml(STATUS[rec.status] || rec.status)}${rec.error ? ` <span class="err-text">${escapeHtml(rec.error)}</span>` : ""}</p>
         ${rec.mathjson ? pre(JSON.stringify(rec.mathjson), "MathJSON") : ""}`

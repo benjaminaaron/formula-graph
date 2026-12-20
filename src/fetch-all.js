@@ -14,6 +14,7 @@ const FETCHERS = [
     "arqmath/fetch.js",
     "arxiv/fetch.js",
     "biomodels/fetch.js", "biomodels/fetch-sbo.js",
+    "wikifunctions/fetch.js",
     "wikidata/fetch-disciplines.js", // last: reads the field labels of MathModDB, Wikipedia and arXiv
 ]
 const args = process.argv.slice(2)

@@ -4,8 +4,9 @@ Central equations from different sciences keep taking the **same shape** — Ohm
 Newton's `F = ma`, de Broglie's `λ = h/p`, Young's modulus `E = σ/ε`. Formula Graph collects such
 formulae — the curated laws of [MathModDB](https://mardi4nfdi.de/) and [Wikidata](https://www.wikidata.org/),
 the displayed formulae of the Wikipedia articles about them, the rate laws and rules of the curated
-[BioModels](https://www.biomodels.org/), equations from openly licensed [arXiv](https://arxiv.org/) papers
-and from Math Stack Exchange posts (via [ARQMath](https://www.cs.rit.edu/~dprl/ARQMath/)) — normalises each
+[BioModels](https://www.biomodels.org/), equations from openly licensed [arXiv](https://arxiv.org/) papers,
+from Math Stack Exchange posts (via [ARQMath](https://www.cs.rit.edu/~dprl/ARQMath/)) and the number
+functions of [Wikifunctions](https://www.wikifunctions.org/) — normalises each
 into a typed abstract syntax tree, and assembles them into an RDF knowledge graph and a SQLite index, so
 you can find cross-domain structural analogies, independent of what the variables are named.
 
@@ -82,6 +83,7 @@ npm run fetch:arqmath        # → data/arqmath/formulas.tsv       (a sample of 
 npm run fetch:arxiv          # → data/arxiv/source.json          (equations of openly licensed papers)
 npm run fetch:biomodels      # → data/biomodels/source.json.gz   (curated SBML models; ~1 h, cached)
 npm run fetch:sbo            # → data/biomodels/sbo.json         (Systems Biology Ontology term names)
+npm run fetch:wikifunctions  # → data/wikifunctions/source.json  (number functions and their implementations)
 npm run fetch:disciplines    # → data/wikidata/disciplines.json  (field → Dewey Decimal division, via Wikidata)
 ```
 
@@ -106,12 +108,18 @@ npm run match       # whole-formula structural twins across the sources
    prime numbers. Wikipedia formulas come from the articles those Wikidata items link to, as the TeX in
    Wikipedia's own HTML; arXiv equations from the HTML versions of openly licensed papers (CC BY, CC BY-SA,
    CC0) in nine fields; Math Stack Exchange formulas from the start of the ARQMath index; BioModels as
-   the Content MathML in each curated SBML model.
+   the Content MathML in each curated SBML model; Wikifunctions as every function from numbers to a
+   number, with its implementations and those of the functions they call.
 2. **Parse.** MathML is converted to LaTeX and repaired where the conversion leaves constructs the parser
    can't read; TeX is first turned into MathML with [MathJax](https://www.mathjax.org/), as Wikimedia
    does, and parsed directly if that fails. [Compute Engine](https://cortexjs.io/compute-engine/) parses
    the LaTeX into MathJSON. Content MathML (BioModels) is already an operator tree and maps straight to
-   MathJSON, with the model's function definitions inlined. A displayed formula holding several
+   MathJSON, with the model's function definitions inlined. A Wikifunctions function becomes the equation
+   `f = <its body>`, its arguments named by their labels: a composition is a tree of calls, each call of
+   an arithmetic or elementary function read as that operation and any other inlined; code is read when
+   its body is one arithmetic expression (`src/wikifunctions/read.js`). Functions that branch, loop or
+   work on lists or digits (most number sequences) are not closed formulas and are listed with the
+   reason. A displayed formula holding several
    statements — a system, a derivation, `A \quad\text{or}\quad B` — is split into one row each.
 3. **Normalise.** Each MathJSON tree becomes a canonical typed AST: variables are abstracted to
    positional slots (co-reference kept), commutative operands are put in a canonical order, and every
@@ -158,6 +166,7 @@ src/wikipedia/   fetcher + normaliser for the displayed formulas of Wikipedia ar
 src/biomodels/   fetchers + normaliser for BioModels (SBML) and SBO
 src/arxiv/       fetcher + normaliser for arXiv papers
 src/arqmath/     fetcher + normaliser for the ARQMath sample
+src/wikifunctions/  fetcher + reader of compositions and code + normaliser for Wikifunctions
 src/tools/       command-line reports (query, motifs, match, review), SQLite index, run manifest
 queries.sql      example questions for the SQLite index
 test/            regression tests
@@ -195,6 +204,11 @@ Each source keeps its own terms; `data/provenance.json` records exactly what was
   [2.5–4.0](https://stackoverflow.com/help/licensing)), as collected in the formula index of the
   [ARQMath lab](https://www.cs.rit.edu/~dprl/ARQMath/) (R. Zanibbi, B. Mansouri, D. W. Oard, A. Agarwal,
   V. Novotný). Each formula links to its post.
+- **Wikifunctions** — [Wikifunctions](https://www.wikifunctions.org/) contributors; function definitions
+  and labels under [CC0](https://creativecommons.org/publicdomain/zero/1.0/), implementations under the
+  [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)
+  ([terms](https://www.wikifunctions.org/wiki/Wikifunctions:Copyright)). Each formula links to the
+  revision of the function and of the implementation it was read from.
 
 The data in `data/` and `webapp/public/` is derived from these sources. Because several of their
 licences are ShareAlike, it is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

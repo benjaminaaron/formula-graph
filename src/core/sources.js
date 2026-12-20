@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from "fs"
 import { dirname, resolve } from "path"
 import { fileURLToPath } from "url"
 
-export const SOURCES = ["mathmoddb", "wikidata", "biomodels", "wikipedia", "arxiv", "arqmath"]
+export const SOURCES = ["mathmoddb", "wikidata", "biomodels", "wikipedia", "arxiv", "arqmath", "wikifunctions"]
 // The curated sources whose full graphs the web app loads for SPARQL (Explore).
 // The rest — tens of thousands of formulas — are in the full knowledge graph and
 // the SQLite index, and reach the web app through the precomputed analogies.

@@ -440,7 +440,8 @@ svg.tree { max-width: 100%; height: auto; }
 
 .pill-arxiv { background: color-mix(in srgb, #b31b1b 14%, transparent); color: #9f1d1d; }
 .pill-arqmath { background: color-mix(in srgb, #0e7490 15%, transparent); color: #0e7490; }
-@media (prefers-color-scheme: dark) { .pill-arxiv { color: #f28b82; } .pill-arqmath { color: #67d3e8; } }
+.pill-wikifunctions { background: color-mix(in srgb, #7c3aed 14%, transparent); color: #6d28d9; }
+@media (prefers-color-scheme: dark) { .pill-arxiv { color: #f28b82; } .pill-arqmath { color: #67d3e8; } .pill-wikifunctions { color: #c4b5fd; } }
 .trace-link { margin-left: auto; padding-top: 0; }
 
 /* Formulas page: source toggles, active-filter chips, the list and a formula's trace. */

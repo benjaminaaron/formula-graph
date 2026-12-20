@@ -23,3 +23,5 @@ webapp/dist/
 # personal briefing notes (kept local)
 what-is-this-about_formula-graph.md
 
+# download caches (fetch:biomodels)
+.cache/

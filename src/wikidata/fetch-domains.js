@@ -16,6 +16,7 @@ import { readFileSync, writeFileSync } from "fs"
 import { fileURLToPath } from "url"
 import { dirname, resolve } from "path"
 import { canonicalJson, save } from "../core/provenance.js"
+import { retry } from "../core/retry.js"
 
 const DIR = dirname(fileURLToPath(import.meta.url))
 const IN = resolve(DIR, "../../data/wikidata/source.ttl")
@@ -27,19 +28,16 @@ const UA = "formula-graph/0.1 (https://github.com/benjaminaaron/formula-graph)"
 // that are clearly not a topic (stubs, tracking categories).
 const JUNK = /(stubs?$|^Articles |^Wikipedia |^CS1 |^Use \w+ dates|^Short description|^Pages |^All )/i
 
-const api = async (host, params) => {
+// The API reports some failures (rate limiting, maxlag) as HTTP 200 with an
+// "error" body: treat those as failures too, or a hiccup reads as "no sidebar".
+const api = (host, params) => retry(async () => {
     const url = `https://${host}/w/api.php?` + new URLSearchParams({ ...params, format: "json" })
-    for (let attempt = 0; ; attempt++) {
-        try {
-            const res = await fetch(url, { headers: { "User-Agent": UA } })
-            if (!res.ok) throw new Error(`HTTP ${res.status}`)
-            return await res.json()
-        } catch (e) {
-            if (attempt >= 2) throw e
-            await new Promise(r => setTimeout(r, 1500))
-        }
-    }
-}
+    const res = await fetch(url, { headers: { "User-Agent": UA } })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    const d = await res.json()
+    if (d.error) throw new Error(`API error ${d.error.code}`)
+    return d
+}, { attempts: 3, delayMs: 1500, label: params.page || params.action, quiet: true })
 const chunk = (arr, n) => Array.from({ length: Math.ceil(arr.length / n) }, (_, i) => arr.slice(i * n, i * n + n))
 const stripTags = s => s.replace(/<[^>]+>/g, "").trim()
 
@@ -110,9 +108,9 @@ for (let i = 0; i < titles.length; i += 5) {
     await Promise.all(batch.map(t => sidebar(t).catch(() => failed.push(t))))
     if ((i + 5) % 100 === 0) console.log(`  sidebar ${Math.min(i + 5, titles.length)}/${titles.length}`)
 }
-for (const t of failed) { // one sequential retry pass over the transient failures
-    try { await sidebar(t) } catch { sidebarOf[t] = null }
-}
+// One sequential retry pass over the transient failures. Anything still failing
+// aborts the fetch: a partial snapshot would silently drop domains.
+for (const t of failed) await retry(() => sidebar(t), { attempts: 5, delayMs: 5000, label: t })
 if (failed.length) console.log(`  retried ${failed.length} transient failures`)
 
 // 4. Assemble, keyed by QID, with the page URL as the traceable evidence link.

@@ -41,7 +41,7 @@ for (const src of SOURCES) {
 const OUTPUTS = [
     ...SOURCES.map(s => `data/${s}/normalised.jsonl`),
     "data/motifs.ttl", "data/motifs-site.ttl", "data/knowledge-graph.ttl", "data/site-graph.ttl",
-    "data/findings.json", "data/analogies.json", "data/review.jsonl", "data/index.sqlite", "data/browse/catalogue.json",
+    "data/findings.json", "data/analogies.json", "data/evaluation.json", "data/review.jsonl", "data/index.sqlite", "data/browse/catalogue.json",
 ]
 const outputs = Object.fromEntries(OUTPUTS.filter(f => existsSync(at(f))).map(f => [f, { bytes: statSync(at(f)).size, sha256: sha256(f) }]))
 

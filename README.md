@@ -45,6 +45,7 @@ Requires Node.js (tested with 24). The fetched source data is committed, so you 
 npm install
 npm run build        # everything below, from the committed inputs
 npm test             # regression tests for the parsers and the normaliser
+npm run evaluate     # the known analogies in test/fixtures/analogies.json against the data (also part of build)
 ```
 
 | Output | What it is |
@@ -54,6 +55,7 @@ npm test             # regression tests for the parsers and the normaliser
 | `data/site-graph.ttl` | MathModDB + Wikidata only — what the web app loads |
 | `data/index.sqlite` | every formula and every subtree, for SQL at full scale (`queries.sql`) |
 | `data/findings.json` | the shapes shared across disciplines, ranked as analogies (and by length × spread), with their equations |
+| `data/evaluation.json` | how the known analogies fare: probes read alike, equations sharing a shape, its rank |
 | `data/analogies.json` | shapes shared by different physics, with their equations |
 | `data/review.jsonl` | formulas that did not parse cleanly, grouped by cause |
 | `data/browse/` | every formula as the web app's Formulas page reads it: a catalogue, and pages of full records |
@@ -172,9 +174,9 @@ src/biomodels/   fetchers + normaliser for BioModels (SBML) and SBO
 src/arxiv/       fetcher + normaliser for arXiv papers
 src/arqmath/     fetcher + normaliser for the ARQMath sample
 src/wikifunctions/  fetcher + reader of compositions and code + normaliser for Wikifunctions
-src/tools/       command-line reports (query, motifs, match, review), SQLite index, run manifest
+src/tools/       command-line reports (query, motifs, match, review), SQLite index, evaluation, run manifest
 queries.sql      example questions for the SQLite index
-test/            regression tests
+test/            regression tests; test/fixtures/analogies.json, the known analogies npm run evaluate checks
 data/            fetched inputs (committed) and built outputs
 webapp/          the Vite web app
 ```

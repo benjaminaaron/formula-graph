@@ -39,12 +39,13 @@
     "graph:motifs": "node src/core/build-motifs.js",
     "unify": "node src/build-unified.js",
     "review": "node src/tools/review.js",
+    "evaluate": "node src/tools/evaluate.js",
     "browse": "node src/tools/build-browse.js",
     "match": "node src/tools/match.js",
     "motifs": "node src/tools/motifs.js",
     "query": "node src/tools/query.js",
     "verify": "node src/core/provenance.js",
-    "build": "npm run verify && npm run normalise && npm run graph && npm run graph:motifs && npm run unify && npm run index && npm run review && npm run browse && node src/tools/run-manifest.js",
+    "build": "npm run verify && npm run normalise && npm run graph && npm run graph:motifs && npm run unify && npm run index && npm run review && npm run browse && npm run evaluate && node src/tools/run-manifest.js",
     "test": "node --test test/*.test.js"
   },
   "dependencies": {

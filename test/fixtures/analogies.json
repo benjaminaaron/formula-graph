@@ -1,0 +1,316 @@
+{
+ "about": "Known analogies to evaluate parsing and ranking against (npm run evaluate). Each case names equations in the data that share one form (refs) and, where given, two TeX renderings that must read as the same form (probe) and one that must not (contrast: a slot or exponent changed).",
+ "cases": [
+  {
+   "id": "01",
+   "name": "Hill adsorption and enzyme velocity",
+   "note": "Exact relation. Preserve exponent sharing.",
+   "refs": [
+    "mathmoddb:Q6775831",
+    "mathmoddb:Q6775835"
+   ],
+   "probe": [
+    "q=\\frac{a x^n}{b^n+x^n}",
+    "v=\\frac{c y^m}{k^m+y^m}"
+   ],
+   "contrast": "v=\\frac{c y^m}{k^p+y^m}"
+  },
+  {
+   "id": "02",
+   "name": "Fick, Fourier and Darcy",
+   "note": "Full vector flux relation, including gradient and sign.",
+   "refs": [
+    "mathmoddb:Q6674310",
+    "mathmoddb:Q6674358",
+    "wikipedia:Darcy's_law~16",
+    "arxiv:2404.17506~6"
+   ],
+   "probe": [
+    "F=-a\\nabla u",
+    "q=-k\\nabla T"
+   ],
+   "contrast": "q=k\\nabla T"
+  },
+  {
+   "id": "03",
+   "name": "Michaelis–Menten and Monod",
+   "note": "Match the factor inside an ODE. Flag the product denominator.",
+   "refs": [
+    "mathmoddb:Q6674332",
+    "mathmoddb:Q6775681#0",
+    "mathmoddb:Q6775651"
+   ],
+   "probe": [
+    "\\frac{a x}{b+x}",
+    "\\frac{v s}{k+s}"
+   ],
+   "contrast": "\\frac{v s}{k s}"
+  },
+  {
+   "id": "04",
+   "name": "Andrews and Haldane substrate inhibition",
+   "note": "Rate inside an ODE. Same law in two usage contexts.",
+   "refs": [
+    "mathmoddb:Q6775658",
+    "mathmoddb:Q6775682#0"
+   ],
+   "probe": [
+    "\\frac{a x}{b+x+x^2/c}",
+    "\\frac{v s}{k+s+s^2/h}"
+   ],
+   "contrast": "\\frac{v s}{k+s+u^2/h}"
+  },
+  {
+   "id": "05",
+   "name": "Newton and Coulomb",
+   "note": "Inverse-square core. Keep coupling and sign external.",
+   "refs": [
+    "wikidata:Q134465",
+    "wikidata:Q11773690",
+    "wikidata:Q83152"
+   ],
+   "probe": [
+    "\\frac{m_1 m_2}{r^2}",
+    "\\frac{q_1 q_2}{d^2}"
+   ],
+   "contrast": "\\frac{q_1 q_2}{d^3}"
+  },
+  {
+   "id": "06",
+   "name": "Competitive enzyme inhibition, site adsorption and discrete choice",
+   "note": "Divide by a positive scale, bind two weights, take a partial derivative and compare the product. The logit link is a deduction.",
+   "refs": [
+    "mathmoddb:Q6674315",
+    "mathmoddb:Q7470748",
+    "mathmoddb:Q7470749",
+    "mathmoddb:Q7470813",
+    "arxiv:2303.02645~3#0"
+   ],
+   "probe": [
+    "\\frac{x y}{(1+x+y)^2}",
+    "\\frac{a b}{(1+a+b)^2}"
+   ],
+   "contrast": "\\frac{a b}{(1+a+b)}"
+  },
+  {
+   "id": "07",
+   "name": "Fermi occupation and Hill binding",
+   "note": "Use log concentration and a sign reversal on a dimensionless scale. Inputs behave oppositely.",
+   "refs": [
+    "mathmoddb:Q7279491",
+    "mathmoddb:Q6775844"
+   ],
+   "probe": [
+    "\\frac{1}{1+\\exp((E-u)/(k T))}",
+    "\\frac{x^n}{K^n+x^n}"
+   ],
+   "contrast": "\\frac{x^n}{K^n-x^n}"
+  },
+  {
+   "id": "08",
+   "name": "Moran fixation, gambler’s ruin and molecular PathMap weights",
+   "note": "Bind the ratio q/p=1/r; preserve neutral limit, boundaries and embedded chain.",
+   "refs": [
+    "arxiv:2306.06407~1",
+    "arxiv:2112.04061~1#2",
+    "arxiv:2505.13703~8"
+   ],
+   "probe": [
+    "\\frac{1-\\frac{1}{r^i}}{1-\\frac{1}{r^N}}",
+    "\\frac{1-(q/p)^j}{1-(q/p)^M}"
+   ],
+   "contrast": "\\frac{1-(q/p)^j}{1-(q/b)^M}"
+  },
+  {
+   "id": "09",
+   "name": "Driven pendulum amplitude and series RLC charge amplitude",
+   "note": "Name compound parameters; compare charge, not current.",
+   "refs": [
+    "mathmoddb:Q6822171"
+   ],
+   "probe": [
+    "\\frac{D}{\\sqrt{(w^2-g/l)^2+4 b^2 w^2}}",
+    "\\frac{V/L}{\\sqrt{(w^2-1/(L C))^2+(R/L)^2 w^2}}"
+   ],
+   "contrast": "\\frac{w V/L}{\\sqrt{(w^2-1/(L C))^2+(R/L)^2 w^2}}"
+  },
+  {
+   "id": "10",
+   "name": "Josephson phase and driven pendulum",
+   "note": "Preserve derivative order in presentation MathML. Add the damped driven nonlinear versions.",
+   "refs": [
+    "mathmoddb:Q6821404",
+    "mathmoddb:Q6822090"
+   ],
+   "probe": [
+    "a\\ddot{x}+b\\dot{x}+c\\sin x=d",
+    "m\\ddot{y}+k\\dot{y}+g\\sin y=h"
+   ],
+   "contrast": "m y+k y+g\\sin y=h"
+  },
+  {
+   "id": "11",
+   "name": "Epidemic final size, giant component and branching",
+   "note": "Derive an implicit equation with the correct fixed-point branch. Keep the output tied to the input.",
+   "refs": [
+    "mathmoddb:Q6674297",
+    "mathmoddb:Q6674292",
+    "mathmoddb:Q6674294",
+    "arxiv:2404.00822~18"
+   ],
+   "probe": [
+    "z=1-\\exp(-a z)",
+    "s=1-\\exp(-b s)"
+   ],
+   "contrast": "s=1-\\exp(-b u)"
+  },
+  {
+   "id": "12",
+   "name": "Goodwin employment cycle and predator–prey dynamics",
+   "note": "Compose both balances under one map. This syntax test exercises only the first balance.",
+   "refs": [
+    "biomodels:BIOMD0000001024#3",
+    "biomodels:BIOMD0000001024#4",
+    "biomodels:BIOMD0000001024#5",
+    "biomodels:BIOMD0000001024#6",
+    "arxiv:2209.08402~1#0"
+   ],
+   "probe": [
+    "\\frac{d x}{d t}=x(a-b y)",
+    "\\frac{d u}{d t}=u(c-d v)"
+   ],
+   "contrast": "\\frac{d u}{d t}=v(c-d v)"
+  },
+  {
+   "id": "13",
+   "name": "Gaussian posterior covariance and Kron reduction",
+   "note": "Typed ordered matrix factors. Test a noncommuting counterexample.",
+   "refs": [
+    "arxiv:2304.05341~24",
+    "wikipedia:Woodbury_matrix_identity~24"
+   ],
+   "probe": [
+    "A-B D^{-1} C",
+    "P-Q S^{-1} R"
+   ],
+   "contrast": "P-R S^{-1} Q"
+  },
+  {
+   "id": "14",
+   "name": "Pumping a well and heating a line",
+   "note": "Bind E1 to its integral; distinguish absent applications from a known function definition.",
+   "refs": [
+    "wikipedia:Exponential_integral~2"
+   ],
+   "probe": [
+    "\\frac{Q}{4\\pi T}\\int_{u}^{\\infty}\\frac{e^{-x}}{x}\\,dx",
+    "\\frac{q}{4\\pi k}\\int_{z}^{\\infty}\\frac{e^{-y}}{y}\\,dy"
+   ],
+   "contrast": "\\frac{q}{4\\pi k}\\int_{z}^{\\infty}\\frac{e^{-y}}{b}\\,dy"
+  },
+  {
+   "id": "15",
+   "name": "Baffled sound piston and optical Airy disk",
+   "note": "Recognise a Bessel function call and distinguish intensity from amplitude.",
+   "refs": [
+    "wikipedia:Angular_resolution~1",
+    "wikipedia:Bessel_function_of_the_first_kind~2"
+   ],
+   "probe": [
+    "\\left(\\frac{2 J_1(x)}{x}\\right)^2",
+    "\\left(\\frac{2 J_1(z)}{z}\\right)^2"
+   ],
+   "contrast": "\\left(\\frac{2 J_1 z}{z}\\right)^2"
+  },
+  {
+   "id": "16",
+   "name": "Crystal growth, DNA replication and cosmic bubbles",
+   "note": "Link nucleation to a growing domain of the right dimension; integrate with scoped variables and geometry.",
+   "refs": [],
+   "probe": [
+    "\\exp(-2v\\int_0^t I(s)(t-s)\\,ds)",
+    "\\exp(-\\frac{4\\pi}{3}\\int_0^t G(s) a(s)^3 (\\int_s^t v/a(u)\\,du)^3\\,ds)"
+   ],
+   "contrast": "\\exp(-2v\\int_0^t I(s)(t-z)\\,ds)"
+  },
+  {
+   "id": "17",
+   "name": "Allele counts and permutation cycles",
+   "note": "Rising factorial, indexed counts, support, probability measure. Probe only the product.",
+   "refs": [],
+   "probe": [
+    "\\prod_{j=1}^n \\frac{(b/j)^{a_j}}{a_j!}",
+    "\\prod_{k=1}^m \\frac{(c/k)^{x_k}}{x_k!}"
+   ],
+   "contrast": "\\prod_{k=1}^m \\frac{(c/k)^{x_k}}{x_l!}"
+  },
+  {
+   "id": "18",
+   "name": "Increasing subsequences, random matrices and liquid crystals",
+   "note": "Represent convergence in law, experimental agreement, boundary conditions and geometry. Probe only the CDF.",
+   "refs": [],
+   "probe": [
+    "\\exp(-\\int_s^\\infty (x-s)q(x)^2\\,dx)",
+    "\\exp(-\\int_z^\\infty (u-z)h(u)^2\\,du)"
+   ],
+   "contrast": "\\exp(-\\int_z^\\infty (u-b)h(u)^2\\,du)"
+  },
+  {
+   "id": "19",
+   "name": "Geodesic motion and a proposed catalytic model",
+   "note": "Recover a covariant acceleration with contracted indices, preserving the forcing term. Reject a spurious differential-as-product match.",
+   "refs": [
+    "wikipedia:Einstein_field_equations~32",
+    "arxiv:2504.14700~6",
+    "arxiv:2504.14700~8"
+   ],
+   "probe": [
+    "\\frac{d^2 x^{i}}{dt^2}+\\Gamma^i_{jk}\\frac{dx^j}{dt}\\frac{dx^k}{dt}",
+    "\\frac{d^2 x^{a}}{ds^2}+\\Gamma^a_{bc}\\frac{dx^b}{ds}\\frac{dx^c}{ds}"
+   ],
+   "contrast": "\\frac{d^2 x^{a}}{ds^2}+\\Gamma^a_{bc}\\frac{dx^b}{ds}\\frac{dx^b}{ds}"
+  },
+  {
+   "id": "20",
+   "name": "Gaussian Markov covariance and telecom-fibre traffic tracking",
+   "note": "Exact propagation with an ordered transpose, two sources and different conditioning.",
+   "refs": [
+    "arxiv:2205.07214~122#3",
+    "arxiv:2305.03172~6"
+   ],
+   "probe": [
+    "X=A P A^{T}+Q",
+    "Y=B K B^{T}+D"
+   ],
+   "contrast": "Y=B K C^{T}+D"
+  },
+  {
+   "id": "c1",
+   "name": "A weighted mix a·x + (1 − a)·y: Novak 1997 cell cycle, bounded arbitrage, solute transport",
+   "note": "A shape found in review: a ranking control",
+   "refs": [
+    "biomodels:BIOMD0000000007#33",
+    "arxiv:2212.02680~2",
+    "arxiv:2402.15451~7"
+   ]
+  },
+  {
+   "id": "c2",
+   "name": "Clarke 2000 one-hit model of cell death and asset-liability management",
+   "note": "A shape found in review: a ranking control",
+   "refs": [
+    "biomodels:BIOMD0000000538#0",
+    "arxiv:2502.19213~117#4"
+   ]
+  },
+  {
+   "id": "c3",
+   "name": "Hill equation and a technical-change share in environmental economics",
+   "note": "A shape found in review: a ranking control",
+   "refs": [
+    "mathmoddb:Q6775844",
+    "arxiv:2410.06501~33#1"
+   ]
+  }
+ ]
+}

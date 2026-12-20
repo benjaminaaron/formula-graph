@@ -96,7 +96,7 @@ const enrich = (o, motifKey, motifNodes) => {
     const rec = o.rec // the exact record this occurrence came from (not an id lookup)
     const fmNodes = rec?.canonical ? nodeCount(rec.canonical) : null
     return {
-        formula: o.label, source: o.source, field: o.field, url: webUrl(o),
+        formula: o.label, source: o.source, id: o.id, field: o.field, url: webUrl(o),
         latex: rec?.latex || o.latex || null,
         signature: o.sig?.every(Boolean) ? renderWith(motifKey, o.sig) : null,
         variables: rec ? legendOf(rec) : [],

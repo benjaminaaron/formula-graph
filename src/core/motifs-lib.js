@@ -87,10 +87,11 @@ export function parse(s) {
     const node = () => {
         if (s[i] === "(") {
             i++
-            let j = i; while (s[j] !== " ") j++
-            const op = s.slice(i, j); i = j + 1
+            let j = i; while (j < s.length && s[j] !== " " && s[j] !== ")") j++
+            const op = s.slice(i, j); i = s[j] === " " ? j + 1 : j
             const args = []
-            while (s[i] !== ")") { args.push(node()); if (s[i] === " ") i++ }
+            // Partial parses can leave empty operands: "(Negate )".
+            while (i < s.length && s[i] !== ")") { args.push(node()); if (s[i] === " ") i++ }
             i++
             return { op, args }
         }
@@ -104,6 +105,7 @@ export function parse(s) {
 // slot(i) resolves local slot i to a display string — a letter by default, or a
 // caller-supplied label (e.g. the quantity kind that fills it in a given formula).
 function pretty(n, parent, slot) {
+    if (!n) return "?" // an operand a partial parse left out
     if (n.atom) {
         if (n.atom[0] === "?") return slot(+n.atom.slice(1))
         return GLYPH[n.atom] || n.atom

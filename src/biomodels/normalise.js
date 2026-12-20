@@ -70,7 +70,7 @@ for (const [mid, m] of Object.entries(models)) {
         const nameOf = id => symbols[id]?.name || id
         // Every model is an SBML (Systems Biology Markup Language) model: that is the field.
         // The model itself is named in the label, which makes each model one law family.
-        const base = { id: `${mid}#${i}`, source: "biomodels", sourceItem: url, url, input: "content-mathml", field: "Systems biology", model: m.name, role: f.role }
+        const base = { id: `${mid}#${i}`, source: "biomodels", sourceItem: url, url, input: "content-mathml", original: f.math, field: "Systems biology", model: m.name, role: f.role }
         let label, lhs, rhs
         try {
             if (f.role === "functionDefinition") {

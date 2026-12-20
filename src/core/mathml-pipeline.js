@@ -347,7 +347,7 @@ export function processFormulas(formulas, source) {
         } catch (err) {
             stats.failed++
             failures.push({ ...f, error: err.message })
-            records.push({ id: f.id, label: f.label, source, status: "failed", error: err.message })
+            records.push({ id: f.id, label: f.label, source, sourceItem: f.subject, original: f.original ?? f.latex ?? f.mathml, status: "failed", error: err.message })
             continue
         }
         rows = rows.map(r => r.replace(TRAILING_PUNCTUATION, "")).filter(r => r.trim())
@@ -360,14 +360,16 @@ export function processFormulas(formulas, source) {
             } catch (err) {
                 stats.failed++
                 failures.push({ ...f, error: err.message })
-                records.push({ id, label: f.label, source, status: "failed", error: err.message })
+                records.push({ id, label: f.label, source, sourceItem: f.subject, original: f.original ?? f.latex ?? f.mathml, status: "failed", error: err.message })
                 return
             }
             stats[result.status] ??= 0
             stats[result.status]++
             if (result.status === "partial") failures.push({ ...f, latex })
             records.push({
-                id, label: f.label, source, sourceItem: f.subject, input: f.input ?? (f.latex != null ? "tex" : "mathml"), latex, mathjson,
+                id, label: f.label, source, sourceItem: f.subject, input: f.input ?? (f.latex != null ? "tex" : "mathml"),
+                original: f.original ?? f.latex ?? f.mathml, // as the source gave it, for tracing a record back
+                latex, mathjson,
                 status: result.status, type: result.type, skeleton: result.skeleton, shape: result.shape,
                 structuralHash: result.structuralHash, varCount: result.varCount,
                 canonical: result.canonical,
@@ -432,10 +434,10 @@ export function processTex(items, source) {
     for (const { tex: raw, ...item } of items) {
         const tex = prepareTex(raw)
         let viaMathJax = null
-        try { viaMathJax = processFormulas([{ ...item, mathml: texToMathml(tex), input: "tex-mathjax" }], source).records }
+        try { viaMathJax = processFormulas([{ ...item, original: raw, mathml: texToMathml(tex), input: "tex-mathjax" }], source).records }
         catch { /* MathJax rejected the TeX: fall through to the direct route */ }
         if (viaMathJax?.length && viaMathJax.every(isOk)) { records.push(...viaMathJax); continue }
-        const direct = processFormulas([{ ...item, latex: tex, input: "tex" }], source).records
+        const direct = processFormulas([{ ...item, original: raw, latex: tex, input: "tex" }], source).records
         records.push(...(viaMathJax?.length && !(direct.length && direct.every(isOk)) ? viaMathJax : direct))
     }
     return records

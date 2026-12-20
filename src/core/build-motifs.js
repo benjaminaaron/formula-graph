@@ -207,7 +207,8 @@ const FINDINGS = 100
 const byScore = rankFindings(motifs, context, "score"), bySpread = rankFindings(motifs, context, "spread")
 const rankIn = list => new Map(list.map((c, i) => [c.d.key, i + 1]))
 const scoreRank = rankIn(byScore), spreadRank = rankIn(bySpread)
-const chosen = [...new Map([...byScore.slice(0, FINDINGS), ...bySpread.slice(0, FINDINGS)].map(c => [c.d.key, c])).values()]
+// A shape in both lists is shown as ranked by score (with the pair that ranking gave it).
+const chosen = [...new Map([...bySpread.slice(0, FINDINGS), ...byScore.slice(0, FINDINGS)].map(c => [c.d.key, c])).values()]
 const occurrenceOf = (o, c) => ({ ...enrich(o, c.d.key, skelNodes(parse(c.d.key))), field: fieldOf(o.rec) })
 const findings = chosen.map(c => ({
     id: stableId(c.d.key),

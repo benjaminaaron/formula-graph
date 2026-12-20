@@ -208,6 +208,10 @@ export function assess(d, { disciplines: table = {}, dimensions = {}, bits = nul
         const best = groups.map(g => g.occ.map(o => [coverageOf(o, shapeSize), o]).sort((x, y) => y[0] - x[0])[0])
             .sort((x, y) => y[0] - x[0])
         const coverage = best.length >= 2 ? Math.sqrt(best[0][0] * best[1][0]) : 0
+        // Every pair across two disciplines (each one's five best-covered equations), best first.
+        const tops = groups.map(g => g.occ.map(o => [coverageOf(o, shapeSize), o]).sort((x, y) => y[0] - x[0]).slice(0, 5))
+        const pairs = tops.flatMap((a, i) => tops.slice(i + 1).flatMap(b => a.flatMap(([ca, oa]) => b.map(([cb, ob]) =>
+            ({ pair: ca >= cb ? [oa, ob] : [ob, oa], coverage: Math.sqrt(ca * cb) }))))).sort((x, y) => y.coverage - x.coverage)
         // Quantities: pairs across disciplines whose slots say what they are.
         let quantities = null
         const described = groups.map(g => g.occ.filter(o => o.leaves?.some((_, i) => quantityAt(o, i)?.qk)).slice(0, 10))
@@ -221,7 +225,7 @@ export function assess(d, { disciplines: table = {}, dimensions = {}, bits = nul
         const pair = quantities?.verdict === "different" ? quantities.pair : best.length >= 2 ? [best[0][1], best[1][1]] : []
         const length = bits ? bits(d.key) : d.ops
         return {
-            d, fields, laws: new Set(d.occ.map(o => o.family)), groups, math, unplaced, coverage, quantities, pair, bits: length,
+            d, fields, laws: new Set(d.occ.map(o => o.family)), groups, math, unplaced, coverage, quantities, pair, pairs, bits: length,
             score: score(length, groups.length, coverage, quantities?.verdict),
             spread: spread(d.ops, fields.size),
         }
@@ -245,10 +249,32 @@ function partsOf(key) {
 // left out) or "spread". A shape is not listed again beside a better-ranked one
 // that contains it and already spans its fields and nearly all its laws: it is
 // then a part recurring in the same equations. A whole is never hidden by its part.
+// Ranked as analogies, one pair of laws makes one case, shown once: by the largest
+// shape the two equations share, which says the most about them. A smaller shape
+// on the same pair (1 − e^(−x) inside a·(1 − e^(−x)), or a²/2b² beside −a²/2b²)
+// shows its next-best pair across disciplines and is scored on it; with no other
+// pair it is the same case again, and is left out.
+const order = by => (a, b) => b[by] - a[by] || b.laws.size - a.laws.size || b.d.sources.size - a.d.sources.size
+    || (a.d.key < b.d.key ? -1 : a.d.key > b.d.key ? 1 : 0)
+const pairKey = pair => pair.map(o => o.family).sort().join("\n")
+function ownPairs(candidates) {
+    const taken = new Set(), out = []
+    for (const c of [...candidates].sort((a, b) => b.bits - a.bits || order("score")(a, b))) {
+        if (c.pair.length && c.quantities?.verdict !== "different") {
+            const own = c.pairs.find(p => !taken.has(pairKey(p.pair)))
+            if (!own) continue
+            if (pairKey(own.pair) !== pairKey(c.pair))
+                Object.assign(c, { pair: own.pair, coverage: own.coverage, score: score(c.bits, c.groups.length, own.coverage, c.quantities?.verdict) })
+        }
+        if (c.pair.length) taken.add(pairKey(c.pair))
+        out.push(c)
+    }
+    return out
+}
 export function rankFindings(motifs, context = {}, by = "score") {
-    const ranked = candidatesOf(motifs, context).filter(c => c[by] > 0)
-    ranked.sort((a, b) => b[by] - a[by] || b.laws.size - a.laws.size || b.d.sources.size - a.d.sources.size
-        || (a.d.key < b.d.key ? -1 : a.d.key > b.d.key ? 1 : 0))
+    let ranked = candidatesOf(motifs, context).filter(c => c[by] > 0)
+    if (by === "score") ranked = ownPairs(ranked)
+    ranked.sort(order(by))
     const kept = []
     for (const c of ranked) {
         const within = kept.find(k => partsOf(k.d.key).has(c.d.key) &&

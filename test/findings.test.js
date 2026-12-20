@@ -57,12 +57,24 @@ test("more disciplines, more structure and more of both equations rank higher", 
     const whole = { rec: { canonical: equation(5) } }, part = { rec: { canonical: equation(25) } }
     const list = ranked([
         motif("(Add ?0 ?1 ?2 ?3)", 4, [["a", "mathmoddb", "enzyme kinetics", whole], ["b", "arxiv", "Theoretical Economics", whole]]),
-        motif("(Add ?0 ?1 ?2 ?4)", 4, [["a", "mathmoddb", "enzyme kinetics", part], ["b", "arxiv", "Theoretical Economics", part]]),
-        motif("(Add ?0 ?1 ?2 ?5)", 4, [["a", "mathmoddb", "enzyme kinetics", part], ["b", "arxiv", "Theoretical Economics", part], ["c", "wikipedia", "Classical mechanics", part]]),
+        motif("(Add ?0 ?1 ?2 ?4)", 4, [["c", "mathmoddb", "enzyme kinetics", part], ["d", "arxiv", "Theoretical Economics", part]]),
+        motif("(Add ?0 ?1 ?2 ?5)", 4, [["e", "mathmoddb", "enzyme kinetics", part], ["f", "arxiv", "Theoretical Economics", part], ["g", "wikipedia", "Classical mechanics", part]]),
     ], "score")
     assert.deepEqual(list.map(c => c.d.key), ["(Add ?0 ?1 ?2 ?3)", "(Add ?0 ?1 ?2 ?5)", "(Add ?0 ?1 ?2 ?4)"])
     assert.equal(list[0].coverage, 1)
     assert.equal(list[0].score, score(4, 2, 1))
+})
+
+test("one pair of laws is one case: the largest shape on it shows it, a smaller one shows another pair or none", () => {
+    const occ = [["hill", "mathmoddb", "enzyme kinetics"], ["iso", "mathmoddb", "environmental engineering"]]
+    const ratio = "(Divide (Power ?0 ?1) (Add (Power ?2 ?1) (Power ?0 ?1)))", sum = "(Add (Power ?0 ?1) (Power ?2 ?1) ?3)"
+    // Two shapes on one pair, neither part of the other: the larger keeps it, the smaller goes.
+    assert.deepEqual(ranked([motif(ratio, 6, occ), motif(sum, 5, occ)], "score").map(c => c.d.ops), [6])
+    // With a further discipline, the smaller one shows that pair instead, and is scored on it.
+    const list = ranked([motif(ratio, 6, occ), motif(sum, 5, [...occ, ["net", "arxiv", "Theoretical Economics"]])], "score")
+    const big = list.find(c => c.d.key === ratio), small = list.find(c => c.d.key === sum)
+    assert.deepEqual(big.pair.map(o => o.family).sort(), ["hill", "iso"])
+    assert.ok(small.pair.some(o => o.family === "net"))
 })
 
 test("the same quantities in the same roles are one dynamic; different ones are an analogy", () => {

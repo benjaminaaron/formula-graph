@@ -174,7 +174,7 @@ export function cleanLatex(latex) {
         // Compute Engine reads \text in a subscript as a broken identifier; \mathrm works
         .replace(/([_^]\s*)\\text\{/g, "$1\\mathrm{")
         .replace(/([_^]\s*\{[^{}]*?)\\text\{/g, "$1\\mathrm{")
-        .replace(/\\textbf\{/g, "\\mathbf{")
+        .replace(/\\textbf\{|\\boldsymbol\{|\\bm\{/g, "\\mathbf{")
         .replace(/\\overset\{[^{}]*\}/g, "")
         .replace(/[̀-ͯ⃐-⃿]/g, "")
         .replace(/\\nabla\s*\^\s*\{?2\}?/g, "\\operatorname{Laplacian}")
@@ -262,6 +262,14 @@ export function splitSystems(latex) {
         .filter(Boolean)
     // The left side is the first row's, or the whole first row when it is a bare
     // expression that the following rows transform ("& expr \\ &= … \\ &= …").
+    // A long expression broken across lines ("… \times \\ & \cdot …") is one row.
+    if (!cases) rows = rows.reduce((acc, r) => {
+        const prev = acc[acc.length - 1]
+        if (prev !== undefined && (/^([+\-*\/]|\\(times|cdot|pm|mp|ldots|cdots))/.test(r) || /([+\-*\/]|\\(times|cdot|pm|mp))\s*$/.test(prev)))
+            acc[acc.length - 1] = `${prev} ${r}`
+        else acc.push(r)
+        return acc
+    }, [])
     const lhs = cases ? null : RELATION.test(rows[0]) ? leftSide(rows[0]) : rows[0].replace(/^\{\}\s*|\\q?quad/g, "").trim()
     if (lhs) rows = rows.map((r, i) => i > 0 && RELATION_START.test(r) ? `${lhs} ${r}` : r)
     // cases rows pair a value with its condition, so only rows with "=" are equations
@@ -373,10 +381,56 @@ export function processFormulas(formulas, source) {
 // and take the MathML route, which parses better; if that leaves a parse error,
 // parse the TeX directly — the two routes fail on different formulas — and keep
 // whichever parses every row. Each item: { id, label, subject, tex }.
+// A bar that is the only one inside its bracket group is a conditional "given"
+// (p(x|y), E[X|Y], P_{t|s}), not half of an absolute value: make it \mid, which
+// both MathJax and Compute Engine read as Given. Two bars in a group (|x| + 1) stay.
+const OPEN = { "(": ")", "[": "]", "{": "}" }
+export function conditionalBars(tex) {
+    const stack = [{ close: null, bars: [] }] // per open group: its top-level bars
+    const at = []                             // bars to rewrite: [position, length]
+    for (let i = 0; i < tex.length; i++) {
+        const c = tex[i]
+        if (c === "\\") {
+            const cmd = /^\\([a-zA-Z]+|.?)/.exec(tex.slice(i))[0]
+            if (/^\\(left|right)$/.test(cmd) && tex[i + cmd.length] === "|") { i += cmd.length; continue } // a sized delimiter
+            if (cmd === "\\{") { stack.push({ close: "\\}", bars: [] }); i += 1; continue }
+            if (cmd === "\\}") { const g = stack.pop(); if (g?.bars.length === 1) at.push(g.bars[0]); i += 1; continue }
+            if (cmd === "\\|") { i += 1; continue } // a norm bar
+            if (/^\\(big|Big|bigg|Bigg)[lrm]?$|^\\middle$/.test(cmd) && tex[i + cmd.length] === "|") {
+                stack[stack.length - 1].bars.push([i, cmd.length + 1]); i += cmd.length; continue
+            }
+            i += cmd.length - 1
+            continue
+        }
+        if (OPEN[c]) stack.push({ close: OPEN[c], bars: [] })
+        else if (stack.length > 1 && c === stack[stack.length - 1].close) { const g = stack.pop(); if (g.bars.length === 1) at.push(g.bars[0]) }
+        else if (c === "|") stack[stack.length - 1].bars.push([i, 1])
+    }
+    let out = tex
+    for (const [i, len] of at.sort((a, b) => b[0] - a[0])) out = out.slice(0, i) + " \\mid " + out.slice(i + len)
+    return out
+}
+
+// TeX-level cleanup for TeX sources, before either route.
+// A relation qualified "… \forall i ∈ [N]" states the relation; the quantifier is
+// its domain, like a "for" clause (see splitRelations) — dropped when trailing.
+const trailingForall = tex => {
+    const m = /(?:,|\\[,;:! ]|\\q?quad|~|\s|\\text\{\s*\})*\\forall(?![a-zA-Z])[^=]*$/.exec(tex)
+    return m && RELATION.test(tex.slice(0, m.index)) ? tex.slice(0, m.index) : tex
+}
+export const prepareTex = tex => trailingForall(conditionalBars(tex))
+    .replace(/:=|=:|\\coloneqq?(?![a-zA-Z])|\\eqqcolon/g, "=")  // a definition states an equality
+    .replace(/\\mathbbm\s*\{/g, "\\mathbb{")
+    .replace(/\\penalty\s*-?\d*|\\allowbreak|\\nobreak/g, " ")  // LaTeXML line-breaking hints
+    .replace(/\\bm\s*\{/g, "\\boldsymbol{")
+    .replace(/\\text(?:sc|it|sf|tt|up|normal|md|bf)\s*\{/g, "\\text{")
+    .replace(/\\(?:underline|uline)\s*\{/g, "{")
+
 export function processTex(items, source) {
     const isOk = r => r.status === "ok"
     const records = []
-    for (const { tex, ...item } of items) {
+    for (const { tex: raw, ...item } of items) {
+        const tex = prepareTex(raw)
         let viaMathJax = null
         try { viaMathJax = processFormulas([{ ...item, mathml: texToMathml(tex), input: "tex-mathjax" }], source).records }
         catch { /* MathJax rejected the TeX: fall through to the direct route */ }

@@ -19,6 +19,7 @@ const TEXVC = {
     sgn: "\\operatorname{sgn}", arccot: "\\operatorname{arccot}", arcsec: "\\operatorname{arcsec}", arccsc: "\\operatorname{arccsc}",
     sech: "\\operatorname{sech}", csch: "\\operatorname{csch}", infin: "\\infty", isin: "\\in", empty: "\\emptyset",
     Alpha: "A", Beta: "B", Epsilon: "E", Zeta: "Z", Eta: "H", Iota: "I", Kappa: "K", Mu: "M", Nu: "N", Omicron: "O", Rho: "P", Tau: "T", Chi: "X",
+    bm: ["\\boldsymbol{#1}", 1],
     larr: "\\leftarrow", rarr: "\\rightarrow", lrarr: "\\leftrightarrow", Larr: "\\Leftarrow", Rarr: "\\Rightarrow", Lrarr: "\\Leftrightarrow",
 }
 

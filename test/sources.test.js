@@ -88,6 +88,9 @@ test("a lone bar in a bracket group is a conditional; absolute values and sized 
     const [row] = processTex([{ id: "c", label: "c", tex: "p(x|y) = \\frac{p(x, y)}{p(y)}" }], "test")
     assert.equal(row.status, "ok")
     assert.match(row.skeleton, /Given/)
+    // A closing \} without an opener (\left. … \right\}) neither crashes nor pairs bars across it.
+    assert.equal(conditionalBars("\\left. f \\right\\} = |a|"), "\\left. f \\right\\} = |a|")
+    assert.equal(processTex([{ id: "u", label: "u", tex: "\\left. f \\right\\} = |a|" }], "test").length, 1)
 })
 
 test("TeX preparation: definitions, line-break hints, styling and trailing quantifiers", () => {
@@ -95,6 +98,10 @@ test("TeX preparation: definitions, line-break hints, styling and trailing quant
     assert.equal(prepareTex("Q \\coloneq P"), "Q = P")
     assert.equal(prepareTex("a = b \\penalty 0 + \\allowbreak c"), "a = b   +   c")
     assert.equal(prepareTex("\\bm{\\mu}_{\\textsc{i}}"), "\\boldsymbol{\\mu}_{\\text{i}}")
+    // Bold and italic letters are symbols, not text: F = ma keeps its variables.
+    assert.equal(prepareTex("\\textbf{F} = m \\textit{a}"), "\\textbf{F} = m \\mathit{a}")
+    const [bold] = processTex([{ id: "b", label: "b", tex: "\\textbf{F} = m \\textbf{a}" }], "test")
+    assert.equal(bold.skeleton, "(Equal ?0 (Multiply ?1 ?2))")
     assert.equal(prepareTex("a_{c} = |E| \\quad \\forall c \\in C"), "a_{c} = |E|")
     assert.equal(prepareTex("\\forall x \\in A: x > 0"), "\\forall x \\in A: x > 0") // a leading quantifier is the statement
 })
@@ -102,6 +109,8 @@ test("TeX preparation: definitions, line-break hints, styling and trailing quant
 test("an expression broken across lines is one row", () => {
     assert.deepEqual(splitSystems("\\begin{aligned} x = A \\times \\\\ B + C \\\\ y = 2 \\end{aligned}"), ["x = A \\times B + C", "y = 2"])
     assert.deepEqual(splitSystems("\\begin{aligned} x &= a \\\\ &+ b \\end{aligned}").map(r => r.replace(/\s+/g, " ")), ["x = a + b"])
+    // …but a row that starts with a sign and states its own relation is the next equation.
+    assert.deepEqual(splitSystems("\\begin{aligned} x + y &= 1 \\\\ -x + y &= 3 \\end{aligned}").map(r => r.replace(/\s+/g, " ")), ["x + y = 1", "-x + y = 3"])
 })
 
 test("MathJSON prints back to LaTeX in SBML's naming", () => {

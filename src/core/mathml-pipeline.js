@@ -219,15 +219,21 @@ function braket(latex) {
 // larger formula (f(x) = \begin{cases}…) is a value, not a system: left whole.
 const ENVS = String.raw`matrix|cases|array|aligned|alignedat|align\*?|alignat\*?|eqnarray\*?|gather\*?|gathered|split|multline\*?|pmatrix|bmatrix`
 const RELATION_START = /^\s*(=|<|>|\\[lg]eq?(slant)?(?![a-zA-Z])|\\neq?(?![a-zA-Z])|\\approx|\\equiv|\\sim(eq)?(?![a-zA-Z])|\\cong|\\propto|\\[lg]t(?![a-zA-Z])|\\to(?![a-zA-Z])|\\rightarrow|\\Rightarrow|\\iff|\\implies)/
-function leftSide(row) {
+// Where a row's first relation outside any group is (−1 if none): the = of
+// "+ λ Σ_{h ∈ S} v_h = 0" counts, the ∈ in its subscript does not.
+function relationAt(row) {
     let depth = 0
     for (let i = 0; i < row.length; i++) {
         const c = row[i]
         if (c === "{") depth++
         else if (c === "}") depth--
-        else if (depth === 0 && row[i - 1] !== "\\" && RELATION_START.test(row.slice(i))) return row.slice(0, i).trim() || null
+        else if (depth === 0 && row[i - 1] !== "\\" && RELATION_START.test(row.slice(i))) return i
     }
-    return null
+    return -1
+}
+function leftSide(row) {
+    const i = relationAt(row)
+    return i < 0 ? null : row.slice(0, i).trim() || null
 }
 // Top-level line breaks outside any environment ("a = b \\ c = d", common in
 // hand-written TeX) separate rows just like an alignment environment's.
@@ -262,10 +268,13 @@ export function splitSystems(latex) {
         .filter(Boolean)
     // The left side is the first row's, or the whole first row when it is a bare
     // expression that the following rows transform ("& expr \\ &= … \\ &= …").
-    // A long expression broken across lines ("… \times \\ & \cdot …") is one row.
+    // A long expression broken across lines ("… \times \\ & \cdot …") is one row: a row
+    // that ends on an operator joins the next, and a row that starts with one joins the
+    // previous unless it states a relation of its own ("-x + y = 3": the next equation).
     if (!cases) rows = rows.reduce((acc, r) => {
         const prev = acc[acc.length - 1]
-        if (prev !== undefined && (/^([+\-*\/]|\\(times|cdot|pm|mp|ldots|cdots))/.test(r) || /([+\-*\/]|\\(times|cdot|pm|mp))\s*$/.test(prev)))
+        const continues = /^([+\-*\/]|\\(times|cdot|pm|mp|ldots|cdots))/.test(r) && relationAt(r) < 0
+        if (prev !== undefined && (continues || /([+\-*\/]|\\(times|cdot|pm|mp))\s*$/.test(prev)))
             acc[acc.length - 1] = `${prev} ${r}`
         else acc.push(r)
         return acc
@@ -396,7 +405,10 @@ export function conditionalBars(tex) {
             const cmd = /^\\([a-zA-Z]+|.?)/.exec(tex.slice(i))[0]
             if (/^\\(left|right)$/.test(cmd) && tex[i + cmd.length] === "|") { i += cmd.length; continue } // a sized delimiter
             if (cmd === "\\{") { stack.push({ close: "\\}", bars: [] }); i += 1; continue }
-            if (cmd === "\\}") { const g = stack.pop(); if (g?.bars.length === 1) at.push(g.bars[0]); i += 1; continue }
+            if (cmd === "\\}") { // closes only a group \{ opened: \left. … \right\} has no opener
+                if (stack.length > 1 && stack[stack.length - 1].close === "\\}") { const g = stack.pop(); if (g.bars.length === 1) at.push(g.bars[0]) }
+                i += 1; continue
+            }
             if (cmd === "\\|") { i += 1; continue } // a norm bar
             if (/^\\(big|Big|bigg|Bigg)[lrm]?$|^\\middle$/.test(cmd) && tex[i + cmd.length] === "|") {
                 stack[stack.length - 1].bars.push([i, cmd.length + 1]); i += cmd.length; continue
@@ -425,14 +437,16 @@ export const prepareTex = tex => trailingForall(conditionalBars(tex))
     .replace(/\\mathbbm\s*\{/g, "\\mathbb{")
     .replace(/\\penalty\s*-?\d*|\\allowbreak|\\nobreak/g, " ")  // LaTeXML line-breaking hints
     .replace(/\\bm\s*\{/g, "\\boldsymbol{")
-    .replace(/\\text(?:sc|it|sf|tt|up|normal|md|bf)\s*\{/g, "\\text{")
+    .replace(/\\textit\s*\{/g, "\\mathit{")                     // \textbf is left to cleanLatex (→ \mathbf)
+    .replace(/\\text(?:sc|sf|tt|up|normal|md)\s*\{/g, "\\text{")
     .replace(/\\(?:underline|uline)\s*\{/g, "{")
 
 export function processTex(items, source) {
     const isOk = r => r.status === "ok"
     const records = []
     for (const { tex: raw, ...item } of items) {
-        const tex = prepareTex(raw)
+        let tex = raw
+        try { tex = prepareTex(raw) } catch { /* keep the TeX as given: one odd formula must not stop a source */ }
         let viaMathJax = null
         try { viaMathJax = processFormulas([{ ...item, original: raw, mathml: texToMathml(tex), input: "tex-mathjax" }], source).records }
         catch { /* MathJax rejected the TeX: fall through to the direct route */ }

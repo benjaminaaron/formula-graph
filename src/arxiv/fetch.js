@@ -11,7 +11,9 @@
 //
 // arXiv asks automated clients for at most one request every three seconds; we
 // keep to that for every request. Category names are OAI's own set names.
-// Usage: npm run fetch:arxiv   (--check compares with the recorded snapshot)
+// Usage: npm run fetch:arxiv   (--check compares with the recorded snapshot;
+//        --add fetches only the categories the snapshot lacks and keeps the rest as recorded)
+import { existsSync, readFileSync } from "fs"
 import { dirname, resolve } from "path"
 import { fileURLToPath } from "url"
 import { canonicalJson, save } from "../core/provenance.js"
@@ -23,11 +25,15 @@ const UA = "formula-graph/0.1 (https://github.com/benjaminaaron/formula-graph)"
 const WINDOW = { from: "2025-04-01", until: "2025-06-30" }
 const PER_CATEGORY = 12
 // Fields comparable to the other sources' models: physics, chemistry, biology,
-// engineering and economics.
+// engineering and economics; and the two where algorithms are written as formulas,
+// data structures and algorithms (running-time recurrences and closed forms) and
+// numerical analysis (iterations, quadrature and error bounds).
 const CATEGORIES = [
     "physics:physics:class-ph", "physics:physics:flu-dyn", "physics:cond-mat:stat-mech", "physics:physics:chem-ph",
     "q-bio:q-bio:PE", "q-bio:q-bio:MN", "eess:eess:SY", "econ:econ:TH", "q-fin:q-fin:MF",
+    "cs:cs:DS", "math:math:NA",
 ]
+const ADD = process.argv.includes("--add")
 const LICENSES = new Map([
     ["http://creativecommons.org/licenses/by/4.0/", "CC BY 4.0"],
     ["http://creativecommons.org/licenses/by-sa/4.0/", "CC BY-SA 4.0"],
@@ -69,10 +75,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const sets = await getRetry(`${OAI}?verb=ListSets`)
     const setName = Object.fromEntries([...sets.matchAll(/<setSpec>([^<]*)<\/setSpec>\s*<setName>([^<]*)<\/setName>/g)].map(m => [m[1], unescape(m[2])]))
 
-    const out = {}
+    const out = ADD && existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {}
+    const recorded = new Set(Object.values(out).map(p => p.category))
     for (const set of CATEGORIES) {
         const [, archive, sub] = set.split(":")
         const code = `${archive}.${sub}` // physics:cond-mat:stat-mech → cond-mat.stat-mech
+        if (recorded.has(code)) { console.log(`  ${code}: kept as recorded`); continue }
         const papers = []
         let url = `${OAI}?verb=ListRecords&metadataPrefix=arXiv&set=${set}&from=${WINDOW.from}&until=${WINDOW.until}`
         while (url) {
@@ -103,7 +111,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const n = Object.values(out).reduce((s, p) => s + p.formulas.length, 0)
     const written = save(OUT, canonicalJson(out), {
         source: "https://arxiv.org (OAI-PMH + HTML)",
-        query: `OAI ListRecords datestamp ${WINDOW.from}..${WINDOW.until}, sets ${CATEGORIES.join(", ")}; primary category; CC BY / BY-SA / CC0; first ${PER_CATEGORY} per category by id with an HTML version; display equations (alttext)`,
+        query: `OAI ListRecords datestamp ${WINDOW.from}..${WINDOW.until}, sets ${CATEGORIES.join(", ")}; primary category; CC BY / BY-SA / CC0; first ${PER_CATEGORY} per category by id with an HTML version; display equations (alttext)${ADD ? `; categories already in the snapshot kept as recorded (--add), each paper pinned to its version` : ""}`,
         count: `${n} displayed equations from ${Object.keys(out).length} papers`,
     })
     if (written) console.log(`✓ ${n} displayed equations from ${Object.keys(out).length} papers → ${OUT}`)

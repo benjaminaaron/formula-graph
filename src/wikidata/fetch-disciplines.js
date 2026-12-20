@@ -10,6 +10,7 @@
 // How a field label finds its Wikidata item:
 //   MathModDB research fields (mathmoddb/fields.json): the portal item's Wikidata link (P12)
 //   Wikipedia sidebar domains (wikidata/domains.json): the English Wikipedia article of that title
+//   Wikipedia categories articles were taken from (wikipedia/source.json): the article of that title
 //   arXiv categories (arxiv/source.json): the English Wikipedia article named like the
 //     category, else like its archive in arXiv's category taxonomy, else like that
 //     name's head noun ("Quantitative Biology" → "Biology")
@@ -101,6 +102,8 @@ for (const f of Object.values(json("mathmoddb/fields.json"))) {
 }
 for (const d of Object.values(json("wikidata/domains.json")))
     if (d.sidebar) want(d.sidebar, [["English Wikipedia article", d.sidebar], ["English Wikipedia article", sentence(d.sidebar)]])
+for (const a of Object.values(json("wikipedia/source.json")))
+    if (a.category) want(a.category, [["English Wikipedia article", a.category]])
 for (const p of Object.values(json("arxiv/source.json"))) {
     const code = p.category.split(".")[0], archive = ARCHIVE[code]
     want(p.field, [["English Wikipedia article", p.field], ["English Wikipedia article", sentence(p.field)],
@@ -168,7 +171,7 @@ for (const d of divisions) {
 const resolved = Object.values(out.fields).filter(f => f.divisions.length).length
 const written = save(OUT, canonicalJson(out), {
     source: `${WIKIPEDIA} + ${WIKIDATA} + ${PORTAL} + https://query.wikidata.org/sparql`,
-    query: `Field labels from mathmoddb/fields.json, wikidata/domains.json (sidebar), arxiv/source.json and BioModels' "${BIOMODELS_FIELD}" → Wikidata item (portal P12, or English Wikipedia article by title with redirects, or arXiv archive name) → best-rank P1036 (DDC) of the item, else of the nearest items up ${STUDIED_BY}, else ${UP.join("/")} (≤${STEPS} steps) → division = first two digits; division names:\n${sparql}`,
+    query: `Field labels from mathmoddb/fields.json, wikidata/domains.json (sidebar), wikipedia/source.json (category), arxiv/source.json and BioModels' "${BIOMODELS_FIELD}" → Wikidata item (portal P12, or English Wikipedia article by title with redirects, or arXiv archive name) → best-rank P1036 (DDC) of the item, else of the nearest items up ${STUDIED_BY}, else ${UP.join("/")} (≤${STEPS} steps) → division = first two digits; division names:\n${sparql}`,
     count: `DDC divisions for ${resolved}/${fields.size} field labels, ${divisions.length} divisions`,
 })
 if (written) console.log(`✓ DDC divisions for ${resolved}/${fields.size} field labels (${divisions.length} divisions) → ${OUT}`)

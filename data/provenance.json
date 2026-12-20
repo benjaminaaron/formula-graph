@@ -8,12 +8,12 @@
     "source": "https://www.cs.rit.edu/~dprl/ARQMath-backup/Formulas/latex_representation_v3.zip"
   },
   "data/arxiv/source.json": {
-    "bytes": 1480326,
-    "count": "5318 displayed equations from 106 papers",
-    "fetchedAt": "2026-12-20T00:29:21.811Z",
-    "query": "OAI ListRecords datestamp 2025-04-01..2025-06-30, sets physics:physics:class-ph, physics:physics:flu-dyn, physics:cond-mat:stat-mech, physics:physics:chem-ph, q-bio:q-bio:PE, q-bio:q-bio:MN, eess:eess:SY, econ:econ:TH, q-fin:q-fin:MF; primary category; CC BY / BY-SA / CC0; first 12 per category by id with an HTML version; display equations (alttext)",
-    "sha256": "f824056ac7397029a708687686631bca7f8752527bb7cc24a6f4e232aa3a759f",
-    "source": "https://arxiv.org (OAI-PMH + HTML)"
+    "fetchedAt": "2026-12-20T18:16:40.861Z",
+    "source": "https://arxiv.org (OAI-PMH + HTML)",
+    "query": "OAI ListRecords datestamp 2025-04-01..2025-06-30, sets physics:physics:class-ph, physics:physics:flu-dyn, physics:cond-mat:stat-mech, physics:physics:chem-ph, q-bio:q-bio:PE, q-bio:q-bio:MN, eess:eess:SY, econ:econ:TH, q-fin:q-fin:MF, cs:cs:DS, math:math:NA; primary category; CC BY / BY-SA / CC0; first 12 per category by id with an HTML version; display equations (alttext); categories already in the snapshot kept as recorded (--add), each paper pinned to its version",
+    "count": "6793 displayed equations from 130 papers",
+    "bytes": 1870102,
+    "sha256": "ae69eef115dc16b624eeadcdb674f7031e3be9574ecb129f6024d2cf276733f6"
   },
   "data/biomodels/sbo.json": {
     "bytes": 38780,
@@ -64,12 +64,12 @@
     "sha256": "10a1d45ad66d5a14737490f47bc7ed35f186ee603c69a2eef2a153cae0bd5907"
   },
   "data/wikidata/disciplines.json": {
-    "fetchedAt": "2026-12-20T11:55:51.459Z",
+    "fetchedAt": "2026-12-20T18:18:25.332Z",
     "source": "https://en.wikipedia.org/w/api.php + https://www.wikidata.org/w/api.php + https://portal.mardi4nfdi.de/w/api.php + https://query.wikidata.org/sparql",
-    "query": "Field labels from mathmoddb/fields.json, wikidata/domains.json (sidebar), arxiv/source.json and BioModels' \"Systems biology\" → Wikidata item (portal P12, or English Wikipedia article by title with redirects, or arXiv archive name) → best-rank P1036 (DDC) of the item, else of the nearest items up P2579, else P279/P361 (≤2 steps) → division = first two digits; division names:\nSELECT ?ddc ?item ?itemLabel ?links WHERE {\nVALUES ?ddc { \"000\" \"020\" \"110\" \"160\" \"170\" \"200\" \"300\" \"320\" \"330\" \"350\" \"490\" \"500\" \"510\" \"520\" \"530\" \"540\" \"550\" \"570\" \"610\" \"620\" \"630\" \"890\" \"930\" }\n?item wdt:P1036 ?ddc ; wikibase:sitelinks ?links .\nSERVICE wikibase:label { bd:serviceParam wikibase:language \"en\". }\n}",
-    "count": "DDC divisions for 58/61 field labels, 23 divisions",
-    "bytes": 13357,
-    "sha256": "f2768079d10371fba5a0b30697ef8dcf9ecd5ec26108e10dbd2cbcbc91fea04b"
+    "query": "Field labels from mathmoddb/fields.json, wikidata/domains.json (sidebar), wikipedia/source.json (category), arxiv/source.json and BioModels' \"Systems biology\" → Wikidata item (portal P12, or English Wikipedia article by title with redirects, or arXiv archive name) → best-rank P1036 (DDC) of the item, else of the nearest items up P2579, else P279/P361 (≤2 steps) → division = first two digits; division names:\nSELECT ?ddc ?item ?itemLabel ?links WHERE {\nVALUES ?ddc { \"000\" \"020\" \"110\" \"160\" \"170\" \"200\" \"300\" \"320\" \"330\" \"350\" \"490\" \"500\" \"510\" \"520\" \"530\" \"540\" \"550\" \"570\" \"610\" \"620\" \"630\" \"890\" \"930\" }\n?item wdt:P1036 ?ddc ; wikibase:sitelinks ?links .\nSERVICE wikibase:label { bd:serviceParam wikibase:language \"en\". }\n}",
+    "count": "DDC divisions for 61/64 field labels, 23 divisions",
+    "bytes": 14055,
+    "sha256": "734e93de38ce46cff3d6599777000f0ba6c0064ac781543488013771b7909c8b"
   },
   "data/wikidata/domains.json": {
     "bytes": 129948,
@@ -112,11 +112,11 @@
     "sha256": "280d80d72cedca136a134ec021c610865e051cb07c92b6b6c7cddfc45e78a00c"
   },
   "data/wikipedia/source.json": {
-    "bytes": 1917571,
-    "count": "11449 displayed formulas from 593 articles",
-    "fetchedAt": "2026-12-20T00:01:29.544Z",
-    "query": "Parsoid HTML of the English Wikipedia articles in data/wikidata/domains.json; display=block or indented <math>, TeX from data-mw",
-    "sha256": "7ed7c06bc309066f827d95f035416ecaecc2688b228b41ae4fbf0ef66c2ca86b",
-    "source": "https://en.wikipedia.org/api/rest_v1/page/html/"
+    "fetchedAt": "2026-12-20T18:17:02.301Z",
+    "source": "https://en.wikipedia.org/api/rest_v1/page/html/",
+    "query": "Parsoid HTML of the English Wikipedia articles in data/wikidata/domains.json and of the article members (list=categorymembers cmtype=page) of Category:Analysis of algorithms, Category:Numerical analysis; display=block or indented <math>, TeX from data-mw; articles already in the snapshot kept at their recorded revision (--add)",
+    "count": "13606 displayed formulas from 767 articles",
+    "bytes": 2275904,
+    "sha256": "6dbd273a28fdf087f0d3cec2fa67511d8d7ad700d1aad0f98cc7515038722e3e"
   }
 }

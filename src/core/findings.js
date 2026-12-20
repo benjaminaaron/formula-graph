@@ -18,8 +18,8 @@
 //   y(t) = c(t) + i(t) says no more than y = c + i.
 // disciplines: in how many disciplines the shape occurs, outside mathematics.
 //   A field is what the source itself states (MathModDB's research field, the
-//   English Wikipedia topic sidebar, the arXiv category, systems biology for
-//   BioModels); its discipline is the Dewey Decimal division of the field's
+//   English Wikipedia topic sidebar or the category an article was taken from,
+//   the arXiv category, systems biology for BioModels); its discipline is the Dewey Decimal division of the field's
 //   Wikidata item (data/wikidata/disciplines.json): enzyme kinetics and systems
 //   biology are both 57, life sciences. Fields whose divisions overlap count as
 //   one discipline. Mathematics (51) is where a form is studied rather than a
@@ -155,7 +155,9 @@ export function compareRoles(a, b, dimensions = {}) {
 
 // ── disciplines ───────────────────────────────────────────────────────────────
 // Group a shape's fields into disciplines: fields whose DDC divisions overlap
-// are one discipline; a field without a division is its own; mathematics apart.
+// are one discipline; a field without a division is its own; mathematics apart,
+// and no bridge: Analysis of algorithms (computer science and mathematics) and a
+// field of physics and mathematics are two disciplines.
 function disciplinesOf(fields, table) {
     const groups = [], math = [], unplaced = []
     const divisionsOf = key => table.fields?.[key]?.divisions || []
@@ -163,7 +165,7 @@ function disciplinesOf(fields, table) {
         const divs = divisionsOf(key)
         if (!divs.length) { unplaced.push(f); continue }
         if (divs.every(d => d === MATHEMATICS)) { math.push(f); continue }
-        const overlapping = groups.filter(g => divs.some(d => g.divisions.has(d)))
+        const overlapping = groups.filter(g => divs.some(d => d !== MATHEMATICS && g.divisions.has(d)))
         const merged = { divisions: new Set(divs), fields: [f] }
         for (const g of overlapping) { g.divisions.forEach(d => merged.divisions.add(d)); merged.fields.push(...g.fields); groups.splice(groups.indexOf(g), 1) }
         groups.push(merged)

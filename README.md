@@ -3,7 +3,8 @@
 Central equations from different sciences keep taking the **same shape** — Ohm's law `J = σE`,
 Newton's `F = ma`, de Broglie's `λ = h/p`, Young's modulus `E = σ/ε`. Formula Graph collects such
 formulae — the curated laws of [MathModDB](https://mardi4nfdi.de/) and [Wikidata](https://www.wikidata.org/),
-the displayed formulae of the Wikipedia articles about them, the rate laws and rules of the curated
+the displayed formulae of the Wikipedia articles about them and of the articles on the analysis of
+algorithms and numerical analysis, the rate laws and rules of the curated
 [BioModels](https://www.biomodels.org/), equations from openly licensed [arXiv](https://arxiv.org/) papers,
 from Math Stack Exchange posts (via [ARQMath](https://www.cs.rit.edu/~dprl/ARQMath/)) and the number
 functions of [Wikifunctions](https://www.wikifunctions.org/) — normalises each
@@ -81,7 +82,7 @@ npm run fetch:wikidata-tex   # → data/wikidata/tex.json          (original TeX
 npm run fetch:wikidata-quantities  # → data/wikidata/quantities.json  (symbol → item it represents)
 npm run fetch:domains        # → data/wikidata/domains.json      (formula → Wikipedia domain + topics)
 npm run fetch:dimensions     # → data/wikidata/dimensions.json   (ISQ dimensions of the symbols' quantities)
-npm run fetch:wikipedia      # → data/wikipedia/source.json      (displayed formulas of those articles)
+npm run fetch:wikipedia      # → data/wikipedia/source.json      (displayed formulas of those articles and of two categories)
 npm run fetch:arqmath        # → data/arqmath/formulas.tsv       (a sample of Math Stack Exchange formulas)
 npm run fetch:arxiv          # → data/arxiv/source.json          (equations of openly licensed papers)
 npm run fetch:biomodels      # → data/biomodels/source.json.gz   (curated SBML models; ~1 h, cached)
@@ -108,9 +109,12 @@ npm run match       # whole-formula structural twins across the sources
 
 1. **Fetch.** MathModDB (property `P989`) and Wikidata (`P2534`) publish formulas as MathML; Wikidata's
    `P2534` is filtered to equation-like items (laws, theorems, constants) — most of its ~112k items are
-   prime numbers. Wikipedia formulas come from the articles those Wikidata items link to, as the TeX in
-   Wikipedia's own HTML; arXiv equations from the HTML versions of openly licensed papers (CC BY, CC BY-SA,
-   CC0) in nine fields; Math Stack Exchange formulas from the start of the ARQMath index; BioModels as
+   prime numbers. Wikipedia formulas come from the articles those Wikidata items link to, and from the
+   articles filed directly in the categories Analysis of algorithms and Numerical analysis, where
+   algorithms are written as formulas (running-time recurrences, iterations, quadrature, error bounds),
+   as the TeX in Wikipedia's own HTML; arXiv equations from the HTML versions of openly licensed papers
+   (CC BY, CC BY-SA, CC0) in eleven fields, data structures and algorithms and numerical analysis among
+   them. `--add` fetches only what the snapshot lacks and keeps the rest as recorded. Math Stack Exchange formulas from the start of the ARQMath index; BioModels as
    the Content MathML in each curated SBML model; Wikifunctions as every function from numbers to a
    number, with its implementations and those of the functions they call.
 2. **Parse.** MathML is converted to LaTeX and repaired where the conversion leaves constructs the parser
@@ -140,8 +144,8 @@ npm run match       # whole-formula structural twins across the sources
 4. **Meaning.** Variables are linked to what they stand for where the source records it (MathModDB's
    quantity kinds, Wikidata's "symbol represents", BioModels' SBO terms — a species is its
    concentration, a compartment its volume); MathModDB formulas carry their research field, Wikidata
-   and Wikipedia formulas the topic and categories of their English Wikipedia article, arXiv equations
-   their paper's category. Where every symbol's quantity has an ISQ dimension on record (the MaRDI
+   and Wikipedia formulas the topic and categories of their English Wikipedia article (or the category
+   the article was taken from), arXiv equations their paper's category. Where every symbol's quantity has an ISQ dimension on record (the MaRDI
    portal's `P1212`, or Wikidata's `P4020`), the equation is checked dimensionally: sides that disagree
    point at a symbol assigned the wrong quantity, or at a formula written for another system of units.
 5. **Graph.** Everything is emitted as RDF aligned to the MathModDB ontology, subtree shapes that recur
@@ -152,7 +156,7 @@ npm run match       # whole-formula structural twins across the sources
    disciplines: `bits × log2(1 + disciplines) × (½ + ½·coverage) × quantities`. *Bits* are the shape's
    description length against the whole corpus, so `+` and `×` cost little and powers, exponentials,
    constants and a variable used twice cost more. A field is what the source states (MathModDB research
-   field, Wikipedia topic sidebar, arXiv category, systems biology for BioModels; Math Stack Exchange is a
+   field, Wikipedia topic sidebar or category, arXiv category, systems biology for BioModels; Math Stack Exchange is a
    venue, not a field); its *discipline* is the Dewey Decimal division of the field's Wikidata item
    (`fetch:disciplines`), so enzyme kinetics and systems biology are one discipline, and mathematics,
    which studies forms rather than modelling a dynamic, is not counted. *Coverage* is how much of both

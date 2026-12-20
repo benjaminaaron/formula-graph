@@ -84,7 +84,7 @@ for (const [s, source] of SOURCES.entries()) {
                 input: r.input || null, original: r.original ?? null, latex: r.latex ?? null,
                 mathjson: r.mathjson ?? null, status: r.status, error: r.error || null, type: r.type || null,
                 skeleton: r.skeleton || null, shape: r.skeleton ? render(r.skeleton) : null,
-                field, domain: r.domain || null, problem: r.problem || null, model: r.model || null, role: r.role || null,
+                field, ...(r.fieldUrl ? { fieldUrl: r.fieldUrl } : {}), domain: r.domain || null, problem: r.problem || null, model: r.model || null, role: r.role || null,
                 category: r.category || null, license: r.license || null, sameAs: r.sameAs || null,
                 implementation: r.implementation || null, inlined: r.inlined || null,
                 meanings, dimensions: dims, analogies: inAnalogy.get(`${source}/${r.id}`) || [],

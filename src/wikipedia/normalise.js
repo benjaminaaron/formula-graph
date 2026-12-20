@@ -7,9 +7,12 @@
 // A record links to the exact article revision it came from, carries the article's
 // domain (the same sidebar/categories as its Wikidata item), and is marked sameAs
 // the Wikidata formula when it is that formula verbatim (same canonical tree).
+// An article taken from a category instead (Analysis of algorithms, Numerical
+// analysis) has that category as its field, linked to the category page.
 // Titles that redirect to one article (Coulomb constant → Coulomb's law) fetched
-// the same revision: its formulas are kept once, under the first of those titles,
-// with the others as aliases, so one article never counts as several laws.
+// the same revision: its formulas are kept once, under the first of those titles
+// linked from Wikidata, with the others as aliases, so one article never counts
+// as several laws.
 import { readFileSync, writeFileSync } from "fs"
 import { dirname, resolve } from "path"
 import { fileURLToPath } from "url"
@@ -32,12 +35,13 @@ for (const r of wikidata) {
 
 const page = t => t.replace(/ /g, "_")
 const items = [], meta = new Map()
-const byRevision = new Map() // revision → the titles that fetched it, sorted
-for (const [title, a] of Object.entries(articles).sort(([x], [y]) => x < y ? -1 : 1)) {
+const byRevision = new Map() // revision → the titles that fetched it, those linked from Wikidata first
+const order = ([x, a], [y, b]) => !a.qid - !b.qid || (x < y ? -1 : 1)
+for (const [title, a] of Object.entries(articles).sort(order)) {
     if (!byRevision.has(a.revision)) byRevision.set(a.revision, [])
     byRevision.get(a.revision).push(title)
 }
-for (const [title, a] of Object.entries(articles).sort(([x], [y]) => x < y ? -1 : 1)) {
+for (const [title, a] of Object.entries(articles).sort(order)) {
     const [first, ...aliases] = byRevision.get(a.revision)
     if (title !== first) continue
     const d = domains[a.qid] || {}
@@ -46,8 +50,9 @@ for (const [title, a] of Object.entries(articles).sort(([x], [y]) => x < y ? -1 
         const id = `${page(title)}~${i + 1}`
         items.push({ id, subject: url, label: `${title}: formula ${i + 1}${f.section ? ` (${f.section})` : ""}`, tex: f.tex })
         meta.set(id, {
-            url, sourceItem: url, qid: a.qid,
-            ...(aliases.length ? { aliases: aliases.map(t => ({ title: t, qid: articles[t].qid })) } : {}),
+            url, sourceItem: url, ...(a.qid ? { qid: a.qid } : {}),
+            ...(a.category ? { field: a.category, fieldUrl: `https://en.wikipedia.org/wiki/Category:${page(a.category)}` } : {}),
+            ...(aliases.length ? { aliases: aliases.map(t => ({ title: t, ...(articles[t].qid ? { qid: articles[t].qid } : {}) })) } : {}),
             ...(f.section ? { section: f.section } : {}),
             ...(d.sidebar || d.categories?.length ? { domain: { primary: d.sidebar || null, tags: d.categories, url: d.url } } : {}),
         })
@@ -56,7 +61,7 @@ for (const [title, a] of Object.entries(articles).sort(([x], [y]) => x < y ? -1 
 
 const records = processTex(items, "wikipedia").map(r => {
     const m = meta.get(r.id.split("#")[0])
-    const qids = [m.qid, ...(m.aliases || []).map(x => x.qid)]
+    const qids = [m.qid, ...(m.aliases || []).map(x => x.qid)].filter(Boolean)
     const twin = r.canonical && qids.flatMap(q => wdByQid.get(q) || []).find(w => canon(w) === canon(r))
     return { ...r, ...m, ...(twin ? { sameAs: `wikidata:${twin.id}` } : {}) }
 })
@@ -68,4 +73,5 @@ report("wikipedia", stats, records.filter(r => r.status !== "ok"), records)
 const viaMathJax = records.filter(r => r.input === "tex-mathjax").length
 console.log(`  ${viaMathJax} via MathJax→MathML, ${records.length - viaMathJax} from the TeX directly; ${records.filter(r => r.sameAs).length} are their Wikidata item's formula verbatim`)
 const aliased = Object.keys(articles).length - byRevision.size
-console.log(`\n✓ Wrote ${records.length} records from ${byRevision.size} articles (${aliased} more titles redirect to one of them) to ${OUT}`)
+const fromCategories = new Set(records.filter(r => r.field).map(r => r.url)).size
+console.log(`\n✓ Wrote ${records.length} records from ${byRevision.size} articles (${fromCategories} of them from categories; ${aliased} more titles redirect to one of them) to ${OUT}`)

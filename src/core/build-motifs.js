@@ -286,7 +286,7 @@ writeFileSync(resolve(DIR, "../../data/findings.json"), JSON.stringify({
     spread: SPREAD,
     rules: {
         minOperators: MIN_OPS, minFields: MIN_FIELDS, minDisciplines: MIN_DISCIPLINES, quantityFactor: QUANTITY_FACTOR,
-        fields: "as each source states them: MathModDB research field, Wikipedia topic sidebar (Wikipedia and Wikidata formulas), arXiv category, BioModels; Math Stack Exchange is a venue, not a field",
+        fields: "as each source states them: MathModDB research field, Wikipedia topic sidebar (Wikipedia and Wikidata formulas) or the Wikipedia category an article was taken from, arXiv category, BioModels; Math Stack Exchange is a venue, not a field",
         disciplines: "the Dewey Decimal division of each field's Wikidata item (data/wikidata/disciplines.json); overlapping divisions are one discipline; mathematics (51) and fields without a division are not counted",
         bits: length.common,
         candidates: byScore.length,

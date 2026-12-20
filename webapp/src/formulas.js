@@ -206,7 +206,7 @@ function traceHTML(r, rec) {
     const info = cat.sourceInfo[r.source]
     // 1. Where it comes from
     const about = [
-        rec.field && `field: <b>${escapeHtml(rec.field)}</b>`,
+        rec.field && `field: <b>${link(rec.fieldUrl, rec.field)}</b>`,
         rec.problem && `problem: ${escapeHtml(rec.problem)}`,
         rec.category && `category ${escapeHtml(rec.category)}`,
         rec.model && `model: ${escapeHtml(rec.model)}`,

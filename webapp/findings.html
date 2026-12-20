@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Formula Graph — Findings</title>
-    <meta name="description" content="The longest equation structures shared across the most scientific fields, ranked automatically." />
+    <meta name="description" content="One equation form carrying different dynamics in different disciplines, ranked automatically." />
     <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
@@ -21,31 +21,40 @@
         <div class="wrap wide">
             <h1>Findings</h1>
             <p class="lead">
-                The longest structures that recur across the most fields, ranked automatically over all of the
-                corpus's formulae. Expand a finding for the real equations behind it, each linked to its source
-                and traceable through the pipeline.
+                One equation form carrying different dynamics in different disciplines, ranked automatically over
+                all of the corpus's formulae. A form recurring across fields is not enough: a model carried from one
+                field to the next is one dynamic, and a short generic form recurs because it says little. Expand a
+                finding for the real equations behind it, the pair that makes the case first, each linked to its
+                source and traceable through the pipeline.
             </p>
             <p class="muted" style="font-size:0.92rem">
-                Each shape is ranked by <b>score = operators × log<sub>2</sub>(1 + fields)</b>: long shapes come
-                first, and every further field they reach raises them, a little less each time. A field is what
-                the source itself says: MathModDB's research field, the English Wikipedia topic sidebar of a
-                Wikipedia or Wikidata formula, the arXiv category of a paper, systems biology for BioModels. Math
-                Stack Exchange posts and formulae without a stated field count as laws but add no field. Shapes
-                need at least <span id="min-ops">four</span> operators and two fields; artifacts of parsing are
-                left out, and a part that recurs in the same equations as a better-ranked shape is not listed
-                again. Unlike an <a href="analogies.html">analogy</a>, a finding needs no symbol meanings, so
-                Wikipedia and arXiv count in full.
+                Each shape is ranked by <b>score = bits × log<sub>2</sub>(1 + disciplines) × (½ + ½·coverage) ×
+                quantities</b>.
+                <b>Bits</b> measure how much the shape says: every operator, variable and constant costs as much as it
+                is rare across all formulae, so + and × cost little while powers, exponentials, constants and a
+                variable used twice cost more.
+                <b>Disciplines</b>: a field is what the source says (MathModDB's research field, the English
+                Wikipedia topic sidebar, the arXiv category, systems biology for BioModels), and its discipline is
+                the Dewey Decimal division of the field's Wikidata item, so enzyme kinetics and systems biology are
+                both biology. Mathematics studies forms rather than modelling a dynamic, and is shown but not
+                counted; so are fields without a Dewey class. A shape needs two disciplines.
+                <b>Coverage</b> is how much of both equations the shape is, for the best pair across disciplines.
+                <b>Quantities</b>: where both equations say what their symbols stand for, the same quantities in the
+                same roles mean one model carried over (× ½), different ones confirm different dynamics (× 1¼).
+                Shapes need at least <span id="min-ops">four</span> operators; parse artifacts are left out, and a
+                part that recurs in the same equations as a better-ranked shape containing it is not listed again.
+                Sort by <i>spread</i> for the first ranking, operators × log<sub>2</sub>(1 + fields).
             </p>
-
             <div class="controls">
                 <input id="filter" class="filter" type="search" spellcheck="false"
-                       placeholder="Filter by shape, field or equation — e.g. Hill, finance, cos" />
+                       placeholder="Filter by shape, discipline, field or equation — e.g. Hill, economics, cos" />
                 <label class="sort">sort
                     <select id="sort">
-                        <option value="score">score</option>
-                        <option value="ops">longest</option>
-                        <option value="fields">most fields</option>
+                        <option value="score">analogy score</option>
+                        <option value="bits">most structure (bits)</option>
+                        <option value="disciplines">most disciplines</option>
                         <option value="laws">most laws</option>
+                        <option value="spread">spread (operators × fields)</option>
                     </select>
                 </label>
                 <label class="sort">show

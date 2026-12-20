@@ -1,22 +1,50 @@
-// Findings: the shared shapes most worth a look, ranked by how long they are and
-// how many fields they span — so a long structure recurring across sciences is
-// on top, not buried among thousands of motifs.
+// Findings: the shared shapes most worth a look, ranked as analogies, one
+// equation form carrying different dynamics in different disciplines.
 //
-//   score = operators × log2(1 + fields)
+// Recurring across fields is not enough on its own. A model reused where its
+// mechanism recurs (Hill binding in enzyme kinetics and in systems biology) is
+// one dynamic in two fields; an identity (tanh written out) recurs wherever it
+// is used; a short generic form (a = b·c + d·e) recurs because it says little.
+// So:
 //
-// A field is what the source itself states: MathModDB's research field, the
-// English Wikipedia topic sidebar (for Wikipedia and Wikidata formulas), the
-// arXiv category, BioModels' systems biology. Labels match case-insensitively
-// across sources ("classical mechanics" in MathModDB is Wikipedia's "Classical
-// mechanics"). Math Stack Exchange names a venue, not a subject, so its posts
-// count as laws and sources but not as a field. A formula without a stated field
-// adds no field. The log keeps generic shapes from winning on reach alone, and a
-// floor on length leaves out two- and three-operator shapes (a = b·c sits in 23
-// fields) that are everywhere because they are small.
+//   score = bits × log2(1 + disciplines) × (½ + ½·coverage) × quantities
+//
+// bits: how much the shape says, its description length given the whole corpus:
+//   each operator, new variable, repeated variable and constant costs −log2 of
+//   its share of all formula tokens. + and × are everywhere and cost little;
+//   powers, exponentials, literal constants and a variable used again (the same
+//   quantity in two places) cost more.
+// disciplines: in how many disciplines the shape occurs, outside mathematics.
+//   A field is what the source itself states (MathModDB's research field, the
+//   English Wikipedia topic sidebar, the arXiv category, systems biology for
+//   BioModels); its discipline is the Dewey Decimal division of the field's
+//   Wikidata item (data/wikidata/disciplines.json): enzyme kinetics and systems
+//   biology are both 57, life sciences. Fields whose divisions overlap count as
+//   one discipline. Mathematics (51) is where a form is studied rather than a
+//   dynamic it models, and a field without a division cannot be placed: both are
+//   shown but not counted. A shape needs two disciplines.
+// coverage: how much of both equations the shape is, for the pair of
+//   occurrences in different disciplines it covers best (the geometric mean of
+//   the two shares): 1 when the two equations have the same form throughout.
+// quantities: where both equations of a pair in different disciplines say what
+//   their symbols stand for (MathModDB, Wikidata, BioModels' SBO terms), the
+//   slots are compared role by role (keys are canonical, so a slot is a role).
+//   The same quantities in the same roles are the same dynamic carried over
+//   (× ½); different quantities confirm different dynamics (× 1¼); otherwise × 1.
+//
+// The first ranking, operators × log2(1 + fields), stays available as "spread".
+
+import { parse } from "./motifs-lib.js"
+import { canonical } from "./canonical.js"
+import { parseDimension, formatDimension } from "./dimensions.js"
 
 export const MIN_OPS = 4
 export const MIN_FIELDS = 2
-export const SCORE = "operators × log2(1 + fields)"
+export const MIN_DISCIPLINES = 2
+export const SCORE = "bits × log2(1 + disciplines) × (½ + ½·coverage) × quantities"
+export const SPREAD = "operators × log2(1 + fields)"
+export const QUANTITY_FACTOR = { same: 0.5, different: 1.25 }
+export const MATHEMATICS = "51"
 
 export const fieldOf = r => r.source === "arqmath" ? null : (r.field || r.domain?.primary || null)
 const fieldKey = name => name.toLowerCase().trim()
@@ -29,12 +57,123 @@ const display = name => name[0].toUpperCase() + name.slice(1)
 export const isArtifact = key =>
     /\((Delimiter|Sequence|Error|List|Matrix) /.test(key) || /\((?:Partial)?Derivative (\?\d+) \1[ )]/.test(key)
 
-export const score = (ops, fields) => ops * Math.log2(1 + fields)
+export const spread = (ops, fields) => ops * Math.log2(1 + fields)
+export const score = (bits, disciplines, coverage = 1, quantities = null) =>
+    disciplines < MIN_DISCIPLINES ? 0
+        : bits * Math.log2(1 + disciplines) * (0.5 + 0.5 * coverage) * (QUANTITY_FACTOR[quantities] ?? 1)
 
-// Motifs (computeMotifs digests) → ranked findings, best first. Each carries its
-// fields (name, the occurrences in it, the laws among them) and its laws.
-export function rankFindings(motifs) {
-    const candidates = []
+// ── description length ────────────────────────────────────────────────────────
+// Token frequencies over every parsed formula → bits(key), plus the costs of
+// the common tokens (for the page to explain). Unseen tokens get add-one counts.
+export function descriptionLength(records) {
+    const count = new Map()
+    let total = 0
+    const tok = t => { count.set(t, (count.get(t) || 0) + 1); total++ }
+    for (const r of records) {
+        if (r.status !== "ok" || !r.canonical) continue
+        const seen = new Set()
+        const walk = n => {
+            if (n.kind === "op") { tok("op:" + n.op); n.args.forEach(walk) }
+            else if (n.kind === "var") { tok(seen.has(n.name) ? "var:repeat" : "var:new"); seen.add(n.name) }
+            else tok(n.kind === "num" ? "num:" + n.value : "const:" + n.name)
+        }
+        walk(r.canonical)
+    }
+    const cost = t => -Math.log2(((count.get(t) || 0) + 1) / (total + 1))
+    const bits = key => {
+        const seen = new Set()
+        let b = 0
+        const walk = n => {
+            if (n.args) { b += cost("op:" + n.op); n.args.forEach(walk) }
+            else if (/^\?\d+$/.test(n.atom)) { b += cost(seen.has(n.atom) ? "var:repeat" : "var:new"); seen.add(n.atom) }
+            else b += cost((/^-?\d/.test(n.atom) ? "num:" : "const:") + n.atom)
+        }
+        walk(parse(key))
+        return b
+    }
+    const common = Object.fromEntries([...count].sort((a, b) => b[1] - a[1]).slice(0, 16).map(([t]) => [t, Math.round(cost(t) * 10) / 10]))
+    return { bits, common }
+}
+
+// ── coverage ──────────────────────────────────────────────────────────────────
+const size = n => n.kind === "op" ? 1 + n.args.reduce((s, c) => s + size(c), 0) : 1
+const sizes = new WeakMap()
+const formulaSize = rec => {
+    if (!rec?.canonical) return null
+    if (!sizes.has(rec)) sizes.set(rec, size(rec.canonical))
+    return sizes.get(rec)
+}
+const keySize = n => n.args ? 1 + n.args.reduce((s, c) => s + keySize(c), 0) : 1
+// Share of the occurrence's equation that the shape spans (1 if unknown).
+const coverageOf = (o, shapeSize) => { const n = formulaSize(o.rec); return n ? Math.min(1, shapeSize / n) : 1 }
+
+// ── quantities, role by role ──────────────────────────────────────────────────
+const dimensionOf = (qk, dimensions) => {
+    const tex = dimensions[qk]?.tex
+    const d = tex && parseDimension(tex)
+    return d ? formatDimension(d) : null
+}
+const vocabulary = qk => qk.replace(/[^/#:]*$/, "")
+// true: the same quantity; false: a different one; null: cannot tell (no
+// meaning recorded, or two vocabularies with no dimension to compare).
+export function sameQuantity(a, b, dimensions = {}) {
+    if (!a?.qk || !b?.qk) return null
+    if (a.qk === b.qk) return true
+    const da = dimensionOf(a.qk, dimensions), db = dimensionOf(b.qk, dimensions)
+    if (da && db && da !== db) return false
+    return vocabulary(a.qk) === vocabulary(b.qk) ? false : null
+}
+const quantityAt = (o, i) => o.rec?.quantities?.[o.leaves?.[i]] || null
+// "same", "different" or null for two occurrences of one shape, with the slots.
+export function compareRoles(a, b, dimensions = {}) {
+    const n = Math.max(a.leaves?.length || 0, b.leaves?.length || 0)
+    const slots = Array.from({ length: n }, (_, i) => {
+        const qa = quantityAt(a, i), qb = quantityAt(b, i)
+        return { a: qa?.label ?? null, b: qb?.label ?? null, same: sameQuantity(qa, qb, dimensions) }
+    })
+    const known = slots.filter(s => s.same !== null)
+    if (known.length < 2) return null
+    const differ = known.filter(s => !s.same).length
+    // Interchangeable slots (the factors of a·b) may hold the same quantities in
+    // another order: the same multiset of quantities in fully described slots is
+    // the same dynamic.
+    const all = o => Array.from({ length: n }, (_, i) => quantityAt(o, i)?.qk)
+    const qa = all(a), qb = all(b)
+    const sameSet = qa.every(Boolean) && qb.every(Boolean) && [...qa].sort().join("|") === [...qb].sort().join("|")
+    const verdict = differ === 0 || sameSet ? "same" : 2 * differ >= known.length ? "different" : null
+    return verdict && { verdict, slots }
+}
+
+// ── disciplines ───────────────────────────────────────────────────────────────
+// Group a shape's fields into disciplines: fields whose DDC divisions overlap
+// are one discipline; a field without a division is its own; mathematics apart.
+function disciplinesOf(fields, table) {
+    const groups = [], math = [], unplaced = []
+    const divisionsOf = key => table.fields?.[key]?.divisions || []
+    for (const [key, f] of fields) {
+        const divs = divisionsOf(key)
+        if (!divs.length) { unplaced.push(f); continue }
+        if (divs.every(d => d === MATHEMATICS)) { math.push(f); continue }
+        const overlapping = groups.filter(g => divs.some(d => g.divisions.has(d)))
+        const merged = { divisions: new Set(divs), fields: [f] }
+        for (const g of overlapping) { g.divisions.forEach(d => merged.divisions.add(d)); merged.fields.push(...g.fields); groups.splice(groups.indexOf(g), 1) }
+        groups.push(merged)
+    }
+    for (const g of groups) {
+        g.name = [...g.divisions].sort().map(d => table.divisions?.[d]?.name || `DDC ${d}0`).map(display).join(" / ")
+        g.occ = g.fields.flatMap(f => f.occ)
+    }
+    return { groups, math, unplaced }
+}
+
+// ── ranking ───────────────────────────────────────────────────────────────────
+// Each candidate: the motif, its fields (name, occurrences, laws), laws,
+// disciplines, mathematics fields, the best pair across disciplines with its
+// coverage, the quantity comparison, and both scores.
+// Without a corpus to measure bits against (bits: descriptionLength(…).bits),
+// a shape's length is its operator count.
+export function candidatesOf(motifs, { disciplines: table = {}, dimensions = {}, bits = null } = {}) {
+    const out = []
     for (const d of motifs) {
         if (d.ops < MIN_OPS || isArtifact(d.key)) continue
         const fields = new Map()
@@ -47,29 +186,73 @@ export function rankFindings(motifs) {
             fields.get(k).laws.add(o.family)
         }
         if (fields.size < MIN_FIELDS) continue
-        candidates.push({ d, fields, laws: new Set(d.occ.map(o => o.family)), score: score(d.ops, fields.size) })
+        const { groups, math, unplaced } = disciplinesOf(fields, table)
+        const shapeSize = keySize(parse(d.key))
+        // The best-covered occurrence of each discipline; the two best make the pair.
+        const best = groups.map(g => g.occ.map(o => [coverageOf(o, shapeSize), o]).sort((x, y) => y[0] - x[0])[0])
+            .sort((x, y) => y[0] - x[0])
+        const coverage = best.length >= 2 ? Math.sqrt(best[0][0] * best[1][0]) : 0
+        // Quantities: pairs across disciplines whose slots say what they are.
+        let quantities = null
+        const described = groups.map(g => g.occ.filter(o => o.leaves?.some((_, i) => quantityAt(o, i)?.qk)).slice(0, 10))
+        for (let i = 0; i < described.length && quantities?.verdict !== "different"; i++)
+            for (let j = i + 1; j < described.length && quantities?.verdict !== "different"; j++)
+                for (const a of described[i]) for (const b of described[j]) {
+                    const c = compareRoles(a, b, dimensions)
+                    if (c && (!quantities || c.verdict === "different")) quantities = { ...c, pair: [a, b] }
+                    if (quantities?.verdict === "different") break
+                }
+        const pair = quantities?.verdict === "different" ? quantities.pair : best.length >= 2 ? [best[0][1], best[1][1]] : []
+        const length = bits ? bits(d.key) : d.ops
+        out.push({
+            d, fields, laws: new Set(d.occ.map(o => o.family)), groups, math, unplaced, coverage, quantities, pair, bits: length,
+            score: score(length, groups.length, coverage, quantities?.verdict),
+            spread: spread(d.ops, fields.size),
+        })
     }
-    candidates.sort((a, b) => b.score - a.score || b.laws.size - a.laws.size || b.d.sources.size - a.d.sources.size
+    return out
+}
+
+// Keys of every subtree of a shape, to tell whether one shape contains another.
+const leaf = atom => /^\?\d+$/.test(atom) ? { kind: "var", name: atom } : /^-?\d/.test(atom) ? { kind: "num", value: atom } : { kind: "const", name: atom }
+const toNode = n => n.args ? { kind: "op", op: n.op, args: n.args.map(toNode) } : leaf(n.atom)
+const subkeys = new Map()
+function partsOf(key) {
+    if (!subkeys.has(key)) {
+        const keys = new Set(), walk = n => { if (n.kind !== "op") return; keys.add(canonical(n).key); n.args.forEach(walk) }
+        walk(toNode(parse(key)))
+        subkeys.set(key, keys)
+    }
+    return subkeys.get(key)
+}
+
+// Candidates ranked by "score" (analogies; shapes in fewer than two disciplines
+// left out) or "spread". A shape is not listed again beside a better-ranked one
+// that contains it and already spans its fields and nearly all its laws: it is
+// then a part recurring in the same equations. A whole is never hidden by its part.
+export function rankFindings(motifs, context = {}, by = "score") {
+    const ranked = candidatesOf(motifs, context).filter(c => c[by] > 0)
+    ranked.sort((a, b) => b[by] - a[by] || b.laws.size - a.laws.size || b.d.sources.size - a.d.sources.size
         || (a.d.key < b.d.key ? -1 : a.d.key > b.d.key ? 1 : 0))
-    // A shape adds nothing beside a better-ranked one that already spans all its
-    // fields and nearly all its laws: typically a part of that shape, or the whole
-    // it is part of, recurring in the same equations.
     const kept = []
-    for (const c of candidates) {
-        const covered = kept.some(k => [...c.fields.keys()].every(f => k.fields.has(f)) &&
+    for (const c of ranked) {
+        const within = kept.find(k => partsOf(k.d.key).has(c.d.key) &&
+            [...c.fields.keys()].every(f => k.fields.has(f)) &&
             [...c.laws].filter(l => !k.laws.has(l)).length <= 0.25 * c.laws.size)
-        if (!covered) kept.push(c)
+        if (!within) kept.push(c)
     }
     return kept
 }
 
-// The equations to show for a finding: each field in turn gives its next
-// equation from a law not shown yet, and the equations without a field (Math
-// Stack Exchange, Wikipedia pages without a topic sidebar) take one turn too.
+// The equations to show for a finding: the pair that makes the case first, then
+// each discipline in turn gives its next equation from a law not shown yet,
+// then the mathematics and unplaced fields, then the equations without a field
+// (Math Stack Exchange, Wikipedia pages without a topic sidebar).
 export function pickOccurrences(c, max = 12) {
     const unfielded = c.d.occ.filter(o => !fieldOf(o.rec || o))
-    const queues = [...[...c.fields.values()].map(f => [...f.occ]), unfielded]
+    const queues = [...c.groups.map(g => [...g.occ]), [...c.math, ...c.unplaced].flatMap(f => f.occ), unfielded]
     const out = [], shown = new Set()
+    for (const o of c.pair) if (out.length < max && !shown.has(o.family)) { shown.add(o.family); out.push(o) }
     for (let progress = true; progress && out.length < max;) {
         progress = false
         for (const q of queues) {

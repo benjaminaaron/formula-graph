@@ -535,4 +535,22 @@ svg.tree { max-width: 100%; height: auto; }
 .top-findings li .n { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 1.2rem; }
 .top-findings ol { list-style: none; padding-left: 0; }
 .top-findings .more { margin: 0.3rem 0 0.2rem; font-size: 0.92rem; }
-@media (max-width: 640px) { .field-chips, .finding .occ-list { margin-left: 0; } }
+/* Findings: disciplines with their fields, and the evidence that the dynamics differ. */
+.disciplines { display: flex; flex-wrap: wrap; gap: 0.45rem 0.9rem; margin: 0.55rem 0 0.1rem 3.15rem; }
+.discipline { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; }
+.discipline-name { font-size: 0.78rem; font-weight: 650; text-transform: uppercase; letter-spacing: 0.04em; margin-right: 0.1rem; }
+.discipline.aside .discipline-name { color: var(--muted); font-weight: 500; }
+.discipline.aside .field-chip { background: transparent; border: 1px dashed var(--border); color: var(--muted); }
+.evidence-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.1rem 3.15rem; font-size: 0.82rem; }
+.evidence { color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 0.05rem 0.5rem; }
+.evidence.good { color: #15803d; border-color: color-mix(in srgb, #16a34a 45%, transparent); background: color-mix(in srgb, #16a34a 8%, transparent); }
+.evidence.warn { color: #b45309; border-color: color-mix(in srgb, #d97706 45%, transparent); background: color-mix(in srgb, #d97706 8%, transparent); }
+.finding .roles { margin: 0.35rem 0 0 3.15rem; font-size: 0.85rem; }
+.finding .roles summary { cursor: pointer; color: var(--accent); }
+.finding .roles table { border-collapse: collapse; margin-top: 0.35rem; }
+.finding .roles th, .finding .roles td { text-align: left; padding: 0.15rem 0.7rem 0.15rem 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+.finding .roles th { font-weight: 550; color: var(--muted); font-size: 0.78rem; }
+.finding .roles .slot { font-style: italic; font-family: "Latin Modern Math", "STIX Two Math", serif; }
+.finding .roles .verdict { color: var(--muted); font-size: 0.78rem; }
+.occ.in-pair { border-left: 3px solid var(--accent); padding-left: 0.75rem; }
+@media (max-width: 640px) { .field-chips, .disciplines, .evidence-row, .finding .roles, .finding .occ-list { margin-left: 0; } }

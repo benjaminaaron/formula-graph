@@ -152,7 +152,7 @@ export function computeMotifs(records) {
             // looking a record back up by id alone would fetch the wrong variant.
             motifs.get(key).occ.push({
                 label: r.label, family: family(r.label), source: r.source, id: r.id,
-                field: r.field || null, latex: r.latex || null, sig, rec: r,
+                field: r.field || null, latex: r.latex || null, sig, leaves, rec: r,
             })
         }
     }

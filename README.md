@@ -17,8 +17,8 @@ in the browser.
 
 ## Run the web app
 
-Five pages — a walkthrough of the pipeline; the findings, the longest shapes shared across the most
-fields, ranked; a browsable list of the cross-field analogies, drawn from every source; every formula of every source, filterable, each traceable from its source through its
+Five pages — a walkthrough of the pipeline; the findings, one equation form carrying different
+dynamics in different disciplines, ranked; a browsable list of the cross-field analogies, drawn from every source; every formula of every source, filterable, each traceable from its source through its
 LaTeX and parse to its canonical shape and the formulas that share it, with a JSON export of whatever
 the filters select; and a live SPARQL explorer that loads the graph of the curated sources, MathModDB
 and Wikidata, into your browser. No backend. It's a [Vite](https://vitejs.dev/) app:
@@ -52,7 +52,7 @@ npm test             # regression tests for the parsers and the normaliser
 | `data/knowledge-graph.ttl` | the full RDF graph, every source (~100 MB) |
 | `data/site-graph.ttl` | MathModDB + Wikidata only — what the web app loads |
 | `data/index.sqlite` | every formula and every subtree, for SQL at full scale (`queries.sql`) |
-| `data/findings.json` | the shapes shared across fields, ranked by length × spread, with their equations |
+| `data/findings.json` | the shapes shared across disciplines, ranked as analogies (and by length × spread), with their equations |
 | `data/analogies.json` | shapes shared by different physics, with their equations |
 | `data/review.jsonl` | formulas that did not parse cleanly, grouped by cause |
 | `data/browse/` | every formula as the web app's Formulas page reads it: a catalogue, and pages of full records |
@@ -131,9 +131,18 @@ npm run match       # whole-formula structural twins across the sources
    across different laws become `fg:Motif` nodes, and the same law in two sources is linked with
    `owl:sameAs`. The graph is written in batches, so a source of tens of thousands of formulas never sits
    in memory at once. The SQLite index holds every subtree of every formula for SQL at full scale.
-   **Findings** rank the shared shapes by `operators × log2(1 + fields)`, a field being what the source
-   states (MathModDB research field, Wikipedia topic sidebar, arXiv category, systems biology for
-   BioModels; Math Stack Exchange is a venue, not a field), from four operators and two fields up.
+   **Findings** rank the shared shapes as analogies, one form carrying different dynamics in different
+   disciplines: `bits × log2(1 + disciplines) × (½ + ½·coverage) × quantities`. *Bits* are the shape's
+   description length against the whole corpus, so `+` and `×` cost little and powers, exponentials,
+   constants and a variable used twice cost more. A field is what the source states (MathModDB research
+   field, Wikipedia topic sidebar, arXiv category, systems biology for BioModels; Math Stack Exchange is a
+   venue, not a field); its *discipline* is the Dewey Decimal division of the field's Wikidata item
+   (`fetch:disciplines`), so enzyme kinetics and systems biology are one discipline, and mathematics,
+   which studies forms rather than modelling a dynamic, is not counted. *Coverage* is how much of both
+   equations the shape is, for its best pair across disciplines. *Quantities*: where both equations say
+   what their symbols are, the same quantities in the same roles mean one model carried over (× ½), and
+   different ones confirm different dynamics (× 1¼). The first ranking, `operators × log2(1 + fields)`,
+   remains a sort option.
 6. **Review.** `data/review.jsonl` lists every formula that did not parse cleanly, with its source link
    and the reason, grouped by cause so the most common failures come first.
 

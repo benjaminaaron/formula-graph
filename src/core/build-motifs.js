@@ -13,10 +13,10 @@
 //   node src/core/build-motifs.js  →  data/motifs.ttl
 
 import { newStore, storeToTurtle, getRdf } from "@foerderfunke/sem-ops-utils"
-import { computeMotifs, persistable, render, renderWith, sanitize, parse, shapeLatex } from "./motifs-lib.js"
-import { MIN_FIELDS, MIN_OPS, SCORE, fieldOf, pickOccurrences, rankFindings } from "./findings.js"
+import { computeMotifs, persistable, render, renderWith, sanitize, parse, shapeLatex, stableId } from "./motifs-lib.js"
+import { MIN_DISCIPLINES, MIN_FIELDS, MIN_OPS, QUANTITY_FACTOR, SCORE, SPREAD, descriptionLength, fieldOf, pickOccurrences, rankFindings } from "./findings.js"
 import { FG, FGD } from "./ast-to-rdf.js"
-import { writeFileSync } from "fs"
+import { readFileSync, writeFileSync } from "fs"
 import { SITE_SOURCES, loadRecords, webUrl as recordUrl } from "./sources.js"
 import { fileURLToPath } from "url"
 import { dirname, resolve } from "path"
@@ -180,33 +180,67 @@ analogies.sort((a, b) => b.quantityDiversity - a.quantityDiversity || b.entryCou
 writeFileSync(resolve(DIR, "../../data/analogies.json"), JSON.stringify(analogies, null, 1))
 console.log(`✓ ${analogies.length} cross-field analogies → data/analogies.json`)
 
-// Findings for the webapp: the longest shapes shared across the most fields,
-// ranked (see findings.js). Unlike an analogy, a finding needs no symbol
-// meanings, so the sources that record none (Wikipedia, arXiv) count in full.
+// Findings for the webapp: shapes ranked as analogies, one equation form in
+// different disciplines (see findings.js), and by the first ranking, length ×
+// spread across fields. Both top lists are written, so the page can sort either
+// way. Unlike an analogy card, a finding needs no symbol meanings, so the
+// sources that record none (Wikipedia, arXiv) count in full.
 const FINDINGS = 100
-const ranked = rankFindings(motifs)
-const findings = ranked.slice(0, FINDINGS).map((c, i) => ({
-    rank: i + 1,
+const json = f => JSON.parse(readFileSync(resolve(DIR, "../../data", f), "utf8"))
+const disciplines = json("wikidata/disciplines.json"), dimensions = json("wikidata/dimensions.json")
+const length = descriptionLength(recs)
+const context = { disciplines, dimensions, bits: length.bits }
+const byScore = rankFindings(motifs, context, "score"), bySpread = rankFindings(motifs, context, "spread")
+const rankIn = list => new Map(list.map((c, i) => [c.d.key, i + 1]))
+const scoreRank = rankIn(byScore), spreadRank = rankIn(bySpread)
+const chosen = [...new Map([...byScore.slice(0, FINDINGS), ...bySpread.slice(0, FINDINGS)].map(c => [c.d.key, c])).values()]
+const round = x => Math.round(x * 100) / 100
+const occurrenceOf = (o, c) => ({ ...enrich(o, c.d.key, skelNodes(parse(c.d.key))), field: fieldOf(o.rec) })
+const findings = chosen.map(c => ({
+    id: stableId(c.d.key),
+    rank: scoreRank.get(c.d.key) ?? null,
+    spreadRank: spreadRank.get(c.d.key) ?? null,
     shape: render(c.d.key),
     latex: shapeLatex(c.d.key),
     skeleton: c.d.key,
-    score: Math.round(c.score * 100) / 100,
+    score: round(c.score),
+    spread: round(c.spread),
+    bits: round(c.bits),
     opCount: c.d.ops,
     fieldCount: c.fields.size,
+    disciplineCount: c.groups.length,
     lawCount: c.laws.size,
+    coverage: round(c.coverage),
+    quantities: c.quantities?.verdict ?? null,
     sources: [...c.d.sources].sort(),
+    disciplines: c.groups
+        .map(g => ({ name: g.name, divisions: [...g.divisions].sort(), fields: g.fields.map(f => ({ name: f.name, laws: f.laws.size })).sort((a, b) => b.laws - a.laws || a.name.localeCompare(b.name, "en")) }))
+        .sort((a, b) => b.fields.reduce((s, f) => s + f.laws, 0) - a.fields.reduce((s, f) => s + f.laws, 0) || a.name.localeCompare(b.name, "en")),
+    mathematics: c.math.map(f => ({ name: f.name, laws: f.laws.size })),
+    unplaced: c.unplaced.map(f => ({ name: f.name, laws: f.laws.size })),
     fields: [...c.fields.values()]
         .sort((a, b) => b.laws.size - a.laws.size || a.name.localeCompare(b.name, "en"))
         .map(f => ({ name: f.name, laws: f.laws.size })),
-    occurrences: pickOccurrences(c).map(o => ({ ...enrich(o, c.d.key, skelNodes(parse(c.d.key))), field: fieldOf(o.rec) })),
-}))
+    // The two equations that make the case, and their symbols compared role by role.
+    pair: c.pair.map(o => `${o.source}:${o.id}`),
+    roles: c.quantities ? {
+        a: `${c.quantities.pair[0].source}:${c.quantities.pair[0].id}`, b: `${c.quantities.pair[1].source}:${c.quantities.pair[1].id}`,
+        slots: c.quantities.slots,
+    } : null,
+    occurrences: pickOccurrences(c).map(o => occurrenceOf(o, c)),
+})).sort((a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity) || a.spreadRank - b.spreadRank)
 writeFileSync(resolve(DIR, "../../data/findings.json"), JSON.stringify({
     score: SCORE,
+    spread: SPREAD,
     rules: {
-        minOperators: MIN_OPS, minFields: MIN_FIELDS,
+        minOperators: MIN_OPS, minFields: MIN_FIELDS, minDisciplines: MIN_DISCIPLINES, quantityFactor: QUANTITY_FACTOR,
         fields: "as each source states them: MathModDB research field, Wikipedia topic sidebar (Wikipedia and Wikidata formulas), arXiv category, BioModels; Math Stack Exchange is a venue, not a field",
-        candidates: ranked.length,
+        disciplines: "the Dewey Decimal division of each field's Wikidata item (data/wikidata/disciplines.json); overlapping divisions are one discipline; mathematics (51) and fields without a division are not counted",
+        bits: length.common,
+        candidates: byScore.length,
+        spreadCandidates: bySpread.length,
     },
+    disciplines: disciplines.divisions,
     findings,
 }, null, 1))
-console.log(`✓ ${findings.length} findings of ${ranked.length} ranked → data/findings.json  (top: ${findings.slice(0, 3).map(f => f.shape).join(" · ")})`)
+console.log(`✓ ${findings.length} findings (${byScore.length} ranked as analogies, ${bySpread.length} by spread) → data/findings.json  (top: ${findings.slice(0, 3).map(f => f.shape).join(" · ")})`)

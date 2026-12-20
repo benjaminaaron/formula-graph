@@ -409,6 +409,8 @@ export function formulaType(node) {
 //   R_t^b − R_t^l, s_k^i     one subscripted symbol with several single letters over it,
 //                           and nothing else: which one it is
 //   θ_i^{t+Δt} = θ̄_i^t      a time step over a symbol: t over any symbol of the formula is the time
+//   u_j^{n+1} = u_j^n − …   time levels: the same symbol at n + 1 and at n, on a grid (subscripted)
+//                           or beside a Δt, makes n, n ± 1, n + ½ over that symbol levels
 // It also reads LAI_i, RWT, MTTF — three or more capitals in a row, none of them used
 // on its own anywhere else in the formula — as one name, an acronym: (A + UCV)⁻¹,
 // with A, C and V also alone, stays a product of matrices.
@@ -463,10 +465,14 @@ function acronymOf(run) {
 export function readNotation(mathjson) {
     // What the formula's subscripts carry, per symbol: R_{βγδ} → R: β, γ, δ
     const down = new Map(), bound = new Set(), elsewhere = new Set(), runs = new Map(), basesOf = new Map(), supsOf = new Map(), steps = new Set()
+    // "root|n" from u_j^{n+1} (levels) or u^{n+1} (gridless, levels only beside a Δt); at: "root|n" from u^n
+    const levels = new Set(), gridded = new Set(), at = new Set()
+    let increment = false
     const add = (map, k, v) => map.set(k, (map.get(k) || new Set()).add(v))
     const note = (root, n) => { for (const l of [n].flat(Infinity)) if (typeof l === "string") down.set(root, (down.get(root) || new Set()).add(l)) }
     const alone = new Set() // capitals used on their own
     const scan = (n, place) => {
+        if ((isNode(n, "InvisibleOperator") && n.some((x, i) => x === "Delta" && typeof n[i + 1] === "string")) || (typeof n === "string" && n.startsWith("Δ"))) increment = true
         if (typeof n === "string" && tail(n)) alone.add(tail(n))
         if (isNode(n, "Subscript") && capital(n[1])) alone.add(letterOf(n[1]))
         if (isNode(n, "InvisibleOperator")) {
@@ -489,6 +495,9 @@ export function readNotation(mathjson) {
             if (run && run.length >= 2) add(runs, run.join(" "), baseName(a[0]))
             add(basesOf, JSON.stringify(a[1]), baseName(a[0])); add(supsOf, baseName(a[0]), JSON.stringify(a[1]))
             if (isNode(a[1], "Add") && a[1].length === 3 && typeof a[1][1] === "string" && isIncrement(a[1][2], a[1][1])) steps.add(a[1][1])
+            if (typeof a[1] === "string") at.add(`${baseRoot(a[0])}|${a[1]}`)
+            if (isNode(a[1], "Add") && a[1].length === 3 && typeof a[1][1] === "string" && a[1][2] === 1)
+                ((isNode(a[0], "Subscript") || (typeof a[0] === "string" && a[0].includes("_"))) ? levels : gridded).add(`${baseRoot(a[0])}|${a[1][1]}`)
             scan(a[0], place); return scan(a[1], "sup")
         }
         a.forEach(x => scan(x, place))
@@ -499,6 +508,9 @@ export function readNotation(mathjson) {
         if (isWord(sup) || (typeof sup === "string" && /_(upright|doublestruck|fraktur|calligraphic)$/.test(sup))) return true
         if (typeof base === "string" && base.endsWith("_doublestruck") || isNode(base, "Subscript") && String(base[1]).endsWith("_doublestruck")) return !isNum(sup)
         if (isNode(sup, "Add") && sup.length === 3 && steps.has(sup[1]) && isIncrement(sup[2], sup[1])) return true // θ^{t+Δt}
+        // u_j^{n+1}, u_{j+1}^n, u^{n−1}, u^{n+½}: time levels of a scheme
+        const level = l => { const k = `${baseRoot(base)}|${l}`; return typeof l === "string" && at.has(k) && (levels.has(k) || (increment && gridded.has(k))) }
+        if (level(sup) || (isNode(sup, "Add") && sup.length === 3 && level(sup[1]) && (isNum(sup[2]) || isNode(sup[2], "Negate") || isNode(sup[2], "Divide") || isNode(sup[2], "Rational") || sup[2] === "Half"))) return true
         const run = letters(sup)
         if (!run) return false
         if (run.length === 1 && steps.has(run[0])) return true // θ̄^t beside θ^{t+Δt}

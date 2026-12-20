@@ -103,13 +103,18 @@ test("a superscript that labels or indexes is part of the name, not a power", ()
     assert.doesNotMatch(skeleton(String.raw`\theta_{i}^{t + \Delta t} = \bar{\theta}_{i}^{t} + \eta \xi_{i}^{t}`), /Power/)
     assert.doesNotMatch(skeleton(String.raw`R_{t + 1}^{b} - R_{t + 1}^{l} > \frac{1}{\eta} R_{t + 1}^{l}`), /Power/)
     assert.doesNotMatch(skeleton(String.raw`H = \sum_{i = 1}^{L} w \sigma_{i}^{x} + \sum_{i = 1}^{L} h \sigma_{i}^{z}`), /Power/)
+    // time levels of a scheme: n + 1 over a symbol on a grid, or beside a Δt
+    assert.doesNotMatch(skeleton(String.raw`u_{j}^{n+1} = u_{j}^{n} - \frac{c \Delta t}{\Delta x} (u_{j}^{n} - u_{j-1}^{n})`), /Power/)
+    assert.doesNotMatch(skeleton(String.raw`u^{n+1} = u^{n} + \Delta t f(u^{n})`), /Power/)
     // powers stay powers: Fermat, Hill, a power sum, and 1/r^i beside 1/r^N
     assert.match(shape(String.raw`a^{n} + b^{n} = c^{n}`), /Power/)
     assert.equal(shape(String.raw`v = \frac{V c^{n}}{K^{n} + c^{n}}`), "(Equal ? (Divide (Multiply ? (Power ? ?)) (Add (Power ? ?) (Power ? ?))))")
     assert.match(skeleton(String.raw`p_{k} = \sum_{i=1}^{n} x_{i}^{k}`), /Power/)
     assert.equal(skeleton(String.raw`\rho = \frac{1 - r^{-i}}{1 - r^{-N}}`).match(/Power/g).length, 2)
-    assert.equal(skeleton(String.raw`a_{n} x_{k}^{n} + a_{n+1} x_{k}^{n+1}`).match(/Power/g).length, 2)
+    assert.equal(skeleton(String.raw`a_{n} x^{n} + a_{n+1} x^{n+1}`).match(/Power/g).length, 2)
+    assert.equal(skeleton(String.raw`\gamma = \sum_{k = 1}^{v} \frac{R(k)}{T_{u}^{k}} + \frac{R(v + 1)}{T_{u}^{v + 1}}`).match(/Power/g).length, 2)
     assert.equal(skeleton(String.raw`V = \beta^{t+1} u + \beta^{t} w`).match(/Power/g).length, 2)
+    assert.equal(skeleton(String.raw`x^{n+1} = x \cdot x^{n}`).match(/Power/g).length, 2)
 })
 
 test("a letter applied anywhere in a formula is a function there: f(x + h), −u(x), f ∗ g", () => {

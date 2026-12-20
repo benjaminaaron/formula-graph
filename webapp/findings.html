@@ -27,7 +27,9 @@
                 finding for the real equations behind it, the pair that makes the case first, each linked to its
                 source and traceable through the pipeline.
             </p>
-            <p class="muted" style="font-size:0.92rem">
+            <details class="method">
+                <summary>How the findings are ranked</summary>
+            <p class="muted">
                 Each shape is ranked by <b>score = bits × log<sub>2</sub>(1 + disciplines) × (½ + ½·coverage) ×
                 quantities</b>.
                 <b>Bits</b> measure how much the shape says: every operator, variable and constant costs as much as it
@@ -48,6 +50,7 @@
                 P(t) + Q(t) for one: the equation then shows which expression.
                 Sort by <i>spread</i> for the first ranking, operators × log<sub>2</sub>(1 + fields).
             </p>
+            </details>
             <div class="controls">
                 <input id="filter" class="filter" type="search" spellcheck="false"
                        placeholder="Filter by shape, discipline, field or equation — e.g. Hill, economics, cos" />

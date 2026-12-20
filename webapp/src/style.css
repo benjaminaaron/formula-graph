@@ -376,6 +376,16 @@ summary::-webkit-details-marker { display: none; }
 .occ-list[open] > summary::before { transform: rotate(90deg); }
 .occ-list > summary:hover { text-decoration: underline; }
 .occ-body { margin-top: 0.7rem; }
+/* The ranking's method, collapsed under a page's lead. */
+.method { margin: 0 0 1.2rem; }
+.method > summary {
+    font-size: 0.92rem; color: var(--accent); font-weight: 500;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+}
+.method > summary::before { content: "▸"; font-size: 0.7rem; transition: transform 0.15s; display: inline-block; }
+.method[open] > summary::before { transform: rotate(90deg); }
+.method > summary:hover { text-decoration: underline; }
+.method > p { font-size: 0.92rem; margin-top: 0.4rem; }
 
 /* One real equation: name, rendered formula, symbol legend, optional tree. */
 .occ {

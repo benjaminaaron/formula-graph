@@ -117,5 +117,6 @@ test("bits: common operators cost little, a repeated variable costs more than a 
 test("an initial condition is not scored as an analogy", () => {
     assert.equal(isCondition("(Equal ?0 (Apply ?1 0))"), true)
     assert.equal(isCondition("(Equal ?0 (Apply ?1 ?2))"), false)
+    assert.equal(isCondition("(Equal ?0 (Apply (Derivative ?1 ?2) 0))"), true) // ẋ(0) = v₀
     assert.equal(isCondition("(Equal ?0 (Multiply ?1 (Apply ?2 0)))"), false)
 })

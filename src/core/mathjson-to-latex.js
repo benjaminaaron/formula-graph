@@ -16,6 +16,10 @@ const CONSTANTS = { Pi: "\\pi", ExponentialE: "e", PositiveInfinity: "\\infty", 
 const text = s => s.replace(/[_&%$#{}]/g, c => "\\" + c).replace(/~/g, "{\\sim}").replace(/\^/g, "\\wedge ").replace(/ /g, "\\ ")
 function symbol(name) {
     if (CONSTANTS[name]) return CONSTANTS[name]
+    // Compute Engine quotes a name it can't read as one identifier and keeps a
+    // collapsed space as "<space>": 'K_i<space>c' is K_ic (as the web app shows it)
+    if (/^'|'$|<space>/.test(name)) return symbol(name.replace(/^'+|'+$/g, "").replace(/<space>/g, ""))
+    if (/^Δ./.test(name)) return `\\Delta ${symbol(name.slice(1))}` // an increment, Δx
     if (/^[A-Za-z]$/.test(name)) return name
     if (GREEK.has(name)) return "\\" + name
     const sub = /^([A-Za-z]+)_(.+)$/.exec(name)

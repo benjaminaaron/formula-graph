@@ -66,25 +66,79 @@ function classifySymbol(raw) {
     return { kind: "var", name: raw }
 }
 
-// Is `node` a differential factor (d, ∂, or a PartialDerivative node)?
-const isDiffFactor = n => (typeof n === "string" && DIFF_SYMS.has(n)) || isNode(n, "PartialDerivative")
+// The order of a differential: d or ∂ is 1, d² or ∂² is 2 …; 0 for anything else.
+// (Compute Engine reads ∂ as PartialDerivative(Nothing, Nothing, order); ∂_t, with
+// its variable in the subscript, is the operator handled by tryPartialProduct.)
+function diffOrder(n) {
+    if (typeof n === "string" && DIFF_SYMS.has(n)) return 1
+    if (isNode(n, "PartialDerivative")) return n[1] === "Nothing" && n[2] === "Nothing" ? (Number.isInteger(n[3]) ? n[3] : 1) : 0
+    if (isNode(n, "Power") && typeof n[1] === "string" && DIFF_SYMS.has(n[1]) && Number.isInteger(n[2]) && n[2] > 0) return n[2]
+    return 0
+}
+const factorsOf = (n, delimiters = false) =>
+    isNode(n, "InvisibleOperator") || isNode(n, "Multiply") ? n.slice(1).flatMap(f => factorsOf(f, delimiters))
+        : isNode(n, "HorizontalSpacing") ? []
+            : delimiters && isNode(n, "Delimiter") && n.length === 2 ? factorsOf(n[1], delimiters) : [n]
 
-// Match a product whose leading factor is a differential:  d·f / ∂·f  → f
+// A numerator d·f, d²·f, ∂²·f → { order, expr: f }
 function matchDiff(node) {
-    if (!Array.isArray(node)) return null
-    const [h, ...factors] = node
-    if ((h !== "InvisibleOperator" && h !== "Multiply") || factors.length < 2) return null
-    if (!isDiffFactor(factors[0])) return null
+    const factors = factorsOf(node)
+    if (factors.length < 2) return null
+    const order = diffOrder(factors[0])
+    if (!order) return null
     const rest = factors.slice(1)
-    return { expr: rest.length === 1 ? rest[0] : ["InvisibleOperator", ...rest] }
+    return { order, expr: rest.length === 1 ? rest[0] : ["InvisibleOperator", ...rest] }
+}
+// A denominator d·t², ∂x·∂y, ∂x²·∂y → the variables, one per order: [t, t], [x, y], [x, x, y]
+function matchDenominator(node) {
+    const factors = factorsOf(node, true), vars = []
+    for (let i = 0; i < factors.length; i += 2) {
+        if (diffOrder(factors[i]) !== 1) return null
+        const v = factors[i + 1]
+        if (isSym(v)) vars.push(v)
+        else if (isNode(v, "Power") && isSym(v[1]) && Number.isInteger(v[2]) && v[2] > 0 && v[2] <= 4) vars.push(...Array(v[2]).fill(v[1]))
+        else return null
+    }
+    return vars.length ? vars : null
+}
+// f differentiated by each variable in turn: ∂²u/∂x∂y → Derivative(Derivative(u, x), y).
+// A function written with its argument, x(t), differentiated by that argument is
+// dx/dt: Derivative(x, t), as Leibniz's and Newton's notations write it.
+function derivative(f, vars) {
+    let d = toCanonical(f)
+    for (const v of vars) {
+        const x = toCanonical(v)
+        if (d.kind === "op" && d.op === "Apply" && d.args.length === 2 && d.args[1].kind === "var" && x.kind === "var" && d.args[1].name === x.name) d = d.args[0]
+        d = { kind: "op", op: "Derivative", args: [d, x] }
+    }
+    return d
 }
 
-// Divide(d·f, d·x) → Derivative(f, x).
+// Divide(d·f, d·x) → Derivative(f, x); Divide(d²·f, d·x²) → Derivative(Derivative(f, x), x).
 function tryDerivative(head, args) {
     if (head !== "Divide") return null
-    const num = matchDiff(args[0]), den = matchDiff(args[1])
-    if (num && den) return { kind: "op", op: "Derivative", args: [toCanonical(num.expr), toCanonical(den.expr)] }
+    const num = matchDiff(args[0]), vars = matchDenominator(args[1])
+    if (num && vars && vars.length === num.order) return derivative(num.expr, vars)
     return null
+}
+// The operator d/dt (∂²/∂x², −∂/∂t) in a product applies to the factors on its right.
+const isDiffOperator = a => isNode(a, "Divide") && diffOrder(a[1]) && matchDenominator(a[2])?.length === diffOrder(a[1])
+function tryDiffOperator(args) {
+    const i = args.findIndex(a => isDiffOperator(a) || (isNode(a, "Negate") && isDiffOperator(a[1])))
+    if (i < 0 || i === args.length - 1) return null
+    const negated = isNode(args[i], "Negate"), operator = negated ? args[i][1] : args[i]
+    const rest = args.slice(i + 1)
+    let applied = derivative(rest.length === 1 ? rest[0] : ["InvisibleOperator", ...rest], matchDenominator(operator[2]))
+    if (negated) applied = finishCanonical("Negate", [applied])
+    return i === 0 ? applied : finishCanonical("Multiply", [...args.slice(0, i).map(toCanonical), applied])
+}
+// Compute Engine's D(f, x, …). It reads "d/dt x = −kx" as d/dt of the whole
+// equation; the derivative is of the left side.
+const RELATIONS = new Set(["Equal", "Less", "LessEqual", "Greater", "GreaterEqual", "NotEqual", "Approx"])
+function dOperator([f, ...vars]) {
+    if (isNode(f, "Delimiter") && f.length === 2) f = f[1]
+    if (Array.isArray(f) && RELATIONS.has(f[0])) return finishOp(f[0], [["D", f[1], ...vars], ...f.slice(2)])
+    return derivative(f, vars)
 }
 
 // ∂_t u  =  InvisibleOp(PartialDerivative(_, t, _), u)  → Derivative(u, t)
@@ -140,6 +194,10 @@ export function toCanonical(node) {
         if (h === "Derivative" && args.length === 1 && Array.isArray(args[0]) && args[0][0] === "Integrate") return toCanonical(args[0])
         const deriv = tryDerivative(h, args)
         if (deriv) return deriv
+        if (h === "D" && args.length >= 2) return dOperator(args)
+        // N(t): Compute Engine's own N is numeric evaluation, so it writes ["Predicate", "N", "t"]
+        if (h === "Predicate" && typeof args[0] === "string" && args.length >= 2) return applyOrMultiply(args[0], args.slice(1))
+        if (isVariableHead(h)) return applyOrMultiply(h, args)
         // e^x, \mathrm{e}^x and \exp x are one function. A plain "e" with a numeric
         // exponent stays a symbol: e² is far more often the elementary charge squared.
         if (h === "Power" && (args[0] === "ExponentialE" || (args[0] === "e" && !isNum(args[1]))))
@@ -149,26 +207,52 @@ export function toCanonical(node) {
             // \quad (18) is kept: it separates a formula from its condition.
             args = evaluations(args.filter(a => !(isNode(a, "HorizontalSpacing") && Math.abs(a[1]) < 18)))
             if (args.length === 1) return toCanonical(args[0])
-            return tryNabla(args) || tryPartialProduct(args) || finishOp(h, args)
+            return tryNabla(args) || tryPartialProduct(args) || tryDiffOperator(args) || finishOp(h, args)
         }
         return finishOp(h, args)
     }
     return { kind: "var", name: String(node) }
 }
 
-// x(0): a symbol directly followed by a parenthesised number is evaluation — an
-// initial condition — not multiplication by that number. → ["Apply", x, 0]
+// Function application. A symbol directly followed by parentheses holding only
+// symbols or numbers is a function of them, not a product: x(t), ψ(x), f(x, y),
+// p(x|y), and x(0), evaluation at a point — an initial condition. A product is
+// written without the parentheses (ab, not a(b)); a(b + c) stays a product.
+// → ["Apply", x, t]. Δx, Δt — an increment — is one quantity, not Δ times x.
 const isNum = n => typeof n === "number" || (isDict(n) && "num" in n)
-const isSym = n => typeof n === "string" || isNode(n, "Subscript")
+const isSym = n => (typeof n === "string" && !REAL_CONSTANTS.has(n) && !(n in CONST_ALIAS) && !(n in NABLA_OPS) && !DIFF_SYMS.has(n)) || isNode(n, "Subscript")
+function argumentsOf(d) {
+    if (!isNode(d, "Delimiter") || d.length > 3 || (d.length === 3 && typeof d[2] !== "string")) return null
+    const items = isNode(d[1], "Sequence") ? d[1].slice(1) : [d[1]]
+    const plain = a => isSym(a) || isNum(a) || (isNode(a, "Given") && a.slice(1).every(isSym))
+    return items.length && items.every(plain) ? items : null
+}
+const functionOnly = a => typeof a === "string" && applied.has(a) && !bare.has(a)
 function evaluations(args) {
     const out = []
     for (let i = 0; i < args.length; i++) {
-        const a = args[i], b = args[i + 1]
-        if (isSym(a) && isNode(b, "Delimiter") && b.length === 2 && isNum(b[1])) { out.push(["Apply", a, b[1]]); i++ }
+        const a = args[i], b = args[i + 1], plain = argumentsOf(b)
+        if (plain && isSym(a)) { out.push(["Apply", a, ...plain]); i++ }
+        // f(x + 1), where f is a function everywhere else in the formula
+        else if (isSym(a) && functionOnly(a) && isNode(b, "Delimiter") && b.length === 2) { out.push(["Apply", a, ...(isNode(b[1], "Sequence") ? b[1].slice(1) : [b[1]])]); i++ }
+        // a derivative at its own variable, ẋ(t) = dx/dt (t), is the derivative; at a point, ẋ(0), it is evaluated there
+        else if (plain && isNode(a, "Divide") && matchDiff(a[1]) && matchDenominator(a[2])) {
+            const vars = matchDenominator(a[2])
+            out.push(plain.length === 1 && plain[0] === vars[vars.length - 1] ? a : ["Apply", a, ...plain]); i++
+        }
+        else if (plain && isNode(a, "Negate") && isSym(a[1])) { out.push(["Negate", ["Apply", a[1], ...plain]]); i++ }
+        else if (a === "Delta" && isSym(b)) { out.push("Δ" + symName(b)); i++ }
         else out.push(a)
     }
     return out
 }
+// Compute Engine also reads some f(x) as a call of a function named f: ["f", "x"].
+// Its own operators are capitalised words (Sin, Divide); a head that is a letter,
+// a lower-case or subscripted name, or a Greek capital is a function the formula
+// names — a variable, applied. (D is Compute Engine's derivative; Gamma its Γ function.)
+const GREEK_CAPITALS = new Set(["Delta", "Theta", "Lambda", "Xi", "Pi", "Sigma", "Upsilon", "Phi", "Psi", "Omega"])
+const isVariableHead = h => h !== "D" && h !== "N" &&
+    (!/^[A-Z][a-z][A-Za-z0-9]*$/.test(h) || GREEK_CAPITALS.has(h) || h in CONST_TO_GLYPH)
 
 const finishOp = (h, args) => finishCanonical(OP_RENAME[h] || h, args.map(toCanonical))
 
@@ -231,8 +315,36 @@ export function formulaType(node) {
 }
 
 // ── public entry ──────────────────────────────────────────────────────────────
+// How a formula uses each symbol: on its own (bare), or as a function's name
+// (applied: followed by its arguments, f(x), or read as a call by Compute
+// Engine). A symbol followed by a bracket of a compound is a function of it when
+// the formula applies it elsewhere and never uses it bare — f(x + 1) = 2 f(x) —
+// and a quantity times the bracket when it stands alone too: Compute Engine
+// reads r S(1 − S/K) as S of the bracket, but S/K shows S is a quantity.
+let bare = new Set(), applied = new Set()
+function symbolUse(n) {
+    if (typeof n === "string") return bare.add(n)
+    if (!Array.isArray(n)) return
+    const [h, ...rest] = n
+    if (h === "Predicate" && typeof rest[0] === "string") { applied.add(rest[0]); return rest.slice(1).forEach(symbolUse) }
+    if (typeof h === "string" && isVariableHead(h) && !KNOWN_HEADS.has(h)) applied.add(h)
+    const product = h === "InvisibleOperator" || h === "Multiply"
+    rest.forEach((a, i) => {
+        if (product && typeof a === "string" && argumentsOf(rest[i + 1])) applied.add(a)
+        else if (!(product && typeof a === "string" && isNode(rest[i + 1], "Delimiter"))) symbolUse(a) // f(x + 1) on its own says neither
+    })
+}
+// Heads that are notation, not a named function (see toCanonical).
+const KNOWN_HEADS = new Set(["Delimiter", "Sequence", "Subscript", "Superscript", "Error", "LatexString", "Tuple", "List"])
+// Head h applied to args, both as Compute Engine gave them.
+const applyOrMultiply = (h, args) => bare.has(h) && !args.every(a => isSym(a) || isNum(a))
+    ? finishOp("Multiply", [h, ...args])
+    : { kind: "op", op: "Apply", args: [classifySymbol(h), ...args.map(toCanonical)] }
+
 export function normalise(mathjson) {
     if (mathjson === null || mathjson === undefined) return { status: "empty" }
+    bare = new Set(); applied = new Set()
+    symbolUse(mathjson)
     // Canonical operand order: the same formula written with its sums or products
     // in another order, or with other variable names, gets the same skeleton and hash.
     const canonical = reorder(toCanonical(mathjson))

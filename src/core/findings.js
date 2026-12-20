@@ -13,7 +13,9 @@
 //   each operator, new variable, repeated variable and constant costs −log2 of
 //   its share of all formula tokens. + and × are everywhere and cost little;
 //   powers, exponentials, literal constants and a variable used again (the same
-//   quantity in two places) cost more.
+//   quantity in two places) cost more. A function of plain variables, x(t), costs
+//   what x costs: its arguments say what x depends on, not what it does, so
+//   y(t) = c(t) + i(t) says no more than y = c + i.
 // disciplines: in how many disciplines the shape occurs, outside mathematics.
 //   A field is what the source itself states (MathModDB's research field, the
 //   English Wikipedia topic sidebar, the arXiv category, systems biology for
@@ -57,9 +59,9 @@ const display = name => name[0].toUpperCase() + name.slice(1)
 export const isArtifact = key =>
     /\((Delimiter|Sequence|Error|List|Matrix) /.test(key) || /\((?:Partial)?Derivative (\?\d+) \1[ )]/.test(key)
 
-// An initial or boundary condition, x(0) = x₀: it fixes a value, it describes no
-// dynamic, so it is not scored as an analogy (its rare parts would rank it high).
-export const isCondition = key => /^\(Equal \?\d+ \(Apply \?\d+ -?[\d.]+\)\)$/.test(key)
+// An initial or boundary condition, x(0) = x₀ or ẋ(0) = v₀: it fixes a value, it
+// describes no dynamic, so it is not scored as an analogy (its rare parts would rank it high).
+export const isCondition = key => /^\(Equal \?\d+ \(Apply (\?\d+|\(Derivative [^=]*\)) -?[\d.]+\)\)$/.test(key)
 
 export const spread = (ops, fields) => ops * Math.log2(1 + fields)
 export const score = (bits, disciplines, coverage = 1, quantities = null) =>
@@ -77,7 +79,8 @@ export function descriptionLength(records) {
         if (r.status !== "ok" || !r.canonical) continue
         const seen = new Set()
         const walk = n => {
-            if (n.kind === "op") { tok("op:" + n.op); n.args.forEach(walk) }
+            if (n.kind === "op" && n.op === "Apply" && n.args.slice(1).every(a => a.kind === "var")) walk(n.args[0])
+            else if (n.kind === "op") { tok("op:" + n.op); n.args.forEach(walk) }
             else if (n.kind === "var") { tok(seen.has(n.name) ? "var:repeat" : "var:new"); seen.add(n.name) }
             else tok(n.kind === "num" ? "num:" + n.value : "const:" + n.name)
         }
@@ -88,7 +91,8 @@ export function descriptionLength(records) {
         const seen = new Set()
         let b = 0
         const walk = n => {
-            if (n.args) { b += cost("op:" + n.op); n.args.forEach(walk) }
+            if (n.op === "Apply" && n.args.slice(1).every(a => /^\?\d+$/.test(a.atom))) walk(n.args[0])
+            else if (n.args) { b += cost("op:" + n.op); n.args.forEach(walk) }
             else if (/^\?\d+$/.test(n.atom)) { b += cost(seen.has(n.atom) ? "var:repeat" : "var:new"); seen.add(n.atom) }
             else b += cost((/^-?\d/.test(n.atom) ? "num:" : "const:") + n.atom)
         }

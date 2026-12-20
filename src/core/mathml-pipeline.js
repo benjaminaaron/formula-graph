@@ -158,13 +158,37 @@ function extremumArgs(latex) {
 //     \textrm → \text,  "k !" → "k!" (CE reads a spaced ! as a missing operand),
 //     primes as superscripts f^{'} / f^{′} → f' (CE reads only the bare prime)
 //   - Dirac bra-ket ⟨ψ|H|ψ⟩ → Braket(ψ, H, ψ)
+//   - Newton's dots, ẋ and ẍ (\dot, or an over-dot accent from MathML), are time
+//     derivatives: → dx/dt, d²x/dt² (before accents are dropped as styling)
+//   - a mixed partial ∂²u/∂x∂y: Compute Engine reads only the first ∂ of the
+//     denominator, so each ∂x is braced: {∂x}{∂y}
 const FENCE = String.raw`(\\[{}|]|\\[lr]?[vV]ert|[()[\]|])`
 const BAL = String.raw`\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}` // a brace group, 3 levels deep
 const RELATION_CMD = /^(=|<|>|\\(le|ge|leq|geq|approx|equiv|sim|simeq|cong|ne|neq|to|rightarrow|Rightarrow|propto))$/
 // texvc's capital Greek letters that look Latin: \Beta is a B.
 const LATIN_GREEK = { Alpha: "A", Beta: "B", Epsilon: "E", Zeta: "Z", Eta: "H", Iota: "I", Kappa: "K", Mu: "M", Nu: "N", Omicron: "O", Rho: "P", Tau: "T", Chi: "X" }
+const DOTS = { "˙": 1, "̇": 1, ".": 1, "\\cdot": 1, "¨": 2, "̈": 2, "..": 2, "\\cdot\\cdot": 2, "⃛": 3, "...": 3, "\\cdot\\cdot\\cdot": 3 }
+const DOT_CMD = { dot: 1, ddot: 2, dddot: 3 }
+const ORDER = n => n === 1 ? "" : `^{${n}}`
+function newtonDots(latex) {
+    const operand = String.raw`(${BAL}|\\[A-Za-z]+|[A-Za-z])(\s*_\s*(?:${BAL}|[A-Za-z0-9]))?`
+    // What is differentiated by (∂L/∂q̇: the velocity q̇) is a variable of its own,
+    // named as Compute Engine names \mathrm{\dot q}: q_dot.
+    const leibniz = (n, x, sub, at, s) => /(?:\\partial|\bd)\s*$/.test(s.slice(0, at))
+        ? String.raw`${x.replace(/^\{\s*([^{}]*?)\s*\}$/, "$1")}_{\mathrm{${"d".repeat(n - 1)}dot}}${sub || ""}`
+        : String.raw`{\frac{d${ORDER(n)} ${x}${sub || ""}}{d t${ORDER(n)}}}`
+    return latex
+        .replace(new RegExp(String.raw`\\overset\s*\{\s*(˙|̇|\.|¨|̈|\.\.|⃛|\.\.\.|(?:\\cdot\s*){1,3})\s*\}\s*` + operand, "g"), (m, dots, x, sub, at, s) => leibniz(DOTS[dots.replace(/\s+/g, "")], x, sub, at, s))
+        .replace(new RegExp(String.raw`\\(dot|ddot|dddot)(?![a-zA-Z])\s*` + operand, "g"), (m, cmd, x, sub, at, s) => leibniz(DOT_CMD[cmd], x, sub, at, s))
+}
+// In a fraction's denominator holding several ∂: brace each ∂x, ∂x², ∂x_i.
+function mixedPartials(latex) {
+    return latex.replace(new RegExp(String.raw`(\\frac\s*${BAL}\s*)(${BAL})`, "g"), (m, num, den) =>
+        (den.match(/\\partial(?![a-zA-Z])/g) || []).length < 2 ? m
+            : num + den.replace(/\\partial(?![a-zA-Z])\s*((?:\\[A-Za-z]+|[A-Za-z])(?:\s*_\s*(?:\{[^{}]*\}|[A-Za-z0-9]))?(?:\s*\^\s*(?:\{[^{}]*\}|[0-9]))?)/g, "{\\partial $1}"))
+}
 export function cleanLatex(latex) {
-    return braket(extremumArgs(underset(genfrac(latex
+    return braket(extremumArgs(underset(genfrac(mixedPartials(newtonDots(latex))
         // a relation with a note over it (\overset{def}{=}, \stackrel{!}{=}) is the relation
         .replace(new RegExp(String.raw`\\(?:overset|stackrel)\s*${BAL}\s*\{\s*([^{}]*?)\s*\}`, "g"), (m, rel) => RELATION_CMD.test(rel) ? ` ${rel} ` : m)
         // braces annotating a term (\underbrace{x+y}_{n}) are the term

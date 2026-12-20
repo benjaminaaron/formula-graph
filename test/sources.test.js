@@ -68,7 +68,7 @@ test("Content MathML: rate laws inline their function definitions", () => {
         <apply><divide/><apply><times/><ci>V</ci><ci>S</ci></apply><apply><plus/><ci>K</ci><ci>S</ci></apply></apply></lambda></math>`, {})
     const law = contentToMathJson(`<math><apply><times/><ci>cell</ci><apply><ci>MM</ci><ci>Vm</ci><ci>Glc</ci><ci>Km</ci></apply></apply></math>`, { MM: fn })
     assert.deepEqual(law, ["Multiply", "cell", ["Divide", ["Multiply", "Vm", "Glc"], ["Add", "Km", "Glc"]]])
-    assert.equal(normalise(["Equal", "v", law]).skeleton, "(Equal ?0 (Multiply ?1 (Divide (Multiply ?2 ?3) (Add ?4 ?3))))")
+    assert.equal(normalise(["Equal", "v", law]).skeleton, "(Equal ?0 (Multiply ?1 (Divide (Multiply ?2 ?3) (Add ?4 ?2))))")
 })
 
 test("Content MathML: time, piecewise and unary minus", () => {

@@ -13,6 +13,7 @@
 // `status` (ok | partial | empty). "partial" = the parser left an Error node.
 
 import { createHash } from "crypto"
+import { COMMUTATIVE, reorder } from "./canonical.js"
 
 const OP_RENAME = { InvisibleOperator: "Multiply", Equivalent: "Equal", Assign: "Equal" }
 
@@ -29,7 +30,6 @@ const DIFF_SYMS = new Set(["d", "partial", "PartialDifferentialD", "differential
 // (vector calculus + Dirac bra-ket): a leading InvisibleOperator factor.
 const NABLA_OPS = { Grad: "Grad", Div: "Div", Curl: "Curl", Laplacian: "Laplacian", Braket: "Braket", Bra: "Bra", Ket: "Ket" }
 
-const COMMUTATIVE = new Set(["Add", "Multiply", "Equal", "And", "Or"])
 const FLATTEN = new Set(["Add", "Multiply", "And", "Or"])
 
 export function containsError(node) {
@@ -233,7 +233,9 @@ export function formulaType(node) {
 // ── public entry ──────────────────────────────────────────────────────────────
 export function normalise(mathjson) {
     if (mathjson === null || mathjson === undefined) return { status: "empty" }
-    const canonical = toCanonical(mathjson)
+    // Canonical operand order: the same formula written with its sums or products
+    // in another order, or with other variable names, gets the same skeleton and hash.
+    const canonical = reorder(toCanonical(mathjson))
     const varCount = assignSlots(canonical)
     annotateHashes(canonical)
     const skeleton = slotSkeleton(canonical)

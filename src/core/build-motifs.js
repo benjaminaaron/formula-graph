@@ -118,8 +118,8 @@ for (const d of motifs) {
     const bySig = new Map()
     for (const o of d.occ) {
         if (!o.sig.length || !o.sig.every(Boolean)) continue
-        // …as a multiset: slot order follows variable names, so the same law written
-        // with other names (S·V·k, V·k·S) must not count as different physics.
+        // …as a multiset: interchangeable slots (the factors of S·V·k) can take
+        // their quantities in either order, which must not count as different physics.
         const dimKey = [...(d.info.top === "Equal" ? o.sig.slice(1) : o.sig)].sort().join(" · ")
         if (!bySig.has(dimKey)) bySig.set(dimKey, o)
     }

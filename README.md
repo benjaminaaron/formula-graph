@@ -113,8 +113,11 @@ npm run match       # whole-formula structural twins across the sources
    MathJSON, with the model's function definitions inlined. A displayed formula holding several
    statements — a system, a derivation, `A \quad\text{or}\quad B` — is split into one row each.
 3. **Normalise.** Each MathJSON tree becomes a canonical typed AST: variables are abstracted to
-   positional slots (co-reference kept), commutative operands are ordered, and every subtree gets a
-   structural hash — so `F = ma` and `J = σE` share a skeleton. Each formula is classified as an
+   positional slots (co-reference kept), commutative operands are put in a canonical order, and every
+   subtree gets a structural hash — so `F = ma` and `J = σE` share a skeleton, and so do
+   `x^n/(K^n + x^n)` and `x^n/(x^n + K^n)`. Two subtrees get the same key exactly when renaming
+   variables and reordering sums and products turns one into the other (`src/core/canonical.js`,
+   tested against a brute-force reference). Each formula is classified as an
    equation, inequality, approximation, system and so on.
 4. **Meaning.** Variables are linked to what they stand for where the source records it (MathModDB's
    quantity kinds, Wikidata's "symbol represents", BioModels' SBO terms — a species is its

@@ -10,6 +10,7 @@
 
 import { createHash } from "crypto"
 import { latex } from "./mathjson-to-latex.js"
+import { canonical } from "./canonical.js"
 
 const MIN_OPS = 2 // a motif needs at least two operators to be a shape worth naming
 
@@ -20,22 +21,16 @@ export const stableId = key => createHash("sha256").update(key).digest("hex").sl
 // Law family: label stripped of variant-distinguishing qualifiers.
 export const family = label => label.toLowerCase().split(/[(:,]| for /)[0].trim()
 
-// Local S-expression of a subtree: slots renumbered by first appearance within
-// the subtree (co-reference kept). Returns key, operator count, and the leaf
-// name at each local slot (to read quantity kinds off the occurrence).
+// Local S-expression of a subtree: slots numbered by first appearance within the
+// subtree (co-reference kept), with commutative operands in canonical order, so
+// the same shape collides regardless of where it sits, how its variables are
+// named or in which order its sums and products were written. Returns key,
+// operator count, the leaf name at each local slot (to read quantity kinds off
+// the occurrence) and whether the key is exact (see canonical.js).
 export function localize(node) {
-    const slot = new Map()
-    const leaves = []
-    let ops = 0
-    const walk = n => {
-        if (n.kind === "op") { ops++; return `(${n.op} ${n.args.map(walk).join(" ")})` }
-        if (n.kind === "num") return String(n.value)
-        if (n.kind === "const") return n.name
-        if (!slot.has(n.name)) { slot.set(n.name, slot.size); leaves.push(n.name) }
-        return `?${slot.get(n.name)}`
-    }
-    const key = walk(node)
-    return { key, ops, leaves }
+    if (node.kind === "op") return canonical(node)
+    const leaf = node.kind === "num" ? String(node.value) : node.kind === "const" ? node.name : "?0"
+    return { key: leaf, ops: 0, leaves: node.kind === "var" ? [node.name] : [], exact: true }
 }
 
 export function* subtrees(node) {

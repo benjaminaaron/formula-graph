@@ -10,6 +10,7 @@ data/*/normalised.jsonl
 data/*/graph.ttl
 data/motifs.ttl
 data/knowledge-graph.ttl
+data/index.sqlite
 
 # web app (Vite)
 webapp/node_modules/

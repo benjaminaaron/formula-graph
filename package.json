@@ -20,6 +20,7 @@
     "graph:wikidata": "node src/core/build-graph.js data/wikidata/normalised.jsonl data/wikidata/graph.ttl",
     "graph:wikipedia": "node src/core/build-graph.js data/wikipedia/normalised.jsonl data/wikipedia/graph.ttl",
     "graph": "npm run graph:mathmoddb && npm run graph:wikidata && npm run graph:wikipedia",
+    "index": "node --no-warnings src/tools/build-index.js",
     "graph:motifs": "node src/core/build-motifs.js",
     "unify": "node src/build-unified.js",
     "review": "node src/tools/review.js",
@@ -27,7 +28,7 @@
     "motifs": "node src/tools/motifs.js",
     "query": "node src/tools/query.js",
     "verify": "node src/core/provenance.js",
-    "build": "npm run verify && npm run normalise && npm run graph && npm run graph:motifs && npm run unify && npm run review && node src/tools/run-manifest.js",
+    "build": "npm run verify && npm run normalise && npm run graph && npm run graph:motifs && npm run unify && npm run index && npm run review && node src/tools/run-manifest.js",
     "test": "node --test test/*.test.js"
   },
   "dependencies": {

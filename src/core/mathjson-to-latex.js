@@ -27,6 +27,14 @@ const PREC = { Equal: 1, NotEqual: 1, Less: 1, Greater: 1, LessEqual: 1, Greater
 const prec = n => Array.isArray(n) ? PREC[n[0]] ?? 6 : typeof n === "number" && n < 0 ? 3 : 6
 const wrap = (n, min) => prec(n) < min ? `\\left(${latex(n)}\\right)` : latex(n)
 const args = a => a.map(latex).join(", ")
+const isNegative = x => (Array.isArray(x) && x[0] === "Negate") || (typeof x === "number" && x < 0)
+// A product with negated factors as its sign in front: b·(−c) → −(b·c).
+const signed = x => {
+    if (!Array.isArray(x) || x[0] !== "Multiply" || !x.slice(1).some(isNegative)) return x
+    const factors = x.slice(1), odd = factors.filter(isNegative).length % 2 === 1
+    const product = ["Multiply", ...factors.map(f => isNegative(f) ? (Array.isArray(f) ? f[1] : -f) : f)]
+    return odd ? ["Negate", product] : product
+}
 
 export function latex(n) {
     if (typeof n === "number") return Number.isInteger(n) ? String(n) : String(n).replace(/e([+-]?\d+)$/, "\\times 10^{$1}")
@@ -34,6 +42,14 @@ export function latex(n) {
     if (!Array.isArray(n)) return String(n)
     const [h, ...a] = n
     if (RELATIONS[h]) return a.map(x => wrap(x, PREC[h] + 1)).join(` ${RELATIONS[h]} `)
+    // As usually written: a product carries the sign of its negated factors in
+    // front (b·(−c) is −b·c), and a sum starts with a positive term (1 − e^x).
+    if (h === "Multiply" && a.some(isNegative)) return latex(signed(n))
+    if (h === "Add" && a.some(x => signed(x) !== x)) return latex(["Add", ...a.map(signed)])
+    if (h === "Add" && isNegative(a[0]) && a.some(x => !isNegative(x))) {
+        const i = a.findIndex(x => !isNegative(x))
+        return latex(["Add", a[i], ...a.filter((_, k) => k !== i)])
+    }
     switch (h) {
         case "Add": return a.map((x, i) => i === 0 ? wrap(x, 2)
             : Array.isArray(x) && x[0] === "Negate" ? `- ${wrap(x[1], 3)}`

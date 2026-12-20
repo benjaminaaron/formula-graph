@@ -117,6 +117,11 @@ test("MathJSON prints back to LaTeX in SBML's naming", () => {
     assert.equal(latex(["Equal", ["Derivative", "X", "t"], ["Add", ["Multiply", "k", "S"], ["Negate", ["Multiply", "kd", "X"]]]]),
         "\\frac{dX}{dt} = k \\cdot S - \\mathrm{kd} \\cdot X")
     assert.equal(latex(["Add", "a", -2]), "a - 2")
+    // Signs as usually written: a product carries its negated factors' sign in
+    // front, and a sum starts with a positive term.
+    assert.equal(latex(["Add", ["Negate", ["Exp", ["Multiply", "k", ["Negate", "t"]]]], 1]), "1 - e^{-k \\cdot t}")
+    assert.equal(latex(["Add", "a", ["Multiply", "b", ["Negate", "c"]]]), "a - b \\cdot c")
+    assert.equal(latex(["Multiply", ["Negate", "a"], ["Negate", "b"]]), "a \\cdot b")
     assert.equal(latex(["Power", ["Add", "a", "b"], 2]), "\\left(a + b\\right)^{2}")
     assert.equal(latex("k_tl"), "k_{\\mathrm{tl}}")
     assert.equal(latex(["Which", ["Less", "t", 10], 0, "True", "k"]), "\\begin{cases} 0 & \\text{if } t < 10 \\\\ k & \\text{otherwise} \\end{cases}")

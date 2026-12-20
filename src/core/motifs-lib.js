@@ -39,6 +39,68 @@ export function* subtrees(node) {
     for (const c of node.args) yield* subtrees(c)
 }
 
+// A repeated expression as one slot. Where an expression occurs twice or more in
+// a subtree — the total P(t) + Q(t) in a Hill function of it, q/p in
+// (1 − (q/p)^i)/(1 − (q/p)^N) — the subtree with every copy replaced by one new
+// variable is that form in the expression: the Hill form in u = P(t) + Q(t), the
+// ratio (1 − u^i)/(1 − u^N) in u = q/p. Yields { node, expr, span }: the subtree
+// with the copies replaced by HOLE, the expression, and the size of the subtree
+// it stands for.
+// The expression is a compound of quantities: two or more leaves or operators,
+// not a power or a negation of one. (A Hill function, x^n/(K^n + x^n), holds x^n
+// twice; read in u = x^n it is Michaelis–Menten, every Hill function again.)
+// A reciprocal power is a power of the reciprocal, 1/r^i = (1/r)^i, so that
+// (1 − 1/r^i)/(1 − 1/r^N) is the ratio in u = 1/r.
+export const HOLE = "\u2042"
+const MAX_SPAN = 80
+const treeSize = n => n.kind === "op" ? 1 + n.args.reduce((s, c) => s + treeSize(c), 0) : 1
+const hasVariable = n => n.kind === "var" || (n.kind === "op" && n.args.some(hasVariable))
+const leafCount = n => n.kind === "op" ? n.args.reduce((s, c) => s + leafCount(c), 0) : 1
+const worthAHole = n => n.op !== "Power" && n.op !== "Negate" && hasVariable(n) && (leafCount(n) >= 2 || treeSize(n) - leafCount(n) >= 2)
+const isOne = n => n.kind === "num" && Number(n.value) === 1
+const reciprocal = n => n.kind !== "op" ? n
+    : n.op === "Divide" && isOne(n.args[0]) && n.args[1]?.kind === "op" && n.args[1].op === "Power"
+        ? { kind: "op", op: "Power", args: [{ kind: "op", op: "Divide", args: [n.args[0], reciprocal(n.args[1].args[0])] }, ...n.args[1].args.slice(1).map(reciprocal)] }
+        : { ...n, args: n.args.map(reciprocal) }
+function* holesIn(root, accept) {
+    const text = new Map(), first = new Map(), count = new Map()
+    const leafText = n => n.kind === "var" ? "v:" + n.name : n.kind + ":" + (n.value ?? n.name)
+    const walk = n => {
+        if (n.kind !== "op") return
+        n.args.forEach(walk)
+        const t = `(${n.op} ${n.args.map(c => c.kind === "op" ? text.get(c) : leafText(c)).join(" ")})`
+        text.set(n, t)
+        if (!worthAHole(n) || !accept(n)) return
+        count.set(t, (count.get(t) || 0) + 1)
+        if (!first.has(t)) first.set(t, n)
+    }
+    walk(root)
+    for (const [e, k] of count) {
+        if (k < 2) continue
+        const copies = new Map()
+        const tally = n => {
+            if (n.kind !== "op") return 0
+            const c = text.get(n) === e ? 1 : n.args.reduce((s, a) => s + tally(a), 0)
+            copies.set(n, c)
+            return c
+        }
+        tally(root)
+        const replace = n => n.kind !== "op" ? n : text.get(n) === e ? { kind: "var", name: HOLE } : { ...n, args: n.args.map(replace) }
+        for (const [S, c] of copies) {
+            if (c < 2 || text.get(S) === e) continue
+            const span = treeSize(S) // the rewritten reciprocal is as large as the original
+            if (span <= MAX_SPAN) yield { node: replace(S), expr: first.get(e), span, at: S, root }
+        }
+    }
+}
+export function* holed(root) {
+    yield* holesIn(root, () => true)
+    const rewritten = reciprocal(root)
+    // only the reciprocals the rewriting made: every other hole is found above
+    const isReciprocal = n => n.op === "Divide" && isOne(n.args[0])
+    if (JSON.stringify(rewritten) !== JSON.stringify(root)) yield* holesIn(rewritten, isReciprocal)
+}
+
 // Operator classification — tells a real shape from glue or notation.
 export const CONTENT = new Set(["Divide", "Power", "Sqrt", "Sum", "Product", "Integrate",
     "Derivative", "PartialDerivative", "Grad", "Div", "Curl", "Laplacian", "Sin",
@@ -123,13 +185,16 @@ function pretty(n, parent, slot) {
     }
     return `${op}(${args.map(a => pretty(a, 0, slot)).join(", ")})`
 }
-const LETTER = i => LET[i] || `?${i}`
+export const LETTER = i => LET[i] || `?${i}`
 export const render = key => pretty(parse(key), 0, LETTER)
 // The same shape as LaTeX, slots as letters, for typesetting (display only).
 const toMathJson = n => n.op != null ? [n.op, ...n.args.map(toMathJson)]
     : /^\?\d+$/.test(n.atom) ? LETTER(+n.atom.slice(1))
         : /^-?\d/.test(n.atom) ? Number(n.atom) : n.atom
 export const shapeLatex = key => latex(toMathJson(parse(key)))
+// A canonical tree (normalise.js) as LaTeX, for an expression a slot stands for.
+const treeMathJson = n => n.kind === "op" ? [n.op, ...n.args.map(treeMathJson)] : n.kind === "num" ? n.value : n.name
+export const treeLatex = n => latex(treeMathJson(n))
 // Render a motif with each slot replaced by a label (falls back to letters).
 export const renderWith = (key, labels) =>
     pretty(parse(key), 0, i => (labels[i] != null ? labels[i] : LETTER(i)))
@@ -142,9 +207,8 @@ export function computeMotifs(records) {
     for (const r of records) {
         if (r.status !== "ok" || !r.canonical) continue
         const seen = new Set() // one occurrence per motif per formula
-        for (const st of subtrees(r.canonical)) {
-            const { key, ops, leaves } = localize(st)
-            if (ops < MIN_OPS || seen.has(key)) continue
+        const add = ({ key, ops, leaves }, extra) => {
+            if (ops < MIN_OPS || seen.has(key)) return
             seen.add(key)
             if (!motifs.has(key)) motifs.set(key, { ops, occ: [] })
             const sig = leaves.map(n => r.quantities?.[n]?.label || null)
@@ -152,8 +216,17 @@ export function computeMotifs(records) {
             // looking a record back up by id alone would fetch the wrong variant.
             motifs.get(key).occ.push({
                 label: r.label, family: family(r.label), source: r.source, id: r.id,
-                field: r.field || null, latex: r.latex || null, sig, leaves, rec: r,
+                field: r.field || null, latex: r.latex || null, sig, leaves, rec: r, ...extra,
             })
+        }
+        // at: the subtree that is the occurrence (root: the tree it is in, when
+        // that is the formula read with reciprocal powers, see holed)
+        for (const st of subtrees(r.canonical)) add(localize(st), { at: st })
+        // Then the forms a repeated expression makes, where the formula is not
+        // already an occurrence as written: via is the slot it fills and what it is.
+        for (const h of holed(r.canonical)) {
+            const c = canonical(h.node)
+            add(c, { via: { slot: c.leaves.indexOf(HOLE), expr: h.expr }, span: h.span, at: h.at, ...(h.root !== r.canonical && { root: h.root }) })
         }
     }
     const out = []

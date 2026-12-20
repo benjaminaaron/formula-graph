@@ -112,8 +112,9 @@ const formulaSize = rec => {
     return sizes.get(rec)
 }
 const keySize = n => n.args ? 1 + n.args.reduce((s, c) => s + keySize(c), 0) : 1
-// Share of the occurrence's equation that the shape spans (1 if unknown).
-const coverageOf = (o, shapeSize) => { const n = formulaSize(o.rec); return n ? Math.min(1, shapeSize / n) : 1 }
+// Share of the occurrence's equation that the shape spans (1 if unknown). Where a
+// slot stands for a repeated expression, the shape spans all it stands for.
+const coverageOf = (o, shapeSize) => { const n = formulaSize(o.rec); return n ? Math.min(1, (o.span ?? shapeSize) / n) : 1 }
 
 // ── quantities, role by role ──────────────────────────────────────────────────
 const dimensionOf = (qk, dimensions) => {

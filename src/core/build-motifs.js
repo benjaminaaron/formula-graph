@@ -13,7 +13,7 @@
 //   node src/core/build-motifs.js  →  data/motifs.ttl
 
 import { newStore, storeToTurtle, getRdf } from "@foerderfunke/sem-ops-utils"
-import { computeMotifs, persistable, render, renderWith, sanitize, parse, shapeLatex, stableId } from "./motifs-lib.js"
+import { LETTER, computeMotifs, persistable, render, renderWith, sanitize, parse, shapeLatex, stableId, treeLatex } from "./motifs-lib.js"
 import { MIN_DISCIPLINES, MIN_FIELDS, MIN_OPS, QUANTITY_FACTOR, SCORE, SPREAD, assess, descriptionLength, fieldOf, isArtifact, isCondition, pickOccurrences, rankFindings } from "./findings.js"
 import { FG, FGD } from "./ast-to-rdf.js"
 import { readFileSync, writeFileSync } from "fs"
@@ -104,7 +104,9 @@ const enrich = (o, motifKey, motifNodes) => {
         // Wikipedia-sourced domain (Wikidata equations): { primary, tags, url }.
         domain: rec?.domain || null,
         // Percent of the whole equation this shape spans (100% = it IS the equation).
-        coverage: fmNodes ? Math.round(motifNodes / fmNodes * 100) : null,
+        coverage: fmNodes ? Math.min(100, Math.round((o.span ?? motifNodes) / fmNodes * 100)) : null,
+        // The slot a repeated expression fills, and the expression: b = P(t) + Q(t).
+        via: o.via ? { slot: LETTER(o.via.slot), latex: treeLatex(o.via.expr) } : null,
     }
 }
 

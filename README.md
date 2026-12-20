@@ -153,7 +153,9 @@ npm run match       # whole-formula structural twins across the sources
    equations the shape is, for its best pair across disciplines. *Quantities*: where both equations say
    what their symbols are, the same quantities in the same roles mean one model carried over (× ½), and
    different ones confirm different dynamics (× 1¼). The first ranking, `operators × log2(1 + fields)`,
-   remains a sort option.
+   remains a sort option. An expression that an equation repeats can fill one slot: the Hill form in
+   `u = P(t) + Q(t)`, or `(1 − u^i)/(1 − u^N)` in `u = q/p` and `u = 1/r`, where `1/r^i` is read as
+   `(1/r)^i`. The finding then shows the expression, and coverage counts all of it.
 6. **Review.** `data/review.jsonl` lists every formula that did not parse cleanly, with its source link
    and the reason, grouped by cause so the most common failures come first.
 

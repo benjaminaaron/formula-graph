@@ -118,6 +118,10 @@ export function occurrenceEl(o) {
     const matched = (partial && o.signature)
         ? `<p class="matched">matched part: <span class="matched-sig">${escapeHtml(o.signature)}</span></p>`
         : ""
+    // The shape's slot that stands for an expression this equation repeats.
+    const via = o.via
+        ? `<p class="matched via">with <span class="math via-math"></span>, <span class="term" data-tip="${escapeHtml(`The equation has this expression more than once. Read as one quantity, ${o.via.slot}, the equation has the shape.`)}">an expression it repeats</span></p>`
+        : ""
     // Wikipedia-sourced domain: the topic-sidebar title as the bold headline, the
     // article's category bar as supporting tags, all traceable to the linked page.
     const dom = o.domain
@@ -138,8 +142,10 @@ export function occurrenceEl(o) {
         ${domains}
         ${o.latex ? `<div class="math" data-latex="1"></div>` : ""}
         ${matched}
+        ${via}
         ${legend}`
     if (o.latex) el.querySelector(".math").dataset.tex = o.latex
+    if (o.via) el.querySelector(".via-math").dataset.tex = `${o.via.slot} = ${o.via.latex}`
     return el
 }
 

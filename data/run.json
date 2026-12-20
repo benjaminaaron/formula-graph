@@ -1,6 +1,6 @@
 {
   "code": {
-    "commit": "be3373b3d5eec48a0339710c87948ad5e739b3c8",
+    "commit": "5f60901fba6e8ffde21b99b6baeeac275c391eae",
     "uncommittedChanges": false
   },
   "dependencies": {
@@ -14,7 +14,7 @@
     "data/arxiv/source.json": "f824056ac7397029a708687686631bca7f8752527bb7cc24a6f4e232aa3a759f",
     "data/biomodels/sbo.json": "9865fa76487af8bb716b38cc4e1404e44ae91dd41f7e01069136c632ba50ab13",
     "data/biomodels/source.json.gz": "580ea3ab743c5eefd397095c1e57663fefaa8e6ec9903e2d0897df4dcc236109",
-    "data/mathmoddb/fields.json": "7f9edf1a1befe8799cee744e963128c8f7e4dbfd33157063c4054f00349254cd",
+    "data/mathmoddb/fields.json": "afd62941736f8dec70cdddbba94a10b92d5e77c3eea9f4c9cfe2d34dff1585f4",
     "data/mathmoddb/quantities.json": "d07f6b00b5c89bd29e24f29202a2f6e6280d900292cb22b0c76405716b4f881d",
     "data/mathmoddb/source.ttl": "73ff4f652c186e6d98b6c8688a8cc906d274223112bbdd8ec980b8f397517e57",
     "data/wikidata/dimensions.json": "10a1d45ad66d5a14737490f47bc7ed35f186ee603c69a2eef2a153cae0bd5907",
@@ -122,11 +122,12 @@
     }
   },
   "motifs": 10345,
-  "analogies": 136,
+  "findings": 100,
+  "analogies": 132,
   "outputs": {
     "data/mathmoddb/normalised.jsonl": {
-      "bytes": 4233079,
-      "sha256": "7ce0a7b6f0af5776e69e4e99032c8d9ecdfffb3b07c50cea67a115b450310e20"
+      "bytes": 4269210,
+      "sha256": "b93695d6e9297c431a7aa09936e53ed5a075e4835733e9ea4e90e222e0a60a6b"
     },
     "data/wikidata/normalised.jsonl": {
       "bytes": 2500897,
@@ -157,28 +158,32 @@
       "sha256": "f6c8b7b9a987b9a4d375161bc78a5a87cb01040273540c74ab18e1b6388e47a0"
     },
     "data/knowledge-graph.ttl": {
-      "bytes": 364454940,
-      "sha256": "ea059f483902f1eefdd5bf79702621e4cf879a085fddd2de022492c15650ec9c"
+      "bytes": 364470514,
+      "sha256": "deab29690fc01430d872a0ee3daef988e4cdc9ef6a1fc54abacbb1515f91bd01"
     },
     "data/site-graph.ttl": {
-      "bytes": 7415458,
-      "sha256": "b6d9043bfd7e20bb332a500f1c84c9a13a9368f288ea37c3fc37929f3adfca17"
+      "bytes": 7431032,
+      "sha256": "6d249c7f8f01589dc12c3afe9052d8fe142aecac353b2de156a26e82ee8d2133"
+    },
+    "data/findings.json": {
+      "bytes": 576093,
+      "sha256": "093de0317c3050efdc7c006a47df9c3e280a1992ec9689893d3529bf6617657d"
     },
     "data/analogies.json": {
-      "bytes": 1169518,
-      "sha256": "cfdfc70c4b267215bc8cc2e45a5317dfcb0255c56953e1b381822ed14625569e"
+      "bytes": 1097765,
+      "sha256": "0beba54b4bb624962dc226c1705a7f0992600c4f1db17ca77b960c848c9becfc"
     },
     "data/review.jsonl": {
       "bytes": 2148061,
       "sha256": "c3c04077739a9a2d65c954ad3858ebd43989d1aebf3c7d54eb5fbe87b7123a39"
     },
     "data/index.sqlite": {
-      "bytes": 179822592,
-      "sha256": "890140f0c4353ec8e961571e7c7c8e33c9522dccd1c599ad17c3aa7298c13a98"
+      "bytes": 179789824,
+      "sha256": "96a723293556822bf7f70e9418bb8bd748800e37a2d9cc49c561dc823b6b6bf5"
     },
     "data/browse/catalogue.json": {
-      "bytes": 11042890,
-      "sha256": "ad4454f5de161d268429661e30b39167aacd2dd7c1cb3d7c57710545568f45ce"
+      "bytes": 10970601,
+      "sha256": "86e9c436761a6bb1eebc521b969ebb48d7f07c1d662c4072772554a14714ff45"
     }
   }
 }

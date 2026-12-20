@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Formula Graph — Formulas</title>
+    <meta name="description" content="Every formula the pipeline read, from six sources — each traceable from its source to its canonical shape." />
+    <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+    <nav>
+        <a class="brand" href="index.html">Formula Graph</a>
+        <a href="analogies.html">Analogies</a>
+        <a href="formulas.html" class="active">Formulas</a>
+        <a href="query.html">Explore</a>
+        <a class="code" href="https://github.com/benjaminaaron/formula-graph" target="_blank" rel="noopener">Code</a>
+    </nav>
+
+    <main>
+        <div class="wrap wide">
+            <h1>Every formula</h1>
+            <p class="lead">
+                All formulas the pipeline read, from every source — those that parsed and those that did not.
+                Open one to trace it: the input as its source gave it, the LaTeX it became, the parse, its
+                canonical shape, what its symbols stand for, and which other formulas share that shape.
+            </p>
+
+            <div class="controls">
+                <input id="q" class="filter" type="search" spellcheck="false"
+                       placeholder="Search names, ids and fields — e.g. Ohm, Michaelis, BIOMD0000000012, econ" />
+                <label class="sort">type <select id="type"><option value="">any</option></select></label>
+                <label class="sort">status <select id="status"><option value="">any</option></select></label>
+            </div>
+            <div id="sources" class="source-filter" role="group" aria-label="Sources"></div>
+            <div id="chips" class="chips"></div>
+            <div class="list-head">
+                <p id="summary" class="status">Loading the catalogue…</p>
+                <button id="export" class="help-btn wide-btn" type="button" disabled>Export JSON</button>
+            </div>
+            <div id="list" class="flist"></div>
+            <div id="pager" class="pager"></div>
+        </div>
+    </main>
+
+    <script type="module" src="/src/formulas.js"></script>
+</body>
+</html>

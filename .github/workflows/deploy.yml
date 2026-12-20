@@ -1,15 +1,20 @@
 name: Deploy webapp to Pages
 
-# Builds the Vite app in webapp/ and publishes it to GitHub Pages.
-# The data it serves lives at webapp/public/ (knowledge-graph.ttl + analogies.json) —
-# commit those (refresh with `npm run data` in webapp/), or regenerate them in CI by
-# adding a step that runs the data pipeline at the repo root before the build.
+# Rebuilds the data from the committed source snapshots, then builds the Vite app
+# in webapp/ and publishes it to GitHub Pages. The pipeline needs no network: every
+# fetched input is in data/ with its checksum (npm run verify is the first step).
+# The Formulas page's data (data/browse/, tens of MB) is generated here rather than
+# committed; site-graph.ttl and analogies.json in webapp/public/ are committed too,
+# so the app also runs locally without a build.
 
 on:
   push:
     branches: [main]
     paths:
       - "webapp/**"
+      - "src/**"
+      - "data/**"
+      - "package.json"
       - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
@@ -29,13 +34,17 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - name: Install
+          node-version: 24
+      - name: Install the pipeline
+        run: npm install
+      - name: Build the data
+        run: npm run build
+      - name: Install the web app
         working-directory: webapp
         run: npm install
-      - name: Build
+      - name: Build the web app
         working-directory: webapp
-        run: npm run build
+        run: npm run data && npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

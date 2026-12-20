@@ -4,11 +4,9 @@
 // real equations that share it is collapsed by default. Expand a row and every
 // occurrence shows its actual formula (rendered with KaTeX) and a legend explaining
 // each symbol. The tree is inline SVG — no graph library needed for shapes this small.
-import katex from "katex"
-import "katex/dist/katex.min.css"
+import { escapeHtml, symLatex, symUnicode, typeset } from "./symbols.js"
 
 const $ = id => document.getElementById(id)
-const escapeHtml = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]))
 let analogies = []
 
 const SORTS = {
@@ -19,43 +17,6 @@ const SORTS = {
     weight: (a, b) => (b.opCount * b.occurrences.length) - (a.opCount * a.occurrences.length) || b.quantityDiversity - a.quantityDiversity,
     fragment: (a, b) => a.avgCoverage - b.avgCoverage || b.opCount - a.opCount,
     bigfragment: (a, b) => b.avgCoverage - a.avgCoverage || b.opCount - a.opCount,
-}
-
-// ── Symbol prettifying ────────────────────────────────────────────────────
-// Canonical names spell greek out (sigma, epsilon_0). Map them back to glyphs:
-// to LaTeX for KaTeX (the legend), to unicode for the SVG tree.
-const GREEK = {
-    alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε", zeta: "ζ", eta: "η",
-    theta: "θ", iota: "ι", kappa: "κ", lambda: "λ", mu: "μ", nu: "ν", xi: "ξ", omicron: "ο",
-    pi: "π", rho: "ρ", sigma: "σ", tau: "τ", upsilon: "υ", phi: "φ", chi: "χ", psi: "ψ", omega: "ω",
-    Gamma: "Γ", Delta: "Δ", Theta: "Θ", Lambda: "Λ", Xi: "Ξ", Pi: "Π", Sigma: "Σ",
-    Upsilon: "Υ", Phi: "Φ", Psi: "Ψ", Omega: "Ω", nabla: "∇", partial: "∂", hbar: "ℏ", infinity: "∞",
-}
-const SUB = { 0: "₀", 1: "₁", 2: "₂", 3: "₃", 4: "₄", 5: "₅", 6: "₆", 7: "₇", 8: "₈", 9: "₉" }
-
-// Some source symbols carry canonicalisation noise — surrounding quotes and a
-// literal "<space>" token from collapsed subscripts (e.g. 'K_i<space>c' → K_ic).
-const cleanName = s => String(s).replace(/^'+|'+$/g, "").replace(/<space>/g, "")
-const splitSym = name => { const [head, ...rest] = cleanName(name).split("_"); return [head, rest.join("_")] }
-
-// name → LaTeX (e.g. "epsilon_0" → "\epsilon_{0}") for KaTeX-rendered legend symbols.
-function symLatex(name) {
-    const [head, sub] = splitSym(name)
-    const h = GREEK[head] ? "\\" + head : (GREEK[head.toLowerCase()] ? "\\" + head.toLowerCase() : head)
-    return sub ? `${h}_{${sub}}` : h
-}
-// name → unicode (e.g. "epsilon_0" → "ε₀") for the compact SVG tree labels.
-function symUnicode(name) {
-    const [head, sub] = splitSym(name)
-    const h = GREEK[head] || GREEK[head.toLowerCase()] || head
-    if (!sub) return h
-    return h + (/^\d+$/.test(sub) ? [...sub].map(d => SUB[d]).join("") : "_" + sub)
-}
-
-// ── Formula rendering (KaTeX, bundled) ────────────────────────────────────
-function typeset(el, latex, display = false) {
-    try { katex.render(latex, el, { throwOnError: false, displayMode: display, output: "html" }) }
-    catch { el.textContent = latex }
 }
 
 // ── Little formula tree, as inline SVG ────────────────────────────────────
@@ -186,6 +147,7 @@ function occurrenceEl(o) {
             <span class="pill pill-${o.source}">${o.source}</span>
             ${linkHTML(o.url, o.formula)}${o.field ? `<span class="dom">${escapeHtml(o.field)}</span>` : ""}
             ${cover}
+            ${o.id ? `<a class="mini trace-link" href="formulas.html#${encodeURIComponent(`${o.source}/${o.id}`)}" title="Follow this equation through the pipeline">trace →</a>` : ""}
         </div>
         ${domains}
         ${o.latex ? `<div class="math" data-latex="1"></div>` : ""}
@@ -269,6 +231,8 @@ function current() {
 const refresh = () => render(current())
 
 async function init() {
+    const q = new URLSearchParams(location.search).get("q") // e.g. from a formula's trace
+    if (q) $("filter").value = q
     $("filter").addEventListener("input", refresh)
     $("sort").addEventListener("change", refresh)
     const helpBtn = $("sort-help"), helpPanel = $("sort-help-panel")

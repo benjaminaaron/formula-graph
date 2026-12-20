@@ -11,6 +11,7 @@
     <nav>
         <a class="brand" href="index.html">Formula Graph</a>
         <a href="analogies.html">Analogies</a>
+        <a href="formulas.html">Formulas</a>
         <a href="query.html">Explore</a>
         <a class="code" href="https://github.com/benjaminaaron/formula-graph" target="_blank" rel="noopener">Code</a>
     </nav>
@@ -28,10 +29,16 @@
                 their variables are called.
             </p>
             <p class="muted">
-                For now, two public sources feed it:
+                Two curated sources are at its core:
                 <span class="term" data-tip="The MaRDI knowledge base of mathematical models.">MathModDB</span>
-                and <a href="https://www.wikidata.org/">Wikidata</a>. Everything below is real data from the
-                graph you can query on the <a href="query.html">Explore</a> page.
+                and <a href="https://www.wikidata.org/">Wikidata</a>. Everything below is real data from their
+                graph, which you can query on the <a href="query.html">Explore</a> page. Around them the pipeline
+                also reads the displayed formulae of the Wikipedia articles about those laws, the rate laws and
+                rules of the curated <a href="https://www.biomodels.org/">BioModels</a>, equations from openly
+                licensed <a href="https://arxiv.org/">arXiv</a> papers and a sample of Math Stack Exchange posts
+                — some 75,000 formulae in all. Too many to query as one graph in a browser, they are listed on the
+                <a href="formulas.html">Formulas</a> page, where each can be traced through the pipeline, and feed the
+                <a href="analogies.html">Analogies</a>.
             </p>
 
             <h2><span class="step">1</span>Source: formulae as MathML</h2>

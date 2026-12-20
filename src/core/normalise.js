@@ -187,7 +187,12 @@ export function toCanonical(node) {
         let [h, ...args] = node
         if (typeof h !== "string") return { kind: "op", op: "Apply", args: node.map(toCanonical) }
         if (STYLE_WRAPPERS.has(h)) return toCanonical(args[0])
+        // Compute Engine records how a bracket was drawn as a quoted string, "'(,)'" or
+        // "'['": typography, not a quantity of the formula.
+        if (h === "Delimiter" && args.length === 2 && isStyle(args[1])) args = args.slice(0, 1)
         if (h === "Delimiter" && args.length === 1) return toCanonical(args[0]) // strip grouping parens
+        // [a + b] is grouping too: Compute Engine reads square brackets as a list.
+        if (h === "List" && args.length === 1 && !isNode(args[0], "List") && !isNode(args[0], "Sequence")) return toCanonical(args[0])
         if (h === "Subscript") return classifySymbol(symName(args[0]) + "_" + flattenSub(args[1]))
         // CE reads the prime of a primed integration variable (∫ f(x') dx') as the
         // derivative of the whole integral; there is no derivative there.
@@ -218,23 +223,29 @@ export function toCanonical(node) {
 // symbols or numbers is a function of them, not a product: x(t), ψ(x), f(x, y),
 // p(x|y), and x(0), evaluation at a point — an initial condition. A product is
 // written without the parentheses (ab, not a(b)); a(b + c) stays a product.
+// Parentheses holding several expressions are a function's arguments wherever
+// they follow a symbol, f(t + h/2, y + hk/2): there is no product with a list.
+// Θ(n²) and Ω(n log n) are applied like the O(n log n) Compute Engine reads as one.
 // → ["Apply", x, t]. Δx, Δt — an increment — is one quantity, not Δ times x.
 const isNum = n => typeof n === "number" || (isDict(n) && "num" in n)
 const isSym = n => (typeof n === "string" && !REAL_CONSTANTS.has(n) && !(n in CONST_ALIAS) && !(n in NABLA_OPS) && !DIFF_SYMS.has(n)) || isNode(n, "Subscript")
+const isStyle = s => typeof s === "string" && /^'.*'$/.test(s)
+const bracketed = d => isNode(d, "Delimiter") && (d.length === 2 || (d.length === 3 && typeof d[2] === "string"))
+    ? (isNode(d[1], "Sequence") ? d[1].slice(1) : [d[1]]) : null
 function argumentsOf(d) {
-    if (!isNode(d, "Delimiter") || d.length > 3 || (d.length === 3 && typeof d[2] !== "string")) return null
-    const items = isNode(d[1], "Sequence") ? d[1].slice(1) : [d[1]]
+    const items = bracketed(d)
     const plain = a => isSym(a) || isNum(a) || (isNode(a, "Given") && a.slice(1).every(isSym))
-    return items.length && items.every(plain) ? items : null
+    return items?.length && items.every(plain) ? items : null
 }
+const ASYMPTOTIC = new Set(["Theta", "Omega"])
 const functionOnly = a => typeof a === "string" && applied.has(a) && !bare.has(a)
 function evaluations(args) {
     const out = []
     for (let i = 0; i < args.length; i++) {
-        const a = args[i], b = args[i + 1], plain = argumentsOf(b)
+        const a = args[i], b = args[i + 1], plain = argumentsOf(b), items = bracketed(b)
         if (plain && isSym(a)) { out.push(["Apply", a, ...plain]); i++ }
-        // f(x + 1), where f is a function everywhere else in the formula
-        else if (isSym(a) && functionOnly(a) && isNode(b, "Delimiter") && b.length === 2) { out.push(["Apply", a, ...(isNode(b[1], "Sequence") ? b[1].slice(1) : [b[1]])]); i++ }
+        // f(x + 1), where f is a function everywhere else in the formula; f(a + b, c); Θ(n²)
+        else if (isSym(a) && items?.length && (functionOnly(a) || items.length > 1 || (ASYMPTOTIC.has(a) && !bare.has(a)))) { out.push(["Apply", a, ...items]); i++ }
         // a derivative at its own variable, ẋ(t) = dx/dt (t), is the derivative; at a point, ẋ(0), it is evaluated there
         else if (plain && isNode(a, "Divide") && matchDiff(a[1]) && matchDenominator(a[2])) {
             const vars = matchDenominator(a[2])
@@ -330,7 +341,7 @@ function symbolUse(n) {
     if (typeof h === "string" && isVariableHead(h) && !KNOWN_HEADS.has(h)) applied.add(h)
     const product = h === "InvisibleOperator" || h === "Multiply"
     rest.forEach((a, i) => {
-        if (product && typeof a === "string" && argumentsOf(rest[i + 1])) applied.add(a)
+        if (product && typeof a === "string" && (argumentsOf(rest[i + 1]) || bracketed(rest[i + 1])?.length > 1)) applied.add(a)
         else if (!(product && typeof a === "string" && isNode(rest[i + 1], "Delimiter"))) symbolUse(a) // f(x + 1) on its own says neither
     })
 }

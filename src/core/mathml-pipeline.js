@@ -103,13 +103,14 @@ export function markIdentifiers(latex) {
 }
 
 // \genfrac{}{}{0pt}{}{a}{b} is MathML's stacked layout: inside ( ) a binomial
-// coefficient, otherwise stacked conditions (under a sum) → "a, b".
+// coefficient, otherwise stacked conditions (under a sum) → "a, b". MathJax sizes
+// a binomial's parentheses, which come back as \left(\right. … \left.\right).
 function genfrac(latex) {
     let out = "", i = 0
     for (let k; (k = latex.indexOf("\\genfrac{}{}{0pt}{}", i)) >= 0;) {
         const top = group(latex, k + 19), bot = top && group(latex, top[1])
         if (!bot) break
-        const open = /\\left\s*\(\s*$/.exec(latex.slice(i, k)), close = /^\s*\\right\s*\)/.exec(latex.slice(bot[1]))
+        const open = /\\left\s*\(\s*(?:\\right\s*\.\s*)?$/.exec(latex.slice(i, k)), close = /^\s*(?:\\left\s*\.\s*)?\\right\s*\)/.exec(latex.slice(bot[1]))
         if (open && close) {
             out += latex.slice(i, k - open[0].length) + `\\binom{${top[0]}}{${bot[0]}}`
             i = bot[1] + close[0].length
@@ -187,8 +188,25 @@ function mixedPartials(latex) {
         (den.match(/\\partial(?![a-zA-Z])/g) || []).length < 2 ? m
             : num + den.replace(/\\partial(?![a-zA-Z])\s*((?:\\[A-Za-z]+|[A-Za-z])(?:\s*_\s*(?:\{[^{}]*\}|[A-Za-z0-9]))?(?:\s*\^\s*(?:\{[^{}]*\}|[0-9]))?)/g, "{\\partial $1}"))
 }
+// Compute Engine silently drops an absolute value \left|x\right| that follows a
+// capital, C \left|e\right|^{2} → C², and |a| + C|b| → |a| + C; it reads the
+// same bars as \lvert x\rvert. Only a \left| closed by its own \right| around
+// something is one: the empty \left|\right| is how a norm's ‖ comes back from
+// MathML, and Compute Engine takes most of a minute over an empty \lvert\rvert.
+function absBars(latex) {
+    const stack = [], swap = []
+    for (const m of latex.matchAll(/\\(left|right)(?![a-zA-Z])\s*(\\[a-zA-Z]+|\\.|.)/g)) {
+        if (m[1] === "left") { stack.push(m); continue }
+        const open = stack.pop()
+        if (open && open[2] === "|" && m[2] === "|" && latex.slice(open.index + open[0].length, m.index).trim())
+            swap.push([open, "\\lvert "], [m, "\\rvert "])
+    }
+    let out = latex
+    for (const [m, by] of swap.sort(([a], [b]) => b.index - a.index)) out = out.slice(0, m.index) + by + out.slice(m.index + m[0].length)
+    return out
+}
 export function cleanLatex(latex) {
-    return braket(extremumArgs(underset(genfrac(mixedPartials(newtonDots(latex))
+    return absBars(braket(extremumArgs(underset(genfrac(mixedPartials(newtonDots(latex))
         // a relation with a note over it (\overset{def}{=}, \stackrel{!}{=}) is the relation
         .replace(new RegExp(String.raw`\\(?:overset|stackrel)\s*${BAL}\s*\{\s*([^{}]*?)\s*\}`, "g"), (m, rel) => RELATION_CMD.test(rel) ? ` ${rel} ` : m)
         // braces annotating a term (\underbrace{x+y}_{n}) are the term
@@ -214,7 +232,7 @@ export function cleanLatex(latex) {
         .replace(/\s+!(?!=)/g, "!")
         .replace(/\^\s*\{\s*([′″‴']+)\s*\}/g, (_, p) => p.replace(/′/g, "'").replace(/″/g, "''").replace(/‴/g, "'''"))
         .replace(/\\textrm\{\s*\}/g, " ")
-        .replace(/\\textrm\{/g, "\\text{")))
+        .replace(/\\textrm\{/g, "\\text{"))))
 }
 
 // Dirac notation → function-call form Compute Engine can parse. The bars | that

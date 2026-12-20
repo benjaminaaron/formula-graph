@@ -1,10 +1,11 @@
 // What a formula says, read faithfully: function application, derivatives of any
-// order (Leibniz, Lagrange and Newton notation), increments. Cases from reviewing
-// findings that rested on a misreading (x(t) read as x times t, d²s/dt² as
-// arithmetic on d, s and t, ẋ losing its dot).
+// order (Leibniz, Lagrange and Newton notation), increments, brackets. Cases from
+// reviewing findings that rested on a misreading (x(t) read as x times t, d²s/dt²
+// as arithmetic on d, s and t, ẋ losing its dot) and from the algorithms and
+// numerical analysis sources (a Runge–Kutta stage read as f times a list).
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { processTex } from "../src/core/mathml-pipeline.js"
+import { cleanLatex, processTex } from "../src/core/mathml-pipeline.js"
 
 const skeleton = tex => {
     const [r] = processTex([{ id: "t", label: "t", tex }], "test")
@@ -59,4 +60,30 @@ test("a dotted variable differentiated by is a variable; a derivative at its own
 
 test("an increment Δx is one quantity", () => {
     assert.equal(skeleton(String.raw`v = \frac{\Delta x}{\Delta t}`), "(Equal ?0 (Divide ?1 ?2))")
+})
+
+test("a symbol before several bracketed expressions is a function of them", () => {
+    // a Runge–Kutta stage: f at a shifted point, not f times a pair
+    assert.equal(skeleton(String.raw`k_2 = f\left(t_n + \frac{h}{2}, y_n + h\frac{k_1}{2}\right)`),
+        "(Equal ?0 (Apply ?1 (Add ?2 (Divide ?3 2)) (Add ?4 (Multiply ?3 (Divide ?5 2)))))")
+    // asymptotic notation: Θ and Ω are applied, as O is
+    assert.equal(skeleton(String.raw`T(n) = \Theta(n \log n)`), skeleton(String.raw`T(n) = O(n \log n)`))
+})
+
+test("how a bracket is drawn is not part of the formula", () => {
+    // Compute Engine's "'(,)'" was read as one more variable
+    assert.equal(skeleton("p = (a + b, c)"), "(Equal ?0 (Sequence (Add ?1 ?2) ?3))")
+    // square brackets group, as parentheses do
+    assert.equal(skeleton(String.raw`I = \frac{h}{3}\left[a + 4b + c\right]`), skeleton(String.raw`I = \frac{h}{3}\left(a + 4b + c\right)`))
+})
+
+test("binomials and absolute values survive the MathML route", () => {
+    // MathJax sizes the binomial's parentheses
+    assert.equal(skeleton(String.raw`C_n = \frac{1}{n+1}\binom{2n}{n}`), "(Equal ?0 (Multiply (Binomial (Multiply ?1 2) ?1) (Divide 1 (Add ?1 1))))")
+    // Compute Engine dropped |e_n| after a capital: C|e_n|² read as C²
+    assert.equal(skeleton(String.raw`|e_{n+1}| \le C |e_n|^2`), "(LessEqual (Abs ?0) (Multiply ?1 (Power (Abs ?2) 2)))")
+    assert.equal(skeleton(String.raw`d = |a| + C|b|`), "(Equal ?0 (Add (Abs ?1) (Multiply ?2 (Abs ?3))))")
+    // the empty bars a norm ||v|| comes back as from MathML are no absolute value
+    // (and an empty \lvert\rvert keeps Compute Engine busy for most of a minute)
+    assert.equal(cleanLatex(String.raw`\left|\right| v \left|\right|_{X}`), String.raw`\left|\right| v \left|\right|_{X}`)
 })

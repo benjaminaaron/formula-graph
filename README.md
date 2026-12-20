@@ -126,7 +126,10 @@ npm run match       # whole-formula structural twins across the sources
    statements — a system, a derivation, `A \quad\text{or}\quad B` — is split into one row each.
    Notation is read for what it says: a symbol followed by parenthesised symbols is a function of them
    (`x(t)`, `f(x, y)`, `x(0)` evaluated at a point), not a product; `d²s/dt²`, `∂²u/∂x∂y`, `x''` and
-   Newton's `ẍ` are derivatives of their order; `Δx` is one quantity (`test/parse.test.js`).
+   Newton's `ẍ` are derivatives of their order; `Δx` is one quantity; a symbol before several
+   bracketed expressions is a function of them (`f(t + h/2, y + hk/2)`), as are `Θ(…)` and `Ω(…)`;
+   how a bracket is drawn is not part of the formula, and `[…]` groups as `(…)` does
+   (`test/parse.test.js`).
 3. **Normalise.** Each MathJSON tree becomes a canonical typed AST: variables are abstracted to
    positional slots (co-reference kept), commutative operands are put in a canonical order, and every
    subtree gets a structural hash — so `F = ma` and `J = σE` share a skeleton, and so do

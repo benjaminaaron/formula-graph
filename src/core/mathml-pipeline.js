@@ -229,9 +229,28 @@ function leftSide(row) {
     }
     return null
 }
+// Top-level line breaks outside any environment ("a = b \\ c = d", common in
+// hand-written TeX) separate rows just like an alignment environment's.
+function topLevelRows(latex) {
+    const rows = []
+    let depth = 0, start = 0
+    for (let i = 0; i < latex.length; i++) {
+        const c = latex[i]
+        if (c === "{") depth++
+        else if (c === "}") depth--
+        else if (latex.startsWith("\\begin{", i)) depth++
+        else if (latex.startsWith("\\end{", i)) depth--
+        else if (depth === 0 && latex.startsWith("\\\\", i)) { rows.push(latex.slice(start, i)); start = i + 2; i++ }
+    }
+    return rows.length ? [...rows, latex.slice(start)] : null
+}
 export function splitSystems(latex) {
     const m = latex.match(new RegExp(String.raw`\\begin\{(${ENVS})\}([\s\S]*?)\\end\{\1\}`))
-    if (!m || !RELATION.test(m[2])) return [latex]
+    if (!m) {
+        const rows = topLevelRows(latex)
+        return rows && RELATION.test(latex) ? splitSystems(`\\begin{aligned}${rows.join("\\\\")}\\end{aligned}`) : [latex]
+    }
+    if (!RELATION.test(m[2])) return [latex]
     const outside = (latex.slice(0, m.index) + latex.slice(m.index + m[0].length))
         .replace(/\\left\s*(\\\{|\.)|\\right\s*(\\\}|\.)|\\[,;:! ]|\\q?quad|[\s.,;{}]/g, "")
     if (outside) return [latex]

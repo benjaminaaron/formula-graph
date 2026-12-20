@@ -10,6 +10,7 @@ const FETCHERS = [
     "mathmoddb/fetch.js", "mathmoddb/fetch-quantities.js", "mathmoddb/fetch-fields.js",
     "wikidata/fetch.js", "wikidata/fetch-tex.js", "wikidata/fetch-quantities.js", "wikidata/fetch-domains.js",
     "wikipedia/fetch.js", // reads the article list from domains.json
+    "arqmath/fetch.js",
 ]
 const args = process.argv.slice(2)
 let failed = 0

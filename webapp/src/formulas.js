@@ -13,7 +13,7 @@ let cat = null             // the catalogue
 let rows = []              // its rows, decoded
 let shown = []             // rows passing the filters
 let view = 0               // list page
-const state = { q: "", type: "", status: "", sources: new Set(), shape: null, field: null }
+const state = { q: "", type: "", status: "", dims: "", sources: new Set(), shape: null, field: null }
 const pages = new Map()    // "<source>/<page>" → Promise of that page's records
 
 // How a source's input reached LaTeX (record.input).
@@ -29,11 +29,11 @@ const STATUS = {
     failed: "Could not be parsed.",
 }
 
-const decode = c => c.rows.map(([id, s, label, type, status, field, shape, n, input]) => {
+const decode = c => c.rows.map(([id, s, label, type, status, field, shape, n, input, dims]) => {
     const f = c.fields[field] ?? null
     return {
         id, source: c.sources[s], label, type: c.types[type] ?? null, status: c.statuses[status] ?? null,
-        field: f, shape, n, input: c.inputs[input] ?? null,
+        field: f, shape, n, input: c.inputs[input] ?? null, dims: c.dimensions?.[dims] ?? null,
         hay: `${label}\n${id}\n${f ?? ""}`.toLowerCase(),
     }
 })
@@ -59,6 +59,7 @@ function applyFilters() {
         (!state.sources.size || state.sources.has(r.source)) &&
         (!state.type || r.type === state.type) &&
         (!state.status || r.status === state.status) &&
+        (!state.dims || (state.dims === "checked" ? r.dims != null : r.dims === state.dims)) &&
         (state.shape == null || r.shape === state.shape) &&
         (state.field == null || r.field === state.field) &&
         terms.every(t => r.hay.includes(t)))
@@ -69,6 +70,7 @@ function writeUrl(hash = location.hash) {
     if (state.q) p.set("q", state.q)
     if (state.type) p.set("type", state.type)
     if (state.status) p.set("status", state.status)
+    if (state.dims) p.set("dims", state.dims)
     if (state.sources.size) p.set("src", [...state.sources].join(","))
     if (state.shape != null) p.set("shape", cat.shapes[state.shape].skeleton)
     if (state.field != null) p.set("field", state.field)
@@ -81,6 +83,7 @@ function readUrl() {
     state.q = p.get("q") || ""
     state.type = p.get("type") || ""
     state.status = p.get("status") || ""
+    state.dims = p.get("dims") || ""
     state.sources = new Set((p.get("src") || "").split(",").filter(s => cat.sources.includes(s)))
     const sk = p.get("shape"), i = sk ? cat.shapes.findIndex(s => s.skeleton === sk) : -1
     state.shape = i >= 0 ? i : null
@@ -88,6 +91,7 @@ function readUrl() {
     $("q").value = state.q
     $("type").value = state.type
     $("status").value = state.status
+    $("dims").value = state.dims
 }
 
 function update({ keepView = false } = {}) {
@@ -226,7 +230,7 @@ function traceHTML(r, rec) {
 
     // 6. What its symbols stand for
     const meanings = rec.meanings.length
-        ? `<ul class="legend">${rec.meanings.map(m => `<li><span class="legend-sym" data-sym="${escapeHtml(m.sym)}"></span><span class="legend-name">${m.uri ? link(m.uri, m.label) : escapeHtml(m.label)}</span></li>`).join("")}</ul>`
+        ? `<ul class="legend">${rec.meanings.map(m => `<li><span class="legend-sym" data-sym="${escapeHtml(m.sym)}"></span><span class="legend-name">${m.uri ? link(m.uri, m.label) : escapeHtml(m.label)}</span>${m.dimension ? `<span class="dim" title="ISQ dimension, as ${escapeHtml(m.dimensionFrom || "the source")} records it">${escapeHtml(m.dimension)}</span>` : ""}</li>`).join("")}</ul>`
         : `<p class="legend-none">The source records no symbol meanings for this formula.</p>`
 
     // 7. What it connects to
@@ -253,8 +257,21 @@ function traceHTML(r, rec) {
         ${stage("Parse", parse)}
         ${stage("Canonical shape", shape)}
         ${stage("Symbol meanings", meanings)}
+        ${stage("Dimensions", dimensions(rec))}
         ${stage("Connections", links.join(""))}
     </ol>`
+}
+
+// Whether the sides of the formula agree in dimension, from its symbols' quantities.
+function dimensions(rec) {
+    const d = rec.dimensions
+    if (d?.consistent) return `<p>The sides agree: <span class="dim">${d.sides.map(escapeHtml).join("</span> = <span class=\"dim\">")}</span></p>`
+    if (d) return `<p><span class="err-text">The sides disagree</span>${d.reason ? ` (${escapeHtml(d.reason)})` : ""}:
+        <span class="dim">${d.sides.map(escapeHtml).join("</span> vs <span class=\"dim\">")}</span></p>
+        <p class="muted small">A symbol may stand for a different quantity than the source records, or the formula is
+        written for another system of units than its quantities' ISQ dimensions assume.</p>`
+    return `<p class="muted">Not checked: ${rec.status !== "ok" ? "the formula did not parse cleanly" : !rec.meanings.length ? "no symbol meanings are recorded"
+        : "it is not a relation, or not every symbol has a quantity with a recorded ISQ dimension"}.</p>`
 }
 
 function hydrate(el, rec) {
@@ -292,8 +309,8 @@ function openFromHash() {
     if (!key) return
     let i = shown.findIndex(r => `${r.source}/${r.id}` === key)
     if (i < 0) { // not under the current filters: clear them
-        Object.assign(state, { q: "", type: "", status: "", sources: new Set(), shape: null, field: null })
-        $("q").value = $("type").value = $("status").value = ""
+        Object.assign(state, { q: "", type: "", status: "", dims: "", sources: new Set(), shape: null, field: null })
+        $("q").value = $("type").value = $("status").value = $("dims").value = ""
         applyFilters(); renderSources(); renderChips()
         i = shown.findIndex(r => `${r.source}/${r.id}` === key)
         if (i < 0) return
@@ -317,12 +334,16 @@ async function init() {
     $("type").insertAdjacentHTML("beforeend", Object.entries(freq).sort((a, b) => b[1] - a[1])
         .map(([t, n]) => `<option value="${escapeHtml(t)}">${escapeHtml(t)} (${n.toLocaleString("en")})</option>`).join(""))
     $("status").insertAdjacentHTML("beforeend", cat.statuses.map(s => `<option value="${s}">${s}</option>`).join(""))
+    const dimCount = v => rows.filter(r => v === "checked" ? r.dims != null : r.dims === v).length.toLocaleString("en")
+    $("dims").insertAdjacentHTML("beforeend", ["checked", ...(cat.dimensions || [])].map(v =>
+        `<option value="${v}">${v} (${dimCount(v)})</option>`).join(""))
     readUrl()
 
     let timer
     $("q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => { state.q = $("q").value; update() }, 150) })
     $("type").addEventListener("change", () => { state.type = $("type").value; update() })
     $("status").addEventListener("change", () => { state.status = $("status").value; update() })
+    $("dims").addEventListener("change", () => { state.dims = $("dims").value; update() })
     $("sources").addEventListener("click", e => {
         const b = e.target.closest("[data-src]")
         if (!b) return

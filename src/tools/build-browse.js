@@ -4,11 +4,12 @@
 // (the input as the source gave it, the LaTeX, MathJSON, canonical shape, symbol
 // meanings) sits in pages of PAGE records per source, fetched only when a formula
 // is opened or exported.
-//   data/<source>/normalised.jsonl + data/analogies.json
+//   data/<source>/normalised.jsonl + data/analogies.json + data/wikidata/dimensions.json
 //     → data/browse/catalogue.json + data/browse/<source>/<n>.json
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "fs"
 import { SOURCES, dataPath, webUrl } from "../core/sources.js"
 import { render } from "../core/motifs-lib.js"
+import { checkDimensions, formatDimension, parseDimension } from "../core/dimensions.js"
 
 const PAGE = 200
 const OUT = dataPath("browse")
@@ -26,6 +27,10 @@ const SOURCE_INFO = {
 // A table of distinct values, so catalogue rows carry small integers instead of strings.
 const table = () => { const index = new Map(), values = []; return { values, id: v => v == null ? -1 : index.get(v) ?? (index.set(v, values.length), values.push(v), values.length - 1) } }
 const types = table(), statuses = table(), fields = table(), inputs = table()
+const DIMENSION_CHECKS = ["consistent", "inconsistent"]
+const dimFile = dataPath("wikidata", "dimensions.json")
+const dimensions = existsSync(dimFile) ? JSON.parse(readFileSync(dimFile, "utf8")) : {}
+const dimText = qk => { const d = dimensions[qk] && parseDimension(dimensions[qk].tex); return d ? formatDimension(d) : null }
 
 const leafNames = (n, out = new Set()) => {
     if (!n) return out
@@ -66,10 +71,13 @@ for (const [s, source] of SOURCES.entries()) {
             // Rows split from one displayed formula share its label: number them.
             const row = /#(\d+)$/.exec(r.id)
             const label = (r.label || r.id) + (row && repeats.get(r.label) > 1 ? ` · row ${+row[1] + 1}` : "")
-            rows.push([r.id, s, label, types.id(r.type), statuses.id(r.status), fields.id(field), r.skeleton || null, n, inputs.id(r.input)])
+            const dims = checkDimensions(r, dimensions)
+            rows.push([r.id, s, label, types.id(r.type), statuses.id(r.status), fields.id(field), r.skeleton || null, n, inputs.id(r.input),
+                dims ? DIMENSION_CHECKS.indexOf(dims.consistent ? "consistent" : "inconsistent") : -1])
             const names = leafNames(r.canonical)
             const meanings = Object.entries(r.quantities || {}).filter(([sym]) => names.has(sym))
-                .map(([sym, q]) => ({ sym, label: q.of ? `${q.label} (${q.of})` : q.label, uri: q.qk || null }))
+                .map(([sym, q]) => ({ sym, label: q.of ? `${q.label} (${q.of})` : q.label, uri: q.qk || null,
+                    dimension: dimText(q.qk), dimensionFrom: dimensions[q.qk]?.from || null }))
             return {
                 id: r.id, label: r.label, url: webUrl(r), sourceItem: r.sourceItem || null,
                 input: r.input || null, original: r.original ?? null, latex: r.latex ?? null,
@@ -77,7 +85,7 @@ for (const [s, source] of SOURCES.entries()) {
                 skeleton: r.skeleton || null, shape: r.skeleton ? render(r.skeleton) : null,
                 field, domain: r.domain || null, model: r.model || null, role: r.role || null,
                 category: r.category || null, license: r.license || null, sameAs: r.sameAs || null,
-                meanings, analogies: inAnalogy.get(`${source}/${r.id}`) || [],
+                meanings, dimensions: dims, analogies: inAnalogy.get(`${source}/${r.id}`) || [],
             }
         })
         writeFileSync(dataPath("browse", source, `${p}.json`), JSON.stringify(page))
@@ -95,9 +103,9 @@ for (const row of rows) row[6] = row[6] && skeletons.get(row[6]) >= 2 ? shapes.i
 
 writeFileSync(dataPath("browse", "catalogue.json"), JSON.stringify({
     pageSize: PAGE,
-    columns: ["id", "source", "label", "type", "status", "field", "shape", "n", "input"],
+    columns: ["id", "source", "label", "type", "status", "field", "shape", "n", "input", "dimensions"],
     sources: SOURCES.filter(s => perSource[s]), sourceInfo: perSource,
-    types: types.values, statuses: statuses.values, fields: fields.values, inputs: inputs.values,
+    types: types.values, statuses: statuses.values, fields: fields.values, inputs: inputs.values, dimensions: DIMENSION_CHECKS,
     shapes: shapes.values.map(sk => ({ skeleton: sk, text: render(sk), count: skeletons.get(sk) })),
     rows: rows.map(r => [r[0], SOURCES.filter(s => perSource[s]).indexOf(SOURCES[r[1]]), ...r.slice(2)]),
 }))

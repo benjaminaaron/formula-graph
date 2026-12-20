@@ -74,6 +74,7 @@ npm run fetch:wikidata       # → data/wikidata/source.ttl
 npm run fetch:wikidata-tex   # → data/wikidata/tex.json          (original TeX, fallback when MathML fails)
 npm run fetch:wikidata-quantities  # → data/wikidata/quantities.json  (symbol → item it represents)
 npm run fetch:domains        # → data/wikidata/domains.json      (formula → Wikipedia domain + topics)
+npm run fetch:dimensions     # → data/wikidata/dimensions.json   (ISQ dimensions of the symbols' quantities)
 npm run fetch:wikipedia      # → data/wikipedia/source.json      (displayed formulas of those articles)
 npm run fetch:arqmath        # → data/arqmath/formulas.tsv       (a sample of Math Stack Exchange formulas)
 npm run fetch:arxiv          # → data/arxiv/source.json          (equations of openly licensed papers)
@@ -117,7 +118,9 @@ npm run match       # whole-formula structural twins across the sources
    quantity kinds, Wikidata's "symbol represents", BioModels' SBO terms — a species is its
    concentration, a compartment its volume); MathModDB formulas carry their research problem, Wikidata
    and Wikipedia formulas the topic and categories of their English Wikipedia article, arXiv equations
-   their paper's category.
+   their paper's category. Where every symbol's quantity has an ISQ dimension on record (the MaRDI
+   portal's `P1212`, or Wikidata's `P4020`), the equation is checked dimensionally: sides that disagree
+   point at a symbol assigned the wrong quantity, or at a formula written for another system of units.
 5. **Graph.** Everything is emitted as RDF aligned to the MathModDB ontology, subtree shapes that recur
    across different laws become `fg:Motif` nodes, and the same law in two sources is linked with
    `owl:sameAs`. The graph is written in batches, so a source of tens of thousands of formulas never sits

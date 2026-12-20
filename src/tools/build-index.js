@@ -4,7 +4,8 @@
 //   formula   one row per formula (source, label, law family, link, type, LaTeX…)
 //   subtree   one row per operator node: its path in the tree, its operator, and
 //             the motif it forms (the subtree's local skeleton, as in motifs.ttl)
-//   symbol    what each variable of a formula stands for, where a source says so
+//   symbol    what each variable of a formula stands for, where a source says so,
+//             and that quantity's ISQ dimension where the sources record one
 //   motif     each distinct subtree shape with ≥2 operators, readable form included
 //   overlaps  (view) per motif: formulas, law families and sources it occurs in
 //   meta      how and from what the index was built
@@ -15,6 +16,7 @@ import { existsSync, readFileSync, rmSync } from "fs"
 import { execSync } from "child_process"
 import { family, localize, render, stableId } from "../core/motifs-lib.js"
 import { SOURCES, dataPath, loadRecords, webUrl } from "../core/sources.js"
+import { checkDimensions, formatDimension, parseDimension } from "../core/dimensions.js"
 
 const OUT = dataPath("index.sqlite")
 if (existsSync(OUT)) rmSync(OUT)
@@ -27,19 +29,23 @@ CREATE TABLE formula(
   source TEXT, label TEXT, family TEXT, url TEXT,
   status TEXT, type TEXT, input TEXT, latex TEXT,
   skeleton TEXT, motif TEXT,   -- the whole formula's shape (motif id, if ≥2 operators)
-  ops INTEGER, vars INTEGER, field TEXT, domain TEXT, same_as TEXT);
+  ops INTEGER, vars INTEGER, field TEXT, domain TEXT, same_as TEXT,
+  dimensions TEXT);            -- consistent | inconsistent | NULL (not checkable)
 CREATE TABLE subtree(
   formula TEXT REFERENCES formula(id),
   path TEXT,                   -- child indices from the root, "" for the root, e.g. "1.0"
   depth INTEGER, op TEXT, ops INTEGER, motif TEXT,
   PRIMARY KEY(formula, path));
-CREATE TABLE symbol(formula TEXT REFERENCES formula(id), name TEXT, meaning TEXT, uri TEXT, PRIMARY KEY(formula, name));
+CREATE TABLE symbol(formula TEXT REFERENCES formula(id), name TEXT, meaning TEXT, uri TEXT, dimension TEXT, PRIMARY KEY(formula, name));
 CREATE TABLE motif(id TEXT PRIMARY KEY, key TEXT, label TEXT, ops INTEGER);
 `)
 
-const insFormula = db.prepare("INSERT INTO formula VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
+const insFormula = db.prepare("INSERT INTO formula VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
 const insSubtree = db.prepare("INSERT INTO subtree VALUES (?,?,?,?,?,?)")
-const insSymbol = db.prepare("INSERT OR IGNORE INTO symbol VALUES (?,?,?,?)")
+const insSymbol = db.prepare("INSERT OR IGNORE INTO symbol VALUES (?,?,?,?,?)")
+const dimFile = dataPath("wikidata", "dimensions.json")
+const dimensions = existsSync(dimFile) ? JSON.parse(readFileSync(dimFile, "utf8")) : {}
+const dimText = qk => { const d = dimensions[qk] && parseDimension(dimensions[qk].tex); return d ? formatDimension(d) : null }
 const insMotif = db.prepare("INSERT OR IGNORE INTO motif VALUES (?,?,?,?)")
 const motifs = new Set()
 const motifOf = node => {
@@ -65,10 +71,11 @@ for (const r of recs) {
     if (parsed) walk(r.canonical, "", 0)
     insFormula.run(id, r.source, r.label ?? null, r.label ? family(r.label) : null, webUrl(r),
         r.status, r.type ?? null, r.input ?? null, r.latex ?? null, r.skeleton ?? null, parsed ? rows[0]?.[5] ?? null : null,
-        parsed ? rows.length : null, r.varCount ?? null, r.field ?? null, r.domain?.primary ?? null, r.sameAs ?? null)
+        parsed ? rows.length : null, r.varCount ?? null, r.field ?? null, r.domain?.primary ?? null, r.sameAs ?? null,
+        (d => d ? (d.consistent ? "consistent" : "inconsistent") : null)(checkDimensions(r, dimensions)))
     for (const row of rows) insSubtree.run(...row)
     subtrees += rows.length
-    for (const [name, q] of Object.entries(r.quantities || {})) insSymbol.run(id, name, q.label ?? null, q.qk ?? null)
+    for (const [name, q] of Object.entries(r.quantities || {})) insSymbol.run(id, name, q.label ?? null, q.qk ?? null, dimText(q.qk))
 }
 db.exec("COMMIT")
 

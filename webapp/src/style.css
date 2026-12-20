@@ -500,3 +500,5 @@ svg.tree { max-width: 100%; height: auto; }
 }
 .pager button:disabled { color: var(--muted); cursor: default; opacity: 0.5; }
 .stage .fx { white-space: normal; word-break: break-word; display: inline-block; }
+.dim { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+.legend .dim { margin-left: 0.15rem; }

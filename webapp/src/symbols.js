@@ -23,7 +23,10 @@ const cleanName = s => String(s).replace(/^'+|'+$/g, "").replace(/<space>/g, "")
 const splitSym = name => { const [head, ...rest] = cleanName(name).split("_"); return [head, rest.join("_")] }
 
 // name → LaTeX (e.g. "epsilon_0" → "\epsilon_{0}") for KaTeX-rendered legend symbols.
+// Constants keep their canonical names (Pi is π, not a capital Π).
+const CONSTANT_LATEX = { Pi: "\\pi", ExponentialE: "e", ImaginaryUnit: "i" }
 export function symLatex(name) {
+    if (CONSTANT_LATEX[name]) return CONSTANT_LATEX[name]
     const [head, sub] = splitSym(name)
     const h = GREEK[head] ? "\\" + head : (GREEK[head.toLowerCase()] ? "\\" + head.toLowerCase() : head)
     return sub ? `${h}_{${sub}}` : h

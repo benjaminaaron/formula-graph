@@ -37,3 +37,12 @@ WHERE m.label = 'a = b / c' GROUP BY f.id LIMIT 20;
 -- The same law in two sources (identity links, not structural likeness).
 SELECT a.source, a.label, b.source AS twin_source, b.label AS twin
 FROM formula a JOIN formula b ON b.id = a.same_as LIMIT 20;
+
+-- Equations whose sides disagree in dimension, with each symbol's quantity and dimension.
+SELECT f.source, f.label, f.latex, GROUP_CONCAT(y.name || ': ' || y.meaning || ' [' || y.dimension || ']', '; ') AS symbols
+FROM formula f JOIN symbol y ON y.formula = f.id
+WHERE f.dimensions = 'inconsistent' GROUP BY f.id;
+
+-- How many formulas each source lets us check dimensionally.
+SELECT source, dimensions, COUNT(*) AS formulas FROM formula
+WHERE dimensions IS NOT NULL GROUP BY source, dimensions;

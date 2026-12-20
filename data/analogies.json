@@ -2763,7 +2763,7 @@
   "entryCount": 17,
   "quantityDiversity": 26,
   "avgCoverage": 25,
-  "totalEquations": 632,
+  "totalEquations": 635,
   "fieldCount": 19,
   "fields": [
    "spreading of infectious diseases",
@@ -17167,7 +17167,7 @@
   "entryCount": 5,
   "quantityDiversity": 8,
   "avgCoverage": 34,
-  "totalEquations": 333,
+  "totalEquations": 334,
   "fieldCount": 6,
   "fields": [
    "polar coordinate system",
@@ -27017,7 +27017,7 @@
   "entryCount": 5,
   "quantityDiversity": 5,
   "avgCoverage": 21,
-  "totalEquations": 464,
+  "totalEquations": 465,
   "fieldCount": 16,
   "fields": [
    "balanced truncation (linear)",
@@ -35120,7 +35120,7 @@
     "id": "Exponential_integral~26",
     "field": null,
     "url": "https://en.wikipedia.org/w/index.php?title=Exponential_integral&oldid=1392296423",
-    "latex": "E_{1} \\left(x\\right) = \\begin{cases} - \\ln  x + \\text{a}^{\\mathsf{T}} \\text{x}_{5} , & x \\leq 1 \\\\ \\frac{e^{- x}}{x} \\frac{\\text{b}^{\\mathsf{T}} \\text{x}_{3}}{\\text{c}^{\\mathsf{T}} \\text{x}_{3}} , & x \\geq 1 \\end{cases}",
+    "latex": "E_{1} \\left(x\\right) = \\begin{cases} - \\ln  x + \\mathbf{a}^{\\mathsf{T}} \\mathbf{x}_{5} , & x \\leq 1 \\\\ \\frac{e^{- x}}{x} \\frac{\\mathbf{b}^{\\mathsf{T}} \\mathbf{x}_{3}}{\\mathbf{c}^{\\mathsf{T}} \\mathbf{x}_{3}} , & x \\geq 1 \\end{cases}",
     "signature": null,
     "variables": [],
     "domain": {

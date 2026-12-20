@@ -63,6 +63,14 @@
     "bytes": 24754,
     "sha256": "10a1d45ad66d5a14737490f47bc7ed35f186ee603c69a2eef2a153cae0bd5907"
   },
+  "data/wikidata/disciplines.json": {
+    "fetchedAt": "2026-12-20T11:55:51.459Z",
+    "source": "https://en.wikipedia.org/w/api.php + https://www.wikidata.org/w/api.php + https://portal.mardi4nfdi.de/w/api.php + https://query.wikidata.org/sparql",
+    "query": "Field labels from mathmoddb/fields.json, wikidata/domains.json (sidebar), arxiv/source.json and BioModels' \"Systems biology\" → Wikidata item (portal P12, or English Wikipedia article by title with redirects, or arXiv archive name) → best-rank P1036 (DDC) of the item, else of the nearest items up P2579, else P279/P361 (≤2 steps) → division = first two digits; division names:\nSELECT ?ddc ?item ?itemLabel ?links WHERE {\nVALUES ?ddc { \"000\" \"020\" \"110\" \"160\" \"170\" \"200\" \"300\" \"320\" \"330\" \"350\" \"490\" \"500\" \"510\" \"520\" \"530\" \"540\" \"550\" \"570\" \"610\" \"620\" \"630\" \"890\" \"930\" }\n?item wdt:P1036 ?ddc ; wikibase:sitelinks ?links .\nSERVICE wikibase:label { bd:serviceParam wikibase:language \"en\". }\n}",
+    "count": "DDC divisions for 58/61 field labels, 23 divisions",
+    "bytes": 13357,
+    "sha256": "f2768079d10371fba5a0b30697ef8dcf9ecd5ec26108e10dbd2cbcbc91fea04b"
+  },
   "data/wikidata/domains.json": {
     "bytes": 129948,
     "count": "615 formulas with an English Wikipedia article",

@@ -13,6 +13,7 @@
     "fetch:domains": "node src/wikidata/fetch-domains.js",
     "fetch:wikipedia": "node src/wikipedia/fetch.js",
     "fetch:dimensions": "node src/wikidata/fetch-dimensions.js",
+    "fetch:disciplines": "node src/wikidata/fetch-disciplines.js",
     "fetch:arqmath": "node src/arqmath/fetch.js",
     "fetch:arxiv": "node src/arxiv/fetch.js",
     "fetch:biomodels": "node src/biomodels/fetch.js",

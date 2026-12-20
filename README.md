@@ -82,6 +82,7 @@ npm run fetch:arqmath        # → data/arqmath/formulas.tsv       (a sample of 
 npm run fetch:arxiv          # → data/arxiv/source.json          (equations of openly licensed papers)
 npm run fetch:biomodels      # → data/biomodels/source.json.gz   (curated SBML models; ~1 h, cached)
 npm run fetch:sbo            # → data/biomodels/sbo.json         (Systems Biology Ontology term names)
+npm run fetch:disciplines    # → data/wikidata/disciplines.json  (field → Dewey Decimal division, via Wikidata)
 ```
 
 The sources are live and change underneath us, so every fetch records where its file came from — the

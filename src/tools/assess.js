@@ -7,7 +7,8 @@
 //   npm run assess                       coverage of the current findings, per model
 //   npm run assess -- prepare [--all] [--batches N] [--out DIR]
 //       → DIR/batch-<k>.json (default .assess/): the brief (assess-prompt.md) and
-//         the findings to read, those no model has read yet (--all: every one)
+//         the findings to read: those no model has read yet, or read for an
+//         earlier pair (--all: every one)
 //   npm run assess -- check FILE…        what collect would reject, nothing stored
 //   npm run assess -- collect --model ID [--via TEXT] [--fresh] FILE…
 //       FILE: a model's answer, { <finding id>: { kind, confidence, interest,
@@ -113,9 +114,11 @@ function status() {
 function prepare(args) {
     const all = args.includes("--all"), n = +(args[args.indexOf("--batches") + 1] || 0) || 6
     const out = resolve(ROOT, args.includes("--out") ? args[args.indexOf("--out") + 1] : ".assess")
-    const read = new Set(runs().flatMap(r => Object.keys(r.assessments)))
-    const todo = findings().filter(f => all || !read.has(f.id)).sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9) || (a.spreadRank ?? 1e9) - (b.spreadRank ?? 1e9))
-    if (!todo.length) return console.log("Every current finding has a reading (--all to read them all again).")
+    // read: the pair each finding's readings were written for; a reading for an earlier pair is due again
+    const read = new Map()
+    for (const r of runs()) for (const [id, a] of Object.entries(r.assessments)) if (!(read.get(id)?.written > a.written)) read.set(id, a)
+    const todo = findings().filter(f => all || !read.has(f.id) || read.get(f.id).pair.join() !== f.pair.join()).sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9) || (a.spreadRank ?? 1e9) - (b.spreadRank ?? 1e9))
+    if (!todo.length) return console.log("Every current finding has a reading for its pair (--all to read them all again).")
     mkdirSync(out, { recursive: true })
     const size = Math.ceil(todo.length / n), brief = readFileSync(PROMPT, "utf8")
     for (let k = 0; k * size < todo.length; k++) {

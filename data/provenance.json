@@ -1,1 +1,106 @@
-{"data/arqmath/formulas.tsv":{"bytes":406223,"count":"5000 formulas from 604 threads","fetchedAt":"2026-12-20T00:17:57.877Z","query":"HTTP range bytes=0-1048575; member latex_representation_v3/55.tsv; first 5000 visually distinct question/answer formulas stating a relation, in archive order","sha256":"5a373646bea59e29f17e2675dbe6bcfa43315bd166129b04f73a3afa4aca5c25","source":"https://www.cs.rit.edu/~dprl/ARQMath-backup/Formulas/latex_representation_v3.zip"},"data/arxiv/source.json":{"bytes":1480326,"count":"5318 displayed equations from 106 papers","fetchedAt":"2026-12-20T00:29:21.811Z","query":"OAI ListRecords datestamp 2025-04-01..2025-06-30, sets physics:physics:class-ph, physics:physics:flu-dyn, physics:cond-mat:stat-mech, physics:physics:chem-ph, q-bio:q-bio:PE, q-bio:q-bio:MN, eess:eess:SY, econ:econ:TH, q-fin:q-fin:MF; primary category; CC BY / BY-SA / CC0; first 12 per category by id with an HTML version; display equations (alttext)","sha256":"f824056ac7397029a708687686631bca7f8752527bb7cc24a6f4e232aa3a759f","source":"https://arxiv.org (OAI-PMH + HTML)"},"data/biomodels/sbo.json":{"bytes":38780,"count":"695 SBO terms","fetchedAt":"2026-12-19T23:38:20.190Z","query":"OBO [Term] stanzas: id → name","sha256":"9865fa76487af8bb716b38cc4e1404e44ae91dd41f7e01069136c632ba50ab13","source":"https://raw.githubusercontent.com/EBI-BioModels/SBO/master/SBO_OBO.obo"},"data/biomodels/source.json.gz":{"bytes":2735076,"count":"40201 formulas from 1075 curated models (21 failed)","fetchedAt":"2026-12-20T00:37:07.394Z","query":"search: curationstatus:\"Manually curated\" (sorted by id) → /model/files/<id> → /model/download/<id>?filename=<main SBML file>;\nkept: kineticLaw, assignmentRule, rateRule, algebraicRule math; functionDefinitions; compartment/species/parameter/reaction names, sboTerm, bqbiol:is","sha256":"580ea3ab743c5eefd397095c1e57663fefaa8e6ec9903e2d0897df4dcc236109","source":"https://www.biomodels.org"},"data/mathmoddb/fields.json":{"bytes":141370,"count":"685 formulas with a domain","fetchedAt":"2026-12-19T23:41:05.036Z","query":"PREFIX wd: <https://portal.mardi4nfdi.de/entity/>\nPREFIX wdt: <https://portal.mardi4nfdi.de/prop/direct/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?f ?model ?modelLabel ?problem ?problemLabel WHERE {\n?f wdt:P1495 wd:Q6534265 ; wdt:P989 [] .\n?model wdt:P1560 ?f ; rdfs:label ?modelLabel . FILTER(LANG(?modelLabel) = \"en\")\nOPTIONAL { ?problem wdt:P1513 ?model ; rdfs:label ?problemLabel . FILTER(LANG(?problemLabel) = \"en\") }\n}","sha256":"7f9edf1a1befe8799cee744e963128c8f7e4dbfd33157063c4054f00349254cd","source":"https://query.portal.mardi4nfdi.de/sparql"},"data/mathmoddb/quantities.json":{"bytes":371156,"count":"3438 symbol links in 838 formulas (495 symbols unparsed)","fetchedAt":"2026-12-19T23:41:07.483Z","query":"PREFIX wd: <https://portal.mardi4nfdi.de/entity/>\nPREFIX wdt: <https://portal.mardi4nfdi.de/prop/direct/>\nPREFIX p: <https://portal.mardi4nfdi.de/prop/>\nPREFIX ps: <https://portal.mardi4nfdi.de/prop/statement/>\nPREFIX pq: <https://portal.mardi4nfdi.de/prop/qualifier/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?f ?sym ?qk ?qkLabel WHERE {\n?f wdt:P1495 wd:Q6534265 ; p:P983 ?st .\n?st ps:P983 ?sym ; pq:P984 ?qk .\n?qk rdfs:label ?qkLabel . FILTER(LANG(?qkLabel) = \"en\")\n}","sha256":"d07f6b00b5c89bd29e24f29202a2f6e6280d900292cb22b0c76405716b4f881d","source":"https://query.portal.mardi4nfdi.de/sparql"},"data/mathmoddb/source.ttl":{"bytes":3451443,"count":"26504 triples","fetchedAt":"2026-12-19T23:32:43.827Z","query":"PREFIX wdt: <https://portal.mardi4nfdi.de/prop/direct/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX schema: <http://schema.org/>\nCONSTRUCT {\n?s ?p ?o .\n?s rdfs:label ?label .\n?s schema:description ?desc .\n} WHERE {\n?s wdt:P1495 <https://portal.mardi4nfdi.de/entity/Q6534265> . # community = MathModDB\n{ ?s ?p ?o . FILTER(STRSTARTS(STR(?p), \"https://portal.mardi4nfdi.de/prop/direct/\")) }\nUNION { ?s rdfs:label ?label .        FILTER(LANG(?label) = \"en\") }\nUNION { ?s schema:description ?desc . FILTER(LANG(?desc)  = \"en\") }\n}","sha256":"73ff4f652c186e6d98b6c8688a8cc906d274223112bbdd8ec980b8f397517e57","source":"https://query.portal.mardi4nfdi.de/sparql"},"data/wikidata/domains.json":{"bytes":129948,"count":"615 formulas with an English Wikipedia article","fetchedAt":"2026-12-19T23:47:36.208Z","query":"wikidata: action=wbgetentities props=sitelinks sitefilter=enwiki (QIDs from source.ttl)\nenwiki: action=query prop=categories clshow=!hidden redirects=1\nenwiki: action=parse prop=text section=0 redirects=1 (topic sidebar title)","sha256":"e73c09d196720641857d41cb6984f6fc1b134e1bd3af416448942739a13a428f","source":"https://www.wikidata.org/w/api.php + https://en.wikipedia.org/w/api.php"},"data/wikidata/quantities.json":{"bytes":67346,"count":"792 symbol links in 278 formulas (268 symbols unparsed)","fetchedAt":"2026-12-19T23:42:31.137Z","query":"PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX p: <http://www.wikidata.org/prop/>\nPREFIX ps: <http://www.wikidata.org/prop/statement/>\nPREFIX pq: <http://www.wikidata.org/prop/qualifier/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?item ?sym ?qk ?qkLabel WHERE {\nVALUES ?type { wd:Q214070 wd:Q408891 wd:Q11345 wd:Q65943 wd:Q173227 wd:Q186509 wd:Q107715 wd:Q867707 wd:Q28113351 }\n?item wdt:P2534 [] ; wdt:P31 ?type .\n?item p:P7235 ?st .\n?st ps:P7235 ?sym ; pq:P9758 ?qk .\n?qk rdfs:label ?qkLabel . FILTER(LANG(?qkLabel) = \"en\")\n}","sha256":"92291641c65d8718892c52c904e1d967ccf2b853e4427a2c840596c6c87cdd9b","source":"https://query.wikidata.org/sparql"},"data/wikidata/source.ttl":{"bytes":871364,"count":"1429 triples","fetchedAt":"2026-12-19T23:32:54.026Z","query":"PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nCONSTRUCT {\n?item wdt:P2534 ?formula .\n?item rdfs:label ?label .\n} WHERE {\nVALUES ?type { wd:Q214070 wd:Q408891 wd:Q11345 wd:Q65943 wd:Q173227 wd:Q186509 wd:Q107715 wd:Q867707 wd:Q28113351 }\n?item wdt:P2534 ?formula ;\nwdt:P31 ?type ;\nrdfs:label ?label . FILTER(LANG(?label) = \"en\")\n}","sha256":"a7d6befa30d7d06685a093d38a3120853c1ce362958f3b0db155ef074b8bfdce","source":"https://query.wikidata.org/sparql"},"data/wikidata/tex.json":{"bytes":65779,"count":"739 TeX formulas for 672 items","fetchedAt":"2026-12-19T23:33:10.369Z","query":"action=wbgetentities props=claims (QIDs from source.ttl); best-rank P2534 mainsnak values","sha256":"6909b5f2e0c9a00351aa4efba1cf006a86084d02110056d7efc659450d000d5a","source":"https://www.wikidata.org/w/api.php"},"data/wikipedia/source.json":{"bytes":1917571,"count":"11449 displayed formulas from 593 articles","fetchedAt":"2026-12-20T00:01:29.544Z","query":"Parsoid HTML of the English Wikipedia articles in data/wikidata/domains.json; display=block or indented <math>, TeX from data-mw","sha256":"7ed7c06bc309066f827d95f035416ecaecc2688b228b41ae4fbf0ef66c2ca86b","source":"https://en.wikipedia.org/api/rest_v1/page/html/"}}
+{
+  "data/arqmath/formulas.tsv": {
+    "bytes": 406223,
+    "count": "5000 formulas from 604 threads",
+    "fetchedAt": "2026-12-20T00:17:57.877Z",
+    "query": "HTTP range bytes=0-1048575; member latex_representation_v3/55.tsv; first 5000 visually distinct question/answer formulas stating a relation, in archive order",
+    "sha256": "5a373646bea59e29f17e2675dbe6bcfa43315bd166129b04f73a3afa4aca5c25",
+    "source": "https://www.cs.rit.edu/~dprl/ARQMath-backup/Formulas/latex_representation_v3.zip"
+  },
+  "data/arxiv/source.json": {
+    "bytes": 1480326,
+    "count": "5318 displayed equations from 106 papers",
+    "fetchedAt": "2026-12-20T00:29:21.811Z",
+    "query": "OAI ListRecords datestamp 2025-04-01..2025-06-30, sets physics:physics:class-ph, physics:physics:flu-dyn, physics:cond-mat:stat-mech, physics:physics:chem-ph, q-bio:q-bio:PE, q-bio:q-bio:MN, eess:eess:SY, econ:econ:TH, q-fin:q-fin:MF; primary category; CC BY / BY-SA / CC0; first 12 per category by id with an HTML version; display equations (alttext)",
+    "sha256": "f824056ac7397029a708687686631bca7f8752527bb7cc24a6f4e232aa3a759f",
+    "source": "https://arxiv.org (OAI-PMH + HTML)"
+  },
+  "data/biomodels/sbo.json": {
+    "bytes": 38780,
+    "count": "695 SBO terms",
+    "fetchedAt": "2026-12-19T23:38:20.190Z",
+    "query": "OBO [Term] stanzas: id → name",
+    "sha256": "9865fa76487af8bb716b38cc4e1404e44ae91dd41f7e01069136c632ba50ab13",
+    "source": "https://raw.githubusercontent.com/EBI-BioModels/SBO/master/SBO_OBO.obo"
+  },
+  "data/biomodels/source.json.gz": {
+    "bytes": 2735076,
+    "count": "40201 formulas from 1075 curated models (21 failed)",
+    "fetchedAt": "2026-12-20T00:37:07.394Z",
+    "query": "search: curationstatus:\"Manually curated\" (sorted by id) → /model/files/<id> → /model/download/<id>?filename=<main SBML file>;\nkept: kineticLaw, assignmentRule, rateRule, algebraicRule math; functionDefinitions; compartment/species/parameter/reaction names, sboTerm, bqbiol:is",
+    "sha256": "580ea3ab743c5eefd397095c1e57663fefaa8e6ec9903e2d0897df4dcc236109",
+    "source": "https://www.biomodels.org"
+  },
+  "data/mathmoddb/fields.json": {
+    "bytes": 141370,
+    "count": "685 formulas with a domain",
+    "fetchedAt": "2026-12-19T23:41:05.036Z",
+    "query": "PREFIX wd: <https://portal.mardi4nfdi.de/entity/>\nPREFIX wdt: <https://portal.mardi4nfdi.de/prop/direct/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?f ?model ?modelLabel ?problem ?problemLabel WHERE {\n?f wdt:P1495 wd:Q6534265 ; wdt:P989 [] .\n?model wdt:P1560 ?f ; rdfs:label ?modelLabel . FILTER(LANG(?modelLabel) = \"en\")\nOPTIONAL { ?problem wdt:P1513 ?model ; rdfs:label ?problemLabel . FILTER(LANG(?problemLabel) = \"en\") }\n}",
+    "sha256": "7f9edf1a1befe8799cee744e963128c8f7e4dbfd33157063c4054f00349254cd",
+    "source": "https://query.portal.mardi4nfdi.de/sparql"
+  },
+  "data/mathmoddb/quantities.json": {
+    "bytes": 371156,
+    "count": "3438 symbol links in 838 formulas (495 symbols unparsed)",
+    "fetchedAt": "2026-12-19T23:41:07.483Z",
+    "query": "PREFIX wd: <https://portal.mardi4nfdi.de/entity/>\nPREFIX wdt: <https://portal.mardi4nfdi.de/prop/direct/>\nPREFIX p: <https://portal.mardi4nfdi.de/prop/>\nPREFIX ps: <https://portal.mardi4nfdi.de/prop/statement/>\nPREFIX pq: <https://portal.mardi4nfdi.de/prop/qualifier/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?f ?sym ?qk ?qkLabel WHERE {\n?f wdt:P1495 wd:Q6534265 ; p:P983 ?st .\n?st ps:P983 ?sym ; pq:P984 ?qk .\n?qk rdfs:label ?qkLabel . FILTER(LANG(?qkLabel) = \"en\")\n}",
+    "sha256": "d07f6b00b5c89bd29e24f29202a2f6e6280d900292cb22b0c76405716b4f881d",
+    "source": "https://query.portal.mardi4nfdi.de/sparql"
+  },
+  "data/mathmoddb/source.ttl": {
+    "bytes": 3451443,
+    "count": "26504 triples",
+    "fetchedAt": "2026-12-19T23:32:43.827Z",
+    "query": "PREFIX wdt: <https://portal.mardi4nfdi.de/prop/direct/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nPREFIX schema: <http://schema.org/>\nCONSTRUCT {\n?s ?p ?o .\n?s rdfs:label ?label .\n?s schema:description ?desc .\n} WHERE {\n?s wdt:P1495 <https://portal.mardi4nfdi.de/entity/Q6534265> . # community = MathModDB\n{ ?s ?p ?o . FILTER(STRSTARTS(STR(?p), \"https://portal.mardi4nfdi.de/prop/direct/\")) }\nUNION { ?s rdfs:label ?label .        FILTER(LANG(?label) = \"en\") }\nUNION { ?s schema:description ?desc . FILTER(LANG(?desc)  = \"en\") }\n}",
+    "sha256": "73ff4f652c186e6d98b6c8688a8cc906d274223112bbdd8ec980b8f397517e57",
+    "source": "https://query.portal.mardi4nfdi.de/sparql"
+  },
+  "data/wikidata/dimensions.json": {
+    "fetchedAt": "2026-12-20T01:35:35.808Z",
+    "source": "https://portal.mardi4nfdi.de/w/api.php + https://www.wikidata.org/w/api.php",
+    "query": "action=wbgetentities props=claims: MathModDB quantity kinds (quantities.json) → best-rank P1212, else P12 → Wikidata P4020; Wikidata symbol items (quantities.json) → best-rank P4020",
+    "count": "ISQ dimensions for 81/698 MathModDB quantity kinds and 141/399 Wikidata items",
+    "bytes": 24754,
+    "sha256": "10a1d45ad66d5a14737490f47bc7ed35f186ee603c69a2eef2a153cae0bd5907"
+  },
+  "data/wikidata/domains.json": {
+    "bytes": 129948,
+    "count": "615 formulas with an English Wikipedia article",
+    "fetchedAt": "2026-12-19T23:47:36.208Z",
+    "query": "wikidata: action=wbgetentities props=sitelinks sitefilter=enwiki (QIDs from source.ttl)\nenwiki: action=query prop=categories clshow=!hidden redirects=1\nenwiki: action=parse prop=text section=0 redirects=1 (topic sidebar title)",
+    "sha256": "e73c09d196720641857d41cb6984f6fc1b134e1bd3af416448942739a13a428f",
+    "source": "https://www.wikidata.org/w/api.php + https://en.wikipedia.org/w/api.php"
+  },
+  "data/wikidata/quantities.json": {
+    "bytes": 67346,
+    "count": "792 symbol links in 278 formulas (268 symbols unparsed)",
+    "fetchedAt": "2026-12-19T23:42:31.137Z",
+    "query": "PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX p: <http://www.wikidata.org/prop/>\nPREFIX ps: <http://www.wikidata.org/prop/statement/>\nPREFIX pq: <http://www.wikidata.org/prop/qualifier/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT DISTINCT ?item ?sym ?qk ?qkLabel WHERE {\nVALUES ?type { wd:Q214070 wd:Q408891 wd:Q11345 wd:Q65943 wd:Q173227 wd:Q186509 wd:Q107715 wd:Q867707 wd:Q28113351 }\n?item wdt:P2534 [] ; wdt:P31 ?type .\n?item p:P7235 ?st .\n?st ps:P7235 ?sym ; pq:P9758 ?qk .\n?qk rdfs:label ?qkLabel . FILTER(LANG(?qkLabel) = \"en\")\n}",
+    "sha256": "92291641c65d8718892c52c904e1d967ccf2b853e4427a2c840596c6c87cdd9b",
+    "source": "https://query.wikidata.org/sparql"
+  },
+  "data/wikidata/source.ttl": {
+    "bytes": 871364,
+    "count": "1429 triples",
+    "fetchedAt": "2026-12-19T23:32:54.026Z",
+    "query": "PREFIX wd: <http://www.wikidata.org/entity/>\nPREFIX wdt: <http://www.wikidata.org/prop/direct/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nCONSTRUCT {\n?item wdt:P2534 ?formula .\n?item rdfs:label ?label .\n} WHERE {\nVALUES ?type { wd:Q214070 wd:Q408891 wd:Q11345 wd:Q65943 wd:Q173227 wd:Q186509 wd:Q107715 wd:Q867707 wd:Q28113351 }\n?item wdt:P2534 ?formula ;\nwdt:P31 ?type ;\nrdfs:label ?label . FILTER(LANG(?label) = \"en\")\n}",
+    "sha256": "a7d6befa30d7d06685a093d38a3120853c1ce362958f3b0db155ef074b8bfdce",
+    "source": "https://query.wikidata.org/sparql"
+  },
+  "data/wikidata/tex.json": {
+    "bytes": 65779,
+    "count": "739 TeX formulas for 672 items",
+    "fetchedAt": "2026-12-19T23:33:10.369Z",
+    "query": "action=wbgetentities props=claims (QIDs from source.ttl); best-rank P2534 mainsnak values",
+    "sha256": "6909b5f2e0c9a00351aa4efba1cf006a86084d02110056d7efc659450d000d5a",
+    "source": "https://www.wikidata.org/w/api.php"
+  },
+  "data/wikipedia/source.json": {
+    "bytes": 1917571,
+    "count": "11449 displayed formulas from 593 articles",
+    "fetchedAt": "2026-12-20T00:01:29.544Z",
+    "query": "Parsoid HTML of the English Wikipedia articles in data/wikidata/domains.json; display=block or indented <math>, TeX from data-mw",
+    "sha256": "7ed7c06bc309066f827d95f035416ecaecc2688b228b41ae4fbf0ef66c2ca86b",
+    "source": "https://en.wikipedia.org/api/rest_v1/page/html/"
+  }
+}

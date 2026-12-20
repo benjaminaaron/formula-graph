@@ -1,6 +1,6 @@
 {
   "code": {
-    "commit": "040344b3faa98e0c9655f500c27bfc32af447151",
+    "commit": "964bdfb32148215ef2059854a5ccae6c2851da34",
     "uncommittedChanges": false
   },
   "dependencies": {
@@ -17,6 +17,7 @@
     "data/mathmoddb/fields.json": "7f9edf1a1befe8799cee744e963128c8f7e4dbfd33157063c4054f00349254cd",
     "data/mathmoddb/quantities.json": "d07f6b00b5c89bd29e24f29202a2f6e6280d900292cb22b0c76405716b4f881d",
     "data/mathmoddb/source.ttl": "73ff4f652c186e6d98b6c8688a8cc906d274223112bbdd8ec980b8f397517e57",
+    "data/wikidata/dimensions.json": "10a1d45ad66d5a14737490f47bc7ed35f186ee603c69a2eef2a153cae0bd5907",
     "data/wikidata/domains.json": "e73c09d196720641857d41cb6984f6fc1b134e1bd3af416448942739a13a428f",
     "data/wikidata/quantities.json": "92291641c65d8718892c52c904e1d967ccf2b853e4427a2c840596c6c87cdd9b",
     "data/wikidata/source.ttl": "a7d6befa30d7d06685a093d38a3120853c1ce362958f3b0db155ef074b8bfdce",
@@ -172,12 +173,12 @@
       "sha256": "4ca6d6540ee8d9c1fd2c2dcc0f2ff70c1510c38f2e46266d57823aa40cc16efe"
     },
     "data/index.sqlite": {
-      "bytes": 179589120,
-      "sha256": "5011f966e322f549ac94734e45d52d72d7ae7a7ddf7e7d3a7ea342bc6647cd80"
+      "bytes": 179863552,
+      "sha256": "0c4b6b218dd9e9e6c03749d7eb88b630261ed6ac0ffbcda946bdf430a2dd8905"
     },
     "data/browse/catalogue.json": {
-      "bytes": 10809480,
-      "sha256": "cd0db2f8ca383a8fbbf402221e08c5c2d2637de674d0d0e7cb5f386858db9d59"
+      "bytes": 11036047,
+      "sha256": "e88cd7246bdeb8ac03fc5400b6d387a696ca08d554a061c35163d1a3727307c5"
     }
   }
 }

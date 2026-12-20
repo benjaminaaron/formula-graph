@@ -122,6 +122,15 @@ test("a letter applied anywhere in a formula is a function there: f(x + h), −u
 test("an accent on a subscripted symbol stays: ŷᵢ − yᵢ is an estimate against the value", () => {
     assert.match(skeleton(String.raw`\sum_{i=1}^{n} w_{i} (\hat{y}_{i} - y_{i})^{2}`), /OverHat/)
     assert.match(skeleton(String.raw`\sum_{i} (\bar{x}_{i} - x_{i})^{2}`), /Mean/)
+    // \overline is a bar too, and an accented function is called: V̄(q)
+    assert.equal(skeleton(String.raw`\overline{V} - V`), "(Add (Mean ?0) (Negate ?0))")
+    assert.match(skeleton(String.raw`R = \overline{V}(q) - \theta`), /Apply \(Mean/)
+})
+
+test("EC₅₀, IC₅₀: a capital before a capital marked 50 is one name", () => {
+    assert.equal(skeleton(String.raw`E = \frac{E_{max} c^{n}}{E C_{50}^{n} + c^{n}}`).replace(/\d+/g, ""),
+        "(Equal ? (Divide (Multiply ? (Power ? ?)) (Add (Power ? ?) (Power ? ?))))")
+    assert.equal(skeleton(String.raw`v = I C_{50} x`), "(Equal ?0 (Multiply ?1 ?2))")
 })
 
 test("a function of a call, of a shifted argument, or squared, is applied", () => {

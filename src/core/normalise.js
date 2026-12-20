@@ -25,9 +25,10 @@ const REAL_CONSTANTS = new Set(["Pi", "ExponentialE", "ImaginaryUnit", "Infinity
 const CONST_ALIAS = { PositiveInfinity: "Infinity", ContinuationPlaceholder: "Ellipsis" }
 const CONST_TO_GLYPH = { CatalanConstant: "G", GoldenRatio: "φ", EulerGamma: "γ" }
 
-const STYLE_WRAPPERS = new Set(["Hat", "Vec", "OverBar", "Overline", "Bar", "Tilde", "OverArrow", "OverRightArrow", "Underline", "Underbar"])
+const STYLE_WRAPPERS = new Set(["Hat", "Vec", "Overline", "Bar", "Tilde", "OverArrow", "OverRightArrow", "Underline", "Underbar"])
 // Accents Compute Engine keeps as operators (x̂, x̃, x̄ as the mean): a quantity of their own.
-const ACCENTED = /^(OverHat|OverTilde|Mean)$/
+// \overline{x} (OverBar) is x̄ as \bar{x} (Mean) is: a mean, a conjugate or a closure, never x.
+const ACCENTED = /^(OverHat|OverTilde|Mean|OverBar)$/
 const DIFF_SYMS = new Set(["d", "partial", "PartialDifferentialD", "differentialD", "∂"])
 // Prefix operator symbols injected by the driver's LaTeX preprocessing
 // (vector calculus + Dirac bra-ket): a leading InvisibleOperator factor.
@@ -213,6 +214,7 @@ export function toCanonical(node) {
         let [h, ...args] = node
         if (typeof h !== "string") return { kind: "op", op: "Apply", args: node.map(toCanonical) }
         if (STYLE_WRAPPERS.has(h)) return toCanonical(args[0])
+        if (h === "OverBar") h = "Mean"
         // Compute Engine records how a bracket was drawn as a quoted string, "'(,)'" or
         // "'['": typography, not a quantity of the formula.
         if (h === "Delimiter" && args.length === 2 && isStyle(args[1])) args = args.slice(0, 1)
@@ -298,6 +300,8 @@ function evaluations(args) {
     for (let i = 0; i < args.length; i++) {
         const a = args[i], b = args[i + 1], plain = argumentsOf(b), items = bracketed(b)
         if (plain && isSym(a)) { out.push(["Apply", a, ...plain]); i++ }
+        // V̄(q), q̃(θ), Q̂(s, a): an accented function, called
+        else if (plain && Array.isArray(a) && ACCENTED.test(a[0]) && a.length === 2 && isSym(a[1])) { out.push(["Apply", a, ...plain]); i++ }
         else if (isSym(a) && shiftOf(b)) { out.push(["Apply", a, ...shiftOf(b)]); i++ }
         // fᵢ(S)²: the call, squared
         else if (isSym(a) && isNode(b, "Power") && argumentsOf(b[1])) { out.push(["Power", ["Apply", a, ...argumentsOf(b[1])], b[2]]); i++ }
@@ -420,6 +424,18 @@ const isWord = s => typeof s === "string" && (/^[a-z]{2,}$/.test(s) || /^[A-Z]{2
 const TRANSPOSE = new Set(["True", "T_upright", "T_sansserif", "top", "intercal"]) // CE reads \mathsf{T} as True
 
 const capital = a => (typeof a === "string" && /^[A-Z]$/.test(a)) || a === "CatalanConstant" // CE reads G as Catalan's constant
+// EC₅₀, IC₅₀, LD₅₀: a capital before a capital marked 50 is the half-maximal dose's name, not a product
+const fifty = a => (typeof a === "string" && /^[A-Z]_50$/.test(a)) || (isNode(a, "Subscript") && capital(a[1]) && String(a[2]?.num ?? a[2]) === "50")
+function halfMaximal(args) {
+    const out = []
+    for (let i = 0; i < args.length; i++) {
+        const a = args[i], b = args[i + 1], c = isNode(b, "Power") ? b[1] : b
+        if (!(lead(a) && fifty(c))) { out.push(a); continue }
+        const name = `${lead(a)}${tail(c)}_50`, named = isNode(b, "Power") ? ["Power", name, b[2]] : name
+        out.push(isNode(a, "Negate") ? ["Negate", named] : named); i++
+    }
+    return out
+}
 const letterOf = a => a === "CatalanConstant" ? "G" : a
 // A factor's capital: plain (A), negated as a run's first (−R W T), subscripted as its last (I_i, Compute Engine's "I_i").
 const lead = a => capital(a) ? letterOf(a) : isNode(a, "Negate") && capital(a[1]) ? letterOf(a[1]) : null
@@ -506,7 +522,7 @@ export function readNotation(mathjson) {
     const rewrite = n => {
         if (!Array.isArray(n)) return n
         if (isNode(n, "InvisibleOperator")) {
-            let args = n.slice(1)
+            let args = halfMaximal(n.slice(1))
             for (const [i, j] of capitalRuns(args).reverse()) {
                 const run = args.slice(i, j)
                 if (!acronym(run)) continue

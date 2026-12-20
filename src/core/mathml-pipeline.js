@@ -7,6 +7,7 @@
 import { ComputeEngine } from "@cortex-js/compute-engine"
 import { MathMLToLaTeX } from "mathml-to-latex"
 import { normalise, toCanonical } from "./normalise.js"
+import { texToMathml } from "./tex-to-mathml.js"
 
 // Relations Compute Engine's LaTeX dictionary lacks. Registered as infix
 // operators so they parse into named nodes instead of Error placeholders.
@@ -158,8 +159,22 @@ function extremumArgs(latex) {
 //     primes as superscripts f^{'} / f^{′} → f' (CE reads only the bare prime)
 //   - Dirac bra-ket ⟨ψ|H|ψ⟩ → Braket(ψ, H, ψ)
 const FENCE = String.raw`(\\[{}|]|\\[lr]?[vV]ert|[()[\]|])`
+const BAL = String.raw`\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}` // a brace group, 3 levels deep
+const RELATION_CMD = /^(=|<|>|\\(le|ge|leq|geq|approx|equiv|sim|simeq|cong|ne|neq|to|rightarrow|Rightarrow|propto))$/
+// texvc's capital Greek letters that look Latin: \Beta is a B.
+const LATIN_GREEK = { Alpha: "A", Beta: "B", Epsilon: "E", Zeta: "Z", Eta: "H", Iota: "I", Kappa: "K", Mu: "M", Nu: "N", Omicron: "O", Rho: "P", Tau: "T", Chi: "X" }
 export function cleanLatex(latex) {
     return braket(extremumArgs(underset(genfrac(latex
+        // a relation with a note over it (\overset{def}{=}, \stackrel{!}{=}) is the relation
+        .replace(new RegExp(String.raw`\\(?:overset|stackrel)\s*${BAL}\s*\{\s*([^{}]*?)\s*\}`, "g"), (m, rel) => RELATION_CMD.test(rel) ? ` ${rel} ` : m)
+        // braces annotating a term (\underbrace{x+y}_{n}) are the term
+        .replace(new RegExp(String.raw`\\(?:underbrace|overbrace)\s*(${BAL})\s*(?:[_^]\s*(?:${BAL}|\\?[^\s{}]))?`, "g"), "$1")
+        .replace(/\\(Alpha|Beta|Epsilon|Zeta|Eta|Iota|Kappa|Mu|Nu|Omicron|Rho|Tau|Chi)(?![a-zA-Z])/g, (_, g) => LATIN_GREEK[g])
+        .replace(/\\[vd]dots(?![a-zA-Z])/g, "\\ldots")
+        // Compute Engine reads \text in a subscript as a broken identifier; \mathrm works
+        .replace(/([_^]\s*)\\text\{/g, "$1\\mathrm{")
+        .replace(/([_^]\s*\{[^{}]*?)\\text\{/g, "$1\\mathrm{")
+        .replace(/\\textbf\{/g, "\\mathbf{")
         .replace(/\\overset\{[^{}]*\}/g, "")
         .replace(/[̀-ͯ⃐-⃿]/g, "")
         .replace(/\\nabla\s*\^\s*\{?2\}?/g, "\\operatorname{Laplacian}")
@@ -196,17 +211,71 @@ function braket(latex) {
         .replace(/\\langle([\s\S]*?)\\right\|/g, (_, x) => `\\operatorname{Bra}(${x.trim()})`)
 }
 
-// A matrix/cases environment containing "=" is a SYSTEM of equations, not a
-// matrix value. Split it into one LaTeX equation per row (dropping & alignment).
+// An alignment environment that IS the whole formula — a system of equations
+// (matrix/cases/array from MathML) or a derivation (align, aligned, eqnarray…) —
+// is several statements: one LaTeX row each, & alignment dropped. A derivation's
+// continuation rows ("&= …") take the first row's left side, so "(x−y)² &= …
+// \\ &= x² − 2xy + y²" yields (x−y)² = x² − 2xy + y². An environment inside a
+// larger formula (f(x) = \begin{cases}…) is a value, not a system: left whole.
+const ENVS = String.raw`matrix|cases|array|aligned|alignedat|align\*?|alignat\*?|eqnarray\*?|gather\*?|gathered|split|multline\*?|pmatrix|bmatrix`
+const RELATION_START = /^\s*(=|<|>|\\[lg]eq?(slant)?(?![a-zA-Z])|\\neq?(?![a-zA-Z])|\\approx|\\equiv|\\sim(eq)?(?![a-zA-Z])|\\cong|\\propto|\\[lg]t(?![a-zA-Z])|\\to(?![a-zA-Z])|\\rightarrow|\\Rightarrow|\\iff|\\implies)/
+function leftSide(row) {
+    let depth = 0
+    for (let i = 0; i < row.length; i++) {
+        const c = row[i]
+        if (c === "{") depth++
+        else if (c === "}") depth--
+        else if (depth === 0 && row[i - 1] !== "\\" && RELATION_START.test(row.slice(i))) return row.slice(0, i).trim() || null
+    }
+    return null
+}
 export function splitSystems(latex) {
-    const m = latex.match(/\\begin\{(matrix|cases|array|aligned|pmatrix|bmatrix)\}([\s\S]*?)\\end\{\1\}/)
-    if (!m || !m[2].includes("=")) return [latex]
-    const rows = m[2]
+    const m = latex.match(new RegExp(String.raw`\\begin\{(${ENVS})\}([\s\S]*?)\\end\{\1\}`))
+    if (!m || !RELATION.test(m[2])) return [latex]
+    const outside = (latex.slice(0, m.index) + latex.slice(m.index + m[0].length))
+        .replace(/\\left\s*(\\\{|\.)|\\right\s*(\\\}|\.)|\\[,;:! ]|\\q?quad|[\s.,;{}]/g, "")
+    if (outside) return [latex]
+    const cases = m[1] === "cases"
+    let rows = m[2]
         .replace(/^\s*\{[lcr|]*\}/, "")
-        .split(/\\\\/)
-        .map(r => r.replace(/&/g, " ").trim())
-        .filter(r => r.includes("="))
+        .split(/\\\\(?:\s*\[[^\]]*\])?/)
+        .map(r => r.replace(/\\(?:nonumber|notag)(?![a-zA-Z])|\\tag\*?\{[^{}]*\}/g, "").replace(/&/g, " ").trim())
+        .filter(Boolean)
+    // The left side is the first row's, or the whole first row when it is a bare
+    // expression that the following rows transform ("& expr \\ &= … \\ &= …").
+    const lhs = cases ? null : RELATION.test(rows[0]) ? leftSide(rows[0]) : rows[0].replace(/^\{\}\s*|\\q?quad/g, "").trim()
+    if (lhs) rows = rows.map((r, i) => i > 0 && RELATION_START.test(r) ? `${lhs} ${r}` : r)
+    // cases rows pair a value with its condition, so only rows with "=" are equations
+    rows = rows.filter(r => cases ? r.includes("=") : RELATION.test(r))
     return rows.length ? rows : [latex]
+}
+
+// Several relations set side by side in one displayed formula — "I = V/R \quad
+// \text{or} \quad V = IR", "x = 1,\ y = 2" — are separate statements. Split at
+// top-level spacing and connective words when at least two parts are relations;
+// parts without a relation (an equation number, "for all x") are dropped.
+const RELATION = /=|<|>|\\[lg]eq?\b|\\n?eq?\b|\\approx|\\equiv|\\sim|\\propto|\\[lg]t\b|\\in\b|\\subset/
+const SEPARATOR = /^(,?\s*(\\q?quad|\\[ ;]|\\hspace\{[^}]*\})\s*)+|^,?\s*\\(?:text|mbox|mathrm)\{\s*(?:,?\s*(?:or|and|where|with|for|if|i\.e\.|resp\.|hence|thus|so|then|equivalently)\s*,?\s*)+\}\s*/
+export function splitRelations(latex) {
+    const parts = []
+    let depth = 0, start = 0
+    for (let i = 0; i < latex.length; i++) {
+        const c = latex[i]
+        if (c === "{") depth++
+        else if (c === "}") depth--
+        else if (latex.startsWith("\\left", i) && !/[a-z]/i.test(latex[i + 5] || "")) depth++
+        else if (latex.startsWith("\\right", i) && !/[a-z]/i.test(latex[i + 6] || "")) depth--
+        else if (latex.startsWith("\\begin{", i)) depth++
+        else if (latex.startsWith("\\end{", i)) depth--
+        else if (latex.startsWith("\\\\", i)) { i++; continue } // a row break, not "\ "
+        if (depth !== 0 || (c !== "," && c !== "\\")) continue
+        const m = SEPARATOR.exec(latex.slice(i))
+        if (!m) continue
+        parts.push(latex.slice(start, i)); start = i + m[0].length; i = start - 1
+    }
+    parts.push(latex.slice(start))
+    const relations = parts.map(p => p.trim()).filter(p => RELATION.test(p))
+    return relations.length >= 2 ? relations : [latex]
 }
 
 // One LaTeX equation → MathJSON → canonical record fields. Shared by every
@@ -230,8 +299,15 @@ export function symbolName(ce, mathml) {
 }
 
 // formulas: [{ id, label, subject, mathml }]  →  { records, stats, failures }
+// One engine for the whole run: creating one per call is slow.
+let sharedEngine
+const engine = () => sharedEngine ??= createEngine()
+
+// Sentence punctuation after a displayed formula ("V = IR.") is prose, not math.
+const TRAILING_PUNCTUATION = /(\s|\\[,;:!]|\\q?quad|~)*[.,;](\s|\\[,;:!]|\\q?quad|~)*$/
+
 export function processFormulas(formulas, source) {
-    const ce = createEngine()
+    const ce = engine()
     const records = []
     const failures = []
     const stats = { ok: 0, partial: 0, failed: 0 }
@@ -240,13 +316,14 @@ export function processFormulas(formulas, source) {
         let rows
         try {
             // Native TeX (f.latex) skips the MathML conversion and its identifier marking.
-            rows = splitSystems(cleanLatex(f.latex ?? mathmlToLatex(f.mathml)))
+            rows = splitSystems(cleanLatex(f.latex ?? mathmlToLatex(f.mathml))).flatMap(splitRelations)
         } catch (err) {
             stats.failed++
             failures.push({ ...f, error: err.message })
             records.push({ id: f.id, label: f.label, source, status: "failed", error: err.message })
             continue
         }
+        rows = rows.map(r => r.replace(TRAILING_PUNCTUATION, "")).filter(r => r.trim())
         rows.forEach((latex, i) => {
             const id = rows.length > 1 ? `${f.id}#${i}` : f.id
             let mathjson, result
@@ -263,7 +340,7 @@ export function processFormulas(formulas, source) {
             stats[result.status]++
             if (result.status === "partial") failures.push({ ...f, latex })
             records.push({
-                id, label: f.label, source, sourceItem: f.subject, input: f.latex != null ? "tex" : "mathml", latex, mathjson,
+                id, label: f.label, source, sourceItem: f.subject, input: f.input ?? (f.latex != null ? "tex" : "mathml"), latex, mathjson,
                 status: result.status, type: result.type, skeleton: result.skeleton, shape: result.shape,
                 structuralHash: result.structuralHash, varCount: result.varCount,
                 canonical: result.canonical,
@@ -271,6 +348,24 @@ export function processFormulas(formulas, source) {
         })
     }
     return { records, stats, failures }
+}
+
+// TeX sources (Wikipedia, arXiv, ARQMath, Wikidata's fallback): convert with MathJax
+// and take the MathML route, which parses better; if that leaves a parse error,
+// parse the TeX directly — the two routes fail on different formulas — and keep
+// whichever parses every row. Each item: { id, label, subject, tex }.
+export function processTex(items, source) {
+    const isOk = r => r.status === "ok"
+    const records = []
+    for (const { tex, ...item } of items) {
+        let viaMathJax = null
+        try { viaMathJax = processFormulas([{ ...item, mathml: texToMathml(tex), input: "tex-mathjax" }], source).records }
+        catch { /* MathJax rejected the TeX: fall through to the direct route */ }
+        if (viaMathJax?.length && viaMathJax.every(isOk)) { records.push(...viaMathJax); continue }
+        const direct = processFormulas([{ ...item, latex: tex, input: "tex" }], source).records
+        records.push(...(viaMathJax?.length && !(direct.length && direct.every(isOk)) ? viaMathJax : direct))
+    }
+    return records
 }
 
 export function report(source, stats, failures, records) {

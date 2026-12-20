@@ -29,6 +29,7 @@
     "@comunica/query-sparql": "^5.2.4",
     "@cortex-js/compute-engine": "^0.33.0",
     "@foerderfunke/sem-ops-utils": "^0.5.1",
+    "mathjax-full": "^3.2.1",
     "mathml-to-latex": "^1.8.0"
   }
 }

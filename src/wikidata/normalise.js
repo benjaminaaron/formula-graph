@@ -3,7 +3,7 @@
 // Same shared pipeline as MathModDB — both sources are MathJax MathML.
 
 import { turtleToDataset } from "@foerderfunke/sem-ops-utils"
-import { processFormulas, report } from "../core/mathml-pipeline.js"
+import { processFormulas, processTex, report } from "../core/mathml-pipeline.js"
 import { existsSync, readFileSync, writeFileSync } from "fs"
 import { fileURLToPath } from "url"
 import { dirname, resolve } from "path"
@@ -41,16 +41,16 @@ const load = f => existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : {}
 const qidOf = r => r.id.split(/[#~]/)[0]
 const isOk = r => r.status === "ok"
 
-// MathML first: it parses better overall. An item whose MathML leaves a parse error
-// is retried from its original TeX (fetch:wikidata-tex), and the TeX result replaces
-// it only if every row parses cleanly — the two routes fail on different formulas.
+// The query service's MathML first. An item whose MathML leaves a parse error is
+// retried from its original TeX (fetch:wikidata-tex) — through a local MathJax, then
+// directly — and the TeX result replaces it only if every row parses cleanly.
 const tex = load(TEX)
 const byItem = new Map()
 for (const r of processFormulas(formulas, "wikidata").records) byItem.set(qidOf(r), [...(byItem.get(qidOf(r)) || []), r])
 let fromTex = 0
 for (const [qid, recs] of byItem) {
     if (recs.every(isOk) || !tex[qid]) continue
-    const alt = processFormulas(tex[qid].map((latex, i) => ({ id: tex[qid].length > 1 ? `${qid}~${i + 1}` : qid, subject: ENT + qid, label: recs[0].label, latex })), "wikidata").records
+    const alt = processTex(tex[qid].map((t, i) => ({ id: tex[qid].length > 1 ? `${qid}~${i + 1}` : qid, subject: ENT + qid, label: recs[0].label, tex: t })), "wikidata")
     if (alt.length && alt.every(isOk)) { byItem.set(qid, alt); fromTex++ }
 }
 const records = [...byItem.values()].flat()
@@ -73,5 +73,5 @@ for (const r of records) {
 }
 writeFileSync(OUT, records.map(r => JSON.stringify(r)).join("\n") + "\n")
 report("wikidata", stats, records.filter(r => !isOk(r)), records)
-console.log(`  ${fromTex} items parsed from their original TeX after the MathML route failed`)
+console.log(`  ${fromTex} items parsed from their original TeX after the query service's MathML failed`)
 console.log(`\n✓ Wrote ${records.length} records to ${OUT}`)

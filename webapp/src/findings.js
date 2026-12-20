@@ -68,8 +68,8 @@ const KIND_LABEL = { "analogy": "analogy", "same-model": "same model", "shared-m
 const PARTS = [["about", "What it is"], ["matters", "Why it may matter"], ["reason", "Why it shows up"], ["followUp", "To follow up"]]
 // Confidence is in the kind, not in the finding: said so on the page.
 const SURE = { high: "sure of the kind", medium: "fairly sure of the kind", low: "unsure of the kind" }
-const interestTip = () => "How interesting researchers in these fields might find it, as the model judges it. " +
-    [3, 2, 1].map(i => `${i}: ${readings.interest?.[i] || ""}`).join(". ") + "."
+const interestTip = () => "How interesting researchers in these fields might find it, as the model judges it.\n\n" +
+    [3, 2, 1].map(i => `${"●".repeat(i)}${"○".repeat(3 - i)}  ${readings.interest?.[i] || ""}.`).join("\n")
 // claude-opus-5-5 → Claude Opus 5.5; other names as they are
 const modelName = m => m.replace(/^claude-([a-z]+)-(\d+)-(\d+)$/, (_, f, a, b) => `Claude ${f[0].toUpperCase() + f.slice(1)} ${a}.${b}`)
 const notesOn = () => $("ai-notes").checked

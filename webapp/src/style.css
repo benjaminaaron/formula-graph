@@ -602,6 +602,7 @@ svg.tree { max-width: 100%; height: auto; }
 .ai-interest .dots { letter-spacing: 0.08em; margin-left: 0.15rem; background: linear-gradient(115deg, #7c6cff, #e07bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .ai-interest .dots .off { background: none; color: var(--border); -webkit-text-fill-color: var(--border); }
 .ai-note .term::after { max-width: 340px; }
+.ai-interest.term::after { max-width: 380px; white-space: pre-line; }
 .ai-note dl { display: grid; grid-template-columns: 8.6rem 1fr; gap: 0.3rem 0.9rem; margin: 0.55rem 0 0; font-size: 0.9rem; line-height: 1.5; }
 .ai-note dt { color: var(--muted); font-size: 0.78rem; padding-top: 0.12rem; }
 .ai-note dd { margin: 0; }

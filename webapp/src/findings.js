@@ -11,7 +11,7 @@ import { astFromSkeleton, drawTreeOnOpen, hydrate, occurrenceEl } from "./cards.
 
 const $ = id => document.getElementById(id)
 let data = { findings: [] }
-let readings = { kinds: {}, assessments: {} }
+let readings = { kinds: {}, interest: {}, assessments: {} }
 const NOTES = "fg-llm-notes" // localStorage: "off" hides the readings
 
 const byRank = (a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity) || (a.spreadRank ?? Infinity) - (b.spreadRank ?? Infinity)
@@ -21,6 +21,7 @@ const SORTS = {
     bits: (a, b) => b.bits - a.bits || byRank(a, b),
     disciplines: (a, b) => b.disciplineCount - a.disciplineCount || byRank(a, b),
     laws: (a, b) => b.lawCount - a.lawCount || byRank(a, b),
+    interest: (a, b) => (readings.assessments[b.id]?.interest ?? 0) - (readings.assessments[a.id]?.interest ?? 0) || byRank(a, b),
 }
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`
 const NUMBER = ["zero", "one", "two", "three", "four", "five", "six"]
@@ -64,7 +65,11 @@ function evidenceHTML(f) {
 // ── the LLM's reading ─────────────────────────────────────────────────────────
 const SPARKLE = `<svg class="sparkle" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M10 4C10.5 9 13.5 12 19 13C13.5 14 10.5 17 10 22C9.5 17 6.5 14 1 13C6.5 12 9.5 9 10 4Z"/><path class="small" d="M19 1C19.2 3.4 20.6 4.8 23 5C20.6 5.2 19.2 6.6 19 9C18.8 6.6 17.4 5.2 15 5C17.4 4.8 18.8 3.4 19 1Z"/></svg>`
 const KIND_LABEL = { "analogy": "analogy", "same-model": "same model", "shared-maths": "shared maths", "generic": "generic", "artifact": "artifact" }
-const PARTS = [["about", "What it is"], ["interest", "Why it may matter"], ["reason", "Why it shows up"], ["followUp", "To follow up"]]
+const PARTS = [["about", "What it is"], ["matters", "Why it may matter"], ["reason", "Why it shows up"], ["followUp", "To follow up"]]
+// Confidence is in the kind, not in the finding: said so on the page.
+const SURE = { high: "sure of the kind", medium: "fairly sure of the kind", low: "unsure of the kind" }
+const interestTip = () => "How interesting researchers in these fields might find it, as the model judges it. " +
+    [3, 2, 1].map(i => `${i}: ${readings.interest?.[i] || ""}`).join(". ") + "."
 // claude-opus-5-5 → Claude Opus 5.5; other names as they are
 const modelName = m => m.replace(/^claude-([a-z]+)-(\d+)-(\d+)$/, (_, f, a, b) => `Claude ${f[0].toUpperCase() + f.slice(1)} ${a}.${b}`)
 const notesOn = () => $("ai-notes").checked
@@ -80,7 +85,9 @@ function readingHTML(f) {
                 ${SPARKLE}
                 <span class="ai-label term" data-tip="${escapeHtml(tip)}">LLM reading</span>
                 <span class="ai-kind term" data-tip="${escapeHtml(readings.kinds[a.kind] || "")}">${KIND_LABEL[a.kind] || escapeHtml(a.kind)}</span>
-                <span class="ai-meta">${escapeHtml(a.confidence)} confidence${moved ? " · written for an earlier pair" : ""}</span>
+                ${a.interest ? `<span class="ai-interest term" data-tip="${escapeHtml(interestTip())}" aria-label="interest ${a.interest} of 3">interest <span class="dots">${"●".repeat(a.interest)}<span class="off">${"●".repeat(3 - a.interest)}</span></span></span>` : ""}
+                <span class="ai-meta term" data-tip="How sure the model is of the kind it gave, not how interesting the finding is.">${SURE[a.confidence] || escapeHtml(a.confidence)}</span>
+                ${moved ? `<span class="ai-meta">· written for an earlier pair</span>` : ""}
             </div>
             <dl>${PARTS.map(([k, label]) => `<dt>${label}</dt><dd>${escapeHtml(a[k])}</dd>`).join("")}</dl>
         </div>`
@@ -148,10 +155,12 @@ function current() {
     return data.findings.filter(hit).sort(SORTS[$("sort").value] || SORTS.score)
 }
 
+const listed = (f, sort) => sort === "spread" ? f.spreadRank != null : sort === "interest" ? f.rank != null || !!readings.assessments[f.id] : f.rank != null
+
 function render() {
     const sort = $("sort").value
-    // Sorted as analogies, only the shapes in two or more disciplines take part.
-    const all = current().filter(f => sort === "spread" ? f.spreadRank != null : f.rank != null), top = +$("top").value
+    // Sorted as analogies, only the shapes in two or more disciplines take part; by the LLM's interest, every one it read.
+    const all = current().filter(f => listed(f, sort)), top = +$("top").value
     const shown = all.slice(0, top)
     const list = $("list")
     list.innerHTML = ""
@@ -159,7 +168,9 @@ function render() {
         ? `Showing ${shown.length} of ${all.length} finding${all.length === 1 ? "" : "s"}${$("filter").value.trim() ? " that match" : ""}, ` +
           (sort === "spread"
               ? `the top of ${data.rules.spreadCandidates} shapes that recur across two or more fields.`
-              : `the top of ${data.rules.candidates} shapes that recur across two or more disciplines.`)
+              : sort === "interest"
+                  ? `as interesting to their fields as an LLM judged them, then by rank.`
+                  : `the top of ${data.rules.candidates} shapes that recur across two or more disciplines.`)
         : ""
     if (!shown.length) { list.innerHTML = `<p class="muted">Nothing matches that filter.</p>`; return }
     shown.forEach(f => list.append(cardEl(f)))
@@ -174,7 +185,7 @@ function openFromHash() {
     const f = id && data.findings.find(x => x.id === id)
     if (!f) return
     const sort = $("sort").value
-    if ((sort === "spread" ? f.spreadRank : f.rank) == null) $("sort").value = f.rank != null ? "score" : "spread"
+    if (!listed(f, sort)) $("sort").value = f.rank != null ? "score" : "spread"
     $("filter").value = ""
     $("top").value = "100"
     render()

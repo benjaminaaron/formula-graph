@@ -4,18 +4,20 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import { existsSync, readdirSync, readFileSync } from "fs"
-import { CONFIDENCE, KINDS, check } from "../src/tools/assess.js"
+import { CONFIDENCE, INTEREST, KINDS, check } from "../src/tools/assess.js"
 
 const good = {
-    kind: "analogy", confidence: "medium",
-    about: "A weighted mean of two values.", interest: "Two mechanisms, one form.",
+    kind: "analogy", confidence: "medium", interest: 2,
+    about: "A weighted mean of two values.", matters: "Two mechanisms, one form.",
     reason: "Mixing is common.", followUp: "Check the units of the weights.",
 }
 
-test("a reading has a kind, a confidence and four short texts", () => {
+test("a reading has a kind, a confidence, an interest of 1–3 and four short texts", () => {
     assert.deepEqual(check(good), [])
     assert.match(check({ ...good, kind: "maybe" }).join(), /kind/)
     assert.match(check({ ...good, confidence: "certain" }).join(), /confidence/)
+    assert.match(check({ ...good, interest: 4 }).join(), /interest/)
+    assert.match(check({ ...good, interest: "2" }).join(), /interest/)
     assert.match(check({ ...good, about: "word ".repeat(46) }).join(), /46 words/)
     assert.match(check({ ...good, reason: String.raw`it is $\frac{a}{b}$` }).join(), /LaTeX/)
     assert.match(check({ ...good, extra: "x" }).join(), /unexpected extra/)
@@ -34,7 +36,7 @@ test("every committed reading passes, and records what it was written for", () =
             const { shape, pair, written, prompt, via, ...reading } = a
             assert.deepEqual(check(reading), [], `${file} ${id}`)
             assert.ok(shape && Array.isArray(pair) && /^\d{4}-\d{2}-\d{2}$/.test(written) && /^[0-9a-f]{12}$/.test(prompt), `${file} ${id}: shape, pair, written, prompt`)
-            assert.ok(a.kind in KINDS && CONFIDENCE.includes(a.confidence))
+            assert.ok(a.kind in KINDS && CONFIDENCE.includes(a.confidence) && a.interest in INTEREST)
         }
     }
 })

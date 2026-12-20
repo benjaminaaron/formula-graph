@@ -12,7 +12,8 @@ to skip a model carried from field to field, common mathematics and parsing acci
 
 Each finding has:
 
-- its shape;
+- its shape, and how it was ranked: by the analogy score (disciplines), or only by spread (fields). A finding
+  ranked only by spread may lie within one discipline and then has no pair;
 - its disciplines and fields: a field is what the source states, and a discipline is the field's Dewey Decimal
   division. Mathematics is listed apart;
 - coverage: how much of the pair's equations the shape spans;
@@ -27,7 +28,7 @@ equation repeats.
 Return one JSON object keyed by finding id, and nothing else:
 
 ```json
-{ "<id>": { "kind": "…", "confidence": "…", "about": "…", "interest": "…", "reason": "…", "followUp": "…" } }
+{ "<id>": { "kind": "…", "confidence": "…", "interest": 2, "about": "…", "matters": "…", "reason": "…", "followUp": "…" } }
 ```
 
 **kind** is exactly one of:
@@ -41,11 +42,25 @@ Return one JSON object keyed by finding id, and nothing else:
 - `artifact`: the shape comes from how the equations were written or parsed, not from what they say. Examples
   are notation read wrongly, an index read as a power, or a fragment of a longer statement.
 
-**confidence** is `high`, `medium` or `low`: how sure you are of the kind.
+**confidence** is `high`, `medium` or `low`: how sure you are of the kind, not how interesting the finding is.
+Keep `high` for a kind the equations leave no doubt about. Use `medium` where another kind is a fair reading,
+and `low` where you are guessing.
+
+**interest** is the number 1, 2 or 3: how interesting researchers in the finding's own fields might find it.
+Judge it from their side, not from the reader's project:
+
+- `3`: worth a closer look. The correspondence is one researchers in these fields would likely not know, and
+  it could carry methods, results or intuition from one field to the other.
+- `2`: of some interest. The correspondence is partly known, or worth a note or a teaching example, but there
+  is little to carry over.
+- `1`: of little interest. It is a standard building block, a generic form, or a match the notation made.
+
+An `artifact` is a 1. A `same-model` finding can still be a 3, when a field may not know where its model
+came from or what the other field has learned about it.
 
 **about** (at most 45 words): the form in words, and what it describes in the pair's equations. Name them.
 
-**interest** (at most 40 words): why it may matter to someone comparing how disciplines model systems. If it
+**matters** (at most 40 words): why it may matter to someone comparing how disciplines model systems. If it
 does not matter, say so plainly.
 
 **reason** (at most 40 words): the likely reason the shape recurs here. It might be a shared mechanism, a

@@ -200,7 +200,10 @@ webapp/          the Vite web app
 The web app shows, with each finding, an LLM's reading of it, marked ✦ and switched off with one toggle:
 
 - what kind of finding it is: an analogy (different mechanisms, one form), the same model carried from field
-  to field, shared mathematics, a generic form, or a parsing artefact;
+  to field, shared mathematics, a generic form, or a parsing artefact, and how sure the model is of that kind;
+- how interesting researchers in the finding's own fields might find it, from 1 (a standard building block, a
+  generic form or a notation accident) to 3 (worth a closer look: something that could carry methods or
+  results from one field to the other). The page can sort by it;
 - what it is about, why it may matter, why the shape recurs, and one thing to follow up.
 
 A reading is written from the finding's shape and listed equations (names, LaTeX, recorded symbol meanings),
@@ -213,12 +216,15 @@ finding. To read the findings again, with another model or after a rebuild:
 npm run assess -- prepare [--all] [--batches 6]   # → .assess/batch-<k>.json: the brief + the findings to read
 # give each batch to the model; it answers with one JSON object keyed by finding id
 npm run assess -- check answer-1.json …           # what would be rejected (kinds, word limits, LaTeX)
-npm run assess -- collect --model <id> answer-1.json …   # → data/assessments/<id>.json
+npm run assess -- collect --model <id> answer-1.json …   # → data/assessments/<id>.json (--fresh: replace
+                                                  #   that model's readings, after a change to the brief's fields)
 npm run assess                                    # coverage per model
 ```
 
 Without `--all`, `prepare` lists only the findings no model has read yet, such as new ones after a rebuild.
-The first readings were written by Claude Opus 5.5, as Claude Code subagents, one batch each.
+The readings so far were written by Claude Opus 5.5, as Claude Code subagents, one batch each. Problems they
+traced matches to, such as superscript labels read as powers or a function's argument read as a factor, were
+fixed in the parser (see `test/parse.test.js`).
 
 ## Built with Claude Code
 

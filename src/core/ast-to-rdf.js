@@ -52,6 +52,11 @@ export function addFormulaToStore(store, rec) {
     if (rec.domain?.url) add(store, F, RDFS + "seeAlso", nn(rec.domain.url))
     add(store, F, FG + "source", str(rec.source))
     if (rec.sourceItem) add(store, F, PROV + "wasDerivedFrom", nn(rec.sourceItem))
+    // The same formula in another source ("wikidata:Q…"): identity, not structural likeness.
+    if (rec.sameAs) {
+        const [src, ...id] = rec.sameAs.split(":")
+        add(store, F, "http://www.w3.org/2002/07/owl#sameAs", nn(FGD + src + "-" + sanitize(id.join(":"))))
+    }
     if (rec.latex) add(store, F, FG + "latex", str(rec.latex))
     add(store, F, FG + "status", str(rec.status))
     if (rec.mathjson) add(store, F, FG + "mathjson", str(JSON.stringify(rec.mathjson)))

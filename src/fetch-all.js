@@ -9,6 +9,7 @@ const DIR = dirname(fileURLToPath(import.meta.url))
 const FETCHERS = [
     "mathmoddb/fetch.js", "mathmoddb/fetch-quantities.js", "mathmoddb/fetch-fields.js",
     "wikidata/fetch.js", "wikidata/fetch-tex.js", "wikidata/fetch-quantities.js", "wikidata/fetch-domains.js",
+    "wikipedia/fetch.js", // reads the article list from domains.json
 ]
 const args = process.argv.slice(2)
 let failed = 0

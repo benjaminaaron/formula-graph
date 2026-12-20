@@ -61,6 +61,10 @@ test("Wikipedia: displayed formulas only, TeX decoded from the HTML attribute", 
     const html = `<h2 id="Law">The law</h2><p>${span('{"display":"block"}', "y&apos;&apos; = -y")}</p>` +
         `<p>where ${span("{}", "y")} is</p><dl><dd>${span("{}", "a &amp;lt; b")}</dd></dl>`
     assert.deepEqual(wikipediaFormulas(html), [{ tex: "y'' = -y", section: "The law" }, { tex: "a &lt; b", section: "The law" }])
+    // A heading with a template (its data-mw holds "<sup>") and TemplateStyles is its text.
+    const heading = `<h2 id="x">Basis for <span typeof="mw:Transclusion" data-mw='{"parts":[{"template":{"params":{"1":{"wt":"<sup>2</sup>"}}}}]}' id="mwAVk"/>L<sup>2</sup></h2>` +
+        `<style>.mw-parser-output .texhtml{font-family:serif}</style><span typeof="mw:Extension/math" data-mw='{"body":{"extsrc":"x=1"},"attrs":{"display":"block"}}'></span>`
+    assert.deepEqual(wikipediaFormulas(heading), [{ tex: "x=1", section: "Basis for L2" }])
 })
 
 test("Content MathML: rate laws inline their function definitions", () => {

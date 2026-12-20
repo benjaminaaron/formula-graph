@@ -112,11 +112,11 @@
     "sha256": "280d80d72cedca136a134ec021c610865e051cb07c92b6b6c7cddfc45e78a00c"
   },
   "data/wikipedia/source.json": {
-    "fetchedAt": "2026-12-20T18:17:02.301Z",
+    "fetchedAt": "2026-12-20T19:51:35.352Z",
     "source": "https://en.wikipedia.org/api/rest_v1/page/html/",
-    "query": "Parsoid HTML of the English Wikipedia articles in data/wikidata/domains.json and of the article members (list=categorymembers cmtype=page) of Category:Analysis of algorithms, Category:Numerical analysis; display=block or indented <math>, TeX from data-mw; articles already in the snapshot kept at their recorded revision (--add)",
+    "query": "Parsoid HTML of the English Wikipedia articles in data/wikidata/domains.json and of the article members (list=categorymembers cmtype=page) of Category:Analysis of algorithms, Category:Numerical analysis; display=block or indented <math>, TeX from data-mw; articles already in the snapshot kept at their recorded revision (--add); section titles that held markup re-read at the recorded revision (--sections)",
     "count": "13606 displayed formulas from 767 articles",
-    "bytes": 2275904,
-    "sha256": "6dbd273a28fdf087f0d3cec2fa67511d8d7ad700d1aad0f98cc7515038722e3e"
+    "bytes": 2271249,
+    "sha256": "25c11bdd5b9734d47a3acd76f2f7c5c15936c1caabebb102b4352bbb6baa29e1"
   }
 }

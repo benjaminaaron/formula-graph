@@ -16,7 +16,9 @@
 // Article text is CC BY-SA 4.0; each record keeps its article and revision.
 //
 // Usage: npm run fetch:wikipedia   (--add fetches only the articles the snapshot
-//        lacks and keeps the rest at their recorded revision)
+//        lacks and keeps the rest at their recorded revision; --sections re-reads,
+//        at their recorded revision, the articles whose section titles still hold
+//        markup from an earlier reading, and checks their formulas come back the same)
 
 import { existsSync, readFileSync } from "fs"
 import { fileURLToPath } from "url"
@@ -30,7 +32,7 @@ const OUT = resolve(DIR, "../../data/wikipedia/source.json")
 const API = "https://en.wikipedia.org/api/rest_v1/page/html/"
 const ACTION_API = "https://en.wikipedia.org/w/api.php"
 const CATEGORIES = ["Analysis of algorithms", "Numerical analysis"]
-const ADD = process.argv.includes("--add")
+const ADD = process.argv.includes("--add"), SECTIONS = process.argv.includes("--sections")
 const UA = "formula-graph/0.1 (https://github.com/benjaminaaron/formula-graph)"
 
 // HTML attribute escaping, decoded once (&amp; last, so "&amp;lt;" stays "&lt;").
@@ -40,7 +42,10 @@ const unescape = s => s
     .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
     .replace(/&(quot|apos|lt|gt|nbsp);/g, (_, e) => ENTITIES[e])
     .replace(/&amp;/g, "&")
-const text = s => unescape(s.replace(/<[^>]+>/g, "")).trim()
+// Text of an HTML fragment: tags dropped with their quoted attributes whole (Parsoid's
+// data-mw JSON holds "<sup>" and ">"), and inline <style> rules with their element.
+const text = s => unescape(s.replace(/<style\b[\s\S]*?<\/style>/g, "").replace(/<(?:[^>"']|"[^"]*"|'[^']*')*>/g, "")).trim()
+export const markupLeft = s => /<\/?[a-z]|"\}\}|\bid="mw|mw-parser-output/.test(s || "")
 
 // Displayed formulas of one Parsoid page, in reading order, with their section.
 export function extract(html) {
@@ -103,8 +108,21 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
             if (!articles.has(title)) articles.set(title, { category, path: encodeURIComponent(title.replace(/ /g, "_")) })
     }
 
-    const out = ADD && existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {}
-    const queue = [...articles].filter(([title]) => !out[title]), failed = []
+    const out = (ADD || SECTIONS) && existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {}
+    if (SECTIONS) {
+        const broken = Object.entries(out).filter(([, a]) => a.formulas.some(f => markupLeft(f.section)))
+        console.log(`  ${broken.length} articles with markup in a section title, re-read at their recorded revision`)
+        for (const [title, a] of broken) {
+            const path = `${encodeURIComponent(title.replace(/ /g, "_"))}/${a.revision}`
+            const { revision, html } = await page(path)
+            const formulas = extract(html)
+            if (revision !== a.revision || formulas.map(f => f.tex).join("\n") !== a.formulas.map(f => f.tex).join("\n"))
+                throw new Error(`${title}: revision ${a.revision} reads differently now; not repaired`)
+            out[title] = { ...a, formulas }
+            await new Promise(r => setTimeout(r, 300))
+        }
+    }
+    const queue = SECTIONS ? [] : [...articles].filter(([title]) => !out[title]), failed = []
     if (ADD) console.log(`  ${articles.size - queue.length} articles kept as recorded, ${queue.length} to fetch`)
     let done = 0
     // Two workers, a short pause between requests: polite to Wikimedia's REST API.
@@ -133,7 +151,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const n = Object.values(out).reduce((s, a) => s + a.formulas.length, 0)
     const written = save(OUT, canonicalJson(out), {
         source: API,
-        query: `Parsoid HTML of the English Wikipedia articles in data/wikidata/domains.json and of the article members (list=categorymembers cmtype=page) of ${CATEGORIES.map(c => `Category:${c}`).join(", ")}; display=block or indented <math>, TeX from data-mw${ADD ? "; articles already in the snapshot kept at their recorded revision (--add)" : ""}`,
+        query: `Parsoid HTML of the English Wikipedia articles in data/wikidata/domains.json and of the article members (list=categorymembers cmtype=page) of ${CATEGORIES.map(c => `Category:${c}`).join(", ")}; display=block or indented <math>, TeX from data-mw${ADD || SECTIONS ? "; articles already in the snapshot kept at their recorded revision (--add)" : ""}${SECTIONS ? "; section titles that held markup re-read at the recorded revision (--sections)" : ""}`,
         count: `${n} displayed formulas from ${Object.keys(out).length} articles`,
     })
     if (written) console.log(`✓ ${n} displayed formulas from ${Object.keys(out).length}/${articles.size} articles → ${OUT}`)

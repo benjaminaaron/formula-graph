@@ -23,7 +23,7 @@ export function loadRecords(sources = SOURCES) {
 const wikiTitle = s => encodeURIComponent((s.charAt(0).toUpperCase() + s.slice(1)).replace(/ /g, "_"))
 export function webUrl(rec) {
     if (rec.url) return rec.url
-    if (rec.source === "wikidata") return "https://www.wikidata.org/wiki/" + rec.id.split("#")[0]
+    if (rec.source === "wikidata") return "https://www.wikidata.org/wiki/" + rec.id.split(/[#~]/)[0]
     if (rec.source === "mathmoddb") return "https://portal.mardi4nfdi.de/wiki/" + wikiTitle(rec.label)
     return rec.sourceItem || null
 }

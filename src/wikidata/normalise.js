@@ -24,10 +24,21 @@ for (const q of ds) {
     if (q.predicate.value.endsWith("rdf-schema#label")) labels[q.subject.value] = q.object.value
     if (q.predicate.value === DIRECT + "P2534") formulas.push({ subject: q.subject.value, mathml: q.object.value })
 }
-for (const f of formulas) { f.id = f.subject.replace(ENT, ""); f.label = labels[f.subject] || "" }
+// An item with several formula statements numbers them (Q…~1, Q…~2) so each keeps
+// its own id and graph node; a single formula keeps the bare QID. (A statement that
+// is a system of equations further splits into rows, Q…#0, Q…#1.)
+const perItem = new Map()
+for (const f of formulas) perItem.set(f.subject, (perItem.get(f.subject) || 0) + 1)
+const seen = new Map()
+for (const f of formulas) {
+    const qid = f.subject.replace(ENT, ""), n = (seen.get(f.subject) || 0) + 1
+    seen.set(f.subject, n)
+    f.id = perItem.get(f.subject) > 1 ? `${qid}~${n}` : qid
+    f.label = labels[f.subject] || ""
+}
 
 const load = f => existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : {}
-const qidOf = r => r.id.split("#")[0]
+const qidOf = r => r.id.split(/[#~]/)[0]
 const isOk = r => r.status === "ok"
 
 // MathML first: it parses better overall. An item whose MathML leaves a parse error
@@ -39,7 +50,7 @@ for (const r of processFormulas(formulas, "wikidata").records) byItem.set(qidOf(
 let fromTex = 0
 for (const [qid, recs] of byItem) {
     if (recs.every(isOk) || !tex[qid]) continue
-    const alt = processFormulas(tex[qid].map(latex => ({ id: qid, subject: ENT + qid, label: recs[0].label, latex })), "wikidata").records
+    const alt = processFormulas(tex[qid].map((latex, i) => ({ id: tex[qid].length > 1 ? `${qid}~${i + 1}` : qid, subject: ENT + qid, label: recs[0].label, latex })), "wikidata").records
     if (alt.length && alt.every(isOk)) { byItem.set(qid, alt); fromTex++ }
 }
 const records = [...byItem.values()].flat()

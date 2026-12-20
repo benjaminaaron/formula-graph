@@ -152,8 +152,8 @@ npm run match       # whole-formula structural twins across the sources
    across different laws become `fg:Motif` nodes, and the same law in two sources is linked with
    `owl:sameAs`. The graph is written in batches, so a source of tens of thousands of formulas never sits
    in memory at once. The SQLite index holds every subtree of every formula for SQL at full scale.
-   **Findings** rank the shared shapes as analogies, one form carrying different dynamics in different
-   disciplines: `bits × log2(1 + disciplines) × (½ + ½·coverage) × quantities`. *Bits* are the shape's
+   **Findings** rank the shared shapes as candidates for one form carrying different dynamics in
+   different disciplines: `bits × log2(1 + disciplines) × (½ + ½·coverage) × quantities`. *Bits* are the shape's
    description length against the whole corpus, so `+` and `×` cost little and powers, exponentials,
    constants and a variable used twice cost more. A field is what the source states (MathModDB research
    field, Wikipedia topic sidebar or category, arXiv category, systems biology for BioModels; Math Stack Exchange is a
@@ -162,7 +162,9 @@ npm run match       # whole-formula structural twins across the sources
    which studies forms rather than modelling a dynamic, is not counted. *Coverage* is how much of both
    equations the shape is, for its best pair across disciplines. *Quantities*: where both equations say
    what their symbols are, the same quantities in the same roles mean one model carried over (× ½), and
-   different ones confirm different dynamics (× 1¼). The first ranking, `operators × log2(1 + fields)`,
+   different ones confirm different dynamics (× 1¼). Few pairs have that evidence, so the score cannot
+   in general tell different dynamics from one model carried from field to field, or from common
+   mathematics: that is left to the reader. The first ranking, `operators × log2(1 + fields)`,
    remains a sort option. An expression that an equation repeats can fill one slot: the Hill form in
    `u = P(t) + Q(t)`, or `(1 − u^i)/(1 − u^N)` in `u = q/p` and `u = 1/r`, where `1/r^i` is read as
    `(1/r)^i`. The finding then shows the expression, and coverage counts all of it. Each finding's
@@ -192,8 +194,7 @@ webapp/          the Vite web app
 
 ## Built with Claude Code
 
-This project was developed with [Claude Code](https://claude.com/claude-code), Anthropic's agentic
-coding tool.
+Built by Benjamin using [Claude Code](https://claude.com/claude-code).
 
 ## Data sources and licences
 

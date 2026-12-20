@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Formula Graph — Findings</title>
-    <meta name="description" content="One equation form carrying different dynamics in different disciplines, ranked automatically." />
+    <meta name="description" content="Equation forms shared by different disciplines, ranked automatically as candidates for one form carrying different dynamics." />
     <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
@@ -21,11 +21,12 @@
         <div class="wrap wide">
             <h1>Findings</h1>
             <p class="lead">
-                One equation form carrying different dynamics in different disciplines, ranked automatically over
-                all of the corpus's formulae. A form recurring across fields is not enough: a model carried from one
-                field to the next is one dynamic, and a short generic form recurs because it says little. Expand a
-                finding for the real equations behind it, the pair that makes the case first, each linked to its
-                source and traceable through the pipeline.
+                Equation forms that different disciplines share, ranked automatically over all of the corpus's
+                formulae as candidates for one form carrying different dynamics. The ranking favours long, specific
+                forms that whole equations share across disciplines. Whether the dynamics really differ, or one model
+                was carried from field to field, or the form is just common mathematics, it can rarely tell: that is
+                for you to judge. Expand a finding for the real equations behind it, the pair that makes the case
+                first, each linked to its source and traceable through the pipeline.
             </p>
             <details class="method">
                 <summary>How the findings are ranked</summary>
@@ -44,6 +45,7 @@
                 <b>Coverage</b> is how much of both equations the shape is, for the best pair across disciplines.
                 <b>Quantities</b>: where both equations say what their symbols stand for, the same quantities in the
                 same roles mean one model carried over (× ½), different ones confirm different dynamics (× 1¼).
+                Few pairs have that evidence: Wikipedia and arXiv record no symbol meanings.
                 Shapes need at least <span id="min-ops">four</span> operators; parse artifacts are left out, and a
                 part that recurs in the same equations as a better-ranked shape containing it is not listed again.
                 A slot can stand for an expression that an equation repeats, the Hill form in a total

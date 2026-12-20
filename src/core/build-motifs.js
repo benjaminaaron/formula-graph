@@ -117,10 +117,17 @@ for (const d of motifs) {
     const bySig = new Map()
     for (const o of d.occ) {
         if (!o.sig.length || !o.sig.every(Boolean)) continue
-        const dimKey = (d.info.top === "Equal" ? o.sig.slice(1) : o.sig).join(" · ")
+        // …as a multiset: slot order follows variable names, so the same law written
+        // with other names (S·V·k, V·k·S) must not count as different physics.
+        const dimKey = [...(d.info.top === "Equal" ? o.sig.slice(1) : o.sig)].sort().join(" · ")
         if (!bySig.has(dimKey)) bySig.set(dimKey, o)
     }
     if (bySig.size < 2) continue // needs ≥2 distinct physics to be an analogy
+    // …from different fields: fillings that all sit in one known field (the isotherms
+    // of wastewater treatment, the mass-action variants of systems biology) restate
+    // one theory, not an analogy across fields. An unknown field gets the benefit of the doubt.
+    const fieldsOf = [...bySig.values()].map(o => o.field || o.rec?.domain?.primary || null)
+    if (!fieldsOf.includes(null) && new Set(fieldsOf).size === 1) continue
 
     // Equations without full symbol meanings can't be deduped by signature —
     // keep them by name; each still renders its real equation.
@@ -134,7 +141,12 @@ for (const d of motifs) {
     // One flat, deduped list of the actual equations behind this shape. Its length
     // IS the headline count, so what the card says matches what it lists.
     const motifNodes = skelNodes(parse(d.key))
-    const occurrences = [...[...bySig.values()].slice(0, 12), ...wd.slice(0, 8)].map(o => enrich(o, d.key, motifNodes))
+    // The curated sources come first; any other source adds at most 4 fillings, so
+    // 40k BioModels rate laws can't crowd one shape with near-identical variants.
+    const perSource = {}
+    const capped = o => SITE_SOURCES.includes(o.source) || (perSource[o.source] = (perSource[o.source] || 0) + 1) <= 4
+    const shown = [...bySig.values()].filter(capped).slice(0, 12)
+    const occurrences = [...shown, ...wd.filter(capped).slice(0, 8)].map(o => enrich(o, d.key, motifNodes))
     // Per-shape average coverage: low = this shape tends to be a small fragment of
     // much larger equations; 100 = it tends to be the whole equation.
     const covs = occurrences.map(o => o.coverage).filter(c => c != null)

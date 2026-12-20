@@ -32,12 +32,12 @@
     "source": "https://www.biomodels.org"
   },
   "data/mathmoddb/fields.json": {
-    "bytes": 141370,
-    "count": "685 formulas with a domain",
-    "fetchedAt": "2026-12-19T23:41:05.036Z",
-    "query": "PREFIX wd: <https://portal.mardi4nfdi.de/entity/>\nPREFIX wdt: <https://portal.mardi4nfdi.de/prop/direct/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?f ?model ?modelLabel ?problem ?problemLabel WHERE {\n?f wdt:P1495 wd:Q6534265 ; wdt:P989 [] .\n?model wdt:P1560 ?f ; rdfs:label ?modelLabel . FILTER(LANG(?modelLabel) = \"en\")\nOPTIONAL { ?problem wdt:P1513 ?model ; rdfs:label ?problemLabel . FILTER(LANG(?problemLabel) = \"en\") }\n}",
-    "sha256": "7f9edf1a1befe8799cee744e963128c8f7e4dbfd33157063c4054f00349254cd",
-    "source": "https://query.portal.mardi4nfdi.de/sparql"
+    "fetchedAt": "2026-12-20T02:47:38.276Z",
+    "source": "https://query.portal.mardi4nfdi.de/sparql",
+    "query": "PREFIX wd: <https://portal.mardi4nfdi.de/entity/>\nPREFIX wdt: <https://portal.mardi4nfdi.de/prop/direct/>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\nSELECT ?f ?model ?modelLabel ?problem ?problemLabel ?field ?fieldLabel WHERE {\n?f wdt:P1495 wd:Q6534265 ; wdt:P989 [] .\n?model wdt:P1560 ?f ; rdfs:label ?modelLabel . FILTER(LANG(?modelLabel) = \"en\")\nOPTIONAL {\n?problem wdt:P1513 ?model ; rdfs:label ?problemLabel . FILTER(LANG(?problemLabel) = \"en\")\nOPTIONAL { ?field wdt:P1560 ?problem ; rdfs:label ?fieldLabel . FILTER(LANG(?fieldLabel) = \"en\") }\n}\n}",
+    "count": "685 formulas, 388 with a research field",
+    "bytes": 185769,
+    "sha256": "afd62941736f8dec70cdddbba94a10b92d5e77c3eea9f4c9cfe2d34dff1585f4"
   },
   "data/mathmoddb/quantities.json": {
     "bytes": 371156,

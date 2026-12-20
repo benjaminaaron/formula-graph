@@ -17,18 +17,18 @@ const DIRECT = "https://portal.mardi4nfdi.de/prop/direct/"
 const ENT = "https://portal.mardi4nfdi.de/entity/"
 
 // MathModDB's research-problem labels are sometimes parameter-estimation task
-// strings rather than a field — "linear parameter estimation (uni uni reaction …
+// strings rather than a topic — "linear parameter estimation (uni uni reaction …
 // - Dixon model - steady state assumption)" or "estimation of crop water use".
-// Prefer a cleaner scientific label: pull the "<name> model" out of an estimation
-// string, else fall back to the (cleaner) model name.
+// Prefer a cleaner label: pull the "<name> model" out of an estimation string,
+// else fall back to the (cleaner) model name.
 const modelIn = s => {
     const m = /(?:^|[-(])\s*([A-Za-z][^-()]*?\bmodel)\b/i.exec(s || "")
     return m ? m[1].trim() : null
 }
-const cleanDomain = ({ field, model }) => {
-    if (/parameter estimation/i.test(field)) return modelIn(field) || modelIn(model) || field
-    if (/^estimation of /i.test(field) && model && !/estimation/i.test(model)) return model
-    return field
+const cleanProblem = ({ problem, model }) => {
+    if (/parameter estimation/i.test(problem)) return modelIn(problem) || modelIn(model) || problem
+    if (/^estimation of /i.test(problem) && model && !/estimation/i.test(model)) return model
+    return problem
 }
 
 const ds = turtleToDataset(readFileSync(IN, "utf8"))
@@ -42,12 +42,15 @@ for (const f of formulas) { f.id = f.subject.replace(ENT, ""); f.label = labels[
 
 const { records, stats, failures } = processFormulas(formulas, "mathmoddb")
 
-// Attach quantity kinds (varName → {qk, label}) and the domain per formula, if fetched.
+// Attach quantity kinds (varName → {qk, label}) and the research field per formula, if fetched.
 const quantities = existsSync(QUANT) ? JSON.parse(readFileSync(QUANT, "utf8")) : {}
 const fields = existsSync(FIELDS) ? JSON.parse(readFileSync(FIELDS, "utf8")) : {}
 for (const r of records) {
     if (r.sourceItem && quantities[r.sourceItem]) r.quantities = quantities[r.sourceItem]
-    if (r.sourceItem && fields[r.sourceItem]) { r.field = cleanDomain(fields[r.sourceItem]); r.fieldUri = fields[r.sourceItem].fieldUri }
+    // The research field is the formula's field; the problem (or model) is its context.
+    const f = r.sourceItem && fields[r.sourceItem]
+    if (f?.field) { r.field = f.field; r.fieldUri = f.fieldUri }
+    if (f) { r.problem = cleanProblem(f); if (f.problemUri) r.problemUri = f.problemUri }
 }
 writeFileSync(OUT, records.map(r => JSON.stringify(r)).join("\n") + "\n")
 report("mathmoddb", stats, failures, records)

@@ -28,8 +28,8 @@
             <p class="muted" style="font-size:0.92rem">
                 Symbol meanings come from the sources themselves: MathModDB's quantity kinds, the items Wikidata
                 says a symbol represents, and the Systems Biology Ontology terms of BioModels (a species is its
-                concentration, a compartment its volume). MathModDB equations carry their research problem or model
-                as domain; Wikidata and Wikipedia equations are tagged with their English Wikipedia article's topic
+                concentration, a compartment its volume). MathModDB equations carry their research field (and
+                the research problem within it); Wikidata and Wikipedia equations are tagged with their English Wikipedia article's topic
                 (<b>bold</b>) and categories, read verbatim off the linked page; arXiv equations with their paper's
                 category. A shape counts as an analogy only when its fillings come from more than one field, and
                 each source beyond MathModDB and Wikidata adds at most four equations to it.
@@ -38,12 +38,12 @@
 
             <div class="controls">
                 <input id="filter" class="filter" type="search" spellcheck="false"
-                       placeholder="Filter by shape, quantity, equation, or domain — e.g. viscosity, √, momentum" />
+                       placeholder="Filter by shape, quantity, equation, or field — e.g. viscosity, √, momentum" />
                 <label class="sort">sort
                     <select id="sort">
                         <option value="crossfield">most cross-field</option>
                         <option value="equations">most equations</option>
-                        <option value="domains">most domains</option>
+                        <option value="domains">most fields</option>
                         <option value="shape">biggest shape</option>
                         <option value="weight">size × reach</option>
                         <option value="fragment">smallest fragments</option>
@@ -57,7 +57,7 @@
                 <ul>
                     <li><b>most cross-field</b> <span class="muted">(default)</span> — by how many <em>different quantity kinds</em> fill the shape across its equations. Highest means the same algebra stands in for the most genuinely different physics.</li>
                     <li><b>most equations</b> — by how many distinct equations are listed under the shape.</li>
-                    <li><b>most domains</b> — by how many distinct research-problem domains those equations span.</li>
+                    <li><b>most fields</b> — by how many distinct fields those equations span: MathModDB research fields, arXiv categories, systems biology for BioModels.</li>
                     <li><b>biggest shape</b> — by the number of operators in the shape (structural size alone).</li>
                     <li><b>size × reach</b> — operators × equations: favours larger shapes that also recur widely.</li>
                     <li><b>smallest fragments</b> — by lowest average coverage: shapes that tend to be a small <em>part</em> of much larger equations.</li>

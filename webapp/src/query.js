@@ -60,11 +60,12 @@ SELECT ?shape ?laws WHERE {
 } ORDER BY DESC(?laws)`,
     },
     {
-        label: "Formulae by domain",
-        q: `# How many formulae sit in each domain (MathModDB research problem / model)?
-SELECT ?domain (COUNT(?f) AS ?formulae) WHERE {
-  ?f a fg:Formula ; fg:field ?domain .
-} GROUP BY ?domain ORDER BY DESC(?formulae) LIMIT 25`,
+        label: "Formulae by field",
+        q: `# How many formulae sit in each MathModDB research field, and in how many of its research problems?
+SELECT ?field (COUNT(DISTINCT ?f) AS ?formulae) (COUNT(DISTINCT ?problem) AS ?problems) WHERE {
+  ?f a fg:Formula ; fg:field ?field .
+  OPTIONAL { ?f fg:problem ?problem }
+} GROUP BY ?field ORDER BY DESC(?formulae) LIMIT 25`,
     },
     {
         label: "Tagged Electromagnetism",

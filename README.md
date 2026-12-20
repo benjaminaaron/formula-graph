@@ -69,7 +69,7 @@ One source at a time:
 ```bash
 npm run fetch:mathmoddb      # → data/mathmoddb/source.ttl
 npm run fetch:quantities     # → data/mathmoddb/quantities.json   (symbol → quantity kind)
-npm run fetch:fields         # → data/mathmoddb/fields.json       (formula → research problem / domain)
+npm run fetch:fields         # → data/mathmoddb/fields.json       (formula → research field, problem, model)
 npm run fetch:wikidata       # → data/wikidata/source.ttl
 npm run fetch:wikidata-tex   # → data/wikidata/tex.json          (original TeX, fallback when MathML fails)
 npm run fetch:wikidata-quantities  # → data/wikidata/quantities.json  (symbol → item it represents)
@@ -116,7 +116,7 @@ npm run match       # whole-formula structural twins across the sources
    equation, inequality, approximation, system and so on.
 4. **Meaning.** Variables are linked to what they stand for where the source records it (MathModDB's
    quantity kinds, Wikidata's "symbol represents", BioModels' SBO terms — a species is its
-   concentration, a compartment its volume); MathModDB formulas carry their research problem, Wikidata
+   concentration, a compartment its volume); MathModDB formulas carry their research field, Wikidata
    and Wikipedia formulas the topic and categories of their English Wikipedia article, arXiv equations
    their paper's category. Where every symbol's quantity has an ISQ dimension on record (the MaRDI
    portal's `P1212`, or Wikidata's `P4020`), the equation is checked dimensionally: sides that disagree

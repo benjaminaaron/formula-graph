@@ -44,7 +44,8 @@ export function addFormulaToStore(store, rec) {
     add(store, F, RDF + "type", nn(FG + "Formula"))
     if (rec.label) add(store, F, RDFS + "label", str(rec.label))
     if (rec.latex) add(store, F, MMODDB + "definingFormulation", str(rec.latex))
-    if (rec.field) add(store, F, FG + "field", str(rec.field)) // research problem / model domain
+    if (rec.field) add(store, F, FG + "field", str(rec.field))       // MathModDB research field, arXiv category, …
+    if (rec.problem) add(store, F, FG + "problem", str(rec.problem)) // MathModDB research problem (or model) within it
     // Wikipedia-sourced scientific domain (traceable): the topic-sidebar title as
     // fg:domain, the article's category bar as fg:topic, the page as rdfs:seeAlso.
     if (rec.domain?.primary) add(store, F, FG + "domain", str(rec.domain.primary))

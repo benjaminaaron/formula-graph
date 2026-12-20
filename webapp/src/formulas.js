@@ -204,6 +204,7 @@ function traceHTML(r, rec) {
     // 1. Where it comes from
     const about = [
         rec.field && `field: <b>${escapeHtml(rec.field)}</b>`,
+        rec.problem && `problem: ${escapeHtml(rec.problem)}`,
         rec.category && `category ${escapeHtml(rec.category)}`,
         rec.model && `model: ${escapeHtml(rec.model)}`,
         rec.role && `as ${escapeHtml(rec.role)}`,

@@ -3,8 +3,8 @@
   "shape": "a = b · c^d / (e^d + c^d)",
   "skeleton": "(Equal ?0 (Divide (Multiply ?1 (Power ?2 ?3)) (Add (Power ?4 ?3) (Power ?2 ?3))))",
   "latex": "a = \\frac{b \\cdot c^{d}}{e^{d} + c^{d}}",
-  "score": 117.66,
-  "bits": 47.06,
+  "score": 117.68,
+  "bits": 47.07,
   "disciplineCount": 3,
   "disciplines": [
    "Biology",
@@ -205,8 +205,8 @@
   "shape": "a · b^c / (d^c + b^c)",
   "skeleton": "(Divide (Multiply ?0 (Power ?1 ?2)) (Add (Power ?3 ?2) (Power ?1 ?2)))",
   "latex": "\\frac{a \\cdot b^{c}}{d^{c} + b^{c}}",
-  "score": 99.78,
-  "bits": 41.34,
+  "score": 99.8,
+  "bits": 41.35,
   "disciplineCount": 3,
   "disciplines": [
    "Biology",
@@ -684,8 +684,8 @@
   "shape": "a^b + c^b",
   "skeleton": "(Add (Power ?0 ?1) (Power ?2 ?1))",
   "latex": "a^{b} + c^{b}",
-  "score": 53.68,
-  "bits": 21.59,
+  "score": 53.69,
+  "bits": 21.6,
   "disciplineCount": 4,
   "disciplines": [
    "Biology",
@@ -1246,7 +1246,7 @@
   "shape": "a^2 + b^2",
   "skeleton": "(Add (Power ?0 2) (Power ?1 2))",
   "latex": "a^{2} + b^{2}",
-  "score": 52.87,
+  "score": 52.88,
   "bits": 27.83,
   "disciplineCount": 4,
   "disciplines": [
@@ -1645,8 +1645,8 @@
   "shape": "Exp(a · −b)",
   "skeleton": "(Exp (Multiply ?0 (Negate ?1)))",
   "latex": "e^{-a \\cdot b}",
-  "score": 50.63,
-  "bits": 19.23,
+  "score": 50.62,
+  "bits": 19.22,
   "disciplineCount": 5,
   "disciplines": [
    "Biology",
@@ -1948,7 +1948,7 @@
   "shape": "a = b · c",
   "skeleton": "(Equal ?0 (Multiply ?1 ?2))",
   "latex": "a = b \\cdot c",
-  "score": 49.97,
+  "score": 49.96,
   "bits": 12.03,
   "disciplineCount": 9,
   "disciplines": [
@@ -1967,7 +1967,7 @@
   "entryCount": 63,
   "quantityDiversity": 95,
   "avgCoverage": 89,
-  "totalEquations": 5079,
+  "totalEquations": 5080,
   "fieldCount": 18,
   "fields": [
    "continuum mechanics",
@@ -2479,7 +2479,7 @@
   "skeleton": "(Multiply ?0 (Power ?1 2))",
   "latex": "a \\cdot b^{2}",
   "score": 48.71,
-  "bits": 16.65,
+  "bits": 16.66,
   "disciplineCount": 8,
   "disciplines": [
    "Biology",
@@ -3041,7 +3041,7 @@
   "shape": "a · b^c",
   "skeleton": "(Multiply ?0 (Power ?1 ?2))",
   "latex": "a \\cdot b^{c}",
-  "score": 47.97,
+  "score": 47.98,
   "bits": 12.79,
   "disciplineCount": 7,
   "disciplines": [
@@ -3058,7 +3058,7 @@
   "entryCount": 17,
   "quantityDiversity": 32,
   "avgCoverage": 37,
-  "totalEquations": 730,
+  "totalEquations": 724,
   "fieldCount": 17,
   "fields": [
    "environmental engineering",
@@ -3650,7 +3650,7 @@
   "shape": "−a^2 + 1",
   "skeleton": "(Add (Negate (Power ?0 2)) 1)",
   "latex": "1 - a^{2}",
-  "score": 47.62,
+  "score": 47.63,
   "bits": 24.99,
   "disciplineCount": 5,
   "disciplines": [
@@ -4230,7 +4230,7 @@
   "entryCount": 2,
   "quantityDiversity": 3,
   "avgCoverage": 39,
-  "totalEquations": 200,
+  "totalEquations": 201,
   "fieldCount": 12,
   "fields": [
    "celestial mechanics",
@@ -5666,7 +5666,7 @@
   "shape": "a · b^−1",
   "skeleton": "(Multiply ?0 (Power ?1 (Negate 1)))",
   "latex": "a \\cdot b^{-1}",
-  "score": 42.01,
+  "score": 42.02,
   "bits": 20.3,
   "disciplineCount": 6,
   "disciplines": [
@@ -6312,7 +6312,7 @@
   "skeleton": "(Divide (Power ?0 ?1) (Add (Power ?2 ?1) (Power ?0 ?1)))",
   "latex": "\\frac{a^{b}}{c^{b} + a^{b}}",
   "score": 40.87,
-  "bits": 36.64,
+  "bits": 36.65,
   "disciplineCount": 2,
   "disciplines": [
    "Biology",
@@ -7419,7 +7419,7 @@
   "skeleton": "(Equal ?0 (Add (Negate (Divide ?1 ?2)) 1))",
   "latex": "a = 1 - \\frac{b}{c}",
   "score": 38.98,
-  "bits": 25.97,
+  "bits": 25.96,
   "disciplineCount": 2,
   "disciplines": [
    "Biology",
@@ -8657,7 +8657,7 @@
   "shape": "−(a / b)",
   "skeleton": "(Negate (Divide ?0 ?1))",
   "latex": "-\\frac{a}{b}",
-  "score": 37.2,
+  "score": 37.19,
   "bits": 11.9,
   "disciplineCount": 7,
   "disciplines": [
@@ -11243,227 +11243,11 @@
   ]
  },
  {
-  "shape": "a = b + c · −d",
-  "skeleton": "(Equal ?0 (Add ?1 (Multiply ?2 (Negate ?3))))",
-  "latex": "a = b - c \\cdot d",
-  "score": 35.28,
-  "bits": 22.26,
-  "disciplineCount": 2,
-  "disciplines": [
-   "Biology",
-   "Engineering"
-  ],
-  "quantities": null,
-  "opCount": 4,
-  "entryCount": 2,
-  "quantityDiversity": 6,
-  "avgCoverage": 88,
-  "totalEquations": 10,
-  "fieldCount": 4,
-  "fields": [
-   "Systems biology",
-   "Numerical analysis",
-   "Systems and Control",
-   "Math Stack Exchange"
-  ],
-  "occurrences": [
-   {
-    "formula": "quantum Hamiltonian (electric dipole)",
-    "source": "mathmoddb",
-    "id": "Q6674477",
-    "field": null,
-    "url": "https://portal.mardi4nfdi.de/wiki/Quantum_Hamiltonian_(electric_dipole)",
-    "latex": "H \\equiv H_{0} - \\mu \\cdot \\mathcal{E}",
-    "signature": "Hamiltonian operator = Hamiltonian operator (unperturbed) + electric field · −electric dipole moment",
-    "variables": [
-     {
-      "sym": "H",
-      "label": "Hamiltonian operator"
-     },
-     {
-      "sym": "H_0",
-      "label": "Hamiltonian operator (unperturbed)"
-     },
-     {
-      "sym": "E_calligraphic",
-      "label": "electric field"
-     },
-     {
-      "sym": "mu",
-      "label": "electric dipole moment"
-     }
-    ],
-    "domain": null,
-    "coverage": 100,
-    "via": null
-   },
-   {
-    "formula": "DallaMan2007_MealModel_GlucoseInsulinSystem: HE",
-    "source": "biomodels",
-    "id": "BIOMD0000000379#9",
-    "field": "Systems biology",
-    "url": "https://www.biomodels.org/BIOMD0000000379",
-    "latex": "\\mathrm{HE} = m_{6} - m_{5} \\cdot S",
-    "signature": "process = kinetic constant + process · −kinetic constant",
-    "variables": [
-     {
-      "sym": "HE",
-      "label": "process"
-     },
-     {
-      "sym": "m_6",
-      "label": "kinetic constant"
-     },
-     {
-      "sym": "S",
-      "label": "process"
-     },
-     {
-      "sym": "m_5",
-      "label": "kinetic constant"
-     }
-    ],
-    "domain": null,
-    "coverage": 100,
-    "via": null
-   },
-   {
-    "formula": "work-energy principle",
-    "source": "wikidata",
-    "id": "Q2642081~1",
-    "field": null,
-    "url": "https://www.wikidata.org/wiki/Q2642081",
-    "latex": "\\Delta U = W - \\Delta E_{c}",
-    "signature": null,
-    "variables": [],
-    "domain": null,
-    "coverage": 100,
-    "via": null
-   },
-   {
-    "formula": "Nyman2011_M3Hierarachical_InsulinGlucosedynamics: HE",
-    "source": "biomodels",
-    "id": "BIOMD0000000356#78",
-    "field": "Systems biology",
-    "url": "https://www.biomodels.org/BIOMD0000000356",
-    "latex": "\\mathrm{HE} = m_{6} - m_{5} \\cdot S",
-    "signature": null,
-    "variables": [
-     {
-      "sym": "m_6",
-      "label": "kinetic constant"
-     },
-     {
-      "sym": "m_5",
-      "label": "kinetic constant"
-     }
-    ],
-    "domain": null,
-    "coverage": 100,
-    "via": null
-   },
-   {
-    "formula": "Bézout's identity: formula 5 (Existence proof)",
-    "source": "wikipedia",
-    "id": "Bézout's_identity~5#0",
-    "field": null,
-    "url": "https://en.wikipedia.org/w/index.php?title=B%C3%A9zout's_identity&oldid=1381736260",
-    "latex": "r   = a - q d",
-    "signature": null,
-    "variables": [],
-    "domain": {
-     "primary": null,
-     "tags": [
-      "Diophantine equations",
-      "Lemmas in number theory"
-     ],
-     "url": "https://en.wikipedia.org/wiki/B%C3%A9zout's_identity"
-    },
-    "coverage": 100,
-    "via": null
-   },
-   {
-    "formula": "Cauchy momentum equation: formula 34 (Stresses)",
-    "source": "wikipedia",
-    "id": "Cauchy_momentum_equation~34",
-    "field": null,
-    "url": "https://en.wikipedia.org/w/index.php?title=Cauchy_momentum_equation&oldid=1392290158",
-    "latex": "\\mathbf{\\mathit{\\sigma}} = - p \\mathbf{I} + \\mathbf{\\mathit{\\tau}}",
-    "signature": null,
-    "variables": [],
-    "domain": {
-     "primary": null,
-     "tags": [
-      "Continuum mechanics",
-      "Equations of fluid dynamics",
-      "Momentum",
-      "Partial differential equations"
-     ],
-     "url": "https://en.wikipedia.org/wiki/Cauchy_momentum_equation"
-    },
-    "coverage": 100,
-    "via": null
-   },
-   {
-    "formula": "All-serial CORDIC: formula 15 (Rotation mode)",
-    "source": "wikipedia",
-    "id": "All-serial_CORDIC~15",
-    "field": "Numerical analysis",
-    "url": "https://en.wikipedia.org/w/index.php?title=All-serial_CORDIC&oldid=1375750449",
-    "latex": "\\beta_{i + 1} = \\beta_{i} - \\sigma_{i} \\gamma_{i} , \\gamma_{i} = \\arctan  \\left(2^{- i}\\right)",
-    "signature": null,
-    "variables": [],
-    "domain": null,
-    "coverage": 50,
-    "via": null
-   },
-   {
-    "formula": "Padé approximant: formula 10 (Computation)",
-    "source": "wikipedia",
-    "id": "Padé_approximant~10",
-    "field": "Numerical analysis",
-    "url": "https://en.wikipedia.org/w/index.php?title=Pad%C3%A9_approximant&oldid=1388518756",
-    "latex": "u_{0} = 1 , v_{0} = 0 , u_{1} = 0 , v_{1} = 1 , u_{k + 1} = u_{k - 1} - q_{k} u_{k} , v_{k + 1} = v_{k - 1} - q_{k} v_{k}",
-    "signature": null,
-    "variables": [],
-    "domain": null,
-    "coverage": 28,
-    "via": null
-   },
-   {
-    "formula": "arXiv 2305.15549 — Sensitivity-Informed Parameter Selection for Improved Soil Moisture Estimation f: equation 24",
-    "source": "arxiv",
-    "id": "2305.15549~24",
-    "field": "Systems and Control",
-    "url": "https://arxiv.org/html/2305.15549v2#S5.E29",
-    "latex": "\\text{VWC} = - a \\text{T}_{\\mathrm{sys}} + b",
-    "signature": null,
-    "variables": [],
-    "domain": null,
-    "coverage": 100,
-    "via": null
-   },
-   {
-    "formula": "Math.SE thread 1656337: answer 1656453",
-    "source": "arqmath",
-    "id": "15310640",
-    "field": "Math Stack Exchange",
-    "url": "https://math.stackexchange.com/a/1656453",
-    "latex": "v_{n} = u_{n + 1} - \\alpha u_{n}",
-    "signature": null,
-    "variables": [],
-    "domain": null,
-    "coverage": 100,
-    "via": null
-   }
-  ]
- },
- {
   "shape": "a^−1",
   "skeleton": "(Power ?0 (Negate 1))",
   "latex": "a^{-1}",
   "score": 35.28,
-  "bits": 15.6,
+  "bits": 15.61,
   "disciplineCount": 8,
   "disciplines": [
    "Biology",
@@ -11833,6 +11617,222 @@
   ]
  },
  {
+  "shape": "a = b + c · −d",
+  "skeleton": "(Equal ?0 (Add ?1 (Multiply ?2 (Negate ?3))))",
+  "latex": "a = b - c \\cdot d",
+  "score": 35.27,
+  "bits": 22.26,
+  "disciplineCount": 2,
+  "disciplines": [
+   "Biology",
+   "Engineering"
+  ],
+  "quantities": null,
+  "opCount": 4,
+  "entryCount": 2,
+  "quantityDiversity": 6,
+  "avgCoverage": 88,
+  "totalEquations": 10,
+  "fieldCount": 4,
+  "fields": [
+   "Systems biology",
+   "Numerical analysis",
+   "Systems and Control",
+   "Math Stack Exchange"
+  ],
+  "occurrences": [
+   {
+    "formula": "quantum Hamiltonian (electric dipole)",
+    "source": "mathmoddb",
+    "id": "Q6674477",
+    "field": null,
+    "url": "https://portal.mardi4nfdi.de/wiki/Quantum_Hamiltonian_(electric_dipole)",
+    "latex": "H \\equiv H_{0} - \\mu \\cdot \\mathcal{E}",
+    "signature": "Hamiltonian operator = Hamiltonian operator (unperturbed) + electric field · −electric dipole moment",
+    "variables": [
+     {
+      "sym": "H",
+      "label": "Hamiltonian operator"
+     },
+     {
+      "sym": "H_0",
+      "label": "Hamiltonian operator (unperturbed)"
+     },
+     {
+      "sym": "E_calligraphic",
+      "label": "electric field"
+     },
+     {
+      "sym": "mu",
+      "label": "electric dipole moment"
+     }
+    ],
+    "domain": null,
+    "coverage": 100,
+    "via": null
+   },
+   {
+    "formula": "DallaMan2007_MealModel_GlucoseInsulinSystem: HE",
+    "source": "biomodels",
+    "id": "BIOMD0000000379#9",
+    "field": "Systems biology",
+    "url": "https://www.biomodels.org/BIOMD0000000379",
+    "latex": "\\mathrm{HE} = m_{6} - m_{5} \\cdot S",
+    "signature": "process = kinetic constant + process · −kinetic constant",
+    "variables": [
+     {
+      "sym": "HE",
+      "label": "process"
+     },
+     {
+      "sym": "m_6",
+      "label": "kinetic constant"
+     },
+     {
+      "sym": "S",
+      "label": "process"
+     },
+     {
+      "sym": "m_5",
+      "label": "kinetic constant"
+     }
+    ],
+    "domain": null,
+    "coverage": 100,
+    "via": null
+   },
+   {
+    "formula": "work-energy principle",
+    "source": "wikidata",
+    "id": "Q2642081~1",
+    "field": null,
+    "url": "https://www.wikidata.org/wiki/Q2642081",
+    "latex": "\\Delta U = W - \\Delta E_{c}",
+    "signature": null,
+    "variables": [],
+    "domain": null,
+    "coverage": 100,
+    "via": null
+   },
+   {
+    "formula": "Nyman2011_M3Hierarachical_InsulinGlucosedynamics: HE",
+    "source": "biomodels",
+    "id": "BIOMD0000000356#78",
+    "field": "Systems biology",
+    "url": "https://www.biomodels.org/BIOMD0000000356",
+    "latex": "\\mathrm{HE} = m_{6} - m_{5} \\cdot S",
+    "signature": null,
+    "variables": [
+     {
+      "sym": "m_6",
+      "label": "kinetic constant"
+     },
+     {
+      "sym": "m_5",
+      "label": "kinetic constant"
+     }
+    ],
+    "domain": null,
+    "coverage": 100,
+    "via": null
+   },
+   {
+    "formula": "Bézout's identity: formula 5 (Existence proof)",
+    "source": "wikipedia",
+    "id": "Bézout's_identity~5#0",
+    "field": null,
+    "url": "https://en.wikipedia.org/w/index.php?title=B%C3%A9zout's_identity&oldid=1381736260",
+    "latex": "r   = a - q d",
+    "signature": null,
+    "variables": [],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Diophantine equations",
+      "Lemmas in number theory"
+     ],
+     "url": "https://en.wikipedia.org/wiki/B%C3%A9zout's_identity"
+    },
+    "coverage": 100,
+    "via": null
+   },
+   {
+    "formula": "Cauchy momentum equation: formula 34 (Stresses)",
+    "source": "wikipedia",
+    "id": "Cauchy_momentum_equation~34",
+    "field": null,
+    "url": "https://en.wikipedia.org/w/index.php?title=Cauchy_momentum_equation&oldid=1392290158",
+    "latex": "\\mathbf{\\mathit{\\sigma}} = - p \\mathbf{I} + \\mathbf{\\mathit{\\tau}}",
+    "signature": null,
+    "variables": [],
+    "domain": {
+     "primary": null,
+     "tags": [
+      "Continuum mechanics",
+      "Equations of fluid dynamics",
+      "Momentum",
+      "Partial differential equations"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Cauchy_momentum_equation"
+    },
+    "coverage": 100,
+    "via": null
+   },
+   {
+    "formula": "All-serial CORDIC: formula 15 (Rotation mode)",
+    "source": "wikipedia",
+    "id": "All-serial_CORDIC~15",
+    "field": "Numerical analysis",
+    "url": "https://en.wikipedia.org/w/index.php?title=All-serial_CORDIC&oldid=1375750449",
+    "latex": "\\beta_{i + 1} = \\beta_{i} - \\sigma_{i} \\gamma_{i} , \\gamma_{i} = \\arctan  \\left(2^{- i}\\right)",
+    "signature": null,
+    "variables": [],
+    "domain": null,
+    "coverage": 50,
+    "via": null
+   },
+   {
+    "formula": "Padé approximant: formula 10 (Computation)",
+    "source": "wikipedia",
+    "id": "Padé_approximant~10",
+    "field": "Numerical analysis",
+    "url": "https://en.wikipedia.org/w/index.php?title=Pad%C3%A9_approximant&oldid=1388518756",
+    "latex": "u_{0} = 1 , v_{0} = 0 , u_{1} = 0 , v_{1} = 1 , u_{k + 1} = u_{k - 1} - q_{k} u_{k} , v_{k + 1} = v_{k - 1} - q_{k} v_{k}",
+    "signature": null,
+    "variables": [],
+    "domain": null,
+    "coverage": 28,
+    "via": null
+   },
+   {
+    "formula": "arXiv 2305.15549 — Sensitivity-Informed Parameter Selection for Improved Soil Moisture Estimation f: equation 24",
+    "source": "arxiv",
+    "id": "2305.15549~24",
+    "field": "Systems and Control",
+    "url": "https://arxiv.org/html/2305.15549v2#S5.E29",
+    "latex": "\\text{VWC} = - a \\text{T}_{\\mathrm{sys}} + b",
+    "signature": null,
+    "variables": [],
+    "domain": null,
+    "coverage": 100,
+    "via": null
+   },
+   {
+    "formula": "Math.SE thread 1656337: answer 1656453",
+    "source": "arqmath",
+    "id": "15310640",
+    "field": "Math Stack Exchange",
+    "url": "https://math.stackexchange.com/a/1656453",
+    "latex": "v_{n} = u_{n + 1} - \\alpha u_{n}",
+    "signature": null,
+    "variables": [],
+    "domain": null,
+    "coverage": 100,
+    "via": null
+   }
+  ]
+ },
+ {
   "shape": "−∇·(a · ∇b)",
   "skeleton": "(Negate (Div (Multiply ?0 (Grad ?1))))",
   "latex": "-\\nabla \\cdot \\left(a \\cdot \\nabla b\\right)",
@@ -12066,7 +12066,7 @@
   "shape": "a^2 · 2",
   "skeleton": "(Multiply (Power ?0 2) 2)",
   "latex": "a^{2} \\cdot 2",
-  "score": 34.8,
+  "score": 34.81,
   "bits": 20.52,
   "disciplineCount": 5,
   "disciplines": [
@@ -12399,7 +12399,7 @@
   "entryCount": 6,
   "quantityDiversity": 6,
   "avgCoverage": 21,
-  "totalEquations": 518,
+  "totalEquations": 519,
   "fieldCount": 14,
   "fields": [
    "Systems biology",
@@ -12782,7 +12782,7 @@
   "shape": "Abs(a)^2",
   "skeleton": "(Power (Abs ?0) 2)",
   "latex": "\\left|a\\right|^{2}",
-  "score": 34.07,
+  "score": 34.08,
   "bits": 20.6,
   "disciplineCount": 5,
   "disciplines": [
@@ -13620,8 +13620,8 @@
   "shape": "(a + 1)^2",
   "skeleton": "(Power (Add ?0 1) 2)",
   "latex": "\\left(a + 1\\right)^{2}",
-  "score": 33.36,
-  "bits": 20.29,
+  "score": 33.37,
+  "bits": 20.3,
   "disciplineCount": 5,
   "disciplines": [
    "Biology",
@@ -15488,7 +15488,7 @@
   "shape": "∇·(a · ∇b)",
   "skeleton": "(Div (Multiply ?0 (Grad ?1)))",
   "latex": "\\nabla \\cdot \\left(a \\cdot \\nabla b\\right)",
-  "score": 30.97,
+  "score": 30.96,
   "bits": 29.51,
   "disciplineCount": 2,
   "disciplines": [
@@ -20152,7 +20152,7 @@
   "skeleton": "(Equal ?0 (Multiply ?1 ?2 ?3))",
   "latex": "a = b \\cdot c \\cdot d",
   "score": 27.29,
-  "bits": 13.65,
+  "bits": 13.64,
   "disciplineCount": 3,
   "disciplines": [
    "Agriculture",
@@ -20740,7 +20740,7 @@
   "skeleton": "(Ln (Divide ?0 ?1))",
   "latex": "\\ln\\left(\\frac{a}{b}\\right)",
   "score": 26.57,
-  "bits": 15.22,
+  "bits": 15.21,
   "disciplineCount": 4,
   "disciplines": [
    "Biology",
@@ -22028,7 +22028,7 @@
   "skeleton": "(Power ?0 (Add ?1 1))",
   "latex": "a^{b + 1}",
   "score": 25.44,
-  "bits": 16.43,
+  "bits": 16.44,
   "disciplineCount": 4,
   "disciplines": [
    "Biology",
@@ -22041,7 +22041,7 @@
   "entryCount": 2,
   "quantityDiversity": 4,
   "avgCoverage": 18,
-  "totalEquations": 119,
+  "totalEquations": 102,
   "fieldCount": 8,
   "fields": [
    "environmental engineering",
@@ -22804,7 +22804,7 @@
   "shape": "a · b · c / d",
   "skeleton": "(Multiply ?0 ?1 (Divide ?2 ?3))",
   "latex": "a \\cdot b \\cdot \\frac{c}{d}",
-  "score": 25.22,
+  "score": 25.21,
   "bits": 13.51,
   "disciplineCount": 3,
   "disciplines": [
@@ -24575,7 +24575,7 @@
   "shape": "a · b · c / d",
   "skeleton": "(Multiply ?0 (Divide (Multiply ?1 ?2) ?3))",
   "latex": "a \\cdot \\frac{b \\cdot c}{d}",
-  "score": 22.81,
+  "score": 22.8,
   "bits": 16.6,
   "disciplineCount": 2,
   "disciplines": [
@@ -25586,7 +25586,7 @@
   "shape": "Exp(−a)",
   "skeleton": "(Exp (Negate ?0))",
   "latex": "e^{-a}",
-  "score": 21.59,
+  "score": 21.58,
   "bits": 14.53,
   "disciplineCount": 4,
   "disciplines": [
@@ -26742,7 +26742,7 @@
   "skeleton": "(Negate (Exp (Negate ?0)))",
   "latex": "-e^{-a}",
   "score": 18.63,
-  "bits": 19.23,
+  "bits": 19.22,
   "disciplineCount": 2,
   "disciplines": [
    "Biology",
@@ -33068,7 +33068,7 @@
   "skeleton": "(Multiply ?0 (Divide (Multiply ?1 ?2 ?3) (Multiply ?4 ?5)))",
   "latex": "a \\cdot \\frac{b \\cdot c \\cdot d}{e \\cdot f}",
   "score": 0,
-  "bits": 22.91,
+  "bits": 22.9,
   "disciplineCount": 0,
   "disciplines": [],
   "quantities": null,
@@ -33964,7 +33964,7 @@
   "skeleton": "(Multiply (Exp (Divide (Add (Multiply ?0 ?1) (Negate ?2)) (Multiply ?3 ?4))) (Negate ?5))",
   "latex": "-e^{\\frac{a \\cdot b - c}{d \\cdot e}} \\cdot f",
   "score": 0,
-  "bits": 44.44,
+  "bits": 44.43,
   "disciplineCount": 0,
   "disciplines": [],
   "quantities": null,
@@ -34210,7 +34210,7 @@
   "skeleton": "(Equal (Derivative (Derivative (OverVector ?0) ?1) ?1) (Divide (OverVector ?2) ?3))",
   "latex": "\\frac{d\\,\\frac{d\\,\\operatorname{OverVector}\\left(a\\right)}{db}}{db} = \\frac{\\operatorname{OverVector}\\left(c\\right)}{d}",
   "score": 0,
-  "bits": 55.05,
+  "bits": 55.04,
   "disciplineCount": 0,
   "disciplines": [],
   "quantities": null,
@@ -35894,7 +35894,7 @@
   "skeleton": "(Equal ?0 (Divide (Multiply ?1 ?2) (Multiply ?3 2)))",
   "latex": "a = \\frac{b \\cdot c}{d \\cdot 2}",
   "score": 0,
-  "bits": 26.19,
+  "bits": 26.18,
   "disciplineCount": 0,
   "disciplines": [],
   "quantities": null,
@@ -36533,7 +36533,7 @@
   "skeleton": "(Add (Negate (Divide (Power ?0 2) (Power ?1 2))) 1)",
   "latex": "1 - \\frac{a^{2}}{b^{2}}",
   "score": 0,
-  "bits": 40.93,
+  "bits": 40.94,
   "disciplineCount": 1,
   "disciplines": [
    "Physics"
@@ -38722,7 +38722,7 @@
   "skeleton": "(Equal ?0 (Divide (Multiply 2 Pi) ?1))",
   "latex": "a = \\frac{2 \\cdot \\pi}{b}",
   "score": 0,
-  "bits": 28.3,
+  "bits": 28.29,
   "disciplineCount": 0,
   "disciplines": [],
   "quantities": null,

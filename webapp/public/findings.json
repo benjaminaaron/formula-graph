@@ -30,7 +30,7 @@
    "num:3": 8
   },
   "candidates": 184,
-  "spreadCandidates": 436
+  "spreadCandidates": 437
  },
  "disciplines": {
   "11": {
@@ -134,9 +134,9 @@
    "shape": "a = b · c^d / (e^d + c^d)",
    "latex": "a = \\frac{b \\cdot c^{d}}{e^{d} + c^{d}}",
    "skeleton": "(Equal ?0 (Divide (Multiply ?1 (Power ?2 ?3)) (Add (Power ?4 ?3) (Power ?2 ?3))))",
-   "score": 117.66,
+   "score": 117.68,
    "spread": 16.25,
-   "bits": 47.06,
+   "bits": 47.07,
    "opCount": 7,
    "fieldCount": 4,
    "disciplineCount": 3,
@@ -495,9 +495,9 @@
    "shape": "a · b^c / (d^c + b^c)",
    "latex": "\\frac{a \\cdot b^{c}}{d^{c} + b^{c}}",
    "skeleton": "(Divide (Multiply ?0 (Power ?1 ?2)) (Add (Power ?3 ?2) (Power ?1 ?2)))",
-   "score": 99.78,
+   "score": 99.8,
    "spread": 15.51,
-   "bits": 41.34,
+   "bits": 41.35,
    "opCount": 6,
    "fieldCount": 5,
    "disciplineCount": 3,
@@ -1417,9 +1417,9 @@
    "shape": "a^2 + b^2 = c^2",
    "latex": "a^{2} + b^{2} = c^{2}",
    "skeleton": "(Equal (Add (Power ?0 2) (Power ?1 2)) (Power ?2 2))",
-   "score": 69.58,
+   "score": 69.59,
    "spread": 11.61,
-   "bits": 43.9,
+   "bits": 43.91,
    "opCount": 5,
    "fieldCount": 4,
    "disciplineCount": 2,
@@ -1960,9 +1960,9 @@
    "shape": "a = b · c^d / (e + c^d)",
    "latex": "a = \\frac{b \\cdot c^{d}}{e + c^{d}}",
    "skeleton": "(Equal ?0 (Divide (Multiply ?1 (Power ?2 ?3)) (Add ?4 (Power ?2 ?3))))",
-   "score": 61.96,
+   "score": 61.97,
    "spread": 9.51,
-   "bits": 39.09,
+   "bits": 39.1,
    "opCount": 6,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -2513,9 +2513,9 @@
    "shape": "Sum(a · b(c + −d), Tuple(e, 1, f))",
    "latex": "\\sum_{e = 1}^{f} a \\cdot b\\left(c - d\\right)",
    "skeleton": "(Sum (Multiply ?0 (Apply ?1 (Add ?2 (Negate ?3)))) (Tuple ?4 1 ?5))",
-   "score": 58.64,
+   "score": 58.63,
    "spread": 9.51,
-   "bits": 48.34,
+   "bits": 48.33,
    "opCount": 6,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -2604,7 +2604,7 @@
    "shape": "a · (−Exp((b + −c) · −d) + 1)",
    "latex": "a \\cdot \\left(1 - e^{-\\left(b - c\\right) \\cdot d}\\right)",
    "skeleton": "(Multiply ?0 (Add (Negate (Exp (Multiply (Add ?1 (Negate ?2)) (Negate ?3)))) 1))",
-   "score": 57.27,
+   "score": 57.26,
    "spread": 12.68,
    "bits": 47.18,
    "opCount": 8,
@@ -2747,7 +2747,7 @@
    "skeleton": "(Equal ?0 (Add (Multiply ?1 ?2) (Multiply ?3 ?4) (Multiply ?5 ?6)))",
    "score": 57.13,
    "spread": 11.61,
-   "bits": 28.57,
+   "bits": 28.56,
    "opCount": 5,
    "fieldCount": 4,
    "disciplineCount": 3,
@@ -3284,7 +3284,7 @@
    "shape": "da/db = c · a · −(d / e)",
    "latex": "\\frac{da}{db} = -c \\cdot a \\cdot \\frac{d}{e}",
    "skeleton": "(Equal (Derivative ?0 ?1) (Multiply ?2 ?0 (Negate (Divide ?3 ?4))))",
-   "score": 55.1,
+   "score": 55.09,
    "spread": 7.92,
    "bits": 34.76,
    "opCount": 5,
@@ -4462,7 +4462,7 @@
    "skeleton": "(Negate (Divide (Power ?0 2) (Multiply (Power ?1 2) 2)))",
    "score": 51.83,
    "spread": 10,
-   "bits": 41.15,
+   "bits": 41.16,
    "opCount": 5,
    "fieldCount": 3,
    "disciplineCount": 2,
@@ -4903,7 +4903,7 @@
    "shape": "a · b^c / (d + b^c)",
    "latex": "\\frac{a \\cdot b^{c}}{d + b^{c}}",
    "skeleton": "(Divide (Multiply ?0 (Power ?1 ?2)) (Add ?3 (Power ?1 ?2)))",
-   "score": 50.77,
+   "score": 50.78,
    "spread": 7.92,
    "bits": 33.37,
    "opCount": 5,
@@ -5922,7 +5922,7 @@
    "shape": "a · b^2 / c · d^2",
    "latex": "\\frac{a \\cdot b^{2}}{c \\cdot d^{2}}",
    "skeleton": "(Divide (Multiply ?0 (Power ?1 2)) (Multiply ?2 (Power ?3 2)))",
-   "score": 49.71,
+   "score": 49.72,
    "spread": 7.92,
    "bits": 37.29,
    "opCount": 5,
@@ -6064,7 +6064,7 @@
   {
    "id": "4c34c0ea1197",
    "rank": 29,
-   "spreadRank": 412,
+   "spreadRank": 413,
    "shape": "a = b + c · d · Transpose(d)",
    "latex": "a = b + c \\cdot d \\cdot d^{\\top}",
    "skeleton": "(Equal ?0 (Add ?1 (Multiply ?2 ?3 (Transpose ?3))))",
@@ -7169,7 +7169,7 @@
    "skeleton": "(Sqrt (Add (Negate (Power ?0 2)) 1))",
    "score": 47.19,
    "spread": 11.23,
-   "bits": 33.73,
+   "bits": 33.74,
    "opCount": 4,
    "fieldCount": 6,
    "disciplineCount": 3,
@@ -7468,7 +7468,7 @@
   {
    "id": "0fc039b3eaaa",
    "rank": 38,
-   "spreadRank": 326,
+   "spreadRank": 327,
    "shape": "da/db = c · a · −d",
    "latex": "\\frac{da}{db} = -c \\cdot a \\cdot d",
    "skeleton": "(Equal (Derivative ?0 ?1) (Multiply ?2 ?0 (Negate ?3)))",
@@ -7617,7 +7617,7 @@
   {
    "id": "6c2df20f6741",
    "rank": 39,
-   "spreadRank": 435,
+   "spreadRank": 436,
    "shape": "Sum(a · b^c, Tuple(d, 1, e))",
    "latex": "\\sum_{d = 1}^{e} a \\cdot b^{c}",
    "skeleton": "(Sum (Multiply ?0 (Power ?1 ?2)) (Tuple ?3 1 ?4))",
@@ -8088,7 +8088,7 @@
   {
    "id": "c7d84b2c7a9b",
    "rank": 43,
-   "spreadRank": 413,
+   "spreadRank": 414,
    "shape": "a = b(Prime(c), Prime(d))",
    "latex": "a = b\\left(c', d'\\right)",
    "skeleton": "(Equal ?0 (Apply ?1 (Prime ?2) (Prime ?3)))",
@@ -8185,7 +8185,7 @@
    "skeleton": "(Divide (Add (Negate ?0) 1) (Add (Negate ?1) 1))",
    "score": 44.58,
    "spread": 10,
-   "bits": 33.27,
+   "bits": 33.28,
    "opCount": 5,
    "fieldCount": 3,
    "disciplineCount": 3,
@@ -8319,7 +8319,7 @@
    "skeleton": "(Divide (Multiply (Power ?0 2) (Power ?1 2)) (Power ?2 2))",
    "score": 44.28,
    "spread": 10,
-   "bits": 42.94,
+   "bits": 42.95,
    "opCount": 5,
    "fieldCount": 3,
    "disciplineCount": 2,
@@ -8485,13 +8485,13 @@
   {
    "id": "abefa7e6fa59",
    "rank": 46,
-   "spreadRank": 411,
+   "spreadRank": 412,
    "shape": "a + −b + −c = 0",
    "latex": "a - b - c = 0",
    "skeleton": "(Equal (Add ?0 (Negate ?1) (Negate ?2)) 0)",
-   "score": 43.97,
+   "score": 43.96,
    "spread": 6.34,
-   "bits": 29.29,
+   "bits": 29.28,
    "opCount": 4,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -10346,7 +10346,7 @@
   {
    "id": "35a8c0e6c33d",
    "rank": 55,
-   "spreadRank": 368,
+   "spreadRank": 369,
    "shape": "da/db = c · −d",
    "latex": "\\frac{da}{db} = -c \\cdot d",
    "skeleton": "(Equal (Derivative ?0 ?1) (Multiply ?2 (Negate ?3)))",
@@ -10468,7 +10468,7 @@
    "skeleton": "(Equal ?0 (Divide ?1 (Add (Negate ?2) 1)))",
    "score": 41.15,
    "spread": 8,
-   "bits": 25.97,
+   "bits": 25.96,
    "opCount": 4,
    "fieldCount": 3,
    "disciplineCount": 2,
@@ -10593,7 +10593,7 @@
    "skeleton": "(Divide (Power ?0 ?1) (Add (Power ?2 ?1) (Power ?0 ?1)))",
    "score": 40.87,
    "spread": 10,
-   "bits": 36.64,
+   "bits": 36.65,
    "opCount": 5,
    "fieldCount": 3,
    "disciplineCount": 2,
@@ -11020,7 +11020,7 @@
   {
    "id": "b7c9138d23a1",
    "rank": 58,
-   "spreadRank": 339,
+   "spreadRank": 340,
    "shape": "a · Integrate(b^2, Tuple(c, 0, d))",
    "latex": "a \\cdot \\int_{0}^{d} b^{2} \\, dc",
    "skeleton": "(Multiply ?0 (Integrate (Power ?1 2) (Tuple ?2 0 ?3)))",
@@ -11544,7 +11544,7 @@
   {
    "id": "d6ca4434dca5",
    "rank": 61,
-   "spreadRank": 329,
+   "spreadRank": 330,
    "shape": "a = b · (c · d + 1)",
    "latex": "a = b \\cdot \\left(c \\cdot d + 1\\right)",
    "skeleton": "(Equal ?0 (Multiply ?1 (Add (Multiply ?2 ?3) 1)))",
@@ -12444,7 +12444,7 @@
    "skeleton": "(Equal ?0 (Add (Negate (Divide ?1 ?2)) 1))",
    "score": 38.98,
    "spread": 6.34,
-   "bits": 25.97,
+   "bits": 25.96,
    "opCount": 4,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -12872,13 +12872,13 @@
   {
    "id": "140fd4f9f7cc",
    "rank": 67,
-   "spreadRank": 428,
+   "spreadRank": 429,
    "shape": "a · Integrate(b · c, Tuple(d, 0, e))",
    "latex": "a \\cdot \\int_{0}^{e} b \\cdot c \\, dd",
    "skeleton": "(Multiply ?0 (Integrate (Multiply ?1 ?2) (Tuple ?3 0 ?4)))",
    "score": 38.18,
    "spread": 6.34,
-   "bits": 36.35,
+   "bits": 36.34,
    "opCount": 4,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -13971,7 +13971,7 @@
    "skeleton": "(Add ?0 (Multiply ?1 (Power ?2 2)) (Multiply ?3 ?2))",
    "score": 37.83,
    "spread": 8,
-   "bits": 29.97,
+   "bits": 29.98,
    "opCount": 4,
    "fieldCount": 3,
    "disciplineCount": 2,
@@ -14621,11 +14621,11 @@
   {
    "id": "49863d05a5b7",
    "rank": 75,
-   "spreadRank": 319,
+   "spreadRank": 320,
    "shape": "a^2 · b^2 / 2",
    "latex": "\\frac{a^{2} \\cdot b^{2}}{2}",
    "skeleton": "(Divide (Multiply (Power ?0 2) (Power ?1 2)) 2)",
-   "score": 36.86,
+   "score": 36.87,
    "spread": 6.34,
    "bits": 36.46,
    "opCount": 4,
@@ -14919,13 +14919,13 @@
   {
    "id": "7664e3f838a1",
    "rank": 77,
-   "spreadRank": 144,
+   "spreadRank": 143,
    "shape": "a = (b + −c) / 2",
    "latex": "a = \\frac{b - c}{2}",
    "skeleton": "(Equal ?0 (Divide (Add ?1 (Negate ?2)) 2))",
    "score": 36.55,
    "spread": 8,
-   "bits": 27.02,
+   "bits": 27.01,
    "opCount": 4,
    "fieldCount": 3,
    "disciplineCount": 2,
@@ -15291,9 +15291,9 @@
    "shape": "−Exp((a + −b) · −c)",
    "latex": "-e^{-\\left(a - b\\right) \\cdot c}",
    "skeleton": "(Negate (Exp (Multiply (Add ?0 (Negate ?1)) (Negate ?2))))",
-   "score": 36.09,
+   "score": 36.08,
    "spread": 9.51,
-   "bits": 34.15,
+   "bits": 34.14,
    "opCount": 6,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -15464,7 +15464,7 @@
   {
    "id": "36a2da61778a",
    "rank": 80,
-   "spreadRank": 422,
+   "spreadRank": 423,
    "shape": "(a + −1) · b^2",
    "latex": "\\left(a - 1\\right) \\cdot b^{2}",
    "skeleton": "(Multiply (Add ?0 (Negate 1)) (Power ?1 2))",
@@ -15894,11 +15894,11 @@
    "skeleton": "(Multiply ?0 (Divide (Add ?1 (Negate ?2)) ?3))",
    "score": 35.7,
    "spread": 10.34,
-   "bits": 22.13,
+   "bits": 22.12,
    "opCount": 4,
    "fieldCount": 5,
    "disciplineCount": 3,
-   "lawCount": 5,
+   "lawCount": 6,
    "coverage": 0.61,
    "quantities": null,
    "sources": [
@@ -15951,21 +15951,21 @@
    "mathematics": [
     {
      "name": "Numerical analysis",
-     "laws": 1
+     "laws": 2
     }
    ],
    "unplaced": [],
    "fields": [
+    {
+     "name": "Numerical analysis",
+     "laws": 2
+    },
     {
      "name": "Fluid Dynamics",
      "laws": 1
     },
     {
      "name": "Molecular Networks",
-     "laws": 1
-    },
-    {
-     "name": "Numerical analysis",
      "laws": 1
     },
     {
@@ -16049,6 +16049,19 @@
      "via": null
     },
     {
+     "formula": "Bueno-Orovio–Cherry–Fenton model: formula 21 (Time discretization with BDF (implicit scheme))",
+     "source": "wikipedia",
+     "id": "Bueno-Orovio–Cherry–Fenton_model~21#1",
+     "field": "Numerical analysis",
+     "url": "https://en.wikipedia.org/w/index.php?title=Bueno-Orovio%E2%80%93Cherry%E2%80%93Fenton_model&oldid=1330273868",
+     "latex": "\\alpha \\frac{\\mathbf{\\mathit{Z}}_{h}^{k + 1} - \\mathbf{\\mathit{Z}}_{\\mathrm{ext} , h}^{k}}{\\Delta t} = \\mathbf{\\mathit{F}} \\left(\\mathbf{\\mathit{U}}_{h}^{k + 1} , \\mathbf{\\mathit{Z}}_{h}^{k + 1}\\right)",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 47,
+     "via": null
+    },
+    {
      "formula": "Numerical integration: formula 4 (Quadrature rules based on interpolating functions)",
      "source": "wikipedia",
      "id": "Numerical_integration~4",
@@ -16066,7 +16079,7 @@
   {
    "id": "76f9366912b5",
    "rank": 84,
-   "spreadRank": 340,
+   "spreadRank": 341,
    "shape": "a · (−b + 1)^c",
    "latex": "a \\cdot \\left(1 - b\\right)^{c}",
    "skeleton": "(Multiply ?0 (Power (Add (Negate ?1) 1) ?2))",
@@ -16576,7 +16589,7 @@
    "shape": "a = b + c · −d",
    "latex": "a = b - c \\cdot d",
    "skeleton": "(Equal ?0 (Add ?1 (Multiply ?2 (Negate ?3))))",
-   "score": 35.28,
+   "score": 35.27,
    "spread": 8,
    "bits": 22.26,
    "opCount": 4,
@@ -16844,7 +16857,7 @@
    "shape": "a = b · c + −d",
    "latex": "a = b \\cdot c - d",
    "skeleton": "(Equal ?0 (Add (Multiply ?1 ?2) (Negate ?3)))",
-   "score": 35.28,
+   "score": 35.27,
    "spread": 6.34,
    "bits": 22.26,
    "opCount": 4,
@@ -16992,7 +17005,7 @@
    "shape": "a + b · −c = d(b)",
    "latex": "a - b \\cdot c = d\\left(b\\right)",
    "skeleton": "(Equal (Add ?0 (Multiply ?1 (Negate ?2))) (Apply ?3 ?1))",
-   "score": 35.28,
+   "score": 35.27,
    "spread": 7.92,
    "bits": 22.26,
    "opCount": 5,
@@ -17095,13 +17108,339 @@
    ]
   },
   {
-   "id": "e82d778be68d",
+   "id": "e32734b866f4",
    "rank": 89,
+   "spreadRank": 109,
+   "shape": "a = b · c + d · e",
+   "latex": "a = b \\cdot c + d \\cdot e",
+   "skeleton": "(Equal ?0 (Add (Multiply ?1 ?2) (Multiply ?3 ?4)))",
+   "score": 35.27,
+   "spread": 8,
+   "bits": 22.26,
+   "opCount": 4,
+   "fieldCount": 3,
+   "disciplineCount": 2,
+   "lawCount": 21,
+   "coverage": 1,
+   "quantities": null,
+   "sources": [
+    "arqmath",
+    "biomodels",
+    "wikidata",
+    "wikipedia"
+   ],
+   "disciplines": [
+    {
+     "name": "Biology",
+     "divisions": [
+      "57"
+     ],
+     "fields": [
+      {
+       "name": "Systems biology",
+       "laws": 13
+      }
+     ]
+    },
+    {
+     "name": "Physics",
+     "divisions": [
+      "53"
+     ],
+     "fields": [
+      {
+       "name": "Classical mechanics",
+       "laws": 1
+      }
+     ]
+    }
+   ],
+   "mathematics": [
+    {
+     "name": "Numerical analysis",
+     "laws": 2
+    }
+   ],
+   "unplaced": [],
+   "fields": [
+    {
+     "name": "Systems biology",
+     "laws": 13
+    },
+    {
+     "name": "Numerical analysis",
+     "laws": 2
+    },
+    {
+     "name": "Classical mechanics",
+     "laws": 1
+    }
+   ],
+   "pair": [
+    "biomodels:BIOMD0000000227#15",
+    "wikipedia:Conservation_of_momentum~2#1"
+   ],
+   "roles": null,
+   "occurrences": [
+    {
+     "formula": "Radulescu2008_NFkB_hierarchy_M_39_65_90: rate of re30",
+     "source": "biomodels",
+     "id": "BIOMD0000000227#15",
+     "field": "Systems biology",
+     "url": "https://www.biomodels.org/BIOMD0000000227",
+     "latex": "v_{\\mathrm{re30}} = \\mathrm{k42} \\cdot \\mathrm{s193} + \\mathrm{k43} \\cdot \\mathrm{s194}",
+     "signature": null,
+     "variables": [
+      {
+       "sym": "v_re30",
+       "label": "rate of reaction"
+      },
+      {
+       "sym": "s193",
+       "label": "concentration of an entity pool (Promp65:RNAP2)"
+      },
+      {
+       "sym": "s194",
+       "label": "concentration of an entity pool (Promp65:RNAP2:FTAy)"
+      }
+     ],
+     "domain": null,
+     "coverage": 100,
+     "via": null
+    },
+    {
+     "formula": "Conservation of momentum: formula 2 (Many particles)",
+     "source": "wikipedia",
+     "id": "Conservation_of_momentum~2#1",
+     "field": "Classical mechanics",
+     "url": "https://en.wikipedia.org/w/index.php?title=Conservation_of_momentum&oldid=1392439882",
+     "latex": "p = m_{1} v_{1} + m_{2} v_{2}",
+     "signature": null,
+     "variables": [],
+     "domain": {
+      "primary": "Classical mechanics",
+      "tags": [
+       "Conservation laws",
+       "Mechanical quantities",
+       "Moment (physics)",
+       "Momentum",
+       "Motion (physics)",
+       "Vector physical quantities"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Conservation_of_momentum"
+     },
+     "coverage": 100,
+     "via": null
+    },
+    {
+     "formula": "Kotte2010_Ecoli_Metabolic_Adaption: mu",
+     "source": "biomodels",
+     "id": "BIOMD0000000244#111",
+     "field": "Systems biology",
+     "url": "https://www.biomodels.org/BIOMD0000000244",
+     "latex": "\\mu = \\mathrm{alphaGLC} \\cdot \\mathrm{bm}_{\\mathrm{muGLC}} + \\mathrm{alphaACT} \\cdot \\mathrm{bm}_{\\mathrm{muACT}}",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 100,
+     "via": null
+    },
+    {
+     "formula": "Mesh generation: formula 7 (Elliptic schemes)",
+     "source": "wikipedia",
+     "id": "Mesh_generation~7#1",
+     "field": "Numerical analysis",
+     "url": "https://en.wikipedia.org/w/index.php?title=Mesh_generation&oldid=1388826430",
+     "latex": "\\beta   = x_{\\eta} x_{\\xi} + y_{\\xi} y_{\\eta}",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 100,
+     "via": null
+    },
+    {
+     "formula": "Bézout's identity",
+     "source": "wikidata",
+     "id": "Q513028~2",
+     "field": null,
+     "url": "https://www.wikidata.org/wiki/Q513028",
+     "latex": "a x + b y = d",
+     "signature": null,
+     "variables": [],
+     "domain": {
+      "primary": null,
+      "tags": [
+       "Diophantine equations",
+       "Lemmas in number theory"
+      ],
+      "url": "https://en.wikipedia.org/wiki/B%C3%A9zout's_identity"
+     },
+     "coverage": 100,
+     "via": null
+    },
+    {
+     "formula": "Shrestha2010_HypoCalcemia_PTHresponse: k",
+     "source": "biomodels",
+     "id": "BIOMD0000000276#4",
+     "field": "Systems biology",
+     "url": "https://www.biomodels.org/BIOMD0000000276",
+     "latex": "k = \\lambda_{2} \\cdot \\mathrm{x2\\_n} + \\lambda_{1} \\cdot \\mathrm{x1\\_n}",
+     "signature": null,
+     "variables": [
+      {
+       "sym": "k",
+       "label": "quantitative systems description parameter"
+      },
+      {
+       "sym": "lambda_2",
+       "label": "quantitative systems description parameter"
+      },
+      {
+       "sym": "lambda_1",
+       "label": "quantitative systems description parameter"
+      }
+     ],
+     "domain": null,
+     "coverage": 100,
+     "via": null
+    },
+    {
+     "formula": "Three-term recurrence relation: formula 1",
+     "source": "wikipedia",
+     "id": "Three-term_recurrence_relation~1",
+     "field": "Numerical analysis",
+     "url": "https://en.wikipedia.org/w/index.php?title=Three-term_recurrence_relation&oldid=1303559846",
+     "latex": "y_{n + 1} = a_{n} y_{n} + b_{n} y_{n - 1}",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 100,
+     "via": null
+    },
+    {
+     "formula": "Binet's formula: formula 35 (Matrix form)",
+     "source": "wikipedia",
+     "id": "Binet's_formula~35#0",
+     "field": null,
+     "url": "https://en.wikipedia.org/w/index.php?title=Binet's_formula&oldid=1390516288",
+     "latex": "F_{m} F_{n} + F_{m - 1} F_{n - 1}   = F_{m + n - 1}",
+     "signature": null,
+     "variables": [],
+     "domain": {
+      "primary": null,
+      "tags": [
+       "Fibonacci numbers",
+       "Integer sequences"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Binet's_formula"
+     },
+     "coverage": 100,
+     "via": null
+    },
+    {
+     "formula": "Shrestha2010_HyperCalcemia_PTHresponse: k",
+     "source": "biomodels",
+     "id": "BIOMD0000000277#4",
+     "field": "Systems biology",
+     "url": "https://www.biomodels.org/BIOMD0000000277",
+     "latex": "k = \\lambda_{2} \\cdot \\mathrm{x2\\_n} + \\lambda_{1} \\cdot \\mathrm{x1\\_n}",
+     "signature": null,
+     "variables": [
+      {
+       "sym": "k",
+       "label": "quantitative systems description parameter"
+      },
+      {
+       "sym": "lambda_2",
+       "label": "quantitative systems description parameter"
+      },
+      {
+       "sym": "lambda_1",
+       "label": "quantitative systems description parameter"
+      }
+     ],
+     "domain": null,
+     "coverage": 100,
+     "via": null
+    },
+    {
+     "formula": "Woodbury matrix identity: formula 21 (Alternative proofs)",
+     "source": "wikipedia",
+     "id": "Woodbury_matrix_identity~21#0",
+     "field": null,
+     "url": "https://en.wikipedia.org/w/index.php?title=Woodbury_matrix_identity&oldid=1374811889",
+     "latex": "A X + U Y = I",
+     "signature": null,
+     "variables": [],
+     "domain": {
+      "primary": null,
+      "tags": [
+       "Lemmas in linear algebra",
+       "Matrices (mathematics)",
+       "Matrix theory"
+      ],
+      "url": "https://en.wikipedia.org/wiki/Woodbury_matrix_identity"
+     },
+     "coverage": 100,
+     "via": null
+    },
+    {
+     "formula": "Ciliberto2003_Morphogenesis_Checkpoint: kmih",
+     "source": "biomodels",
+     "id": "BIOMD0000000297#52",
+     "field": "Systems biology",
+     "url": "https://www.biomodels.org/BIOMD0000000297",
+     "latex": "\\mathrm{kmih} = \\mathrm{kmih}_{\\mathrm{prime}} \\cdot \\mathrm{Mih}_{\\mathrm{ast}} + \\mathrm{kmih}_{\\mathrm{doubleprime}} \\cdot \\mathrm{Mih}",
+     "signature": "forward rate constant = forward rate constant · kinetic constant + forward rate constant · kinetic constant",
+     "variables": [
+      {
+       "sym": "kmih",
+       "label": "forward rate constant"
+      },
+      {
+       "sym": "kmih_prime",
+       "label": "forward rate constant"
+      },
+      {
+       "sym": "Mih_ast",
+       "label": "kinetic constant"
+      },
+      {
+       "sym": "kmih_doubleprime",
+       "label": "forward rate constant"
+      },
+      {
+       "sym": "Mih",
+       "label": "kinetic constant"
+      }
+     ],
+     "domain": null,
+     "coverage": 100,
+     "via": null
+    },
+    {
+     "formula": "Math.SE thread 1654747: answer 1655819",
+     "source": "arqmath",
+     "id": "15305118",
+     "field": null,
+     "url": "https://math.stackexchange.com/a/1655819",
+     "latex": "v_{3} = \\mu_{1} v_{1} + \\mu_{2} v_{2}",
+     "signature": null,
+     "variables": [],
+     "domain": null,
+     "coverage": 100,
+     "via": null
+    }
+   ]
+  },
+  {
+   "id": "e82d778be68d",
+   "rank": 90,
    "spreadRank": 95,
    "shape": "a = b · (c + d · e)",
    "latex": "a = b \\cdot \\left(c + d \\cdot e\\right)",
    "skeleton": "(Equal ?0 (Multiply ?1 (Add ?2 (Multiply ?3 ?4))))",
-   "score": 35.28,
+   "score": 35.27,
    "spread": 9.29,
    "bits": 22.26,
    "opCount": 4,
@@ -17423,332 +17762,6 @@
    ]
   },
   {
-   "id": "e32734b866f4",
-   "rank": 90,
-   "spreadRank": 109,
-   "shape": "a = b · c + d · e",
-   "latex": "a = b \\cdot c + d \\cdot e",
-   "skeleton": "(Equal ?0 (Add (Multiply ?1 ?2) (Multiply ?3 ?4)))",
-   "score": 35.28,
-   "spread": 8,
-   "bits": 22.26,
-   "opCount": 4,
-   "fieldCount": 3,
-   "disciplineCount": 2,
-   "lawCount": 21,
-   "coverage": 1,
-   "quantities": null,
-   "sources": [
-    "arqmath",
-    "biomodels",
-    "wikidata",
-    "wikipedia"
-   ],
-   "disciplines": [
-    {
-     "name": "Biology",
-     "divisions": [
-      "57"
-     ],
-     "fields": [
-      {
-       "name": "Systems biology",
-       "laws": 13
-      }
-     ]
-    },
-    {
-     "name": "Physics",
-     "divisions": [
-      "53"
-     ],
-     "fields": [
-      {
-       "name": "Classical mechanics",
-       "laws": 1
-      }
-     ]
-    }
-   ],
-   "mathematics": [
-    {
-     "name": "Numerical analysis",
-     "laws": 2
-    }
-   ],
-   "unplaced": [],
-   "fields": [
-    {
-     "name": "Systems biology",
-     "laws": 13
-    },
-    {
-     "name": "Numerical analysis",
-     "laws": 2
-    },
-    {
-     "name": "Classical mechanics",
-     "laws": 1
-    }
-   ],
-   "pair": [
-    "biomodels:BIOMD0000000227#15",
-    "wikipedia:Conservation_of_momentum~2#1"
-   ],
-   "roles": null,
-   "occurrences": [
-    {
-     "formula": "Radulescu2008_NFkB_hierarchy_M_39_65_90: rate of re30",
-     "source": "biomodels",
-     "id": "BIOMD0000000227#15",
-     "field": "Systems biology",
-     "url": "https://www.biomodels.org/BIOMD0000000227",
-     "latex": "v_{\\mathrm{re30}} = \\mathrm{k42} \\cdot \\mathrm{s193} + \\mathrm{k43} \\cdot \\mathrm{s194}",
-     "signature": null,
-     "variables": [
-      {
-       "sym": "v_re30",
-       "label": "rate of reaction"
-      },
-      {
-       "sym": "s193",
-       "label": "concentration of an entity pool (Promp65:RNAP2)"
-      },
-      {
-       "sym": "s194",
-       "label": "concentration of an entity pool (Promp65:RNAP2:FTAy)"
-      }
-     ],
-     "domain": null,
-     "coverage": 100,
-     "via": null
-    },
-    {
-     "formula": "Conservation of momentum: formula 2 (Many particles)",
-     "source": "wikipedia",
-     "id": "Conservation_of_momentum~2#1",
-     "field": "Classical mechanics",
-     "url": "https://en.wikipedia.org/w/index.php?title=Conservation_of_momentum&oldid=1392439882",
-     "latex": "p = m_{1} v_{1} + m_{2} v_{2}",
-     "signature": null,
-     "variables": [],
-     "domain": {
-      "primary": "Classical mechanics",
-      "tags": [
-       "Conservation laws",
-       "Mechanical quantities",
-       "Moment (physics)",
-       "Momentum",
-       "Motion (physics)",
-       "Vector physical quantities"
-      ],
-      "url": "https://en.wikipedia.org/wiki/Conservation_of_momentum"
-     },
-     "coverage": 100,
-     "via": null
-    },
-    {
-     "formula": "Kotte2010_Ecoli_Metabolic_Adaption: mu",
-     "source": "biomodels",
-     "id": "BIOMD0000000244#111",
-     "field": "Systems biology",
-     "url": "https://www.biomodels.org/BIOMD0000000244",
-     "latex": "\\mu = \\mathrm{alphaGLC} \\cdot \\mathrm{bm}_{\\mathrm{muGLC}} + \\mathrm{alphaACT} \\cdot \\mathrm{bm}_{\\mathrm{muACT}}",
-     "signature": null,
-     "variables": [],
-     "domain": null,
-     "coverage": 100,
-     "via": null
-    },
-    {
-     "formula": "Mesh generation: formula 7 (Elliptic schemes)",
-     "source": "wikipedia",
-     "id": "Mesh_generation~7#1",
-     "field": "Numerical analysis",
-     "url": "https://en.wikipedia.org/w/index.php?title=Mesh_generation&oldid=1388826430",
-     "latex": "\\beta   = x_{\\eta} x_{\\xi} + y_{\\xi} y_{\\eta}",
-     "signature": null,
-     "variables": [],
-     "domain": null,
-     "coverage": 100,
-     "via": null
-    },
-    {
-     "formula": "Bézout's identity",
-     "source": "wikidata",
-     "id": "Q513028~2",
-     "field": null,
-     "url": "https://www.wikidata.org/wiki/Q513028",
-     "latex": "a x + b y = d",
-     "signature": null,
-     "variables": [],
-     "domain": {
-      "primary": null,
-      "tags": [
-       "Diophantine equations",
-       "Lemmas in number theory"
-      ],
-      "url": "https://en.wikipedia.org/wiki/B%C3%A9zout's_identity"
-     },
-     "coverage": 100,
-     "via": null
-    },
-    {
-     "formula": "Shrestha2010_HypoCalcemia_PTHresponse: k",
-     "source": "biomodels",
-     "id": "BIOMD0000000276#4",
-     "field": "Systems biology",
-     "url": "https://www.biomodels.org/BIOMD0000000276",
-     "latex": "k = \\lambda_{2} \\cdot \\mathrm{x2\\_n} + \\lambda_{1} \\cdot \\mathrm{x1\\_n}",
-     "signature": null,
-     "variables": [
-      {
-       "sym": "k",
-       "label": "quantitative systems description parameter"
-      },
-      {
-       "sym": "lambda_2",
-       "label": "quantitative systems description parameter"
-      },
-      {
-       "sym": "lambda_1",
-       "label": "quantitative systems description parameter"
-      }
-     ],
-     "domain": null,
-     "coverage": 100,
-     "via": null
-    },
-    {
-     "formula": "Three-term recurrence relation: formula 1",
-     "source": "wikipedia",
-     "id": "Three-term_recurrence_relation~1",
-     "field": "Numerical analysis",
-     "url": "https://en.wikipedia.org/w/index.php?title=Three-term_recurrence_relation&oldid=1303559846",
-     "latex": "y_{n + 1} = a_{n} y_{n} + b_{n} y_{n - 1}",
-     "signature": null,
-     "variables": [],
-     "domain": null,
-     "coverage": 100,
-     "via": null
-    },
-    {
-     "formula": "Binet's formula: formula 35 (Matrix form)",
-     "source": "wikipedia",
-     "id": "Binet's_formula~35#0",
-     "field": null,
-     "url": "https://en.wikipedia.org/w/index.php?title=Binet's_formula&oldid=1390516288",
-     "latex": "F_{m} F_{n} + F_{m - 1} F_{n - 1}   = F_{m + n - 1}",
-     "signature": null,
-     "variables": [],
-     "domain": {
-      "primary": null,
-      "tags": [
-       "Fibonacci numbers",
-       "Integer sequences"
-      ],
-      "url": "https://en.wikipedia.org/wiki/Binet's_formula"
-     },
-     "coverage": 100,
-     "via": null
-    },
-    {
-     "formula": "Shrestha2010_HyperCalcemia_PTHresponse: k",
-     "source": "biomodels",
-     "id": "BIOMD0000000277#4",
-     "field": "Systems biology",
-     "url": "https://www.biomodels.org/BIOMD0000000277",
-     "latex": "k = \\lambda_{2} \\cdot \\mathrm{x2\\_n} + \\lambda_{1} \\cdot \\mathrm{x1\\_n}",
-     "signature": null,
-     "variables": [
-      {
-       "sym": "k",
-       "label": "quantitative systems description parameter"
-      },
-      {
-       "sym": "lambda_2",
-       "label": "quantitative systems description parameter"
-      },
-      {
-       "sym": "lambda_1",
-       "label": "quantitative systems description parameter"
-      }
-     ],
-     "domain": null,
-     "coverage": 100,
-     "via": null
-    },
-    {
-     "formula": "Woodbury matrix identity: formula 21 (Alternative proofs)",
-     "source": "wikipedia",
-     "id": "Woodbury_matrix_identity~21#0",
-     "field": null,
-     "url": "https://en.wikipedia.org/w/index.php?title=Woodbury_matrix_identity&oldid=1374811889",
-     "latex": "A X + U Y = I",
-     "signature": null,
-     "variables": [],
-     "domain": {
-      "primary": null,
-      "tags": [
-       "Lemmas in linear algebra",
-       "Matrices (mathematics)",
-       "Matrix theory"
-      ],
-      "url": "https://en.wikipedia.org/wiki/Woodbury_matrix_identity"
-     },
-     "coverage": 100,
-     "via": null
-    },
-    {
-     "formula": "Ciliberto2003_Morphogenesis_Checkpoint: kmih",
-     "source": "biomodels",
-     "id": "BIOMD0000000297#52",
-     "field": "Systems biology",
-     "url": "https://www.biomodels.org/BIOMD0000000297",
-     "latex": "\\mathrm{kmih} = \\mathrm{kmih}_{\\mathrm{prime}} \\cdot \\mathrm{Mih}_{\\mathrm{ast}} + \\mathrm{kmih}_{\\mathrm{doubleprime}} \\cdot \\mathrm{Mih}",
-     "signature": "forward rate constant = forward rate constant · kinetic constant + forward rate constant · kinetic constant",
-     "variables": [
-      {
-       "sym": "kmih",
-       "label": "forward rate constant"
-      },
-      {
-       "sym": "kmih_prime",
-       "label": "forward rate constant"
-      },
-      {
-       "sym": "Mih_ast",
-       "label": "kinetic constant"
-      },
-      {
-       "sym": "kmih_doubleprime",
-       "label": "forward rate constant"
-      },
-      {
-       "sym": "Mih",
-       "label": "kinetic constant"
-      }
-     ],
-     "domain": null,
-     "coverage": 100,
-     "via": null
-    },
-    {
-     "formula": "Math.SE thread 1654747: answer 1655819",
-     "source": "arqmath",
-     "id": "15305118",
-     "field": null,
-     "url": "https://math.stackexchange.com/a/1655819",
-     "latex": "v_{3} = \\mu_{1} v_{1} + \\mu_{2} v_{2}",
-     "signature": null,
-     "variables": [],
-     "domain": null,
-     "coverage": 100,
-     "via": null
-    }
-   ]
-  },
-  {
    "id": "83d8e1b0b7a7",
    "rank": 91,
    "spreadRank": 138,
@@ -17966,11 +17979,11 @@
   {
    "id": "b76aa7ebfecb",
    "rank": 92,
-   "spreadRank": 427,
+   "spreadRank": 428,
    "shape": "a · b^c / d^c",
    "latex": "a \\cdot \\frac{b^{c}}{d^{c}}",
    "skeleton": "(Multiply ?0 (Divide (Power ?1 ?2) (Power ?3 ?2)))",
-   "score": 34.82,
+   "score": 34.83,
    "spread": 6.34,
    "bits": 26.36,
    "opCount": 4,
@@ -18057,11 +18070,11 @@
   {
    "id": "b605ec1906ef",
    "rank": 93,
-   "spreadRank": 341,
+   "spreadRank": 342,
    "shape": "a · b · Exp(c · d · −b)",
    "latex": "a \\cdot b \\cdot e^{-c \\cdot d \\cdot b}",
    "skeleton": "(Multiply ?0 ?1 (Exp (Multiply ?2 ?3 (Negate ?1))))",
-   "score": 34.79,
+   "score": 34.78,
    "spread": 6.34,
    "bits": 28.63,
    "opCount": 4,
@@ -18457,9 +18470,9 @@
    "shape": "a · Exp((b + −c) · −d)",
    "latex": "a \\cdot e^{-\\left(b - c\\right) \\cdot d}",
    "skeleton": "(Multiply ?0 (Exp (Multiply (Add ?1 (Negate ?2)) (Negate ?3))))",
-   "score": 34.57,
+   "score": 34.56,
    "spread": 9.51,
-   "bits": 34.15,
+   "bits": 34.14,
    "opCount": 6,
    "fieldCount": 2,
    "disciplineCount": 2,
@@ -18847,7 +18860,7 @@
    "shape": "a · b · (−(c / d) + 1)",
    "latex": "a \\cdot b \\cdot \\left(1 - \\frac{c}{d}\\right)",
    "skeleton": "(Multiply ?0 ?1 (Add (Negate (Divide ?2 ?3)) 1))",
-   "score": 34.5,
+   "score": 34.49,
    "spread": 6.34,
    "bits": 26.55,
    "opCount": 4,
@@ -19526,7 +19539,7 @@
   {
    "id": "1da970a35439",
    "rank": 100,
-   "spreadRank": 321,
+   "spreadRank": 322,
    "shape": "Abs(a)^2 / b · 2",
    "latex": "\\frac{\\left|a\\right|^{2}}{b \\cdot 2}",
    "skeleton": "(Divide (Power (Abs ?0) 2) (Multiply ?1 2))",
@@ -20063,11 +20076,11 @@
   {
    "id": "447af17ee910",
    "rank": 144,
-   "spreadRank": 100,
+   "spreadRank": 99,
    "shape": "Exp(a · (b + −c))",
    "latex": "e^{a \\cdot \\left(b - c\\right)}",
    "skeleton": "(Exp (Multiply ?0 (Add ?1 (Negate ?2))))",
-   "score": 27.93,
+   "score": 27.92,
    "spread": 9.29,
    "bits": 24.75,
    "opCount": 4,
@@ -20599,8 +20612,8 @@
   },
   {
    "id": "470095d21548",
-   "rank": 159,
-   "spreadRank": 99,
+   "rank": 158,
+   "spreadRank": 100,
    "shape": "−a^b + c^b",
    "latex": "c^{b} - a^{b}",
    "skeleton": "(Add (Negate (Power ?0 ?1)) (Power ?2 ?1))",
@@ -20610,7 +20623,7 @@
    "opCount": 4,
    "fieldCount": 4,
    "disciplineCount": 2,
-   "lawCount": 12,
+   "lawCount": 11,
    "coverage": 0.25,
    "quantities": null,
    "sources": [
@@ -20651,17 +20664,17 @@
    "mathematics": [
     {
      "name": "Numerical analysis",
-     "laws": 3
+     "laws": 2
     }
    ],
    "unplaced": [],
    "fields": [
     {
-     "name": "Numerical analysis",
-     "laws": 3
+     "name": "Mathematical Finance",
+     "laws": 2
     },
     {
-     "name": "Mathematical Finance",
+     "name": "Numerical analysis",
      "laws": 2
     },
     {
@@ -20719,16 +20732,16 @@
      "via": null
     },
     {
-     "formula": "MPDATA: formula 5 (Description of the basic scheme in 1D)",
+     "formula": "Meshfree methods: formula 5 (Example)",
      "source": "wikipedia",
-     "id": "MPDATA~5",
+     "id": "Meshfree_methods~5",
      "field": "Numerical analysis",
-     "url": "https://en.wikipedia.org/w/index.php?title=MPDATA&oldid=1392256010",
-     "latex": "\\psi_{i}^{n + 1} = \\psi_{i}^{n} - \\left[\\frac{C + \\lvert C\\rvert }{2} \\left(\\psi_{i}^{n} - \\psi_{i - 1}^{n}\\right) + \\frac{C - \\lvert C\\rvert }{2} \\left(\\psi_{i + 1}^{n} - \\psi_{i}^{n}\\right)\\right]",
+     "url": "https://en.wikipedia.org/w/index.php?title=Meshfree_methods&oldid=1392390454",
+     "latex": "\\frac{\\partial u}{\\partial x} = \\frac{u_{i + 1}^{n} - u_{i - 1}^{n}}{2 h}",
      "signature": null,
      "variables": [],
      "domain": null,
-     "coverage": 19,
+     "coverage": 50,
      "via": null
     },
     {
@@ -20765,16 +20778,16 @@
      "via": null
     },
     {
-     "formula": "Meshfree methods: formula 5 (Example)",
+     "formula": "Von Neumann stability analysis: formula 5 (Illustration of the method)",
      "source": "wikipedia",
-     "id": "Meshfree_methods~5",
+     "id": "Von_Neumann_stability_analysis~5",
      "field": "Numerical analysis",
-     "url": "https://en.wikipedia.org/w/index.php?title=Meshfree_methods&oldid=1392390454",
-     "latex": "\\frac{\\partial u}{\\partial x} = \\frac{u_{i + 1}^{n} - u_{i - 1}^{n}}{2 h}",
+     "url": "https://en.wikipedia.org/w/index.php?title=Von_Neumann_stability_analysis&oldid=1345503727",
+     "latex": "\\epsilon_{j}^{n} = N_{j}^{n} - u_{j}^{n}",
      "signature": null,
      "variables": [],
      "domain": null,
-     "coverage": 50,
+     "coverage": 67,
      "via": null
     },
     {
@@ -20801,19 +20814,6 @@
       "slot": "b",
       "latex": "n \\cdot 4"
      }
-    },
-    {
-     "formula": "Von Neumann stability analysis: formula 5 (Illustration of the method)",
-     "source": "wikipedia",
-     "id": "Von_Neumann_stability_analysis~5",
-     "field": "Numerical analysis",
-     "url": "https://en.wikipedia.org/w/index.php?title=Von_Neumann_stability_analysis&oldid=1345503727",
-     "latex": "\\epsilon_{j}^{n} = N_{j}^{n} - u_{j}^{n}",
-     "signature": null,
-     "variables": [],
-     "domain": null,
-     "coverage": 67,
-     "via": null
     },
     {
      "formula": "Power-law fluid: formula 6 (Velocity profile in a circular pipe)",
@@ -21792,7 +21792,7 @@
    "skeleton": "(Equal (Derivative ?0 ?1) (Limit (Function (Divide (Add (Apply ?0 (Add ?1 ?2)) (Negate (Apply ?0 ?1))) ?2) ?2) 0))",
    "score": 0,
    "spread": 20,
-   "bits": 84.29,
+   "bits": 84.3,
    "opCount": 10,
    "fieldCount": 3,
    "disciplineCount": 1,
@@ -22446,7 +22446,7 @@
    "skeleton": "(Equal (Apply (Convolve ?0 ?1) ?2) (Integrate (Multiply (Apply ?0 (Add ?2 (Negate ?3))) (Apply ?1 ?3)) (Tuple ?3 ?4 ?5)))",
    "score": 0,
    "spread": 15.85,
-   "bits": 74.54,
+   "bits": 74.53,
    "opCount": 10,
    "fieldCount": 2,
    "disciplineCount": 1,
@@ -23272,7 +23272,7 @@
    "skeleton": "(Multiply (Binomial ?0 ?1) (Power (Add (Negate ?2) 1) (Add ?0 (Negate ?1))) (Power ?2 ?1))",
    "score": 0,
    "spread": 12.68,
-   "bits": 62.5,
+   "bits": 62.51,
    "opCount": 8,
    "fieldCount": 2,
    "disciplineCount": 0,
@@ -23768,7 +23768,7 @@
    "skeleton": "(Equal (Add (Multiply ?0 (Negate (Add ?1 ?2))) (Multiply ?3 ?4 ?5) (Multiply ?6 ?7)) (Derivative ?0 ?8))",
    "score": 0,
    "spread": 12.68,
-   "bits": 51.23,
+   "bits": 51.22,
    "opCount": 8,
    "fieldCount": 2,
    "disciplineCount": 1,
@@ -25173,7 +25173,7 @@
    "skeleton": "(Sqrt (Add (Power ?0 2) (Power ?1 2)))",
    "score": 0,
    "spread": 10.34,
-   "bits": 36.57,
+   "bits": 36.58,
    "opCount": 4,
    "fieldCount": 5,
    "disciplineCount": 1,
@@ -26342,7 +26342,7 @@
    "skeleton": "(Add (Negate (Divide (Power ?0 2) (Power ?1 2))) 1)",
    "score": 0,
    "spread": 10,
-   "bits": 40.93,
+   "bits": 40.94,
    "opCount": 5,
    "fieldCount": 3,
    "disciplineCount": 1,
@@ -26941,7 +26941,7 @@
    "skeleton": "(Equal (Apply ?0 ?1) (Limit (Function (Apply ?2 ?1) ?3) Infinity))",
    "score": 0,
    "spread": 10,
-   "bits": 38.85,
+   "bits": 38.84,
    "opCount": 5,
    "fieldCount": 3,
    "disciplineCount": 1,
@@ -28687,7 +28687,7 @@
    "skeleton": "(Equal ?0 (Divide (Power ?1 ?2) (Add (Power ?3 ?2) (Power ?1 ?2))))",
    "score": 0,
    "spread": 9.51,
-   "bits": 42.37,
+   "bits": 42.38,
    "opCount": 6,
    "fieldCount": 2,
    "disciplineCount": 1,
@@ -28900,7 +28900,7 @@
    "skeleton": "(Sqrt (Add (Negate (Divide (Power ?0 2) (Power ?1 2))) 1))",
    "score": 0,
    "spread": 9.51,
-   "bits": 49.67,
+   "bits": 49.68,
    "opCount": 6,
    "fieldCount": 2,
    "disciplineCount": 1,
@@ -29368,7 +29368,7 @@
    "skeleton": "(Add (Braket (Power ?0 2)) (Negate (Power (Braket ?0) 2)))",
    "score": 0,
    "spread": 9.51,
-   "bits": 54.63,
+   "bits": 54.64,
    "opCount": 6,
    "fieldCount": 2,
    "disciplineCount": 1,

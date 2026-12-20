@@ -7,6 +7,9 @@
 // A record links to the exact article revision it came from, carries the article's
 // domain (the same sidebar/categories as its Wikidata item), and is marked sameAs
 // the Wikidata formula when it is that formula verbatim (same canonical tree).
+// Titles that redirect to one article (Coulomb constant → Coulomb's law) fetched
+// the same revision: its formulas are kept once, under the first of those titles,
+// with the others as aliases, so one article never counts as several laws.
 import { readFileSync, writeFileSync } from "fs"
 import { dirname, resolve } from "path"
 import { fileURLToPath } from "url"
@@ -29,7 +32,14 @@ for (const r of wikidata) {
 
 const page = t => t.replace(/ /g, "_")
 const items = [], meta = new Map()
+const byRevision = new Map() // revision → the titles that fetched it, sorted
 for (const [title, a] of Object.entries(articles).sort(([x], [y]) => x < y ? -1 : 1)) {
+    if (!byRevision.has(a.revision)) byRevision.set(a.revision, [])
+    byRevision.get(a.revision).push(title)
+}
+for (const [title, a] of Object.entries(articles).sort(([x], [y]) => x < y ? -1 : 1)) {
+    const [first, ...aliases] = byRevision.get(a.revision)
+    if (title !== first) continue
     const d = domains[a.qid] || {}
     const url = `https://en.wikipedia.org/w/index.php?title=${encodeURIComponent(page(title))}&oldid=${a.revision}`
     a.formulas.forEach((f, i) => {
@@ -37,6 +47,7 @@ for (const [title, a] of Object.entries(articles).sort(([x], [y]) => x < y ? -1 
         items.push({ id, subject: url, label: `${title}: formula ${i + 1}${f.section ? ` (${f.section})` : ""}`, tex: f.tex })
         meta.set(id, {
             url, sourceItem: url, qid: a.qid,
+            ...(aliases.length ? { aliases: aliases.map(t => ({ title: t, qid: articles[t].qid })) } : {}),
             ...(f.section ? { section: f.section } : {}),
             ...(d.sidebar || d.categories?.length ? { domain: { primary: d.sidebar || null, tags: d.categories, url: d.url } } : {}),
         })
@@ -45,7 +56,8 @@ for (const [title, a] of Object.entries(articles).sort(([x], [y]) => x < y ? -1 
 
 const records = processTex(items, "wikipedia").map(r => {
     const m = meta.get(r.id.split("#")[0])
-    const twin = r.canonical && (wdByQid.get(m.qid) || []).find(w => canon(w) === canon(r))
+    const qids = [m.qid, ...(m.aliases || []).map(x => x.qid)]
+    const twin = r.canonical && qids.flatMap(q => wdByQid.get(q) || []).find(w => canon(w) === canon(r))
     return { ...r, ...m, ...(twin ? { sameAs: `wikidata:${twin.id}` } : {}) }
 })
 
@@ -55,4 +67,5 @@ for (const r of records) stats[r.status] = (stats[r.status] || 0) + 1
 report("wikipedia", stats, records.filter(r => r.status !== "ok"), records)
 const viaMathJax = records.filter(r => r.input === "tex-mathjax").length
 console.log(`  ${viaMathJax} via MathJax→MathML, ${records.length - viaMathJax} from the TeX directly; ${records.filter(r => r.sameAs).length} are their Wikidata item's formula verbatim`)
-console.log(`\n✓ Wrote ${records.length} records from ${Object.keys(articles).length} articles to ${OUT}`)
+const aliased = Object.keys(articles).length - byRevision.size
+console.log(`\n✓ Wrote ${records.length} records from ${byRevision.size} articles (${aliased} more titles redirect to one of them) to ${OUT}`)

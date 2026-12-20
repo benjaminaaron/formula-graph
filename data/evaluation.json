@@ -13,7 +13,7 @@
    "100": 7
   },
   "medianRank": 37,
-  "findings": 188
+  "findings": 204
  },
  "results": [
   {
@@ -67,7 +67,7 @@
     "refs": 4
    },
    "rank": {
-    "rank": 52,
+    "rank": 60,
     "shape": "a = ∇b · −c",
     "ops": 4,
     "refs": 4,
@@ -114,7 +114,7 @@
     "refs": 2
    },
    "rank": {
-    "rank": 169,
+    "rank": 186,
     "shape": "a · b / (c + a + a^2 / d)",
     "ops": 5,
     "refs": 2,
@@ -202,7 +202,7 @@
     "refs": 2
    },
    "rank": {
-    "rank": 4,
+    "rank": 5,
     "shape": "(−a^b + 1) / (−a^c + 1)",
     "ops": 7,
     "refs": 2,
@@ -475,7 +475,7 @@
     "refs": 2
    },
    "rank": {
-    "rank": 23,
+    "rank": 24,
     "shape": "a · (Exp(b · −c) + −1) / c",
     "ops": 7,
     "refs": 2,
@@ -498,7 +498,7 @@
     "refs": 2
    },
    "rank": {
-    "rank": 66,
+    "rank": 73,
     "shape": "a^b / (c^b + a^b)",
     "ops": 5,
     "refs": 2,

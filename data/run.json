@@ -1,6 +1,6 @@
 {
   "code": {
-    "commit": "c680b43c03f88e1cb9569d3e61f1069c06be87a7",
+    "commit": "efd3f2e00abb3ba06be7dfc6fce9786b750ac15d",
     "uncommittedChanges": false,
     "canonicalKeys": 2
   },
@@ -12,20 +12,20 @@
   },
   "inputs": {
     "data/arqmath/formulas.tsv": "5a373646bea59e29f17e2675dbe6bcfa43315bd166129b04f73a3afa4aca5c25",
-    "data/arxiv/source.json": "f824056ac7397029a708687686631bca7f8752527bb7cc24a6f4e232aa3a759f",
+    "data/arxiv/source.json": "ae69eef115dc16b624eeadcdb674f7031e3be9574ecb129f6024d2cf276733f6",
     "data/biomodels/sbo.json": "9865fa76487af8bb716b38cc4e1404e44ae91dd41f7e01069136c632ba50ab13",
     "data/biomodels/source.json.gz": "580ea3ab743c5eefd397095c1e57663fefaa8e6ec9903e2d0897df4dcc236109",
     "data/mathmoddb/fields.json": "afd62941736f8dec70cdddbba94a10b92d5e77c3eea9f4c9cfe2d34dff1585f4",
     "data/mathmoddb/quantities.json": "d07f6b00b5c89bd29e24f29202a2f6e6280d900292cb22b0c76405716b4f881d",
     "data/mathmoddb/source.ttl": "73ff4f652c186e6d98b6c8688a8cc906d274223112bbdd8ec980b8f397517e57",
     "data/wikidata/dimensions.json": "10a1d45ad66d5a14737490f47bc7ed35f186ee603c69a2eef2a153cae0bd5907",
-    "data/wikidata/disciplines.json": "f2768079d10371fba5a0b30697ef8dcf9ecd5ec26108e10dbd2cbcbc91fea04b",
+    "data/wikidata/disciplines.json": "734e93de38ce46cff3d6599777000f0ba6c0064ac781543488013771b7909c8b",
     "data/wikidata/domains.json": "e73c09d196720641857d41cb6984f6fc1b134e1bd3af416448942739a13a428f",
     "data/wikidata/quantities.json": "92291641c65d8718892c52c904e1d967ccf2b853e4427a2c840596c6c87cdd9b",
     "data/wikidata/source.ttl": "a7d6befa30d7d06685a093d38a3120853c1ce362958f3b0db155ef074b8bfdce",
     "data/wikidata/tex.json": "6909b5f2e0c9a00351aa4efba1cf006a86084d02110056d7efc659450d000d5a",
     "data/wikifunctions/source.json": "280d80d72cedca136a134ec021c610865e051cb07c92b6b6c7cddfc45e78a00c",
-    "data/wikipedia/source.json": "7ed7c06bc309066f827d95f035416ecaecc2688b228b41ae4fbf0ef66c2ca86b"
+    "data/wikipedia/source.json": "6dbd273a28fdf087f0d3cec2fa67511d8d7ad700d1aad0f98cc7515038722e3e"
   },
   "sources": {
     "mathmoddb": {
@@ -53,10 +53,10 @@
       },
       "type": {
         "equation": 480,
-        "inequality": 111,
+        "inequality": 110,
         "logical statement": 33,
         "system": 62,
-        "expression": 72,
+        "expression": 73,
         "approximation": 5,
         "set relation": 6,
         "proportionality": 2
@@ -73,37 +73,37 @@
       }
     },
     "wikipedia": {
-      "formulas": 11605,
+      "formulas": 14006,
       "status": {
-        "ok": 10589,
-        "partial": 1014,
+        "ok": 12768,
+        "partial": 1236,
         "failed": 2
       },
       "type": {
-        "inequality": 1105,
-        "equation": 8650,
-        "expression": 837,
-        "system": 672,
-        "set relation": 63,
-        "approximation": 109,
-        "logical statement": 150,
+        "inequality": 1238,
+        "equation": 10313,
+        "expression": 1047,
+        "system": 907,
+        "set relation": 124,
+        "approximation": 181,
+        "logical statement": 177,
         "proportionality": 17
       }
     },
     "arxiv": {
-      "formulas": 7412,
+      "formulas": 9376,
       "status": {
-        "partial": 1830,
-        "ok": 5582
+        "partial": 2404,
+        "ok": 6972
       },
       "type": {
-        "system": 896,
-        "logical statement": 88,
-        "inequality": 1062,
-        "expression": 773,
-        "equation": 4398,
-        "approximation": 44,
-        "set relation": 140,
+        "inequality": 1601,
+        "equation": 5233,
+        "expression": 913,
+        "system": 1249,
+        "approximation": 58,
+        "logical statement": 111,
+        "set relation": 200,
         "proportionality": 11
       }
     },
@@ -114,9 +114,9 @@
         "partial": 581
       },
       "type": {
-        "equation": 3751,
+        "equation": 3750,
         "inequality": 751,
-        "expression": 226,
+        "expression": 227,
         "logical statement": 80,
         "set relation": 42,
         "system": 349,
@@ -134,81 +134,81 @@
       }
     }
   },
-  "motifs": 7722,
-  "findings": 150,
-  "analogies": 133,
+  "motifs": 8205,
+  "findings": 162,
+  "analogies": 134,
   "outputs": {
     "data/mathmoddb/normalised.jsonl": {
-      "bytes": 4250958,
-      "sha256": "e86309f41b3d9b77938dc31d2ff1d8359940cd1a00668b6dc61adea103f34372"
+      "bytes": 4232202,
+      "sha256": "f408cae8cb0d550ec87b922acfce4b795ac89ed96bb57c81d8a4e05e53051b90"
     },
     "data/wikidata/normalised.jsonl": {
-      "bytes": 2502662,
-      "sha256": "3ba84749d4feaab68490f82e66963f18556a1b893d7977b1aec0dff703fe4575"
+      "bytes": 2470920,
+      "sha256": "7374db74d1e1aba8118c3b32307683a9a9c6b40cdd4d88c66a6c31e2a7a69a0c"
     },
     "data/biomodels/normalised.jsonl": {
       "bytes": 116171772,
       "sha256": "e37a69afc6d0ef49bcf21bfe51ae7bf3b8d28116fce6e147f83af9d038d10166"
     },
     "data/wikipedia/normalised.jsonl": {
-      "bytes": 35234345,
-      "sha256": "1ad6bccb26dc96648ed57abb35603c07abdf158eac6f75b365e54e5ed1fa9d45"
+      "bytes": 41139777,
+      "sha256": "cdcf54b6625f4548c4744d47802778891f278483a03d582d2009661f5952139d"
     },
     "data/arxiv/normalised.jsonl": {
-      "bytes": 28651510,
-      "sha256": "afbd4d996b3d4dba3a811e1f7cdbd444f6101bb78b9104c76ee83acbfaff036d"
+      "bytes": 34916939,
+      "sha256": "ba92a54991661d60bd167f7fd27253df86dba45b69b9d5998b2c978f956af353"
     },
     "data/arqmath/normalised.jsonl": {
-      "bytes": 9452989,
-      "sha256": "1c477c6bf4339b33bd364c3074c09db8b2f33b001f11b3de9c32eb60a73e56d6"
+      "bytes": 9293108,
+      "sha256": "3a4f7b5ee89ab27d25c4933aaaa7272833a20b16d8851ec407b031c1b609b673"
     },
     "data/wikifunctions/normalised.jsonl": {
       "bytes": 386185,
       "sha256": "898c0b12fe7b81f97c6f0a32079a800da4c118be66eb7f67bb6aa232570806ba"
     },
     "data/motifs.ttl": {
-      "bytes": 6394379,
-      "sha256": "2291d1fdf623813b80c45b8e47bf5b03e780000121cd6c571e8d94ae6d05e5c7"
+      "bytes": 6690535,
+      "sha256": "8fd4dd9c94bf5798065f948e8c56e0bd2c5c539bd6392bcb6fa033fd6b4eac8d"
     },
     "data/motifs-site.ttl": {
-      "bytes": 157119,
-      "sha256": "af0e113e0e13edf140b7e6222087d9cb72c327eceea9512bf275383cb42f0c59"
+      "bytes": 149962,
+      "sha256": "9fe215ab75cdf973cd8af1dcdf82de4621c5b2332a57fae2b01191a33a107345"
     },
     "data/knowledge-graph.ttl": {
-      "bytes": 349426259,
-      "sha256": "a52570256629974cdbe56606572f42f94893d83f13853b8251e4d206e2dc2083"
+      "bytes": 369339101,
+      "sha256": "d8e5808e04cc3519d3592596517b47483827fd1cc5708b638306cceed09f8a3b"
     },
     "data/site-graph.ttl": {
-      "bytes": 7416800,
-      "sha256": "b083ad11ae80bf549d3577e8b69a73e7c8e6e3f28bcff250b2a96622a9961ec9"
+      "bytes": 7311514,
+      "sha256": "970da365b9a8c47a24b9c0610c534b6d63223cbe535ecb54caccb7ee6545e181"
     },
     "data/findings.json": {
-      "bytes": 807640,
-      "sha256": "9ca0533be88dfe6b6e7c769634fb0889cd385b9844b744a6823795d4c62c90de"
+      "bytes": 836915,
+      "sha256": "277f8bec75255a5b01ace610f61cbf6441b6af48ccf0f782b5a44b33f9191560"
     },
     "data/compare.json": {
-      "bytes": 485218,
-      "sha256": "0566d3a3ff17f5592af8ba88e842ef6a1d9bcedeb3ed30255f1ff26a369fa3e4"
+      "bytes": 511740,
+      "sha256": "ff5adae793b86a3e10f45ed66b3ad337550163c4f23894abdcd9ef628f6b8344"
     },
     "data/analogies.json": {
-      "bytes": 1139333,
-      "sha256": "943118fccebc5f71095d746aef4813c670d6205f186285e499f7647e12a50614"
+      "bytes": 1166444,
+      "sha256": "14f106423a5cf00473a7040742e24387fc8dfef37e45c47c6c31d18deb283dda"
     },
     "data/evaluation.json": {
       "bytes": 10120,
-      "sha256": "d8507ac54920f53398130422cf9505fdead3c2f7cebce6f56c7a9a19c4e199ee"
+      "sha256": "8593b57de2fdb2c0b56a871e267f8ff4cdfd3aa9241f46df4ba5166ba49cae9b"
     },
     "data/review.jsonl": {
-      "bytes": 2115627,
-      "sha256": "3cc7e4d80cc6c07064750c996e993226bfce5a6f062147fe3382f135034fc5c8"
+      "bytes": 2606018,
+      "sha256": "2f7fc15d72e1ad270410bd42a3d29b4b3c40871291e14f0d1f8c03e26ca217b0"
     },
     "data/index.sqlite": {
-      "bytes": 173801472,
-      "sha256": "e6808a2905735ad53e1776fb5c08f70f05986520760de151d44ebc84b03f9ba8"
+      "bytes": 181764096,
+      "sha256": "92c17a12728bdcf9fa1847b196c051d3d9188562d9d6090da79f15917057baa1"
     },
     "data/browse/catalogue.json": {
-      "bytes": 10428253,
-      "sha256": "71c7e0a3a15b83154b209e28a34b72bfe076c8c4f73a5234d600a8eb57578a61"
+      "bytes": 11044278,
+      "sha256": "dcd028324a7ea95039642aa00e4b7d422cede3f40c81db89e3c96b795ba85b4d"
     }
   }
 }

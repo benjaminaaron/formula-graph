@@ -6,7 +6,7 @@
 
 import { ComputeEngine } from "@cortex-js/compute-engine"
 import { MathMLToLaTeX } from "mathml-to-latex"
-import { normalise, toCanonical } from "./normalise.js"
+import { normalise, readNotation, toCanonical } from "./normalise.js"
 import { texToMathml } from "./tex-to-mathml.js"
 
 // Relations Compute Engine's LaTeX dictionary lacks. Registered as infix
@@ -64,6 +64,13 @@ function underset(latex) {
 // arguments of text/font commands are left alone.
 const FUNCTIONS = new Set(("sin cos tan cot sec csc sinh cosh tanh coth arcsin arccos arctan " +
     "exp ln log lg gcd lcm max min sup inf arg").split(" "))
+// Elementary functions set as text, \text{tanh}(βm): the function Compute Engine knows as \tanh.
+const ELEMENTARY = "sin|cos|tan|cot|sec|csc|sinh|cosh|tanh|coth|arcsin|arccos|arctan|exp|ln|log|lg"
+// lim with its subscript (\mathrm{lim}_{…}, from MathML {\mathrm{lim}}_{…}) is a limit, which
+// Compute Engine reads as \lim with \to. After underset(), which writes \underset{…}{lim} so.
+const limits = latex => latex
+    .replace(/(?:\{\s*)?\\(?:mathrm|operatorname|text)\s*\{\s*lim\s*\}(?:\s*\})?\s*(?=_)/g, "\\lim")
+    .replace(/(\\lim\s*_\s*\{[^{}]*?)\\(?:long)?rightarrow(?![a-zA-Z])/g, "$1\\to ")
 const VERBATIM_ARG = /^\\(text\w*|mathrm|mathbf|mathit|mathsf|mathtt|mathcal|mathbb|mathfrak|boldsymbol|operatorname|begin|end)$/
 export function markIdentifiers(latex) {
     let out = "", i = 0
@@ -206,7 +213,7 @@ function absBars(latex) {
     return out
 }
 export function cleanLatex(latex) {
-    return absBars(braket(extremumArgs(underset(genfrac(mixedPartials(newtonDots(latex))
+    return limits(absBars(braket(extremumArgs(underset(genfrac(mixedPartials(newtonDots(latex))
         // a relation with a note over it (\overset{def}{=}, \stackrel{!}{=}) is the relation
         .replace(new RegExp(String.raw`\\(?:overset|stackrel)\s*${BAL}\s*\{\s*([^{}]*?)\s*\}`, "g"), (m, rel) => RELATION_CMD.test(rel) ? ` ${rel} ` : m)
         // braces annotating a term (\underbrace{x+y}_{n}) are the term
@@ -217,12 +224,27 @@ export function cleanLatex(latex) {
         .replace(/([_^]\s*)\\text\{/g, "$1\\mathrm{")
         .replace(/([_^]\s*\{[^{}]*?)\\text\{/g, "$1\\mathrm{")
         .replace(/\\textbf\{|\\boldsymbol\{|\\bm\{/g, "\\mathbf{")
+        // MathML's accents come back as \overset; read them as TeX writes them, as the TeX route
+        // does: s̃ beside s is another quantity, not s (other decorations are dropped below)
+        .replace(/\\overset\s*\{\s*\\sim\s*\}/g, "\\tilde")
+        .replace(/\\overset\s*\{\s*\\(?:rightarrow|to)\s*\}/g, "\\vec")
+        .replace(/\\overset\s*\{\s*[―¯‾]\s*\}/g, "\\overline")
+        .replace(/\\(bar|overline|hat|vec)\s*\{\s*\\tilde\s*\{([^{}]*)\}\s*\}/g, "\\$1{$2}") // Compute Engine reads no accent on an accent
         .replace(/\\overset\{[^{}]*\}/g, "")
         .replace(/[̀-ͯ⃐-⃿]/g, "")
-        .replace(/\\nabla\s*\^\s*\{?2\}?/g, "\\operatorname{Laplacian}")
+        // ∇², ∇²ₓ, ∇ₓ²: the Laplacian; ∇ₓ: the gradient (in x)
+        .replace(/\\nabla\s*(?:_\s*(?:\{[^{}]*\}|\\[A-Za-z]+|[A-Za-z]))?\s*\^\s*\{?\s*2\s*\}?(?:\s*_\s*(?:\{[^{}]*\}|\\[A-Za-z]+|[A-Za-z]))?/g, "\\operatorname{Laplacian}")
+        .replace(/\\nabla\s*_\s*(?:\{[^{}]*\}|\\[A-Za-z]+|[A-Za-z])/g, "\\nabla")
         .replace(/\\nabla\s*\\cdot/g, "\\operatorname{Div}")
         .replace(/\\nabla\s*\\times/g, "\\operatorname{Curl}")
-        .replace(/\\nabla/g, "\\operatorname{Grad}")))
+        .replace(/\\nabla/g, "\\operatorname{Grad}")
+        // × between vectors is their cross product (q v × B), not a product of numbers
+        .replace(/(\\mathbf\{[^{}]*\}|\\vec\s*\{[^{}]*\}|\\vec\s*\\?[A-Za-z]+)\s*\\times\s*(?=\\mathbf\{|\\vec(?![a-z]))/g, "$1 \\operatorname{Cross} ")
+        // (f ∗ g)(x): the convolution of f and g, evaluated at x
+        .replace(/(\\left\s*\(|\()\s*([A-Za-z]|\\[A-Za-z]+)\s*(?:\*|\\ast(?![a-z]))\s*([A-Za-z]|\\[A-Za-z]+)\s*(\\right\s*\)|\))(?=\s*(?:\\left\s*\(|\())/g, "$1$2 \\operatorname{Convolve} $3$4")
+        .replace(/\\ast(?![a-z])/g, "*")
+        .replace(new RegExp(String.raw`(?<![_^]\s*\{?\s*)\\(?:mathrm|operatorname|text)\s*\{\s*(${ELEMENTARY})\s*\}`, "g"), "\\$1 ")
+        .replace(/ℓ/g, "\\ell ")))
         .replace(new RegExp(String.raw`\\left\s*${FENCE}\s*\\right\.`, "g"), "\\left$1")
         .replace(new RegExp(String.raw`\\left\.\s*\\right\s*${FENCE}`, "g"), "\\right$1")
         .replace(/\\neq\b/g, "\\ne")
@@ -232,7 +254,7 @@ export function cleanLatex(latex) {
         .replace(/\s+!(?!=)/g, "!")
         .replace(/\^\s*\{\s*([′″‴']+)\s*\}/g, (_, p) => p.replace(/′/g, "'").replace(/″/g, "''").replace(/‴/g, "'''"))
         .replace(/\\textrm\{\s*\}/g, " ")
-        .replace(/\\textrm\{/g, "\\text{"))))
+        .replace(/\\textrm\{/g, "\\text{")))))
 }
 
 // Dirac notation → function-call form Compute Engine can parse. The bars | that
@@ -360,7 +382,7 @@ export function splitRelations(latex) {
 // source; MathML sources reach it via mathml-to-latex, TeX sources directly.
 export function normaliseLatex(ce, latex) {
     const mathjson = ce.parse(cleanLatex(latex), { canonical: false }).json
-    return { mathjson, ...normalise(mathjson) }
+    return { mathjson, ...normalise(readNotation(mathjson)) }
 }
 
 // MathML → LaTeX with multi-letter identifiers marked (see markIdentifiers).
@@ -371,7 +393,7 @@ export const mathmlToLatex = mathml => markIdentifiers(MathMLToLaTeX.convert(mat
 // join onto formula variables exactly. null if it isn't a single symbol.
 export function symbolName(ce, mathml) {
     try {
-        const node = toCanonical(ce.parse(cleanLatex(mathmlToLatex(mathml)), { canonical: false }).json)
+        const node = toCanonical(readNotation(ce.parse(cleanLatex(mathmlToLatex(mathml)), { canonical: false }).json))
         return node.kind === "var" || node.kind === "const" ? node.name : null
     } catch { return null }
 }
@@ -407,7 +429,7 @@ export function processFormulas(formulas, source) {
             let mathjson, result
             try {
                 mathjson = ce.parse(latex, { canonical: false }).json
-                result = normalise(mathjson)
+                result = normalise(readNotation(mathjson))
             } catch (err) {
                 stats.failed++
                 failures.push({ ...f, error: err.message })

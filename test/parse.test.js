@@ -87,3 +87,60 @@ test("binomials and absolute values survive the MathML route", () => {
     // (and an empty \lvert\rvert keeps Compute Engine busy for most of a minute)
     assert.equal(cleanLatex(String.raw`\left|\right| v \left|\right|_{X}`), String.raw`\left|\right| v \left|\right|_{X}`)
 })
+
+// Cases from the LLM readings of the findings, each a misreading they traced a
+// match to (see data/assessments/).
+test("a superscript that labels or indexes is part of the name, not a power", () => {
+    const shape = tex => skeleton(tex).replace(/\d+/g, "")
+    // indices and labels: populations, a stationary state, an order, a robot, a tensor index
+    assert.equal(skeleton(String.raw`S_{0}^{i} + I_{0}^{i} = N^{i}`), "(Equal ?0 (Add ?1 ?2))")
+    assert.equal(skeleton(String.raw`x_{1}^{eq} = \frac{k}{\delta} m_{a}^{eq}`), "(Equal ?0 (Multiply ?1 (Divide ?2 ?3)))")
+    assert.equal(skeleton(String.raw`J = \alpha P_{n}^{\mathrm{st}} - \beta P_{m}^{\mathrm{st}}`), "(Equal ?0 (Add (Multiply ?1 (Negate ?2)) (Multiply ?3 ?4)))")
+    assert.equal(skeleton(String.raw`y^{(n)} + p y^{(n-1)} = 0`), "(Equal (Add ?0 (Multiply ?1 ?2)) 0)")
+    assert.doesNotMatch(skeleton(String.raw`R^{\gamma}_{\beta\gamma\delta} + R^{\gamma}_{\beta\delta\gamma} = 0`), /Power/)
+    assert.equal(skeleton(String.raw`C = A^{\mathsf{T}} B`), "(Equal ?0 (Multiply ?1 (Transpose ?2)))")
+    // powers stay powers: Fermat, Hill, a power sum, and 1/r^i beside 1/r^N
+    assert.match(shape(String.raw`a^{n} + b^{n} = c^{n}`), /Power/)
+    assert.equal(shape(String.raw`v = \frac{V c^{n}}{K^{n} + c^{n}}`), "(Equal ? (Divide (Multiply ? (Power ? ?)) (Add (Power ? ?) (Power ? ?))))")
+    assert.match(skeleton(String.raw`p_{k} = \sum_{i=1}^{n} x_{i}^{k}`), /Power/)
+    assert.equal(skeleton(String.raw`\rho = \frac{1 - r^{-i}}{1 - r^{-N}}`).match(/Power/g).length, 2)
+})
+
+test("a function of a call, of a shifted argument, or squared, is applied", () => {
+    // f(k(t)): production of capital; aᵣ(n(t)): a propensity of the state
+    assert.equal(skeleton(String.raw`y(t) = f(k(t))`), "(Equal (Apply ?0 (Apply ?1 ?2)) (Apply ?3 ?2))")
+    // δ(r − rᵢ), v(t − tⱼ), s(t + Δt): evaluated where it is shifted to
+    assert.match(skeleton(String.raw`e(r) = \sum_{i=1}^{N} \epsilon_{i} \delta(r - r_{i})`), /\(Apply \?\d+ \(Add \?\d+ \(Negate \?\d+\)\)\)/)
+    assert.match(skeleton(String.raw`v = \frac{s(t + \Delta t) - s(t)}{\Delta t}`), /\(Apply \?\d+ \(Add \?\d+ \?\d+\)\)/)
+    // fᵢ(S)² is the call squared; ψ²(t) is ψ(t)²
+    assert.match(skeleton(String.raw`F = \sum_{i=1}^{n} f_{i}(S)^{2}`), /\(Power \(Apply \?\d+ \?\d+\) 2\)/)
+    assert.match(skeleton(String.raw`y = c \psi^{2}(t)`), /\(Power \(Apply \?\d+ \?\d+\) 2\)/)
+    // f^{[i]}(x^{[i]}(t), u^{[i]}(t)): robot i's dynamics
+    assert.equal(skeleton(String.raw`z = f^{[i]}(x^{[i]}(t), u^{[i]}(t))`), "(Equal ?0 (Apply ?1 (Apply ?2 ?3) (Apply ?4 ?3)))")
+})
+
+test("operators: lim, ∇ in all its forms, ×, ∗, tanh in text, an ellipsis and ⟨x⟩²", () => {
+    assert.match(skeleton(String.raw`f' = {\mathrm{lim}}_{h \rightarrow 0} \frac{f(x+h) - f(x)}{h}`), /\(Limit /)
+    assert.equal(skeleton(String.raw`\frac{\partial P}{\partial t} = - \nabla \cdot J`), "(Equal (Derivative ?0 ?1) (Negate (Div ?2)))")
+    assert.equal(skeleton(String.raw`H = - \nabla \Phi`), "(Equal ?0 (Negate (Grad ?1)))")
+    assert.match(skeleton(String.raw`b = \frac{\sigma^{2}}{2} \nabla_{x}^{2} \phi`), /\(Laplacian \?\d+\)/)
+    assert.match(skeleton(String.raw`\mathbf{F} = q \mathbf{E} + q \mathbf{v} \times \mathbf{B}`), /\(Cross \?\d+ \?\d+\)/)
+    assert.match(skeleton(String.raw`(f * g)(x) = \int f(x - t) g(t) dt`), /^\(Equal \(Apply \(Convolve \?\d+ \?\d+\) \?\d+\)/)
+    assert.match(skeleton(String.raw`m = J \text{tanh}(\beta m) + h`), /\(Tanh /)
+    assert.equal(skeleton(String.raw`p = m_{A} v_{A} + m_{B} v_{B} + \ldots`), "(Equal ?0 (Add (Multiply ?1 ?2) (Multiply ?3 ?4) Ellipsis))")
+    assert.equal(skeleton(String.raw`\chi = \langle M^{2} \rangle - \langle M \rangle^{2}`), "(Equal ?0 (Add (Braket (Power ?1 2)) (Negate (Power (Braket ?1) 2))))")
+    // d^{n−1}/dz^{n−1}, a derivative of symbolic order
+    assert.match(skeleton(String.raw`R = \frac{d^{p-1}}{dz^{p-1}} g(z)`), /\(Derivative \(Apply \?\d+ \?\d+\) \?\d+ \(Add \?\d+ \(Negate 1\)\)\)/)
+})
+
+test("three capitals in a row, none used alone, are one name; matrices stay a product", () => {
+    assert.equal(skeleton(String.raw`E_{P} = E_{o} \frac{L A I_{i}}{3}`), "(Equal ?0 (Multiply ?1 (Divide ?2 3)))")
+    assert.equal(skeleton(String.raw`B = P - R W T_{i}`), "(Equal ?0 (Add ?1 (Negate ?2)))")
+    assert.match(skeleton(String.raw`M = A^{-1} U C V`), /Multiply( \S+){4}/)
+})
+
+test("an accent from the MathML route keeps the quantity apart: s̃ is not s", () => {
+    const [l, r] = [String.raw`(\tilde{s} - \mu)^{\top} K^{-1} (\tilde{s} - \mu)`, String.raw`(s - \tilde{\mu})^{\top} \tilde{K}^{-1} (s - \tilde{\mu})`]
+    assert.match(skeleton(`${l} = ${r}`), /OverTilde/)
+    assert.equal(cleanLatex(String.raw`\overset{\sim}{s} + \overset{\rightarrow}{v}`), String.raw`\tilde{s} + \vec{v}`)
+})

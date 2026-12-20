@@ -19,9 +19,10 @@ const OP_RENAME = { InvisibleOperator: "Multiply", Equivalent: "Equal", Assign: 
 
 // Genuine math constants kept as constants; everything else Compute Engine calls
 // a "constant" (e.g. letter G → CatalanConstant) is a domain variable — downgrade.
-const REAL_CONSTANTS = new Set(["Pi", "ExponentialE", "ImaginaryUnit", "Infinity", "True", "False"])
-// CE spells \infty as PositiveInfinity; it is the constant ∞, not a free symbol.
-const CONST_ALIAS = { PositiveInfinity: "Infinity" }
+const REAL_CONSTANTS = new Set(["Pi", "ExponentialE", "ImaginaryUnit", "Infinity", "True", "False", "Ellipsis"])
+// CE spells \infty as PositiveInfinity; it is the constant ∞, not a free symbol. The
+// ellipsis of a + b + … is "and so on", not one more quantity: it matches only an ellipsis.
+const CONST_ALIAS = { PositiveInfinity: "Infinity", ContinuationPlaceholder: "Ellipsis" }
 const CONST_TO_GLYPH = { CatalanConstant: "G", GoldenRatio: "φ", EulerGamma: "γ" }
 
 const STYLE_WRAPPERS = new Set(["Hat", "Vec", "OverBar", "Overline", "Bar", "Tilde", "OverArrow", "OverRightArrow", "Underline", "Underbar"])
@@ -114,21 +115,38 @@ function derivative(f, vars) {
     return d
 }
 
+// dⁿ⁻¹f/dxⁿ⁻¹, a derivative of symbolic order → Derivative(f, x, n − 1); with no
+// f, d^k/dx^k is the operator, applied to what follows it (tryDiffOperator).
+const symbolicOrder = n => isNode(n, "Power") && typeof n[1] === "string" && DIFF_SYMS.has(n[1]) && !isNum(n[2]) ? n[2] : null
+function symbolicDerivative(div) {
+    if (!isNode(div, "Divide")) return null
+    const num = factorsOf(div[1]), den = factorsOf(div[2], true), order = symbolicOrder(num[0])
+    if (order == null || den.length !== 2 || diffOrder(den[0]) !== 1 || !isNode(den[1], "Power") || !isSym(den[1][1]) ||
+        JSON.stringify(den[1][2]) !== JSON.stringify(order)) return null
+    const rest = num.slice(1)
+    return { f: rest.length === 0 ? null : rest.length === 1 ? rest[0] : ["InvisibleOperator", ...rest], x: den[1][1], order }
+}
+const nthDerivative = (f, { x, order }) => ({ kind: "op", op: "Derivative", args: [toCanonical(f), toCanonical(x), toCanonical(order)] })
+
 // Divide(d·f, d·x) → Derivative(f, x); Divide(d²·f, d·x²) → Derivative(Derivative(f, x), x).
 function tryDerivative(head, args) {
     if (head !== "Divide") return null
+    const symbolic = symbolicDerivative(["Divide", ...args])
+    if (symbolic?.f) return nthDerivative(symbolic.f, symbolic)
     const num = matchDiff(args[0]), vars = matchDenominator(args[1])
     if (num && vars && vars.length === num.order) return derivative(num.expr, vars)
     return null
 }
 // The operator d/dt (∂²/∂x², −∂/∂t) in a product applies to the factors on its right.
 const isDiffOperator = a => isNode(a, "Divide") && diffOrder(a[1]) && matchDenominator(a[2])?.length === diffOrder(a[1])
+const isSymbolicOperator = a => symbolicDerivative(a) && !symbolicDerivative(a).f
 function tryDiffOperator(args) {
-    const i = args.findIndex(a => isDiffOperator(a) || (isNode(a, "Negate") && isDiffOperator(a[1])))
+    const isOp = a => isDiffOperator(a) || isSymbolicOperator(a)
+    const i = args.findIndex(a => isOp(a) || (isNode(a, "Negate") && isOp(a[1])))
     if (i < 0 || i === args.length - 1) return null
     const negated = isNode(args[i], "Negate"), operator = negated ? args[i][1] : args[i]
-    const rest = args.slice(i + 1)
-    let applied = derivative(rest.length === 1 ? rest[0] : ["InvisibleOperator", ...rest], matchDenominator(operator[2]))
+    const rest = args.slice(i + 1), operand = rest.length === 1 ? rest[0] : ["InvisibleOperator", ...rest]
+    let applied = isSymbolicOperator(operator) ? nthDerivative(operand, symbolicDerivative(operator)) : derivative(operand, matchDenominator(operator[2]))
     if (negated) applied = finishCanonical("Negate", [applied])
     return i === 0 ? applied : finishCanonical("Multiply", [...args.slice(0, i).map(toCanonical), applied])
 }
@@ -159,13 +177,19 @@ function tryPartialProduct(args) {
 // Dirac operators come from function-call syntax — Ket(ψ) — so they take only
 // the next factor:  |a⟩⟨b| = Ket(a)·Bra(b), not Ket(a·Bra(b)).
 const DIRAC = new Set(["Braket", "Bra", "Ket"])
+// −∇Φ is the negated gradient; ⟨A⟩² squares the bracket, as it reads (the bracket
+// comes back as Braket followed by (A)²).
+const opName = a => typeof a === "string" && a in NABLA_OPS ? a : isNode(a, "Negate") && typeof a[1] === "string" && a[1] in NABLA_OPS ? a[1] : null
 function tryNabla(args) {
-    const i = args.findIndex(a => typeof a === "string" && a in NABLA_OPS)
+    const i = args.findIndex(opName)
     if (i < 0 || i === args.length - 1) return null
-    const op = NABLA_OPS[args[i]]
+    const op = NABLA_OPS[opName(args[i])], negated = isNode(args[i], "Negate")
     const takes = DIRAC.has(op) ? args.slice(i + 1, i + 2) : args.slice(i + 1)
     const operand = takes.length === 1 ? takes[0] : ["InvisibleOperator", ...takes]
-    const applied = { kind: "op", op, args: [toCanonical(operand)] }
+    const squared = DIRAC.has(op) && isNode(operand, "Power") && isNode(operand[1], "Delimiter") && operand[1].length === 2
+    let applied = squared ? { kind: "op", op: "Power", args: [{ kind: "op", op, args: [toCanonical(operand[1][1])] }, toCanonical(operand[2])] }
+        : { kind: "op", op, args: [toCanonical(operand)] }
+    if (negated) applied = { kind: "op", op: "Negate", args: [applied] }
     const after = args.slice(i + 1 + takes.length)
     if (i === 0 && !after.length) return applied
     // Remaining factors (left of the operator, or right of a Dirac operand) may
@@ -210,13 +234,22 @@ export function toCanonical(node) {
         if (h === "InvisibleOperator" || h === "Multiply") {
             // Thin spaces (\, \: \; \!) in native TeX are typography, not factors.
             // \quad (18) is kept: it separates a formula from its condition.
-            args = evaluations(args.filter(a => !(isNode(a, "HorizontalSpacing") && Math.abs(a[1]) < 18)))
+            args = evaluations(infix(args.filter(a => !(isNode(a, "HorizontalSpacing") && Math.abs(a[1]) < 18))))
             if (args.length === 1) return toCanonical(args[0])
             return tryNabla(args) || tryPartialProduct(args) || tryDiffOperator(args) || finishOp(h, args)
         }
         return finishOp(h, args)
     }
     return { kind: "var", name: String(node) }
+}
+
+// v × B between vectors and f ∗ g between functions (marked in cleanLatex) bind
+// their two neighbours: q v × B = q·(v × B).
+const INFIX = new Set(["Cross", "Convolve"])
+function infix(args) {
+    for (let i; (i = args.findIndex((a, k) => INFIX.has(a) && k > 0 && k < args.length - 1)) >= 0;)
+        args = [...args.slice(0, i - 1), [args[i], args[i - 1], args[i + 1]], ...args.slice(i + 2)]
+    return args
 }
 
 // Function application. A symbol directly followed by parentheses holding only
@@ -232,10 +265,26 @@ const isSym = n => (typeof n === "string" && !REAL_CONSTANTS.has(n) && !(n in CO
 const isStyle = s => typeof s === "string" && /^'.*'$/.test(s)
 const bracketed = d => isNode(d, "Delimiter") && (d.length === 2 || (d.length === 3 && typeof d[2] === "string"))
     ? (isNode(d[1], "Sequence") ? d[1].slice(1) : [d[1]]) : null
+// An argument is a symbol or number, a primed or hatted symbol (H′, x̂), or itself a
+// call: f(k(t)) is f of k(t) — a product would need no parentheses round k(t).
+const isCall = a => (isNode(a, "InvisibleOperator") && a.length === 3 && isSym(a[1]) && !!argumentsOf(a[2])) ||
+    (Array.isArray(a) && typeof a[0] === "string" && isVariableHead(a[0]) && !KNOWN_HEADS.has(a[0]) && a.length > 1 && a.slice(1).every(plainArg))
+const plainArg = a => isSym(a) || isNum(a) || isCall(a) ||
+    ((isNode(a, "Prime") || STYLE_WRAPPERS.has(a?.[0]) || /^Over[A-Z]/.test(a?.[0])) && isSym(a[1])) ||
+    (isNode(a, "Given") && a.slice(1).every(plainArg))
 function argumentsOf(d) {
     const items = bracketed(d)
-    const plain = a => isSym(a) || isNum(a) || (isNode(a, "Given") && a.slice(1).every(isSym))
-    return items?.length && items.every(plain) ? items : null
+    return items?.length && items.every(plainArg) ? items : null
+}
+// A shifted argument: δ(r − rᵢ), v(t − tⱼ), s(t + Δt) — a variable moved by an
+// instance or an increment of itself is where a function is evaluated, not a factor.
+const symKey = n => typeof n === "string" ? n : isNode(n, "Subscript") ? symName(n[1]) + "_" + flattenSub(n[2]) : null
+const isIncrement = (d, x) => (isNode(d, "InvisibleOperator") && d.length === 3 && d[1] === "Delta" && d[2] === x) || d === "Δ" + x
+function shiftOf(d) {
+    const items = bracketed(d)
+    if (items?.length !== 1 || !isNode(items[0], "Add") || items[0].length !== 3) return null
+    const [, x, y] = items[0], by = isNode(y, "Negate") ? y[1] : y
+    return isSym(x) && (symKey(by)?.startsWith(symKey(x) + "_") || isIncrement(by, x)) ? items : null
 }
 const ASYMPTOTIC = new Set(["Theta", "Omega"])
 const functionOnly = a => typeof a === "string" && applied.has(a) && !bare.has(a)
@@ -244,6 +293,15 @@ function evaluations(args) {
     for (let i = 0; i < args.length; i++) {
         const a = args[i], b = args[i + 1], plain = argumentsOf(b), items = bracketed(b)
         if (plain && isSym(a)) { out.push(["Apply", a, ...plain]); i++ }
+        else if (isSym(a) && shiftOf(b)) { out.push(["Apply", a, ...shiftOf(b)]); i++ }
+        // fᵢ(S)²: the call, squared
+        else if (isSym(a) && isNode(b, "Power") && argumentsOf(b[1])) { out.push(["Power", ["Apply", a, ...argumentsOf(b[1])], b[2]]); i++ }
+        // ψ²(t) is ψ(t)², as sin²x is (sin x)²; c^k(H) calls the function c^k
+        else if (plain && isNode(a, "Power") && isSym(a[1])) {
+            out.push(isNum(a[2]) ? ["Power", ["Apply", a[1], ...plain], a[2]] : ["Apply", `${symKey(a[1]) ?? symName(a[1])}^${flattenSub(a[2])}`, ...plain]); i++
+        }
+        // (f ∗ g)(x)
+        else if (plain && isNode(a, "Delimiter") && a.length === 2 && Array.isArray(a[1]) && a[1].some(x => INFIX.has(x))) { out.push(["Apply", a, ...plain]); i++ }
         // f(x + 1), where f is a function everywhere else in the formula; f(a + b, c); Θ(n²)
         else if (isSym(a) && items?.length && (functionOnly(a) || items.length > 1 || (ASYMPTOTIC.has(a) && !bare.has(a)))) { out.push(["Apply", a, ...items]); i++ }
         // a derivative at its own variable, ẋ(t) = dx/dt (t), is the derivative; at a point, ẋ(0), it is evaluated there
@@ -325,6 +383,133 @@ export function formulaType(node) {
     return "expression"
 }
 
+// ── superscripts that are not powers ──────────────────────────────────────────
+// Typeset mathematics puts labels, indices and orders where exponents go, and
+// Compute Engine reads every one as a power. readNotation makes them part of
+// the symbol's name (x^(l) is one quantity, as x_l is) or, for a transpose, the
+// operation. Only for formulas typeset as LaTeX or presentation MathML: content
+// MathML (BioModels) and code (Wikifunctions) say outright what is a power.
+//   x^{(n)}, f^{[i]}        a bracketed superscript: an order, a sequence index, a label
+//   P^{\mathrm{st}}, x^{eq}  a word: a label (stationary, equilibrium), as is an upright letter
+//   A^{\mathsf T}           the transpose
+//   ℙ^θ, 𝔼^ℚ               over a double-struck letter: the measure
+//   R^γ_{βγδ}, g^{αβ}      a tensor index: up and down on the same symbol, or Greek letters in a row
+//   S_0^i + I_0^i = N^i     i or j over several symbols, in no sum, nowhere else, and none of
+//                           them raised to anything else (1/r^i over 1/r^N is a power): whose it is
+//   x_1^{eq}, m_a^{eq}      one run of letters over several symbols: a label they share
+// It also reads LAI_i, RWT, MTTF — three or more capitals in a row, none of them used
+// on its own anywhere else in the formula — as one name, an acronym: (A + UCV)⁻¹,
+// with A, C and V also alone, stays a product of matrices.
+const GREEK = new Set(("alpha beta gamma delta epsilon varepsilon zeta eta theta vartheta iota kappa lambda mu nu xi " +
+    "omicron pi varpi rho varrho sigma varsigma tau upsilon phi varphi chi psi omega EulerGamma GoldenRatio").split(" "))
+const isBase = n => typeof n === "string" ? !REAL_CONSTANTS.has(n) && !(n in CONST_ALIAS) && n !== "ExponentialE" && n !== "e"
+    : (isNode(n, "Subscript") && isBase(n[1])) || (Array.isArray(n) && STYLE_WRAPPERS.has(n[0]) && isBase(n[1])) || /^Over[A-Z]/.test(n?.[0]) && isBase(n[1])
+const baseName = n => typeof n === "string" ? n : isNode(n, "Subscript") ? symName(n[1]) + "_" + flattenSub(n[2]) : baseName(n[1])
+const baseRoot = n => typeof n === "string" ? n.split("_")[0] : Array.isArray(n) && n.length > 1 ? baseRoot(n[1]) : String(n?.sym ?? n)
+const letters = n => typeof n === "string" ? [n] : isNode(n, "InvisibleOperator") && n.slice(1).every(a => typeof a === "string") ? n.slice(1) : null
+const supName = s => isNode(s, "Delimiter") ? `(${flattenSub(s[1])})` : isNode(s, "List") ? `[${s.slice(1).map(flattenSub).join(",")}]` : flattenSub(s)
+const isWord = s => typeof s === "string" && (/^[a-z]{2,}$/.test(s) || /^[A-Z]{2,}$/.test(s)) && !GREEK.has(s)
+const TRANSPOSE = new Set(["True", "T_upright", "T_sansserif", "top", "intercal"]) // CE reads \mathsf{T} as True
+
+const capital = a => (typeof a === "string" && /^[A-Z]$/.test(a)) || a === "CatalanConstant" // CE reads G as Catalan's constant
+const letterOf = a => a === "CatalanConstant" ? "G" : a
+// A factor's capital: plain (A), negated as a run's first (−R W T), subscripted as its last (I_i, Compute Engine's "I_i").
+const lead = a => capital(a) ? letterOf(a) : isNode(a, "Negate") && capital(a[1]) ? letterOf(a[1]) : null
+const tail = a => capital(a) ? letterOf(a) : isNode(a, "Subscript") && capital(a[1]) ? letterOf(a[1]) : typeof a === "string" && /^[A-Z]_./.test(a) ? a[0] : null
+// Maximal runs of three or more capitals in a product's factors: [start, end).
+function capitalRuns(args) {
+    const runs = []
+    for (let i = 0; i < args.length;) {
+        if (!lead(args[i])) { i++; continue }
+        let j = i + 1
+        while (j < args.length && capital(args[j])) j++
+        if (j < args.length && !capital(args[j]) && tail(args[j])) j++
+        if (j - i >= 3) runs.push([i, j])
+        i = j
+    }
+    return runs
+}
+function acronymOf(run) {
+    const first = run[0], last = run.at(-1)
+    const name = [lead(first), ...run.slice(1).map(tail)].join("")
+    const sub = isNode(last, "Subscript") ? last[2] : typeof last === "string" && /^[A-Z]_./.test(last) ? last.slice(2) : null
+    const node = sub == null ? name : ["Subscript", name, sub]
+    return isNode(first, "Negate") ? ["Negate", node] : node
+}
+export function readNotation(mathjson) {
+    // What the formula's subscripts carry, per symbol: R_{βγδ} → R: β, γ, δ
+    const down = new Map(), bound = new Set(), elsewhere = new Set(), runs = new Map(), basesOf = new Map(), supsOf = new Map()
+    const add = (map, k, v) => map.set(k, (map.get(k) || new Set()).add(v))
+    const note = (root, n) => { for (const l of [n].flat(Infinity)) if (typeof l === "string") down.set(root, (down.get(root) || new Set()).add(l)) }
+    const alone = new Set() // capitals used on their own
+    const scan = (n, place) => {
+        if (typeof n === "string" && tail(n)) alone.add(tail(n))
+        if (isNode(n, "Subscript") && capital(n[1])) alone.add(letterOf(n[1]))
+        if (isNode(n, "InvisibleOperator")) {
+            const runs = capitalRuns(n.slice(1)), inRun = new Set()
+            for (const [i, j] of runs) for (let k = i; k < j; k++) inRun.add(k)
+            n.slice(1).forEach((a, k) => inRun.has(k) ? null : scan(a, place))
+            return
+        }
+        if (typeof n === "string") { // x_1, as Compute Engine names it
+            if (n.includes("_")) note(n.split("_")[0], n.split("_").slice(1))
+            if (place === "free") elsewhere.add(n)
+            return
+        }
+        if (!Array.isArray(n)) return
+        const [h, ...a] = n
+        if (h === "Subscript") { note(baseRoot(a[0]), a[1]); scan(a[0], place); return scan(a[1], "sub") }
+        if (h === "Tuple" && typeof a[0] === "string") bound.add(a[0])
+        if (h === "Power" && isBase(a[0])) {
+            const run = letters(a[1])
+            if (run && run.length >= 2) add(runs, run.join(" "), baseName(a[0]))
+            add(basesOf, JSON.stringify(a[1]), baseName(a[0])); add(supsOf, baseName(a[0]), JSON.stringify(a[1]))
+            scan(a[0], place); return scan(a[1], "sup")
+        }
+        a.forEach(x => scan(x, place))
+    }
+    scan(mathjson, "free")
+    const label = (base, sup) => {
+        if (isNode(sup, "Delimiter") || isNode(sup, "List")) return true
+        if (isWord(sup) || (typeof sup === "string" && /_(upright|doublestruck|fraktur|calligraphic)$/.test(sup))) return true
+        if (typeof base === "string" && base.endsWith("_doublestruck") || isNode(base, "Subscript") && String(base[1]).endsWith("_doublestruck")) return !isNum(sup)
+        const run = letters(sup)
+        if (!run) return false
+        // R^γ_{βγδ} (Compute Engine may have run the subscript into the name: R_betagammadelta)
+        const subs = [...(down.get(baseRoot(base)) || [])], greek = l => l === "EulerGamma" ? "gamma" : l === "GoldenRatio" ? "phi" : l
+        const indexed = l => subs.some(s => s === l || (GREEK.has(l) && s.includes(greek(l))))
+        if ((isNode(base, "Subscript") || (typeof base === "string" && base.includes("_"))) && run.every(indexed)) return true
+        if (run.length >= 2 && run.every(l => GREEK.has(l))) return true // g^{αβ}
+        if (run.length === 1 && (run[0] === "i" || run[0] === "j")) {
+            const bases = basesOf.get(JSON.stringify(sup)) || new Set()
+            return !bound.has(run[0]) && !elsewhere.has(run[0]) && bases.size >= 2 && [...bases].every(b => supsOf.get(b).size === 1)
+        }
+        if (run.length >= 2 && run.every(l => /^[a-z]$/i.test(l))) return run.length >= 3 || (runs.get(run.join(" "))?.size ?? 0) >= 2
+        return false
+    }
+    const acronym = run => [lead(run[0]), ...run.slice(1).map(tail)].every(l => !alone.has(l))
+    const rewrite = n => {
+        if (!Array.isArray(n)) return n
+        if (isNode(n, "InvisibleOperator")) {
+            let args = n.slice(1)
+            for (const [i, j] of capitalRuns(args).reverse()) {
+                const run = args.slice(i, j)
+                if (!acronym(run)) continue
+                args = [...args.slice(0, i), acronymOf(run), ...args.slice(j)]
+            }
+            if (args.length === 1) return rewrite(args[0])
+            n = ["InvisibleOperator", ...args]
+        }
+        if (n[0] === "Power" && n.length === 3 && n[1] !== "ExponentialE" && n[1] !== "e") {
+            const [, base, sup] = n
+            if (TRANSPOSE.has(sup)) return ["Transpose", rewrite(base)]
+            if (label(base, sup)) return isBase(base) ? `${baseName(base)}^${supName(sup)}` : ["Superscript", rewrite(base), sup]
+        }
+        return n.map((x, i) => (i === 0 ? x : rewrite(x)))
+    }
+    return rewrite(mathjson)
+}
+
 // ── public entry ──────────────────────────────────────────────────────────────
 // How a formula uses each symbol: on its own (bare), or as a function's name
 // (applied: followed by its arguments, f(x), or read as a call by Compute
@@ -341,7 +526,7 @@ function symbolUse(n) {
     if (typeof h === "string" && isVariableHead(h) && !KNOWN_HEADS.has(h)) applied.add(h)
     const product = h === "InvisibleOperator" || h === "Multiply"
     rest.forEach((a, i) => {
-        if (product && typeof a === "string" && (argumentsOf(rest[i + 1]) || bracketed(rest[i + 1])?.length > 1)) applied.add(a)
+        if (product && typeof a === "string" && (argumentsOf(rest[i + 1]) || bracketed(rest[i + 1])?.length > 1 || shiftOf(rest[i + 1]))) applied.add(a)
         else if (!(product && typeof a === "string" && isNode(rest[i + 1], "Delimiter"))) symbolUse(a) // f(x + 1) on its own says neither
     })
 }

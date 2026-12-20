@@ -20,7 +20,7 @@ const version = pkg => JSON.parse(readFileSync(at(`node_modules/${pkg}/package.j
 const dirty = git("status --porcelain -- src package.json")
 const code = { commit: git("rev-parse HEAD"), uncommittedChanges: dirty === null ? null : dirty.length > 0 }
 
-const dependencies = Object.fromEntries(["@cortex-js/compute-engine", "mathml-to-latex"].map(p => [p, version(p)]))
+const dependencies = Object.fromEntries(["@cortex-js/compute-engine", "mathml-to-latex", "mathjax-full", "@xmldom/xmldom"].map(p => [p, version(p)]))
 
 const provenance = JSON.parse(readFileSync(at("data/provenance.json"), "utf8"))
 const inputs = Object.fromEntries(Object.entries(provenance).map(([f, r]) => [f, r.sha256]))

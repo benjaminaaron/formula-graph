@@ -1986,7 +1986,7 @@ wd:Q538557
 
 wd:Q5421567
   rdfs:label "exportation"@en;
-  wdt:P2534 "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" class=\"mwe-math-element mwe-math-element-inline\"><mrow data-mjx-texclass=\"ORD\"><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mo stretchy=\"false\">(</mo><mo stretchy=\"false\">(</mo><mi>P</mi><mo stretchy=\"false\">&#x2227;</mo><mi>Q</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\" accent=\"false\">&#x2192;</mo><mi>R</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">&#x21D4;</mo><mo stretchy=\"false\">(</mo><mi>P</mi><mo stretchy=\"false\" accent=\"false\">&#x2192;</mo><mo stretchy=\"false\">(</mo><mi>Q</mi><mo stretchy=\"false\" accent=\"false\">&#x2192;</mo><mi>R</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mstyle></mrow></math>"^^<http://www.w3.org/1998/Math/MathML>.
+  wdt:P2534 "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" class=\"mwe-math-element mwe-math-element-inline\"><mrow data-mjx-texclass=\"ORD\"><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mo stretchy=\"false\">(</mo><mo stretchy=\"false\">(</mo><mi>P</mi><mo stretchy=\"false\">∧</mo><mi>Q</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\" accent=\"false\">→</mo><mi>R</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">⇔</mo><mo stretchy=\"false\">(</mo><mi>P</mi><mo stretchy=\"false\" accent=\"false\">→</mo><mo stretchy=\"false\">(</mo><mi>Q</mi><mo stretchy=\"false\" accent=\"false\">→</mo><mi>R</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo></mstyle></mrow></math>"^^<http://www.w3.org/1998/Math/MathML>.
 
 wd:Q5437947
   rdfs:label "Fatou–Lebesgue theorem"@en;

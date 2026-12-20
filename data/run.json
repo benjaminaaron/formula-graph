@@ -1,83 +1,183 @@
 {
   "code": {
-    "commit": "c9500e404bd15d1ced34f285801eb7dc02701e92",
+    "commit": "040344b3faa98e0c9655f500c27bfc32af447151",
     "uncommittedChanges": false
   },
   "dependencies": {
     "@cortex-js/compute-engine": "0.33.0",
-    "mathml-to-latex": "1.8.0"
+    "mathml-to-latex": "1.8.0",
+    "mathjax-full": "3.2.1",
+    "@xmldom/xmldom": "0.9.12"
   },
   "inputs": {
-    "data/mathmoddb/fields.json": "7e4bdaee9db521d67d099eb55a48720f51f1ea16ef058d4a862e7542a96ac323",
-    "data/mathmoddb/quantities.json": "95a29151c9e459222d040db0a4e57d22dd30db550f4fd3dd0e9b6946c142d9f0",
+    "data/arqmath/formulas.tsv": "5a373646bea59e29f17e2675dbe6bcfa43315bd166129b04f73a3afa4aca5c25",
+    "data/arxiv/source.json": "f824056ac7397029a708687686631bca7f8752527bb7cc24a6f4e232aa3a759f",
+    "data/biomodels/sbo.json": "9865fa76487af8bb716b38cc4e1404e44ae91dd41f7e01069136c632ba50ab13",
+    "data/biomodels/source.json.gz": "580ea3ab743c5eefd397095c1e57663fefaa8e6ec9903e2d0897df4dcc236109",
+    "data/mathmoddb/fields.json": "7f9edf1a1befe8799cee744e963128c8f7e4dbfd33157063c4054f00349254cd",
+    "data/mathmoddb/quantities.json": "d07f6b00b5c89bd29e24f29202a2f6e6280d900292cb22b0c76405716b4f881d",
     "data/mathmoddb/source.ttl": "73ff4f652c186e6d98b6c8688a8cc906d274223112bbdd8ec980b8f397517e57",
-    "data/wikidata/domains.json": "a42d38be177cd47cf32c8355d6116c7f338303bd1148b5cd16de78ba570ab731",
-    "data/wikidata/quantities.json": "2822b71d065ba417e86dfa332201c8f07de6ada941653b7cdbd65bd8b0d400b8",
-    "data/wikidata/source.ttl": "a4ab895bb41d12b3404de77277c0d1cd1c73e3b816dce459d4b515b67bc00f7e",
-    "data/wikidata/tex.json": "b84e008b5407bf0e107af9746282c32bd2d82e4c2a1a1d283ab977795c8eb5b3"
+    "data/wikidata/domains.json": "e73c09d196720641857d41cb6984f6fc1b134e1bd3af416448942739a13a428f",
+    "data/wikidata/quantities.json": "92291641c65d8718892c52c904e1d967ccf2b853e4427a2c840596c6c87cdd9b",
+    "data/wikidata/source.ttl": "a7d6befa30d7d06685a093d38a3120853c1ce362958f3b0db155ef074b8bfdce",
+    "data/wikidata/tex.json": "6909b5f2e0c9a00351aa4efba1cf006a86084d02110056d7efc659450d000d5a",
+    "data/wikipedia/source.json": "7ed7c06bc309066f827d95f035416ecaecc2688b228b41ae4fbf0ef66c2ca86b"
   },
   "sources": {
     "mathmoddb": {
-      "formulas": 984,
+      "formulas": 997,
       "status": {
-        "ok": 894,
-        "partial": 90
+        "ok": 931,
+        "partial": 66
       },
       "type": {
-        "equation": 809,
-        "system": 50,
-        "logical statement": 12,
-        "expression": 66,
-        "inequality": 35,
-        "set relation": 2,
+        "equation": 833,
+        "system": 38,
+        "logical statement": 14,
+        "expression": 55,
+        "inequality": 40,
+        "set relation": 3,
         "proportionality": 3,
-        "approximation": 7
+        "approximation": 11
       }
     },
     "wikidata": {
-      "formulas": 760,
+      "formulas": 771,
       "status": {
-        "ok": 678,
-        "partial": 82
+        "ok": 704,
+        "partial": 67
       },
       "type": {
-        "equation": 464,
-        "inequality": 105,
-        "logical statement": 31,
-        "system": 75,
-        "expression": 77,
-        "approximation": 2,
-        "set relation": 4,
+        "equation": 478,
+        "inequality": 111,
+        "logical statement": 33,
+        "system": 62,
+        "expression": 74,
+        "approximation": 5,
+        "set relation": 6,
         "proportionality": 2
+      }
+    },
+    "biomodels": {
+      "formulas": 47532,
+      "status": {
+        "ok": 47532
+      },
+      "type": {
+        "equation": 40201,
+        "expression": 7331
+      }
+    },
+    "wikipedia": {
+      "formulas": 13619,
+      "status": {
+        "ok": 12450,
+        "partial": 1159,
+        "failed": 10
+      },
+      "type": {
+        "inequality": 1207,
+        "equation": 10196,
+        "expression": 1079,
+        "system": 747,
+        "set relation": 65,
+        "approximation": 138,
+        "logical statement": 159,
+        "proportionality": 18
+      }
+    },
+    "arxiv": {
+      "formulas": 7383,
+      "status": {
+        "partial": 1823,
+        "ok": 5560
+      },
+      "type": {
+        "system": 899,
+        "logical statement": 87,
+        "inequality": 1056,
+        "expression": 772,
+        "equation": 4374,
+        "approximation": 44,
+        "set relation": 140,
+        "proportionality": 11
+      }
+    },
+    "arqmath": {
+      "formulas": 5220,
+      "status": {
+        "ok": 4639,
+        "partial": 581
+      },
+      "type": {
+        "equation": 3745,
+        "inequality": 751,
+        "expression": 227,
+        "logical statement": 80,
+        "set relation": 42,
+        "system": 349,
+        "approximation": 26
       }
     }
   },
-  "motifs": 434,
-  "analogies": 97,
+  "motifs": 10341,
+  "analogies": 136,
   "outputs": {
     "data/mathmoddb/normalised.jsonl": {
-      "bytes": 2372206,
-      "sha256": "e1807ce36bd8bfa8027a48d6453f10d685ea987f46dbde838f79008a4feada11"
+      "bytes": 4233079,
+      "sha256": "7ce0a7b6f0af5776e69e4e99032c8d9ecdfffb3b07c50cea67a115b450310e20"
     },
     "data/wikidata/normalised.jsonl": {
-      "bytes": 1670321,
-      "sha256": "7e873b7fb89494d760c2e1af044773a5928283368830a4a48320614c08451623"
+      "bytes": 2500897,
+      "sha256": "37c7049d7e2dc4a936062748342b15caaafe3839cfe8c6743802a9d4c8bc521b"
+    },
+    "data/biomodels/normalised.jsonl": {
+      "bytes": 116172796,
+      "sha256": "14daf19d8106d61a21c8abcf3bc434b75b93d1061325dc5f3f4f7c06f90abaa1"
+    },
+    "data/wikipedia/normalised.jsonl": {
+      "bytes": 41342279,
+      "sha256": "6d72650f8967b4dbaf2dba79471926187b87f6ea527b4ac12c2c8e39c61d06da"
+    },
+    "data/arxiv/normalised.jsonl": {
+      "bytes": 28707437,
+      "sha256": "a45b32800c2397bf5ec2eaf18189d4bc39646925cd5d0394331eae60d3c04055"
+    },
+    "data/arqmath/normalised.jsonl": {
+      "bytes": 9435600,
+      "sha256": "17cdc362b78ad4ad93787f785c1a978f8ab4e5ae5f5b5d09c907fd812e8c1a37"
     },
     "data/motifs.ttl": {
-      "bytes": 135271,
-      "sha256": "a7d21f9f38d50b5827783333faa73c87d3fa5c2ca85a8ae400114622391d805b"
+      "bytes": 7547811,
+      "sha256": "4e5abdaa62dc58e97e2e57d710e4edd2ce0efb1f7db177eda6bb2a9ee3760664"
+    },
+    "data/motifs-site.ttl": {
+      "bytes": 137738,
+      "sha256": "f6c8b7b9a987b9a4d375161bc78a5a87cb01040273540c74ab18e1b6388e47a0"
     },
     "data/knowledge-graph.ttl": {
-      "bytes": 7019583,
-      "sha256": "4372c17739d18f191d295c7e2cef85be101d07d3d044343a85e76bb7193f8a9e"
+      "bytes": 364408127,
+      "sha256": "afc07b1fe4c52ac2e43c0d23968858bc16c1dc383eb4e81d0aa359bd4d32d9ea"
+    },
+    "data/site-graph.ttl": {
+      "bytes": 7415458,
+      "sha256": "b6d9043bfd7e20bb332a500f1c84c9a13a9368f288ea37c3fc37929f3adfca17"
     },
     "data/analogies.json": {
-      "bytes": 435987,
-      "sha256": "7b08b24ed2faf3490d8c0ef6c461dfe52887732e89b6a2c452ef0f2d31e0aa2a"
+      "bytes": 1169506,
+      "sha256": "b640850ea873a11d4d65bc6e5de0f01853992e8c23c7df1c597e1dc027e1eff8"
     },
     "data/review.jsonl": {
-      "bytes": 77410,
-      "sha256": "dc7d8678041c8abfa1dce8c5a27453dfeac9ebb2ad192315458261065e9278ee"
+      "bytes": 2148163,
+      "sha256": "4ca6d6540ee8d9c1fd2c2dcc0f2ff70c1510c38f2e46266d57823aa40cc16efe"
+    },
+    "data/index.sqlite": {
+      "bytes": 179589120,
+      "sha256": "5011f966e322f549ac94734e45d52d72d7ae7a7ddf7e7d3a7ea342bc6647cd80"
+    },
+    "data/browse/catalogue.json": {
+      "bytes": 10809480,
+      "sha256": "cd0db2f8ca383a8fbbf402221e08c5c2d2637de674d0d0e7cb5f386858db9d59"
     }
   }
 }

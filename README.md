@@ -47,6 +47,7 @@ npm install
 npm run build        # everything below, from the committed inputs
 npm test             # regression tests for the parsers and the normaliser
 npm run evaluate     # the known analogies in test/fixtures/analogies.json against the data (also part of build)
+npm run assess       # which findings have an LLM reading, per model (see "Readings of the findings")
 ```
 
 | Output | What it is |
@@ -58,6 +59,7 @@ npm run evaluate     # the known analogies in test/fixtures/analogies.json again
 | `data/findings.json` | the shapes shared across disciplines, ranked as analogies (and by length × spread), with their equations |
 | `data/compare.json` | each finding's equations as read, the shape in colour slot by slot, for the web app's comparison view |
 | `data/evaluation.json` | how the known analogies fare: probes read alike, equations sharing a shape, its rank |
+| `data/assessments/<model>.json` | an LLM's reading of each finding (committed, not built; see below) |
 | `data/analogies.json` | shapes shared by different physics, with their equations |
 | `data/review.jsonl` | formulas that did not parse cleanly, grouped by cause |
 | `data/browse/` | every formula as the web app's Formulas page reads it: a catalogue, and pages of full records |
@@ -164,12 +166,13 @@ npm run match       # whole-formula structural twins across the sources
    what their symbols are, the same quantities in the same roles mean one model carried over (× ½), and
    different ones confirm different dynamics (× 1¼). Few pairs have that evidence, so the score cannot
    in general tell different dynamics from one model carried from field to field, or from common
-   mathematics: that is left to the reader. The first ranking, `operators × log2(1 + fields)`,
+   mathematics: that is left to the reader, helped by the readings below. The first ranking, `operators × log2(1 + fields)`,
    remains a sort option. An expression that an equation repeats can fill one slot: the Hill form in
    `u = P(t) + Q(t)`, or `(1 − u^i)/(1 − u^N)` in `u = q/p` and `u = 1/r`, where `1/r^i` is read as
    `(1/r)^i`. The finding then shows the expression, and coverage counts all of it. Each finding's
    pair can be compared side by side, slot by slot, in the web app.
-6. **Review.** `data/review.jsonl` lists every formula that did not parse cleanly, with its source link
+6. **Readings.** Each finding can carry an LLM's reading of it (see below).
+7. **Review.** `data/review.jsonl` lists every formula that did not parse cleanly, with its source link
    and the reason, grouped by cause so the most common failures come first.
 
 ## Layout
@@ -185,12 +188,37 @@ src/biomodels/   fetchers + normaliser for BioModels (SBML) and SBO
 src/arxiv/       fetcher + normaliser for arXiv papers
 src/arqmath/     fetcher + normaliser for the ARQMath sample
 src/wikifunctions/  fetcher + reader of compositions and code + normaliser for Wikifunctions
-src/tools/       command-line reports (query, motifs, match, review), SQLite index, evaluation, run manifest
+src/tools/       command-line reports (query, motifs, match, review), SQLite index, evaluation, run manifest, the findings' readings (assess)
 queries.sql      example questions for the SQLite index
 test/            regression tests; test/fixtures/analogies.json, the known analogies npm run evaluate checks
 data/            fetched inputs (committed) and built outputs
 webapp/          the Vite web app
 ```
+
+## Readings of the findings
+
+The web app shows, with each finding, an LLM's reading of it, marked ✦ and switched off with one toggle:
+
+- what kind of finding it is: an analogy (different mechanisms, one form), the same model carried from field
+  to field, shared mathematics, a generic form, or a parsing artefact;
+- what it is about, why it may matter, why the shape recurs, and one thing to follow up.
+
+A reading is written from the finding's shape and listed equations (names, LaTeX, recorded symbol meanings),
+not from the sources' text, and can be wrong. The brief every model gets is `src/tools/assess-prompt.md`. The
+readings are committed, one file per model, in `data/assessments/<model>.json`; each entry records the shape
+and pair it was written for, the date and the brief's checksum. The web app shows the newest reading of each
+finding. To read the findings again, with another model or after a rebuild:
+
+```bash
+npm run assess -- prepare [--all] [--batches 6]   # → .assess/batch-<k>.json: the brief + the findings to read
+# give each batch to the model; it answers with one JSON object keyed by finding id
+npm run assess -- check answer-1.json …           # what would be rejected (kinds, word limits, LaTeX)
+npm run assess -- collect --model <id> answer-1.json …   # → data/assessments/<id>.json
+npm run assess                                    # coverage per model
+```
+
+Without `--all`, `prepare` lists only the findings no model has read yet, such as new ones after a rebuild.
+The first readings were written by Claude Opus 5.5, as Claude Code subagents, one batch each.
 
 ## Built with Claude Code
 

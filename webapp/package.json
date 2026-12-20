@@ -6,7 +6,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "data": "cp ../data/site-graph.ttl ../data/analogies.json ../data/findings.json ../data/compare.json public/ && rm -rf public/browse && cp -R ../data/browse public/browse"
+    "data": "cp ../data/site-graph.ttl ../data/analogies.json ../data/findings.json ../data/compare.json public/ && node ../src/tools/assess.js publish public/assessments.json && rm -rf public/browse && cp -R ../data/browse public/browse"
   },
   "dependencies": {
     "@foerderfunke/sem-ops-utils": "^0.5.1",

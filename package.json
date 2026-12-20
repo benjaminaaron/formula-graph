@@ -40,6 +40,7 @@
     "unify": "node src/build-unified.js",
     "review": "node src/tools/review.js",
     "evaluate": "node src/tools/evaluate.js",
+    "assess": "node src/tools/assess.js",
     "browse": "node src/tools/build-browse.js",
     "match": "node src/tools/match.js",
     "motifs": "node src/tools/motifs.js",

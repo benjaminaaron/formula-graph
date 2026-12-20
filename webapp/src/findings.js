@@ -3,12 +3,16 @@
 // with src/core/findings.js), or by the first ranking, length × spread. Each
 // card shows the shape, its disciplines and fields, the evidence that the
 // dynamics differ, and on demand its structure tree and the real equations
-// behind it, the pair that makes the case first (cards.js).
+// behind it, the pair that makes the case first (cards.js). With each, an LLM's
+// reading of it (data/assessments/, published by src/tools/assess.js), which
+// one toggle hides.
 import { escapeHtml, typeset } from "./symbols.js"
 import { astFromSkeleton, drawTreeOnOpen, hydrate, occurrenceEl } from "./cards.js"
 
 const $ = id => document.getElementById(id)
 let data = { findings: [] }
+let readings = { kinds: {}, assessments: {} }
+const NOTES = "fg-llm-notes" // localStorage: "off" hides the readings
 
 const byRank = (a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity) || (a.spreadRank ?? Infinity) - (b.spreadRank ?? Infinity)
 const SORTS = {
@@ -57,6 +61,35 @@ function evidenceHTML(f) {
     return parts.length || roles ? `<div class="evidence-row">${parts.join("")}</div>${roles}` : ""
 }
 
+// ── the LLM's reading ─────────────────────────────────────────────────────────
+const SPARKLE = `<svg class="sparkle" viewBox="0 0 24 24" aria-hidden="true"><path class="big" d="M10 4C10.5 9 13.5 12 19 13C13.5 14 10.5 17 10 22C9.5 17 6.5 14 1 13C6.5 12 9.5 9 10 4Z"/><path class="small" d="M19 1C19.2 3.4 20.6 4.8 23 5C20.6 5.2 19.2 6.6 19 9C18.8 6.6 17.4 5.2 15 5C17.4 4.8 18.8 3.4 19 1Z"/></svg>`
+const KIND_LABEL = { "analogy": "analogy", "same-model": "same model", "shared-maths": "shared maths", "generic": "generic", "artifact": "artifact" }
+const PARTS = [["about", "What it is"], ["interest", "Why it may matter"], ["reason", "Why it shows up"], ["followUp", "To follow up"]]
+// claude-opus-5-5 → Claude Opus 5.5; other names as they are
+const modelName = m => m.replace(/^claude-([a-z]+)-(\d+)-(\d+)$/, (_, f, a, b) => `Claude ${f[0].toUpperCase() + f.slice(1)} ${a}.${b}`)
+const notesOn = () => $("ai-notes").checked
+
+function readingHTML(f) {
+    const a = readings.assessments[f.id]
+    if (!a) return ""
+    const moved = a.pair.join() !== f.pair.join()
+    const tip = `Written by ${modelName(a.model)} on ${a.written} from this finding's shape and listed equations, not from the sources' text. It can be wrong.`
+    return `
+        <div class="ai-note kind-${a.kind}">
+            <div class="ai-head">
+                ${SPARKLE}
+                <span class="ai-label term" data-tip="${escapeHtml(tip)}">LLM reading</span>
+                <span class="ai-kind term" data-tip="${escapeHtml(readings.kinds[a.kind] || "")}">${KIND_LABEL[a.kind] || escapeHtml(a.kind)}</span>
+                <span class="ai-meta">${escapeHtml(a.confidence)} confidence${moved ? " · written for an earlier pair" : ""}</span>
+            </div>
+            <dl>${PARTS.map(([k, label]) => `<dt>${label}</dt><dd>${escapeHtml(a[k])}</dd>`).join("")}</dl>
+        </div>`
+}
+const readingText = f => {
+    const a = readings.assessments[f.id]
+    return a ? [KIND_LABEL[a.kind], ...PARTS.map(([k]) => a[k])].join(" ").toLowerCase() : ""
+}
+
 function cardEl(f) {
     const el = document.createElement("div")
     el.className = "analogy finding"
@@ -82,6 +115,7 @@ function cardEl(f) {
         </div>
         ${disciplinesHTML(f)}
         ${evidenceHTML(f)}
+        ${readingHTML(f)}
         ${n >= 2 ? `<p class="compare-link"><a href="compare.html?f=${f.id}">Compare the pair side by side, slot by slot →</a></p>` : ""}
         <details class="occ-list">
             <summary>Show ${n === 1 ? "the equation" : `${n} of its equations, the pair that makes the case first`}</summary>
@@ -109,7 +143,8 @@ function current() {
         f.fields.some(x => x.name.toLowerCase().includes(q)) ||
         f.disciplines.some(x => x.name.toLowerCase().includes(q)) ||
         f.sources.some(s => s.includes(q)) ||
-        f.occurrences.some(o => (o.formula || "").toLowerCase().includes(q) || (o.domain?.primary || "").toLowerCase().includes(q))
+        f.occurrences.some(o => (o.formula || "").toLowerCase().includes(q) || (o.domain?.primary || "").toLowerCase().includes(q)) ||
+        (notesOn() && readingText(f).includes(q))
     return data.findings.filter(hit).sort(SORTS[$("sort").value] || SORTS.score)
 }
 
@@ -149,11 +184,27 @@ function openFromHash() {
     el.scrollIntoView({ block: "start" })
 }
 
+function setNotes(on) {
+    $("ai-notes").checked = on
+    document.body.classList.toggle("no-llm-notes", !on)
+}
+
 async function init() {
     for (const id of ["filter", "sort", "top"]) $(id).addEventListener(id === "filter" ? "input" : "change", render)
     window.addEventListener("hashchange", openFromHash)
+    setNotes(localStorage.getItem(NOTES) !== "off")
+    $("ai-notes").addEventListener("change", e => {
+        localStorage.setItem(NOTES, e.target.checked ? "on" : "off")
+        setNotes(e.target.checked)
+        if ($("filter").value.trim()) render() // the filter reads the notes only while they show
+    })
     try {
-        data = await (await fetch(import.meta.env.BASE_URL + "findings.json")).json()
+        const base = import.meta.env.BASE_URL
+        // The readings are optional: without them the page is as before.
+        ;[data, readings] = await Promise.all([
+            fetch(base + "findings.json").then(r => r.json()),
+            fetch(base + "assessments.json").then(r => r.ok ? r.json() : readings).catch(() => readings),
+        ])
         $("min-ops").textContent = NUMBER[data.rules.minOperators] || String(data.rules.minOperators)
         render()
         openFromHash()

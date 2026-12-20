@@ -569,7 +569,49 @@ svg.tree { max-width: 100%; height: auto; }
 .finding .roles .slot { font-style: italic; font-family: "Latin Modern Math", "STIX Two Math", serif; }
 .finding .roles .verdict { color: var(--muted); font-size: 0.78rem; }
 .occ.in-pair { border-left: 3px solid var(--accent); padding-left: 0.75rem; }
-@media (max-width: 640px) { .field-chips, .disciplines, .evidence-row, .finding .roles, .finding .occ-list { margin-left: 0; } }
+@media (max-width: 640px) { .field-chips, .disciplines, .evidence-row, .finding .roles, .finding .occ-list, .ai-note { margin-left: 0; } }
+
+/* An LLM's reading of a finding (✦): marked as such, hidden all at once by the toggle. */
+.sparkle { width: 1.05rem; height: 1.05rem; flex: none; fill: url(#sparkle-fill); overflow: visible; }
+.sparkle .small { transform-origin: 19px 5px; animation: twinkle 3.2s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.55) rotate(45deg); opacity: 0.6; } }
+@media (prefers-reduced-motion: reduce) { .sparkle .small { animation: none; } }
+.ai-note {
+    margin: 0.75rem 0 0.2rem 3.15rem; padding: 0.7rem 0.9rem 0.75rem; border-radius: 10px;
+    border: 1px solid transparent;
+    background:
+        linear-gradient(color-mix(in srgb, var(--accent) 5%, var(--surface)), color-mix(in srgb, var(--accent) 5%, var(--surface))) padding-box,
+        linear-gradient(115deg, #7c6cff66, #e07bff55, #ffc35c66) border-box;
+}
+.no-llm-notes .ai-note { display: none; }
+.ai-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; font-size: 0.82rem; }
+.ai-label { font-weight: 620; color: var(--accent); border-bottom-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+.ai-kind { border-radius: 999px; padding: 0.02rem 0.55rem; font-weight: 560; border: 1px solid var(--border); color: var(--muted); border-bottom-style: solid; }
+.kind-analogy .ai-kind { color: #15803d; border-color: color-mix(in srgb, #16a34a 45%, transparent); background: color-mix(in srgb, #16a34a 9%, transparent); }
+.kind-same-model .ai-kind { color: #b45309; border-color: color-mix(in srgb, #d97706 45%, transparent); background: color-mix(in srgb, #d97706 9%, transparent); }
+.kind-shared-maths .ai-kind { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); background: var(--accent-soft); }
+.kind-artifact .ai-kind { color: #b91c1c; border-color: color-mix(in srgb, #dc2626 40%, transparent); background: color-mix(in srgb, #dc2626 7%, transparent); }
+@media (prefers-color-scheme: dark) {
+    .kind-analogy .ai-kind { color: #4ade80; }
+    .kind-same-model .ai-kind { color: #fbbf24; }
+    .kind-artifact .ai-kind { color: #f87171; }
+}
+.ai-meta { color: var(--muted); font-size: 0.78rem; }
+.ai-note dl { display: grid; grid-template-columns: 8.6rem 1fr; gap: 0.3rem 0.9rem; margin: 0.55rem 0 0; font-size: 0.9rem; line-height: 1.5; }
+.ai-note dt { color: var(--muted); font-size: 0.78rem; padding-top: 0.12rem; }
+.ai-note dd { margin: 0; }
+@media (max-width: 640px) { .ai-note dl { grid-template-columns: 1fr; gap: 0.05rem; } .ai-note dd { margin-bottom: 0.35rem; } }
+
+/* The toggle that shows or hides every reading. */
+.ai-toggle { position: relative; display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; color: var(--muted); cursor: pointer; user-select: none; }
+.ai-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ai-toggle .switch { width: 30px; height: 17px; border-radius: 999px; background: var(--border); position: relative; transition: background 0.15s; }
+.ai-toggle .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); transition: transform 0.15s; }
+.ai-toggle input:checked + .switch { background: linear-gradient(115deg, #7c6cff, #e07bff); }
+.ai-toggle input:checked + .switch::after { transform: translateX(13px); }
+.ai-toggle input:focus-visible + .switch { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ai-toggle input:not(:checked) ~ .sparkle { filter: grayscale(1); opacity: 0.55; }
+.ai-toggle input:not(:checked) ~ .sparkle .small { animation: none; }
 
 /* Compare page: two equations of a finding side by side, slots in colour. */
 .compare-link { margin: 0.5rem 0 0; font-size: 0.9rem; }

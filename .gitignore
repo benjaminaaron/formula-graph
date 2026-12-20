@@ -27,3 +27,6 @@ what-is-this-about_formula-graph.md
 
 # download caches (fetch:biomodels)
 .cache/
+
+# what a model reads to write the findings' readings (npm run assess -- prepare)
+.assess/

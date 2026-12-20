@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Formula Graph — Compare</title>
+    <meta name="description" content="Two equations of one finding side by side: the shape they share, slot by slot." />
+    <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+    <nav>
+        <a class="brand" href="index.html">Formula Graph</a>
+        <a href="findings.html" class="active">Findings</a>
+        <a href="analogies.html">Analogies</a>
+        <a href="formulas.html">Formulas</a>
+        <a href="query.html">Explore</a>
+        <a class="code" href="https://github.com/benjaminaaron/formula-graph" target="_blank" rel="noopener">Code</a>
+    </nav>
+
+    <main>
+        <div class="wrap wide">
+            <p class="muted"><a id="back" href="findings.html">← Findings</a></p>
+            <h1>Compare</h1>
+            <p class="lead">
+                Two equations of one finding side by side. Each is shown as its source gives it and as it was read.
+                In the reading, the shape the two share is in full colour, each of its slots in its own colour, and
+                the rest of the equation in grey. The table below says what fills each slot in each equation.
+            </p>
+            <div id="finding"></div>
+            <div class="controls compare-pick">
+                <label class="sort">left <select id="pick-a"></select></label>
+                <label class="sort">right <select id="pick-b"></select></label>
+                <button id="export" class="mini" type="button" title="Download this comparison as JSON">export JSON</button>
+            </div>
+            <div id="sides" class="compare-sides"></div>
+            <div id="slots"></div>
+        </div>
+    </main>
+
+    <script type="module" src="/src/compare.js"></script>
+</body>
+</html>

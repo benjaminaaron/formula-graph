@@ -559,3 +559,13 @@ svg.tree { max-width: 100%; height: auto; }
 .finding .roles .verdict { color: var(--muted); font-size: 0.78rem; }
 .occ.in-pair { border-left: 3px solid var(--accent); padding-left: 0.75rem; }
 @media (max-width: 640px) { .field-chips, .disciplines, .evidence-row, .finding .roles, .finding .occ-list { margin-left: 0; } }
+
+/* Compare page: two equations of a finding side by side, slots in colour. */
+.compare-link { margin: 0.5rem 0 0; font-size: 0.9rem; }
+.compare-pick { margin-top: 1rem; }
+.compare-sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 1rem; margin-top: 1rem; }
+.compare-side .math { overflow-x: auto; padding: 0.2rem 0; }
+.side-tag { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.compare-slots td { vertical-align: middle; }
+.slot-letter { font-family: var(--mono); font-weight: 700; font-size: 1.05rem; }
+.via-math { display: inline-block; vertical-align: middle; }

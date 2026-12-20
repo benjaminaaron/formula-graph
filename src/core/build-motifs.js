@@ -16,6 +16,7 @@ import { newStore, storeToTurtle, getRdf } from "@foerderfunke/sem-ops-utils"
 import { LETTER, computeMotifs, persistable, render, renderWith, sanitize, parse, shapeLatex, stableId, treeLatex } from "./motifs-lib.js"
 import { MIN_DISCIPLINES, MIN_FIELDS, MIN_OPS, QUANTITY_FACTOR, SCORE, SPREAD, assess, descriptionLength, fieldOf, isArtifact, isCondition, pickOccurrences, rankFindings } from "./findings.js"
 import { FG, FGD } from "./ast-to-rdf.js"
+import { latex } from "./mathjson-to-latex.js"
 import { readFileSync, writeFileSync } from "fs"
 import { SITE_SOURCES, loadRecords, webUrl as recordUrl } from "./sources.js"
 import { fileURLToPath } from "url"
@@ -241,6 +242,45 @@ const findings = chosen.map(c => ({
     } : null,
     occurrences: pickOccurrences(c).map(o => occurrenceOf(o, c)),
 })).sort((a, b) => (a.rank ?? Infinity) - (b.rank ?? Infinity) || a.spreadRank - b.spreadRank)
+// The comparison view (webapp compare.html): each equation of a finding as read,
+// the occurrence of the shape in full colour, each slot in its own colour (the
+// same in every equation), the rest of the equation grey; and what fills each
+// slot. Written apart from findings.json, which the Findings page loads whole.
+const PALETTE = ["#d1495b", "#2e86ab", "#3c9d5d", "#e08e0b", "#7b5ea7", "#c2185b", "#00838f", "#8d6e63", "#5c6bc0", "#689f38"]
+const GREY = "#9ca3af"
+const colour = i => PALETTE[i % PALETTE.length]
+const tree = n => n.kind === "op" ? [n.op, ...n.args.map(tree)] : n.kind === "num" ? n.value : n.name
+const text = n => n.kind === "op" ? `(${n.op} ${n.args.map(text).join(" ")})` : `${n.kind}:${n.value ?? n.name}`
+function markedLatex(o) {
+    const root = o.root || o.rec?.canonical
+    if (!root || !o.at) return null
+    const path = new Set()
+    const find = n => (n === o.at || (n.kind === "op" && n.args.some(find))) && path.add(n)
+    if (!find(root)) return null
+    const slot = new Map(o.leaves.map((name, i) => [name, i]))
+    const via = o.via && text(o.via.expr)
+    const inside = n => via && n.kind === "op" && text(n) === via ? ["Color", colour(o.via.slot), tree(n)]
+        : n.kind === "var" && slot.has(n.name) ? ["Color", colour(slot.get(n.name)), n.name]
+            : n.kind === "op" ? [n.op, ...n.args.map(inside)] : tree(n)
+    const outside = n => n === o.at ? inside(n) : path.has(n) ? [n.op, ...n.args.map(outside)] : ["Color", GREY, tree(n)]
+    return latex(outside(root))
+}
+const slotsOf = o => o.leaves.map((name, i) => {
+    if (o.via?.slot === i) return { hole: treeLatex(o.via.expr) }
+    const q = o.rec?.quantities?.[name]
+    return { sym: name, label: q?.label ? (q.of ? `${q.label} (${q.of})` : q.label) : null, qk: q?.qk ?? null }
+})
+const colouredShape = key => {
+    const mj = n => n.op != null ? [n.op, ...n.args.map(mj)] : /^\?\d+$/.test(n.atom) ? ["Color", colour(+n.atom.slice(1)), LETTER(+n.atom.slice(1))] : /^-?\d/.test(n.atom) ? Number(n.atom) : n.atom
+    return latex(mj(parse(key)))
+}
+const compare = { palette: PALETTE, grey: GREY, findings: {} }
+for (const c of chosen) compare.findings[stableId(c.d.key)] = {
+    shape: colouredShape(c.d.key),
+    occurrences: Object.fromEntries(pickOccurrences(c).map(o => [`${o.source}:${o.id}`, { marked: markedLatex(o), slots: slotsOf(o) }])),
+}
+writeFileSync(resolve(DIR, "../../data/compare.json"), JSON.stringify(compare))
+
 writeFileSync(resolve(DIR, "../../data/findings.json"), JSON.stringify({
     score: SCORE,
     spread: SPREAD,

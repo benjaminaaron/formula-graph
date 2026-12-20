@@ -55,6 +55,7 @@ npm run evaluate     # the known analogies in test/fixtures/analogies.json again
 | `data/site-graph.ttl` | MathModDB + Wikidata only — what the web app loads |
 | `data/index.sqlite` | every formula and every subtree, for SQL at full scale (`queries.sql`) |
 | `data/findings.json` | the shapes shared across disciplines, ranked as analogies (and by length × spread), with their equations |
+| `data/compare.json` | each finding's equations as read, the shape in colour slot by slot, for the web app's comparison view |
 | `data/evaluation.json` | how the known analogies fare: probes read alike, equations sharing a shape, its rank |
 | `data/analogies.json` | shapes shared by different physics, with their equations |
 | `data/review.jsonl` | formulas that did not parse cleanly, grouped by cause |
@@ -157,7 +158,8 @@ npm run match       # whole-formula structural twins across the sources
    different ones confirm different dynamics (× 1¼). The first ranking, `operators × log2(1 + fields)`,
    remains a sort option. An expression that an equation repeats can fill one slot: the Hill form in
    `u = P(t) + Q(t)`, or `(1 − u^i)/(1 − u^N)` in `u = q/p` and `u = 1/r`, where `1/r^i` is read as
-   `(1/r)^i`. The finding then shows the expression, and coverage counts all of it.
+   `(1/r)^i`. The finding then shows the expression, and coverage counts all of it. Each finding's
+   pair can be compared side by side, slot by slot, in the web app.
 6. **Review.** `data/review.jsonl` lists every formula that did not parse cleanly, with its source link
    and the reason, grouped by cause so the most common failures come first.
 

@@ -8,7 +8,7 @@ export default defineConfig({
     build: {
         target: "es2020",
         rollupOptions: {
-            input: { main: "index.html", findings: "findings.html", analogies: "analogies.html", formulas: "formulas.html", query: "query.html" },
+            input: { main: "index.html", findings: "findings.html", analogies: "analogies.html", formulas: "formulas.html", query: "query.html", compare: "compare.html" },
         },
     },
 })

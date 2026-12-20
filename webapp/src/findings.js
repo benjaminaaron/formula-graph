@@ -82,6 +82,7 @@ function cardEl(f) {
         </div>
         ${disciplinesHTML(f)}
         ${evidenceHTML(f)}
+        ${n >= 2 ? `<p class="compare-link"><a href="compare.html?f=${f.id}">Compare the pair side by side, slot by slot →</a></p>` : ""}
         <details class="occ-list">
             <summary>Show ${n === 1 ? "the equation" : `${n} of its equations, the pair that makes the case first`}</summary>
             <div class="occ-body"></div>

@@ -29,16 +29,28 @@ function symbol(name) {
 
 const PREC = { Equal: 1, NotEqual: 1, Less: 1, Greater: 1, LessEqual: 1, GreaterEqual: 1, Approx: 1, Similar: 1, Proportional: 1, Given: 1, And: 0, Or: 0, Xor: 0, Implies: 0,
     Add: 2, Negate: 3, Multiply: 3, Divide: 4, Power: 5 }
-const prec = n => Array.isArray(n) ? PREC[n[0]] ?? 6 : typeof n === "number" && n < 0 ? 3 : 6
+// Display only: ["Color", "#rrggbb", x] is x in that colour (the comparison view
+// colours each slot of a shape); its precedence and sign are x's.
+const isColor = n => Array.isArray(n) && n[0] === "Color"
+const paint = (c, s) => c ? `{\\color{${c}}${s}}` : s
+const prec = n => isColor(n) ? prec(n[2]) : Array.isArray(n) ? PREC[n[0]] ?? 6 : typeof n === "number" && n < 0 ? 3 : 6
 const wrap = (n, min) => prec(n) < min ? `\\left(${latex(n)}\\right)` : latex(n)
 const args = a => a.map(latex).join(", ")
-const isNegative = x => (Array.isArray(x) && x[0] === "Negate") || (typeof x === "number" && x < 0)
+const isNegative = x => isColor(x) ? isNegative(x[2]) : (Array.isArray(x) && x[0] === "Negate") || (typeof x === "number" && x < 0)
+const negated = f => isColor(f) ? ["Color", f[1], negated(f[2])] : Array.isArray(f) ? f[1] : -f
 // A product with negated factors as its sign in front: b·(−c) → −(b·c).
 const signed = x => {
     if (!Array.isArray(x) || x[0] !== "Multiply" || !x.slice(1).some(isNegative)) return x
     const factors = x.slice(1), odd = factors.filter(isNegative).length % 2 === 1
-    const product = ["Multiply", ...factors.map(f => isNegative(f) ? (Array.isArray(f) ? f[1] : -f) : f)]
+    const product = ["Multiply", ...factors.map(f => isNegative(f) ? negated(f) : f)]
     return odd ? ["Negate", product] : product
+}
+// A term of a sum: "+ x" or "− x", the sign outside a colour.
+const term = x => {
+    const c = isColor(x) ? x[1] : null, y = c ? x[2] : x
+    if (Array.isArray(y) && y[0] === "Negate") return `- ${paint(c, wrap(y[1], 3))}`
+    if (typeof y === "number" && y < 0) return `- ${paint(c, latex(-y))}`
+    return `+ ${paint(c, wrap(y, 2))}`
 }
 
 export function latex(n) {
@@ -46,6 +58,7 @@ export function latex(n) {
     if (typeof n === "string") return symbol(n)
     if (!Array.isArray(n)) return String(n)
     const [h, ...a] = n
+    if (h === "Color") return paint(a[0], latex(a[1]))
     if (RELATIONS[h]) return a.map(x => wrap(x, PREC[h] + 1)).join(` ${RELATIONS[h]} `)
     // As usually written: a product carries the sign of its negated factors in
     // front (b·(−c) is −b·c), and a sum starts with a positive term (1 − e^x).
@@ -56,9 +69,7 @@ export function latex(n) {
         return latex(["Add", a[i], ...a.filter((_, k) => k !== i)])
     }
     switch (h) {
-        case "Add": return a.map((x, i) => i === 0 ? wrap(x, 2)
-            : Array.isArray(x) && x[0] === "Negate" ? `- ${wrap(x[1], 3)}`
-            : typeof x === "number" && x < 0 ? `- ${latex(-x)}` : `+ ${wrap(x, 2)}`).join(" ")
+        case "Add": return a.map((x, i) => i === 0 ? wrap(x, 2) : term(x)).join(" ")
         case "Negate": return `-${wrap(a[0], 3)}`
         case "Multiply": return a.map(x => wrap(x, 3)).join(" \\cdot ")
         case "Divide": return `\\frac{${latex(a[0])}}{${latex(a[1])}}`
